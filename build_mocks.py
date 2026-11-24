@@ -6,6 +6,15 @@ from extra_pools import (
     EXTRA_GRAMMAR, EXTRA_EXPR, EXTRA_READING, EXTRA_LISTEN
 )
 from extra_pools_2 import EXTRA2_KANJI_READ, EXTRA2_GRAMMAR, EXTRA2_EXPR
+from pools_kanji import BOOK_KANJI_READ, BOOK_KANJI_WRITE
+from pools_kanji_all import ALL_KANJI_READ_EXTRA
+from pools_vocab_img import BOOK_IMG_QS, BOOK_EXPR_IMG_QS, BOOK_USAGE, LISTEN_IMG_ATTACHMENTS
+from pools_grammar_expr import BOOK_GRAMMAR, BOOK_EXPR
+from pools_grammar_extra import EXTRA_BOOK_GRAMMAR, EXTRA_BOOK_EXPR
+from pools_reading import BOOK_READING
+from pools_reading_extra import EXTRA_BOOK_READING
+from pools_listening_1 import LISTEN_BATCH_1
+from pools_listening_2 import LISTEN_BATCH_2
 
 BASE_DIR = "/data/data/com.termux/files/home/jft-mock-cbt"
 DATA_DIR = os.path.join(BASE_DIR, "data")
@@ -1095,19 +1104,29 @@ async def generate_all_audio():
             await build_audio_clip(it)
     await asyncio.gather(*(run_one(it) for it in SEC3_LISTEN_POOL))
 
-def make_q(qid, prompt, jp, opts_cfirst, diff, cat, exp, svg=None, card=None, audio=None, transcript=None, opt_svgs=None):
+def make_q(qid, prompt, jp, opts_cfirst, diff, cat, exp, svg=None, card=None, audio=None, transcript=None, opt_svgs=None, img=None, opt_imgs=None):
     correct = opts_cfirst[0]
-    if opt_svgs and len(opt_svgs) == len(opts_cfirst):
+    if opt_imgs and len(opt_imgs) == len(opts_cfirst):
+        paired = list(zip(opts_cfirst, opt_imgs))
+        random.shuffle(paired)
+        opts = [p[0] for p in paired]
+        imgs_shuf = [p[1] for p in paired]
+        svgs_shuf = None
+    elif opt_svgs and len(opt_svgs) == len(opts_cfirst):
         paired = list(zip(opts_cfirst, opt_svgs))
         random.shuffle(paired)
         opts = [p[0] for p in paired]
         svgs_shuf = [p[1] for p in paired]
+        imgs_shuf = None
     else:
         opts = list(opts_cfirst)
         random.shuffle(opts)
         svgs_shuf = None
+        imgs_shuf = None
     ans = opts.index(correct)
     obj = {"id": qid, "prompt": prompt, "jp": jp, "opts": opts, "ans": ans, "diff": diff, "cat": cat, "exp": exp}
+    if img: obj["img"] = img
+    if imgs_shuf: obj["optImgs"] = imgs_shuf
     if svg: obj["svg"] = svg
     if svgs_shuf: obj["optSvgs"] = svgs_shuf
     if card: obj["card"] = card
@@ -1119,19 +1138,33 @@ def merge_pools():
     SEC1_SVG.extend(EXTRA_SVG_QS)
     SEC1_KANJI_READ.extend(EXTRA_KANJI_READ)
     SEC1_KANJI_READ.extend(EXTRA2_KANJI_READ)
+    SEC1_KANJI_READ.extend(BOOK_KANJI_READ)
+    SEC1_KANJI_READ.extend(ALL_KANJI_READ_EXTRA)
     SEC1_KANJI_WRITE.extend(EXTRA_KANJI_WRITE)
+    SEC1_KANJI_WRITE.extend(BOOK_KANJI_WRITE)
     SEC1_USAGE.extend(EXTRA_USAGE)
+    SEC1_USAGE.extend(BOOK_USAGE)
     SEC2_GRAMMAR.extend(EXTRA_GRAMMAR)
     SEC2_GRAMMAR.extend(EXTRA2_GRAMMAR)
+    SEC2_GRAMMAR.extend(BOOK_GRAMMAR)
+    SEC2_GRAMMAR.extend(EXTRA_BOOK_GRAMMAR)
     SEC2_EXPR.extend(EXTRA_EXPR)
     SEC2_EXPR.extend(EXTRA2_EXPR)
+    SEC2_EXPR.extend(BOOK_EXPR)
+    SEC2_EXPR.extend(EXTRA_BOOK_EXPR)
     SEC4_ITEMS.extend(EXTRA_READING)
+    SEC4_ITEMS.extend(BOOK_READING)
+    SEC4_ITEMS.extend(EXTRA_BOOK_READING)
     SEC3_LISTEN_POOL.extend(EXTRA_LISTEN)
+    SEC3_LISTEN_POOL.extend(LISTEN_BATCH_1)
+    SEC3_LISTEN_POOL.extend(LISTEN_BATCH_2)
 
 merge_pools()
 
 USAGE = {
     "svg": [0]*len(SEC1_SVG),
+    "bimg": [0]*len(BOOK_IMG_QS),
+    "eimg": [0]*len(BOOK_EXPR_IMG_QS),
     "kr":  [0]*len(SEC1_KANJI_READ),
     "kw":  [0]*len(SEC1_KANJI_WRITE),
     "us":  [0]*len(SEC1_USAGE),
@@ -1168,12 +1201,15 @@ def build_mock(m_num):
     random.seed(202600 + m_num)
     c1, c2, c3, c4 = PATTERNS[(m_num - 1) % len(PATTERNS)]
 
-    # Section 1: Script & Vocab (mix SVG + Kanji Read + Kanji Write + Usage)
-    svgs = smart_pick(SEC1_SVG, 3, USAGE["svg"], lambda x: x[3])
+    # Section 1: Script & Vocab (mix Textbook Image + SVG + Kanji Read + Kanji Write + Usage)
+    bimgs = smart_pick(BOOK_IMG_QS, 1, USAGE["bimg"], lambda x: x[3])
+    svgs = smart_pick(SEC1_SVG, 2, USAGE["svg"], lambda x: x[3])
     k_reads = smart_pick(SEC1_KANJI_READ, 4, USAGE["kr"], lambda x: x[2])
     k_writes = smart_pick(SEC1_KANJI_WRITE, 3, USAGE["kw"], lambda x: x[2])
     usages = smart_pick(SEC1_USAGE, max(2, c1 - 10), USAGE["us"], lambda x: x[2])
     s1_raw = []
+    for p, j, o, d, ct, e, im in bimgs:
+        s1_raw.append(make_q(f"m{m_num}_s1_{len(s1_raw)}", p, j, o, d, ct, e, img=im))
     for p, j, o, d, ct, e, sv in svgs:
         s1_raw.append(make_q(f"m{m_num}_s1_{len(s1_raw)}", p, j, o, d, ct, e, svg=sv))
     for j, o, d, e in k_reads:
@@ -1189,13 +1225,18 @@ def build_mock(m_num):
             s1_raw.append(make_q(f"m{m_num}_s1_{len(s1_raw)}", "How do you read the highlighted word?", j, o, d, "Kanji Reading", e))
     s1_qs = s1_raw[:c1]
 
-    # Section 2: Conversation & Expression
+    # Section 2: Conversation & Expression (includes Textbook Image Expression Qs!)
     g_cnt = (c2 + 1) // 2
+    e_total = c2 - g_cnt
+    e_img_cnt = 1 if e_total >= 2 else 0
     g_pick = smart_pick(SEC2_GRAMMAR, g_cnt, USAGE["gr"], lambda x: x[2])
-    e_pick = smart_pick(SEC2_EXPR, c2 - len(g_pick), USAGE["ex"], lambda x: x[2])
+    e_img_pick = smart_pick(BOOK_EXPR_IMG_QS, e_img_cnt, USAGE["eimg"], lambda x: x[3])
+    e_pick = smart_pick(SEC2_EXPR, e_total - len(e_img_pick), USAGE["ex"], lambda x: x[2])
     s2_qs = []
     for j, o, d, e in g_pick:
         s2_qs.append(make_q(f"m{m_num}_s2_{len(s2_qs)}", "Choose the correct grammar to complete the sentence.", j, o, d, "Grammar", e))
+    for p, j, o, d, ct, e, im in e_img_pick:
+        s2_qs.append(make_q(f"m{m_num}_s2_{len(s2_qs)}", p, j, o, d, ct, e, img=im))
     for j, o, d, e in e_pick:
         s2_qs.append(make_q(f"m{m_num}_s2_{len(s2_qs)}", "Choose the most appropriate expression.", j, o, d, "Expression", e))
     random.shuffle(s2_qs)
@@ -1211,7 +1252,8 @@ def build_mock(m_num):
             if len(s3_qs) >= c3: break
             pr, jp, o, d, e = q_tup[:5]
             osvgs = q_tup[5] if len(q_tup) > 5 else None
-            s3_qs.append(make_q(f"m{m_num}_s3_{len(s3_qs)}", pr, jp, o, d, "Listening", e, audio=aud_url, transcript=transcript, opt_svgs=osvgs))
+            att = LISTEN_IMG_ATTACHMENTS.get(item["id"], {})
+            s3_qs.append(make_q(f"m{m_num}_s3_{len(s3_qs)}", pr, jp, o, d, "Listening", e, audio=aud_url, transcript=transcript, opt_svgs=osvgs, img=att.get("img"), opt_imgs=att.get("optImgs")))
 
     # Section 4: Reading Comprehension (Email, SNS, Coupon, Poster, Ticket)
     r_pool = smart_pick(SEC4_ITEMS, c4, USAGE["rd"], lambda it: it[1][0][3])

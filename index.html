@@ -98,6 +98,9 @@ input:focus,select:focus{outline:2px solid var(--ac);border-color:var(--ac)}
 .stim-box{margin:10px 0 14px;border-radius:12px;overflow:hidden}
 .svg-box{display:flex;justify-content:center;padding:14px;background:linear-gradient(145deg,#ffffff,#e2e8f0);border:1px solid var(--bd);border-radius:16px;box-shadow:inset 0 2px 6px rgba(255,255,255,.9),0 6px 18px rgba(15,23,42,.08)}
 .svg-box svg{width:235px;height:175px;max-width:100%;filter:drop-shadow(0 8px 14px rgba(15,23,42,.16))}
+.img-box{display:flex;justify-content:center;align-items:center;padding:12px;background:#fff;border:1px solid var(--bd);border-radius:14px;box-shadow:0 4px 14px rgba(15,23,42,.08)}
+.img-box img{max-width:340px;max-height:240px;width:auto;height:auto;border-radius:8px;object-fit:contain}
+.opt-svg-btn img{max-width:160px;max-height:125px;width:auto;height:auto;border-radius:8px;object-fit:contain;background:#fff;padding:4px}
 .email-card{border:1px solid var(--bd);border-radius:10px;background:var(--bg);font-size:14px}
 .email-hd{padding:10px 14px;border-bottom:1px solid var(--bd);background:rgba(100,116,139,.08);font-size:13px}
 .email-bd{padding:14px;white-space:pre-line;line-height:1.7}
@@ -679,6 +682,9 @@ function renderSvg25D(raw){
 }
 function renderStimulus(q,qKey){
   let h='';
+  if(q.img){
+    h+=`<div class="stim-box img-box"><img src="${esc(q.img)}" alt="Question illustration" loading="lazy"></div>`;
+  }
   if(q.svg&&SVGS[q.svg]){
     h+=`<div class="stim-box svg-box">${renderSvg25D(SVGS[q.svg])}</div>`;
   }
@@ -731,7 +737,12 @@ function renderQuestion(){
     ${q.prompt?`<div class="q-prompt">${esc(q.prompt)}</div>`:''}
     ${renderStimulus(q,key)}
     ${q.jp?`<div class="q-jp">${formatJp(q.jp)}</div>`:''}
-    ${q.optSvgs&&Array.isArray(q.optSvgs)
+    ${q.optImgs&&Array.isArray(q.optImgs)
+      ?`<div class="opt-svg-grid">${q.optImgs.map((im,oi)=>`<button type="button" class="opt-svg-btn${sel===oi?' sel':''}" data-o="${oi}">
+          <span class="opt-num">${oi+1}</span>
+          <img src="${esc(im)}" alt="Option ${oi+1}" loading="lazy">
+        </button>`).join('')}</div>`
+      :q.optSvgs&&Array.isArray(q.optSvgs)
       ?`<div class="opt-svg-grid">${q.optSvgs.map((sv,oi)=>`<button type="button" class="opt-svg-btn${sel===oi?' sel':''}" data-o="${oi}">
           <span class="opt-num">${oi+1}</span>
           ${renderSvg25D(SVGS[sv]||'')}
