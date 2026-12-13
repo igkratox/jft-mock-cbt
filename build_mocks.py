@@ -15,6 +15,7 @@ from pools_reading import BOOK_READING
 from pools_reading_extra import EXTRA_BOOK_READING
 from pools_listening_1 import LISTEN_BATCH_1
 from pools_listening_2 import LISTEN_BATCH_2
+from pools_a2_upgrade import UPG_USAGE, UPG_GRAMMAR, UPG_EXPR, UPG_READING
 
 BASE_DIR = "/data/data/com.termux/files/home/jft-mock-cbt"
 DATA_DIR = os.path.join(BASE_DIR, "data")
@@ -1144,20 +1145,43 @@ def merge_pools():
     SEC1_KANJI_WRITE.extend(BOOK_KANJI_WRITE)
     SEC1_USAGE.extend(EXTRA_USAGE)
     SEC1_USAGE.extend(BOOK_USAGE)
+    SEC1_USAGE.extend(UPG_USAGE)
     SEC2_GRAMMAR.extend(EXTRA_GRAMMAR)
     SEC2_GRAMMAR.extend(EXTRA2_GRAMMAR)
     SEC2_GRAMMAR.extend(BOOK_GRAMMAR)
     SEC2_GRAMMAR.extend(EXTRA_BOOK_GRAMMAR)
+    SEC2_GRAMMAR.extend(UPG_GRAMMAR)
     SEC2_EXPR.extend(EXTRA_EXPR)
     SEC2_EXPR.extend(EXTRA2_EXPR)
     SEC2_EXPR.extend(BOOK_EXPR)
     SEC2_EXPR.extend(EXTRA_BOOK_EXPR)
+    SEC2_EXPR.extend(UPG_EXPR)
     SEC4_ITEMS.extend(EXTRA_READING)
     SEC4_ITEMS.extend(BOOK_READING)
     SEC4_ITEMS.extend(EXTRA_BOOK_READING)
+    SEC4_ITEMS.extend(UPG_READING)
     SEC3_LISTEN_POOL.extend(EXTRA_LISTEN)
     SEC3_LISTEN_POOL.extend(LISTEN_BATCH_1)
     SEC3_LISTEN_POOL.extend(LISTEN_BATCH_2)
+
+    # Deduplicate Listening & Reading pools so identical cards/questions never collide
+    seen_ls = set()
+    dedup_ls = []
+    for it in SEC3_LISTEN_POOL:
+        sig = tuple((q[0], q[1], tuple(q[2])) for q in it["qs"])
+        if sig not in seen_ls:
+            seen_ls.add(sig)
+            dedup_ls.append(it)
+    SEC3_LISTEN_POOL[:] = dedup_ls
+
+    seen_rd = set()
+    dedup_rd = []
+    for card, qlist in SEC4_ITEMS:
+        csig = (card.get("title", ""), card.get("body", "")[:80])
+        if csig not in seen_rd:
+            seen_rd.add(csig)
+            dedup_rd.append((card, qlist))
+    SEC4_ITEMS[:] = dedup_rd
 
 merge_pools()
 
@@ -1174,13 +1198,21 @@ USAGE = {
     "rd":  [0]*len(SEC4_ITEMS),
 }
 
-def smart_pick(pool, count, ulist, diff_fn):
+def smart_pick(pool, count, ulist, diff_fn, sigs_fn=None, seen_sigs=None):
     idxs = list(range(len(pool)))
     random.shuffle(idxs)
     # Sort so least-used come first; on tie/wrap, prefer hard items for improvement
     idxs.sort(key=lambda i: (ulist[i], 0 if (ulist[i] > 0 and diff_fn(pool[i]) == "hard") else 1))
-    chosen = idxs[:min(count, len(pool))]
-    for i in chosen:
+    chosen = []
+    for i in idxs:
+        if len(chosen) >= count:
+            break
+        if sigs_fn is not None and seen_sigs is not None:
+            sigs = sigs_fn(pool[i])
+            if any(s in seen_sigs for s in sigs):
+                continue
+            seen_sigs.update(sigs)
+        chosen.append(i)
         ulist[i] += 1
     return [pool[i] for i in chosen]
 
@@ -1242,7 +1274,8 @@ def build_mock(m_num):
     random.shuffle(s2_qs)
 
     # Section 3: Listening Comprehension (Multi-persona MP3, supports 1 or 2 Qs per audio)
-    l_pool = smart_pick(SEC3_LISTEN_POOL, c3, USAGE["ls"], lambda it: it["qs"][0][3])
+    seen_s3 = set()
+    l_pool = smart_pick(SEC3_LISTEN_POOL, c3, USAGE["ls"], lambda it: it["qs"][0][3], sigs_fn=lambda it: [(q[0], q[1], frozenset(q[2])) for q in it["qs"]], seen_sigs=seen_s3)
     s3_qs = []
     for item in l_pool:
         if len(s3_qs) >= c3: break
@@ -1256,7 +1289,8 @@ def build_mock(m_num):
             s3_qs.append(make_q(f"m{m_num}_s3_{len(s3_qs)}", pr, jp, o, d, "Listening", e, audio=aud_url, transcript=transcript, opt_svgs=osvgs, img=att.get("img"), opt_imgs=att.get("optImgs")))
 
     # Section 4: Reading Comprehension (Email, SNS, Coupon, Poster, Ticket)
-    r_pool = smart_pick(SEC4_ITEMS, c4, USAGE["rd"], lambda it: it[1][0][3])
+    seen_s4 = set()
+    r_pool = smart_pick(SEC4_ITEMS, c4, USAGE["rd"], lambda it: it[1][0][3], sigs_fn=lambda it: [(q[0], q[1], frozenset(q[2])) for q in it[1]], seen_sigs=seen_s4)
     s4_qs = []
     for card, qlist in r_pool:
         if len(s4_qs) >= c4: break
