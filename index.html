@@ -192,13 +192,20 @@ input:focus,select:focus{outline:2px solid var(--ac);border-color:var(--ac)}
     <div class="stat-box"><b id="stBest">—</b><span class="mu">Best Score</span></div>
   </div>
 
-  <div class="filter-row">
+  <div class="filter-row" id="statusFilterRow">
     <button type="button" class="tab-btn sel" data-f="all">All Mocks</button>
     <button type="button" class="tab-btn" data-f="todo">Unattempted</button>
     <button type="button" class="tab-btn" data-f="done">Completed</button>
     <button type="button" class="tab-btn" data-f="pass">Passed</button>
     <button type="button" class="btn" id="randomMockBtn" style="padding:7px 13px;font-size:13px">🎲 Random Mock</button>
     <input id="searchMockIn" aria-label="Search mock tests" placeholder="Search mock (e.g. Mock 1, 25, 50)..." style="flex:1;min-width:170px;padding:7px 12px">
+  </div>
+  <div class="filter-row" id="tierFilterRow" style="margin-top:-4px">
+    <span class="mu" style="font-size:12px;font-weight:700">Difficulty Tier:</span>
+    <button type="button" class="tab-btn sel" data-t="all">All Tiers</button>
+    <button type="button" class="tab-btn" data-t="easy">🟢 Easy</button>
+    <button type="button" class="tab-btn" data-t="medium">🟡 Medium</button>
+    <button type="button" class="tab-btn" data-t="hard">🔴 Hard</button>
   </div>
 
   <div id="mockList" class="mock-grid"><div class="mu">Loading mocks...</div></div>
@@ -449,7 +456,7 @@ $('themeBtn').onclick=()=>{
   applyTheme(cur==='auto'?'dark':cur==='dark'?'light':'auto');
 };
 
-let mockIndex=[],curFilter='all',curMock=null,secIdx=0,qIdx=0,answers={},flags={},audioPlays={},examTimer=null,examRem=0,activeAudio=null,lastResult=null,isPaused=false;
+let mockIndex=[],curFilter='all',curTier='all',curMock=null,secIdx=0,qIdx=0,answers={},flags={},audioPlays={},examTimer=null,examRem=0,activeAudio=null,lastResult=null,isPaused=false;
 
 function saveActiveExam(){
   if(!curMock||$('examView').classList.contains('hide'))return;
@@ -504,7 +511,8 @@ function renderHome(){
     if(curFilter==='todo'&&r)return false;
     if(curFilter==='done'&&!r)return false;
     if(curFilter==='pass'&&(!r||r.score<200))return false;
-    if(qStr&&!(`${m.title} ${m.subtitle||''} ${m.id}`).toLowerCase().includes(qStr))return false;
+    if(curTier!=='all'&&(m.tier||'medium')!==curTier)return false;
+    if(qStr&&!(`${m.title} ${m.subtitle||''} ${m.tier||''} ${m.id}`).toLowerCase().includes(qStr))return false;
     return true;
   });
   if(!list.length){
@@ -513,11 +521,17 @@ function renderHome(){
   }
   $('mockList').innerHTML=list.map(m=>{
     const r=resMap[m.id];
+    const t=m.tier||'medium';
+    const tCls=t==='hard'?'fail':(t==='easy'?'pass':'warn');
+    const tLabel=t.charAt(0).toUpperCase()+t.slice(1);
     const badge=r?(Number(r.score)>=200?`<span class="pill pass">PASS · ${Number(r.score)||0}/250 (${esc(r.band||'')})</span>`:`<span class="pill fail">FAIL · ${Number(r.score)||0}/250 (${esc(r.band||'')})</span>`):`<span class="pill info">Not Attempted</span>`;
     return `<div class="mock-card${r?' done':''}">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
         <strong style="font-size:16px">${esc(m.title)}</strong>
-        ${badge}
+        <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">
+          <span class="pill ${tCls}">${esc(tLabel)}</span>
+          ${badge}
+        </div>
       </div>
       <div class="mu">${esc(m.subtitle||'Full 4-Section JFT-Basic CBT')}</div>
       <div class="mock-meta">
@@ -538,15 +552,20 @@ function renderHome(){
 $('stuNameIn').oninput=()=>{
   const st=loadState();st.name=$('stuNameIn').value.trim();saveState(st);
 };
-document.querySelectorAll('.filter-row .tab-btn').forEach(b=>b.onclick=()=>{
-  document.querySelectorAll('.filter-row .tab-btn').forEach(x=>x.classList.remove('sel'));
+document.querySelectorAll('#statusFilterRow .tab-btn').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#statusFilterRow .tab-btn').forEach(x=>x.classList.remove('sel'));
   b.classList.add('sel');curFilter=b.dataset.f;renderHome();
+});
+document.querySelectorAll('#tierFilterRow .tab-btn').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#tierFilterRow .tab-btn').forEach(x=>x.classList.remove('sel'));
+  b.classList.add('sel');curTier=b.dataset.t;renderHome();
 });
 $('searchMockIn').oninput=renderHome;
 $('randomMockBtn').onclick=()=>{
   const st=loadState(),resMap=st.results||{};
-  const todo=mockIndex.filter(m=>!resMap[m.id]);
-  const pool=todo.length?todo:mockIndex;
+  const base=curTier==='all'?mockIndex:mockIndex.filter(m=>(m.tier||'medium')===curTier);
+  const todo=base.filter(m=>!resMap[m.id]);
+  const pool=todo.length?todo:base;
   if(!pool.length)return;
   const pick=pool[Math.floor(Math.random()*pool.length)];
   launchMock(pick.id);

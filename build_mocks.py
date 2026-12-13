@@ -1105,7 +1105,7 @@ async def generate_all_audio():
             await build_audio_clip(it)
     await asyncio.gather(*(run_one(it) for it in SEC3_LISTEN_POOL))
 
-def make_q(qid, prompt, jp, opts_cfirst, diff, cat, exp, svg=None, card=None, audio=None, transcript=None, opt_svgs=None, img=None, opt_imgs=None):
+def make_q(qid, prompt, jp, opts_cfirst, diff, cat, exp, svg=None, card=None, audio=None, transcript=None, opt_svgs=None, img=None, opt_imgs=None, card_img=None):
     correct = opts_cfirst[0]
     if opt_imgs and len(opt_imgs) == len(opts_cfirst):
         paired = list(zip(opts_cfirst, opt_imgs))
@@ -1131,6 +1131,7 @@ def make_q(qid, prompt, jp, opts_cfirst, diff, cat, exp, svg=None, card=None, au
     if svg: obj["svg"] = svg
     if svgs_shuf: obj["optSvgs"] = svgs_shuf
     if card: obj["card"] = card
+    if card_img: obj["cardImg"] = card_img
     if audio: obj["audio"] = audio
     if transcript: obj["transcript"] = transcript
     return obj
@@ -1163,6 +1164,39 @@ def merge_pools():
     SEC3_LISTEN_POOL.extend(EXTRA_LISTEN)
     SEC3_LISTEN_POOL.extend(LISTEN_BATCH_1)
     SEC3_LISTEN_POOL.extend(LISTEN_BATCH_2)
+
+    # V2-V6 A2/N4-bridge upgraded pools
+    from pools_s1_s2_v2 import V2_KANJI_WRITE, V2_USAGE, V2_GRAMMAR, V2_EXPR
+    from pools_s2_v3 import V3_GRAMMAR, V3_EXPR
+    from pools_listening_v2 import V2_LISTEN_POOL
+    from pools_listening_v3 import V3_LISTEN_POOL
+    from pools_listening_v4 import V4_LISTEN_POOL
+    from pools_listening_v5 import V5_LISTEN_POOL
+    from pools_reading_v2 import V2_READING_ITEMS
+    from pools_reading_v3 import V3_READING_ITEMS
+    from pools_reading_v4 import V4_READING_ITEMS
+    from pools_reading_v5 import V5_READING_ITEMS
+    from pools_reading_v6 import V6_READING_ITEMS
+    from pools_extra_v7 import V7_USAGE, V7_EXPR, V7_READING_ITEMS
+
+    SEC1_KANJI_WRITE.extend(V2_KANJI_WRITE)
+    SEC1_USAGE.extend(V2_USAGE)
+    SEC1_USAGE.extend(V7_USAGE)
+    SEC2_GRAMMAR.extend(V2_GRAMMAR)
+    SEC2_GRAMMAR.extend(V3_GRAMMAR)
+    SEC2_EXPR.extend(V2_EXPR)
+    SEC2_EXPR.extend(V3_EXPR)
+    SEC2_EXPR.extend(V7_EXPR)
+    SEC3_LISTEN_POOL.extend(V2_LISTEN_POOL)
+    SEC3_LISTEN_POOL.extend(V3_LISTEN_POOL)
+    SEC3_LISTEN_POOL.extend(V4_LISTEN_POOL)
+    SEC3_LISTEN_POOL.extend(V5_LISTEN_POOL)
+    SEC4_ITEMS.extend(V2_READING_ITEMS)
+    SEC4_ITEMS.extend(V3_READING_ITEMS)
+    SEC4_ITEMS.extend(V4_READING_ITEMS)
+    SEC4_ITEMS.extend(V5_READING_ITEMS)
+    SEC4_ITEMS.extend(V6_READING_ITEMS)
+    SEC4_ITEMS.extend(V7_READING_ITEMS)
 
     # Deduplicate Listening & Reading pools so identical cards/questions never collide
     seen_ls = set()
@@ -1198,15 +1232,26 @@ USAGE = {
     "rd":  [0]*len(SEC4_ITEMS),
 }
 
-def smart_pick(pool, count, ulist, diff_fn, sigs_fn=None, seen_sigs=None):
+GLOBAL_SEEN = {
+    "s1": set(),
+    "s2": set(),
+    "s3": set(),
+    "s4": set(),
+}
+
+def smart_pick(pool, count, ulist, diff_fn, sigs_fn=None, seen_sigs=None, prefer_diffs=("medium", "hard", "easy"), allow_reuse=False):
+    if count <= 0:
+        return []
     idxs = list(range(len(pool)))
     random.shuffle(idxs)
-    # Sort so least-used come first; on tie/wrap, prefer hard items for improvement
-    idxs.sort(key=lambda i: (ulist[i], 0 if (ulist[i] > 0 and diff_fn(pool[i]) == "hard") else 1))
+    rank = {d: i for i, d in enumerate(prefer_diffs)}
+    idxs.sort(key=lambda i: (ulist[i], rank.get(diff_fn(pool[i]), 9)))
     chosen = []
     for i in idxs:
         if len(chosen) >= count:
             break
+        if not allow_reuse and ulist[i] > 0:
+            continue
         if sigs_fn is not None and seen_sigs is not None:
             sigs = sigs_fn(pool[i])
             if any(s in seen_sigs for s in sigs):
@@ -1215,6 +1260,34 @@ def smart_pick(pool, count, ulist, diff_fn, sigs_fn=None, seen_sigs=None):
         chosen.append(i)
         ulist[i] += 1
     return [pool[i] for i in chosen]
+
+def smart_pick_multi(pool, target_qs, ulist, diff_fn, qlist_fn, sigs_fn, seen_sigs, prefer_diffs=("medium", "hard", "easy"), allow_reuse=False):
+    idxs = list(range(len(pool)))
+    random.shuffle(idxs)
+    rank = {d: i for i, d in enumerate(prefer_diffs)}
+    idxs.sort(key=lambda i: (ulist[i], rank.get(diff_fn(pool[i]), 9)))
+    chosen = []
+    q_count = 0
+    for i in idxs:
+        if q_count >= target_qs:
+            break
+        if not allow_reuse and ulist[i] > 0:
+            continue
+        sigs = sigs_fn(pool[i])
+        if any(s in seen_sigs for s in sigs):
+            continue
+        seen_sigs.update(sigs)
+        chosen.append(pool[i])
+        ulist[i] += 1
+        q_count += len(qlist_fn(pool[i]))
+    return chosen
+
+def get_mock_tier(m_num):
+    if m_num <= 7:
+        return "easy"
+    if m_num <= 30:
+        return "medium"
+    return "hard"
 
 # Section distribution patterns (48 to 52 Qs)
 PATTERNS = [
@@ -1232,13 +1305,21 @@ PATTERNS = [
 def build_mock(m_num):
     random.seed(202600 + m_num)
     c1, c2, c3, c4 = PATTERNS[(m_num - 1) % len(PATTERNS)]
+    tier = get_mock_tier(m_num)
+    if tier == "easy":
+        pref = ("easy", "medium", "hard")
+    elif tier == "hard":
+        pref = ("hard", "medium", "easy")
+    else:
+        pref = ("medium", "hard", "easy")
 
     # Section 1: Script & Vocab (mix Textbook Image + SVG + Kanji Read + Kanji Write + Usage)
-    bimgs = smart_pick(BOOK_IMG_QS, 1, USAGE["bimg"], lambda x: x[3])
-    svgs = smart_pick(SEC1_SVG, 2, USAGE["svg"], lambda x: x[3])
-    k_reads = smart_pick(SEC1_KANJI_READ, 4, USAGE["kr"], lambda x: x[2])
-    k_writes = smart_pick(SEC1_KANJI_WRITE, 3, USAGE["kw"], lambda x: x[2])
-    usages = smart_pick(SEC1_USAGE, max(2, c1 - 10), USAGE["us"], lambda x: x[2])
+    bimgs = smart_pick(BOOK_IMG_QS, 1, USAGE["bimg"], lambda x: x[3], sigs_fn=lambda x: [(x[1], frozenset(x[2]))], seen_sigs=GLOBAL_SEEN["s1"], prefer_diffs=pref)
+    svg_cnt = 2 if tier == "easy" else (1 if tier == "medium" else 0)
+    svgs = smart_pick(SEC1_SVG, svg_cnt, USAGE["svg"], lambda x: x[3], sigs_fn=lambda x: [(x[1], frozenset(x[2]))], seen_sigs=GLOBAL_SEEN["s1"], prefer_diffs=("medium", "hard", "easy") if tier != "easy" else pref)
+    k_reads = smart_pick(SEC1_KANJI_READ, 4, USAGE["kr"], lambda x: x[2], sigs_fn=lambda x: [(x[0], frozenset(x[1]))], seen_sigs=GLOBAL_SEEN["s1"], prefer_diffs=pref)
+    k_writes = smart_pick(SEC1_KANJI_WRITE, 3, USAGE["kw"], lambda x: x[2], sigs_fn=lambda x: [(x[0], frozenset(x[1]))], seen_sigs=GLOBAL_SEEN["s1"], prefer_diffs=pref)
+    usages = smart_pick(SEC1_USAGE, max(2, c1 - len(bimgs) - len(svgs) - len(k_reads) - len(k_writes)), USAGE["us"], lambda x: x[2], sigs_fn=lambda x: [(x[0], frozenset(x[1]))], seen_sigs=GLOBAL_SEEN["s1"], prefer_diffs=pref)
     s1_raw = []
     for p, j, o, d, ct, e, im in bimgs:
         s1_raw.append(make_q(f"m{m_num}_s1_{len(s1_raw)}", p, j, o, d, ct, e, img=im))
@@ -1252,7 +1333,7 @@ def build_mock(m_num):
         if len(s1_raw) < c1:
             s1_raw.append(make_q(f"m{m_num}_s1_{len(s1_raw)}", "Choose the best word to fill in the blank.", j, o, d, "Word Usage", e))
     if len(s1_raw) < c1:
-        extra_kr = smart_pick(SEC1_KANJI_READ, c1 - len(s1_raw), USAGE["kr"], lambda x: x[2])
+        extra_kr = smart_pick(SEC1_KANJI_READ, c1 - len(s1_raw), USAGE["kr"], lambda x: x[2], sigs_fn=lambda x: [(x[0], frozenset(x[1]))], seen_sigs=GLOBAL_SEEN["s1"], prefer_diffs=pref)
         for j, o, d, e in extra_kr:
             s1_raw.append(make_q(f"m{m_num}_s1_{len(s1_raw)}", "How do you read the highlighted word?", j, o, d, "Kanji Reading", e))
     s1_qs = s1_raw[:c1]
@@ -1261,9 +1342,9 @@ def build_mock(m_num):
     g_cnt = (c2 + 1) // 2
     e_total = c2 - g_cnt
     e_img_cnt = 1 if e_total >= 2 else 0
-    g_pick = smart_pick(SEC2_GRAMMAR, g_cnt, USAGE["gr"], lambda x: x[2])
-    e_img_pick = smart_pick(BOOK_EXPR_IMG_QS, e_img_cnt, USAGE["eimg"], lambda x: x[3])
-    e_pick = smart_pick(SEC2_EXPR, e_total - len(e_img_pick), USAGE["ex"], lambda x: x[2])
+    g_pick = smart_pick(SEC2_GRAMMAR, g_cnt, USAGE["gr"], lambda x: x[2], sigs_fn=lambda x: [(x[0], frozenset(x[1]))], seen_sigs=GLOBAL_SEEN["s2"], prefer_diffs=pref)
+    e_img_pick = smart_pick(BOOK_EXPR_IMG_QS, e_img_cnt, USAGE["eimg"], lambda x: x[3], sigs_fn=lambda x: [(x[1], frozenset(x[2]))], seen_sigs=GLOBAL_SEEN["s2"], prefer_diffs=pref)
+    e_pick = smart_pick(SEC2_EXPR, e_total - len(e_img_pick), USAGE["ex"], lambda x: x[2], sigs_fn=lambda x: [(x[0], frozenset(x[1]))], seen_sigs=GLOBAL_SEEN["s2"], prefer_diffs=pref)
     s2_qs = []
     for j, o, d, e in g_pick:
         s2_qs.append(make_q(f"m{m_num}_s2_{len(s2_qs)}", "Choose the correct grammar to complete the sentence.", j, o, d, "Grammar", e))
@@ -1274,8 +1355,7 @@ def build_mock(m_num):
     random.shuffle(s2_qs)
 
     # Section 3: Listening Comprehension (Multi-persona MP3, supports 1 or 2 Qs per audio)
-    seen_s3 = set()
-    l_pool = smart_pick(SEC3_LISTEN_POOL, c3, USAGE["ls"], lambda it: it["qs"][0][3], sigs_fn=lambda it: [(q[0], q[1], frozenset(q[2])) for q in it["qs"]], seen_sigs=seen_s3)
+    l_pool = smart_pick_multi(SEC3_LISTEN_POOL, c3, USAGE["ls"], lambda it: it["qs"][0][3], lambda it: it["qs"], sigs_fn=lambda it: [(q[0], q[1], frozenset(q[2])) for q in it["qs"]], seen_sigs=GLOBAL_SEEN["s3"], prefer_diffs=pref)
     s3_qs = []
     for item in l_pool:
         if len(s3_qs) >= c3: break
@@ -1289,21 +1369,21 @@ def build_mock(m_num):
             s3_qs.append(make_q(f"m{m_num}_s3_{len(s3_qs)}", pr, jp, o, d, "Listening", e, audio=aud_url, transcript=transcript, opt_svgs=osvgs, img=att.get("img"), opt_imgs=att.get("optImgs")))
 
     # Section 4: Reading Comprehension (Email, SNS, Coupon, Poster, Ticket)
-    seen_s4 = set()
-    r_pool = smart_pick(SEC4_ITEMS, c4, USAGE["rd"], lambda it: it[1][0][3], sigs_fn=lambda it: [(q[0], q[1], frozenset(q[2])) for q in it[1]], seen_sigs=seen_s4)
+    r_pool = smart_pick_multi(SEC4_ITEMS, c4, USAGE["rd"], lambda it: it[1][0][3], lambda it: it[1], sigs_fn=lambda it: [(q[0], q[1], frozenset(q[2])) for q in it[1]], seen_sigs=GLOBAL_SEEN["s4"], prefer_diffs=pref)
     s4_qs = []
     for card, qlist in r_pool:
         if len(s4_qs) >= c4: break
         for pr, jp, o, d, e in qlist:
             if len(s4_qs) >= c4: break
-            s4_qs.append(make_q(f"m{m_num}_s4_{len(s4_qs)}", pr, jp, o, d, "Reading", e, card=card))
+            s4_qs.append(make_q(f"m{m_num}_s4_{len(s4_qs)}", pr, jp, o, d, "Reading", e, card=card, card_img=card.get("cardImg")))
 
     totalQ = len(s1_qs) + len(s2_qs) + len(s3_qs) + len(s4_qs)
     mid = f"m{m_num:02d}"
     mock_obj = {
         "id": mid,
         "title": f"JFT-Basic Mock Test #{m_num:02d}",
-        "subtitle": f"Full 4-Section CBT · {totalQ} Questions (48–52 Format)",
+        "subtitle": f"Full 4-Section CBT · {totalQ} Questions · {tier.title()} Tier",
+        "tier": tier,
         "totalQ": totalQ,
         "listenQ": len(s3_qs),
         "timeMin": 60,
@@ -1316,13 +1396,15 @@ def build_mock(m_num):
     }
     with open(os.path.join(DATA_DIR, f"{mid}.json"), "w", encoding="utf-8") as f:
         json.dump(mock_obj, f, ensure_ascii=False)
-    return {"id": mid, "title": mock_obj["title"], "subtitle": mock_obj["subtitle"], "totalQ": totalQ, "listenQ": len(s3_qs), "timeMin": 60}
+    return {"id": mid, "title": mock_obj["title"], "subtitle": mock_obj["subtitle"], "tier": tier, "totalQ": totalQ, "listenQ": len(s3_qs), "timeMin": 60}
 
 if __name__ == "__main__":
     print("Generating multi-persona Japanese Listening MP3s...")
     asyncio.run(generate_all_audio())
-    print("Building 50 JFT-Basic Mock Tests...")
-    idx = [build_mock(i) for i in range(1, 51)]
+    print("Building 45 Zero-Repeat JFT-Basic Mock Tests (7 Easy, 23 Medium, 15 Hard)...")
+    build_order = list(range(1, 8)) + list(range(31, 46)) + list(range(8, 31))
+    idx = [build_mock(i) for i in build_order]
+    idx.sort(key=lambda x: x["id"])
     with open(os.path.join(DATA_DIR, "index.json"), "w", encoding="utf-8") as f:
         json.dump(idx, f, ensure_ascii=False, indent=2)
     print(f"Done! Generated {len(idx)} mocks and {len(SEC3_LISTEN_POOL)} multi-speaker audio clips.")
