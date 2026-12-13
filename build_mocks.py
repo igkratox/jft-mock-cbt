@@ -1178,6 +1178,7 @@ def merge_pools():
     from pools_reading_v5 import V5_READING_ITEMS
     from pools_reading_v6 import V6_READING_ITEMS
     from pools_extra_v7 import V7_USAGE, V7_EXPR, V7_READING_ITEMS
+    from pools_reading_user_cards import USER_CARD_READING_ITEMS
 
     SEC1_KANJI_WRITE.extend(V2_KANJI_WRITE)
     SEC1_USAGE.extend(V2_USAGE)
@@ -1197,6 +1198,7 @@ def merge_pools():
     SEC4_ITEMS.extend(V5_READING_ITEMS)
     SEC4_ITEMS.extend(V6_READING_ITEMS)
     SEC4_ITEMS.extend(V7_READING_ITEMS)
+    SEC4_ITEMS.extend(USER_CARD_READING_ITEMS)
 
     # Deduplicate Listening & Reading pools so identical cards/questions never collide
     seen_ls = set()
