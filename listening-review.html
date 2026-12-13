@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JFT-Basic Listening QA &amp; Review (All 628 Clips)</title>
+<style>
+  :root{--bg:#0f172a;--card:#1e293b;--bd:#334155;--tx:#f1f5f9;--mu:#94a3b8;--ac:#38bdf8;--ok:#22c55e;--bad:#ef4444;--warn:#f59e0b}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--tx);line-height:1.5;padding:16px}
+  .wrap{max-width:960px;margin:0 auto}
+  header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--bd)}
+  h1{margin:0;font-size:20px}
+  .mu{color:var(--mu);font-size:13px}
+  .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px;position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:10;border-bottom:1px solid var(--bd)}
+  .btn,.tab{cursor:pointer;border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:7px 12px;border-radius:8px;font-size:13px;font-weight:600}
+  .tab.sel{background:var(--ac);color:#0f172a;border-color:var(--ac)}
+  .btn.ac{background:var(--ac);color:#0f172a;border-color:var(--ac)}
+  input[type=text],input[type=number]{background:var(--card);border:1px solid var(--bd);color:var(--tx);padding:7px 10px;border-radius:8px;font-size:13px}
+  .card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:12px}
+  .card.flagged{border-color:var(--warn)}
+  .top-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+  .pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:700;text-transform:uppercase}
+  .pill.easy{background:rgba(34,197,94,.18);color:var(--ok)}
+  .pill.medium{background:rgba(245,158,11,.18);color:var(--warn)}
+  .pill.hard{background:rgba(239,68,68,.18);color:var(--bad)}
+  .pill.new{background:rgba(56,189,248,.18);color:var(--ac)}
+  audio{width:100%;height:38px;margin-bottom:10px}
+  .qbox{border-top:1px solid var(--bd);padding-top:10px;margin-top:10px}
+  .jp{font-size:16px;font-weight:700;margin:4px 0 8px}
+  .opts{display:grid;gap:6px}
+  .opt{text-align:left;padding:9px 12px;border-radius:8px;border:1px solid var(--bd);background:#0f172a;color:var(--tx);cursor:pointer;font-size:14px}
+  .opt:hover{border-color:var(--ac)}
+  .opt.ok{border-color:var(--ok);background:rgba(34,197,94,.16);color:#dcfce7}
+  .opt.bad{border-color:var(--bad);background:rgba(239,68,68,.16);color:#fee2e2}
+  .exp{margin-top:8px;padding:8px 10px;border-radius:8px;background:rgba(56,189,248,.1);font-size:13px;display:none}
+  .exp.show{display:block}
+  .tr-box{margin-top:8px;padding:8px 10px;border-radius:8px;background:#0f172a;font-size:13px;display:none;white-space:pre-line}
+  .tr-box.show{display:block}
+  .pager{display:flex;justify-content:center;align-items:center;gap:10px;margin:18px 0}
+  .q-img{max-width:260px;border-radius:8px;margin:6px 0;display:block}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>🎧 Listening QA &amp; Review</h1>
+      <div class="mu" id="statsLine">Loading all listening clips...</div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <a href="index.html" class="btn" style="text-decoration:none">← Back to Mocks</a>
+      <button type="button" class="btn ac" id="copyFlagBtn">📋 Copy Flagged (<span id="flagCnt">0</span>)</button>
+    </div>
+  </header>
+
+  <div class="bar">
+    <button type="button" class="tab sel" data-f="all">All</button>
+    <button type="button" class="tab" data-f="new">New (L901+)</button>
+    <button type="button" class="tab" data-f="hard">Hard</button>
+    <button type="button" class="tab" data-f="medium">Medium</button>
+    <button type="button" class="tab" data-f="easy">Easy</button>
+    <button type="button" class="tab" data-f="flagged">🚩 Flagged</button>
+    <input id="searchIn" type="text" placeholder="Search ID (e.g. L905) or JP text..." style="flex:1;min-width:180px">
+    <input id="jumpIn" type="number" min="1" placeholder="Jump #" style="width:86px">
+    <button type="button" class="btn" id="jumpBtn">Go</button>
+  </div>
+
+  <div id="list"></div>
+
+  <div class="pager">
+    <button type="button" class="btn" id="prevBtn">← Prev</button>
+    <span class="mu" id="pageInfo">Page 1</span>
+    <button type="button" class="btn" id="nextBtn">Next →</button>
+  </div>
+</div>
+
+<script>
+const PAGE_SIZE = 25;
+let allClips = [], filtered = [], curFilter = 'all', curPage = 1;
+let flags = JSON.parse(localStorage.getItem('jft_listen_flags') || '{}');
+let picked = {};
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function updateFlagCount() {
+  document.getElementById('flagCnt').textContent = Object.keys(flags).length;
+}
+
+function applyFilter(resetPage = true) {
+  const q = document.getElementById('searchIn').value.trim().toLowerCase();
+  filtered = allClips.filter(c => {
+    const diffs = c.qs.map(x => x.diff);
+    const isNew = /^L(9\d\d|10\d\d)$/.test(c.id);
+    if (curFilter === 'new' && !isNew) return false;
+    if (curFilter === 'hard' && !diffs.includes('hard')) return false;
+    if (curFilter === 'medium' && !diffs.includes('medium')) return false;
+    if (curFilter === 'easy' && !diffs.includes('easy')) return false;
+    if (curFilter === 'flagged' && !flags[c.id]) return false;
+    if (q) {
+      const hay = (c.id + ' ' + c.turns.map(t => t.text).join(' ') + ' ' + c.qs.map(x => x.jp + ' ' + x.opts.join(' ')).join(' ')).toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+  if (resetPage) curPage = 1;
+  render();
+}
+
+function render() {
+  const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  if (curPage > totalPages) curPage = totalPages;
+  const start = (curPage - 1) * PAGE_SIZE;
+  const slice = filtered.slice(start, start + PAGE_SIZE);
+
+  document.getElementById('statsLine').textContent =
+    `Showing ${filtered.length} / ${allClips.length} clips · ${allClips.reduce((a,c)=>a+c.qs.length,0)} total questions`;
+  document.getElementById('pageInfo').textContent =
+    `Page ${curPage} / ${totalPages} (#${start + 1}–#${Math.min(start + PAGE_SIZE, filtered.length)})`;
+  document.getElementById('prevBtn').disabled = curPage <= 1;
+  document.getElementById('nextBtn').disabled = curPage >= totalPages;
+
+  const listEl = document.getElementById('list');
+  if (!slice.length) {
+    listEl.innerHTML = '<div class="card mu">No matching listening clips found.</div>';
+    return;
+  }
+
+  listEl.innerHTML = slice.map(c => {
+    const isNew = /^L(9\d\d|10\d\d)$/.test(c.id);
+    const isFlg = !!flags[c.id];
+    const diffPills = [...new Set(c.qs.map(q => q.diff))].map(d => `<span class="pill ${d}">${d}</span>`).join(' ');
+    const trText = c.turns.map(t => `[${t.role}] ${t.text}`).join('\n');
+
+    const qsHtml = c.qs.map((q, qi) => {
+      const ansKey = `${c.id}_${qi}`;
+      const chosen = picked[ansKey];
+      const optsHtml = q.opts.map((o, oi) => {
+        let cls = 'opt';
+        if (chosen !== undefined) {
+          if (oi === q.ans) cls += ' ok';
+          else if (oi === chosen) cls += ' bad';
+        }
+        return `<button type="button" class="${cls}" data-cid="${esc(c.id)}" data-qi="${qi}" data-oi="${oi}">${oi + 1}. ${esc(o)}</button>`;
+      }).join('');
+      const imgHtml = q.img ? `<img class="q-img" src="${esc(q.img)}" alt="Question visual">` : '';
+      return `<div class="qbox">
+        <div class="mu">Q${qi + 1}: ${esc(q.prompt)}</div>
+        ${imgHtml}
+        <div class="jp">${esc(q.jp)}</div>
+        <div class="opts">${optsHtml}</div>
+        <div class="exp ${chosen !== undefined ? 'show' : ''}">💡 ${esc(q.exp)}</div>
+      </div>`;
+    }).join('');
+
+    return `<div class="card ${isFlg ? 'flagged' : ''}" id="clip-${esc(c.id)}">
+      <div class="top-row">
+        <div>
+          <strong>#${c.num} · ${esc(c.id)}</strong>
+          ${diffPills}
+          ${isNew ? '<span class="pill new">NEW</span>' : ''}
+        </div>
+        <div style="display:flex;gap:6px">
+          <button type="button" class="btn tr-btn" data-id="${esc(c.id)}">📝 Transcript</button>
+          <button type="button" class="btn flg-btn" data-id="${esc(c.id)}">${isFlg ? '🚩 Flagged' : '🏳 Flag'}</button>
+        </div>
+      </div>
+      <audio controls preload="none" src="${esc(c.audio)}"></audio>
+      <div class="tr-box" id="tr-${esc(c.id)}">${esc(trText)}</div>
+      ${qsHtml}
+    </div>`;
+  }).join('');
+
+  listEl.querySelectorAll('.opt').forEach(b => {
+    b.onclick = () => {
+      picked[`${b.dataset.cid}_${b.dataset.qi}`] = Number(b.dataset.oi);
+      render();
+    };
+  });
+  listEl.querySelectorAll('.tr-btn').forEach(b => {
+    b.onclick = () => document.getElementById(`tr-${b.dataset.id}`).classList.toggle('show');
+  });
+  listEl.querySelectorAll('.flg-btn').forEach(b => {
+    b.onclick = () => {
+      const id = b.dataset.id;
+      if (flags[id]) delete flags[id]; else flags[id] = true;
+      localStorage.setItem('jft_listen_flags', JSON.stringify(flags));
+      updateFlagCount();
+      render();
+    };
+  });
+}
+
+document.querySelectorAll('.bar .tab').forEach(b => {
+  b.onclick = () => {
+    document.querySelectorAll('.bar .tab').forEach(x => x.classList.remove('sel'));
+    b.classList.add('sel');
+    curFilter = b.dataset.f;
+    applyFilter(true);
+  };
+});
+document.getElementById('searchIn').oninput = () => applyFilter(true);
+document.getElementById('prevBtn').onclick = () => { curPage--; render(); window.scrollTo(0, 0); };
+document.getElementById('nextBtn').onclick = () => { curPage++; render(); window.scrollTo(0, 0); };
+document.getElementById('jumpBtn').onclick = () => {
+  const n = Number(document.getElementById('jumpIn').value);
+  if (!n || n < 1) return;
+  curFilter = 'all';
+  document.querySelectorAll('.bar .tab').forEach(x => x.classList.toggle('sel', x.dataset.f === 'all'));
+  document.getElementById('searchIn').value = '';
+  applyFilter(false);
+  curPage = Math.min(Math.ceil(n / PAGE_SIZE), Math.ceil(filtered.length / PAGE_SIZE));
+  render();
+};
+document.getElementById('copyFlagBtn').onclick = async () => {
+  const ids = Object.keys(flags);
+  const txt = ids.length ? ids.join(', ') : 'No clips flagged.';
+  try { await navigator.clipboard.writeText(txt); alert('Copied: ' + txt); }
+  catch { prompt('Flagged IDs:', txt); }
+};
+
+updateFlagCount();
+fetch('data/listening_all.json?v=' + Date.now())
+  .then(r => r.json())
+  .then(data => { allClips = data; applyFilter(true); })
+  .catch(err => { document.getElementById('list').innerHTML = '<div class="card">Failed to load data/listening_all.json: ' + err + '</div>'; });
+</script>
+</body>
+</html>
