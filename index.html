@@ -693,7 +693,10 @@ function renderStimulus(q,qKey){
   if(q.svg&&SVGS[q.svg]){
     h+=`<div class="stim-box svg-box">${renderSvg25D(SVGS[q.svg])}</div>`;
   }
-  if(q.card){
+  if(q.cardImg){
+    const altTxt=(q.card&&(q.card.title||q.card.subject||q.card.author))||'Reading card';
+    h+=`<div class="stim-box img-box"><img src="${esc(q.cardImg)}" alt="${esc(altTxt)}" style="max-width:min(480px,100%);width:100%;height:auto;border-radius:10px;border:none"></div>`;
+  }else if(q.card){
     const c=q.card;
     if(c.type==='email'){
       h+=`<div class="stim-box email-card"><div class="email-hd"><div><b>To:</b> ${esc(c.to||'staff@company.jp')}</div><div><b>件名:</b> ${esc(c.subject||'お知らせ')}</div></div><div class="email-bd">${esc(c.body)}</div><div class="email-ft"><span>送信</span><span>A 📎 ☺ 🖼 🔒</span></div></div>`;
