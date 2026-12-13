@@ -1172,6 +1172,7 @@ def merge_pools():
     from pools_listening_v3 import V3_LISTEN_POOL
     from pools_listening_v4 import V4_LISTEN_POOL
     from pools_listening_v5 import V5_LISTEN_POOL
+    from pools_listening_v6 import V6_LISTEN_POOL
     from pools_reading_v2 import V2_READING_ITEMS
     from pools_reading_v3 import V3_READING_ITEMS
     from pools_reading_v4 import V4_READING_ITEMS
@@ -1192,6 +1193,7 @@ def merge_pools():
     SEC3_LISTEN_POOL.extend(V3_LISTEN_POOL)
     SEC3_LISTEN_POOL.extend(V4_LISTEN_POOL)
     SEC3_LISTEN_POOL.extend(V5_LISTEN_POOL)
+    SEC3_LISTEN_POOL.extend(V6_LISTEN_POOL)
     SEC4_ITEMS.extend(V2_READING_ITEMS)
     SEC4_ITEMS.extend(V3_READING_ITEMS)
     SEC4_ITEMS.extend(V4_READING_ITEMS)
@@ -1287,7 +1289,7 @@ def smart_pick_multi(pool, target_qs, ulist, diff_fn, qlist_fn, sigs_fn, seen_si
 def get_mock_tier(m_num):
     if m_num <= 7:
         return "easy"
-    if m_num <= 30:
+    if m_num <= 32:
         return "medium"
     return "hard"
 
@@ -1403,8 +1405,8 @@ def build_mock(m_num):
 if __name__ == "__main__":
     print("Generating multi-persona Japanese Listening MP3s...")
     asyncio.run(generate_all_audio())
-    print("Building 45 Zero-Repeat JFT-Basic Mock Tests (7 Easy, 23 Medium, 15 Hard)...")
-    build_order = list(range(1, 8)) + list(range(31, 46)) + list(range(8, 31))
+    print("Building 48 Zero-Repeat JFT-Basic Mock Tests (7 Easy, 25 Medium, 16 Hard)...")
+    build_order = list(range(1, 8)) + list(range(33, 49)) + list(range(8, 33))
     idx = [build_mock(i) for i in build_order]
     idx.sort(key=lambda x: x["id"])
     with open(os.path.join(DATA_DIR, "index.json"), "w", encoding="utf-8") as f:
