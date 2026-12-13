@@ -20,25 +20,40 @@ function loadImg(name) {
   return IMG_CACHE[name];
 }
 
+function svgDataUri(svg) {
+  return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+}
+
 function pickCardPhoto(text, type) {
-  if (/ラーメン|定食|天ぷら|ランチ|料理|レストラン|カレー|弁当|牛丼|パン|食事|飲食/.test(text)) return loadImg('ramen_photo.png');
-  if (/くだもの|果物|りんご|スーパー|野菜|みかん/.test(text)) return loadImg('fruits.png');
-  if (/おかし|ビスケット|パン屋|ケーキ/.test(text)) return loadImg('biscuits.png');
-  if (/おちゃ|お茶|ドリンク|コーヒー|ジュース/.test(text)) return loadImg('oolong_tea.png');
-  if (/バーベキュー|BBQ/.test(text)) return loadImg('bbq.png');
-  if (/旅行|箱根|温泉|ホテル|観光|祭り/.test(text)) return loadImg('japan_travel.png');
-  if (/バス|乗り場/.test(text)) return loadImg('bus.png');
-  if (/電車|駅|新幹線|台風/.test(text)) return loadImg('train_accident.png');
-  if (/病院|クリニック|健康|風邪|熱|くすり/.test(text)) return loadImg('cough_breath.png');
-  if (/工場|安全|ヘルメット|作業/.test(text)) return loadImg('morning_briefing.png');
-  if (/火災|火事|消防|避難|訓練/.test(text)) return loadImg('fire_extinguisher.png');
-  if (/ごみ|ゴミ|ペットボトル/.test(text)) return loadImg('trash_bin.png');
-  if (/エアコン|冷房|暖房|空調/.test(text)) return loadImg('ac_broken.png');
-  if (/送別会|パーティー|交流/.test(text)) return loadImg('party.png');
-  if (/図書館|教室|本|テスト|勉強/.test(text)) return loadImg('reading_sofa.png');
-  if (/旅館|フロント|チェックイン/.test(text)) return loadImg('ryokan_desk.png');
-  if (type === 'coupon') return loadImg('ramen_photo.png');
-  return '';
+  // Specific distinct photos / Mondai-3 art / custom colored Japanese vector illustrations (NO ramen spam!)
+  if (/ラーメン/.test(text)) return loadImg("ramen_photo.png");
+  if (/天ぷら/.test(text)) return svgDataUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" rx="14" fill="#fff7ed"/><ellipse cx="60" cy="68" rx="44" ry="24" fill="#1e293b"/><ellipse cx="60" cy="65" rx="38" ry="19" fill="#334155"/><path d="M34 62 Q48 36 68 50 Q56 68 34 62 Z" fill="#f59e0b" stroke="#b45309" stroke-width="2"/><path d="M54 66 Q70 38 88 54 Q76 72 54 66 Z" fill="#fbbf24" stroke="#b45309" stroke-width="2"/><circle cx="30" cy="86" r="14" fill="#fff" stroke="#cbd5e1" stroke-width="2"/><circle cx="92" cy="86" r="12" fill="#991b1b"/></svg>`);
+  if (/パン|ベーカリー|ケーキ/.test(text)) return svgDataUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" rx="14" fill="#fef3c7"/><ellipse cx="60" cy="70" rx="38" ry="22" fill="#d97706" stroke="#78350f" stroke-width="2.5"/><ellipse cx="60" cy="62" rx="30" ry="14" fill="#fbbf24"/><line x1="45" y1="54" x2="52" y2="66" stroke="#92400e" stroke-width="3" stroke-linecap="round"/><line x1="60" y1="52" x2="67" y2="64" stroke="#92400e" stroke-width="3" stroke-linecap="round"/><line x1="74" y1="54" x2="80" y2="66" stroke="#92400e" stroke-width="3" stroke-linecap="round"/></svg>`);
+  if (/カレー/.test(text)) return svgDataUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" rx="14" fill="#fffbeb"/><ellipse cx="60" cy="64" rx="44" ry="30" fill="#fff" stroke="#cbd5e1" stroke-width="2.5"/><path d="M22 64 A38 24 0 0 0 98 64 Z" fill="#b45309"/><path d="M22 64 A38 24 0 0 1 62 40 L60 64 Z" fill="#f8fafc"/><circle cx="75" cy="56" r="5" fill="#ea580c"/><circle cx="48" cy="72" r="4" fill="#facc15"/></svg>`);
+  if (/弁当|定食|料理|レストラン|食事|居酒屋|焼肉|やき肉/.test(text)) return loadImg("serve_food.png");
+  if (/くだもの|果物|りんご|スーパー|野菜|みかん/.test(text)) return loadImg("fruits.png");
+  if (/おかし|ビスケット/.test(text)) return loadImg("biscuits.png");
+  if (/おちゃ|お茶|ドリンク|コーヒー|ジュース|喫茶/.test(text)) return loadImg("oolong_tea.png");
+  if (/バーベキュー|BBQ/.test(text)) return loadImg("bbq.png");
+  if (/スポーツ|ジム|クラブ/.test(text)) return svgDataUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" rx="14" fill="#eff6ff"/><rect x="22" y="54" width="76" height="12" rx="4" fill="#334155"/><rect x="26" y="34" width="14" height="52" rx="4" fill="#2563eb"/><rect x="80" y="34" width="14" height="52" rx="4" fill="#2563eb"/><rect x="14" y="42" width="10" height="36" rx="3" fill="#1d4ed8"/><rect x="96" y="42" width="10" height="36" rx="3" fill="#1d4ed8"/></svg>`);
+  if (/家電|ポイント|でんしレンジ/.test(text)) return svgDataUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" rx="14" fill="#fef2f2"/><rect x="18" y="30" width="84" height="60" rx="10" fill="#dc2626"/><text x="60" y="58" text-anchor="middle" font-size="18" font-weight="900" fill="#fef08a">POINT</text><text x="60" y="79" text-anchor="middle" font-size="16" font-weight="900" fill="#fff">10%還元</text></svg>`);
+  if (/洗濯|コインランドリー|寮/.test(text)) return svgDataUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" rx="14" fill="#ecfeff"/><rect x="28" y="20" width="64" height="80" rx="8" fill="#fff" stroke="#0284c7" stroke-width="3"/><circle cx="60" cy="66" r="21" fill="#bae6fd" stroke="#0284c7" stroke-width="3"/><circle cx="42" cy="32" r="4" fill="#0284c7"/><circle cx="54" cy="32" r="4" fill="#38bdf8"/></svg>`);
+  if (/荷物|宅配|不在/.test(text)) return svgDataUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" rx="14" fill="#fffbeb"/><rect x="26" y="34" width="68" height="54" rx="4" fill="#d97706" stroke="#78350f" stroke-width="2.5"/><line x1="26" y1="50" x2="94" y2="50" stroke="#78350f" stroke-width="2.5"/><rect x="52" y="34" width="16" height="24" fill="#fef3c7"/></svg>`);
+  if (/サッカー|体育館|練習/.test(text)) return svgDataUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" rx="14" fill="#f0fdf4"/><circle cx="60" cy="60" r="36" fill="#fff" stroke="#1e293b" stroke-width="3"/><polygon points="60,42 74,52 69,68 51,68 46,52" fill="#1e293b"/></svg>`);
+  if (/旅行|箱根|温泉|ホテル|観光|祭り/.test(text)) return loadImg("japan_travel.png");
+  if (/バス|乗り場/.test(text)) return loadImg("bus.png");
+  if (/電車|駅|新幹線|台風/.test(text)) return loadImg("train_accident.png");
+  if (/病院|クリニック|健康|風邪|熱|くすり/.test(text)) return loadImg("cough_breath.png");
+  if (/工場|安全|ヘルメット|作業/.test(text)) return loadImg("morning_briefing.png");
+  if (/火災|火事|消防|避難|訓練/.test(text)) return loadImg("fire_extinguisher.png");
+  if (/ごみ|ゴミ|ペットボトル/.test(text)) return loadImg("trash_bin.png");
+  if (/エアコン|冷房|暖房|空調/.test(text)) return loadImg("ac_broken.png");
+  if (/送別会|パーティー|交流/.test(text)) return loadImg("party.png");
+  if (/図書館|教室|本|テスト|勉強/.test(text)) return loadImg("reading_sofa.png");
+  if (/旅館|フロント|チェックイン/.test(text)) return loadImg("ryokan_desk.png");
+  if (/カメラ|写真/.test(text)) return loadImg("camera.png");
+  if (type === "coupon") return svgDataUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" rx="14" fill="#fef2f2"/><circle cx="60" cy="60" r="42" fill="#dc2626"/><text x="60" y="57" text-anchor="middle" font-size="22" font-weight="900" fill="#fef08a">割引</text><text x="60" y="78" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">COUPON</text></svg>`);
+  return "";
 }
 
 const cards = [];
