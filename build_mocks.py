@@ -29,10 +29,10 @@ PERSONAS = {
     "staff_f":     ("ja-JP-NanamiNeural", "+0Hz",  "-15%"),
     "calm_f":      ("ja-JP-NanamiNeural", "-10Hz", "-16%"),
     "announcer_f": ("ja-JP-NanamiNeural", "-2Hz",  "-18%"),
-    "young_m":     ("ja-JP-KeitaNeural",  "+8Hz",  "-12%"),
-    "staff_m":     ("ja-JP-KeitaNeural",  "+0Hz",  "-15%"),
-    "manager_m":   ("ja-JP-KeitaNeural",  "-12Hz", "-16%"),
-    "announcer_m": ("ja-JP-KeitaNeural",  "-4Hz",  "-18%"),
+    "young_m":     ("ja-JP-KeitaNeural",  "+0Hz",  "-10%"),
+    "staff_m":     ("ja-JP-KeitaNeural",  "+0Hz",  "-14%"),
+    "manager_m":   ("ja-JP-KeitaNeural",  "+0Hz",  "-16%"),
+    "announcer_m": ("ja-JP-KeitaNeural",  "+0Hz",  "-18%"),
 }
 
 # ---------------- SECTION 1: SCRIPT & VOCABULARY POOLS ----------------
@@ -1094,7 +1094,7 @@ async def build_audio_clip(item):
         with open(list_txt, "w") as f:
             for p in parts:
                 f.write(f"file '{p}'\n")
-        subprocess.run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", list_txt, "-c:a", "libmp3lame", "-b:a", "48k", out_path], capture_output=True)
+        subprocess.run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", list_txt, "-c:a", "libmp3lame", "-b:a", "96k", out_path], capture_output=True)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
