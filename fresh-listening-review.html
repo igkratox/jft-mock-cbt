@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JFT Fresh Listening Review (550 Clips / 607 Qs)</title>
+<style>
+  :root{--bg:#0f172a;--card:#1e293b;--bd:#334155;--tx:#f1f5f9;--mu:#94a3b8;--ac:#38bdf8;--ok:#22c55e;--bad:#ef4444;--warn:#f59e0b}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--tx);line-height:1.5;padding:14px}
+  .wrap{max-width:920px;margin:0 auto}
+  header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--bd)}
+  h1{margin:0;font-size:19px}
+  .mu{color:var(--mu);font-size:13px}
+  .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:10;border-bottom:1px solid var(--bd)}
+  .btn,.tab{cursor:pointer;border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:6px 11px;border-radius:8px;font-size:12px;font-weight:600}
+  .tab.sel{background:var(--ac);color:#0f172a;border-color:var(--ac)}
+  input[type=text],select{background:var(--card);border:1px solid var(--bd);color:var(--tx);padding:6px 10px;border-radius:8px;font-size:13px}
+  .card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:12px}
+  .top-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+  .pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;text-transform:uppercase}
+  .pill.easy{background:rgba(34,197,94,.18);color:var(--ok)}
+  .pill.medium{background:rgba(245,158,11,.18);color:var(--warn)}
+  .pill.hard{background:rgba(239,68,68,.18);color:var(--bad)}
+  .pill.tag{background:rgba(56,189,248,.16);color:var(--ac)}
+  audio{width:100%;height:38px;margin-bottom:8px}
+  .turns{background:#0f172a;border-radius:8px;padding:10px;font-size:13px;margin-bottom:8px}
+  .turn{margin-bottom:4px}
+  .role{color:var(--ac);font-weight:700;margin-right:6px}
+  .qbox{border-top:1px solid var(--bd);padding-top:8px;margin-top:8px}
+  .jp{font-size:15px;font-weight:700;margin:4px 0 8px}
+  .opts{display:grid;gap:6px}
+  .opt{text-align:left;padding:8px 11px;border-radius:8px;border:1px solid var(--bd);background:#0f172a;color:var(--tx);cursor:pointer;font-size:13px}
+  .opt.ok{border-color:var(--ok);background:rgba(34,197,94,.18);color:#dcfce7}
+  .exp{font-size:12px;color:#cbd5e1;margin-top:6px;background:rgba(56,189,248,.08);padding:7px 10px;border-radius:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>JFT Fresh Listening Review</h1>
+      <div class="mu" id="stats">Loading 550 clips...</div>
+    </div>
+    <div class="mu">Batch 5 Men + Batch 3 Women</div>
+  </header>
+  <div class="bar">
+    <input type="text" id="q" placeholder="Search ID (L2001) or text..." style="flex:1;min-width:160px">
+    <select id="diff">
+      <option value="all">All Diffs</option>
+      <option value="easy">Easy</option>
+      <option value="medium">Medium</option>
+      <option value="hard">Hard</option>
+    </select>
+    <select id="sfx">
+      <option value="all">All SFX</option>
+      <option value="phone">Phone</option>
+      <option value="station">Station</option>
+      <option value="konbini">Konbini</option>
+      <option value="cafe">Cafe</option>
+      <option value="car">Car</option>
+      <option value="none">Clean</option>
+    </select>
+    <button class="btn" id="prev">Prev</button>
+    <span class="mu" id="pg">1</span>
+    <button class="btn" id="next">Next</button>
+  </div>
+  <div id="list"></div>
+</div>
+<script>
+let DATA = [], FILT = [], PAGE = 0, PER = 20;
+async function init() {
+  const r = await fetch("data/listening_fresh_preview.json");
+  DATA = await r.json();
+  apply();
+}
+function apply() {
+  const q = document.getElementById("q").value.trim().toLowerCase();
+  const d = document.getElementById("diff").value;
+  const s = document.getElementById("sfx").value;
+  FILT = DATA.filter(c => {
+    if (s !== "all" && c.sfx !== s) return false;
+    if (d !== "all" && !c.qs.some(x => x.diff === d)) return false;
+    if (q) {
+      const hay = (c.id + " " + c.trap + " " + c.turns.map(t=>t.text).join(" ") + " " + c.qs.map(x=>x.jp+" "+x.opts.join(" ")).join(" ")).toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+  PAGE = 0;
+  render();
+}
+function render() {
+  const totalPages = Math.max(1, Math.ceil(FILT.length / PER));
+  if (PAGE >= totalPages) PAGE = totalPages - 1;
+  document.getElementById("stats").textContent = `Showing ${FILT.length} of ${DATA.length} clips`;
+  document.getElementById("pg").textContent = `${PAGE + 1} / ${totalPages}`;
+  const slice = FILT.slice(PAGE * PER, (PAGE + 1) * PER);
+  const el = document.getElementById("list");
+  el.innerHTML = slice.map(c => `
+    <div class="card">
+      <div class="top-row">
+        <div><strong>${c.id}</strong> <span class="pill tag">sfx:${c.sfx}</span> <span class="pill tag">trap:${c.trap}</span> <span class="pill tag">${c.opt_type}</span></div>
+        <div>${c.qs.map(x => `<span class="pill ${x.diff}">${x.diff}</span>`).join(" ")}</div>
+      </div>
+      <audio controls preload="none" src="${c.audio}"></audio>
+      <div class="turns">${c.turns.map(t => `<div class="turn"><span class="role">${t.role}:</span>${t.text}</div>`).join("")}</div>
+      ${c.qs.map((x, qi) => `
+        <div class="qbox">
+          <div class="mu">${x.prompt}</div>
+          <div class="jp">${x.jp}</div>
+          <div class="opts">${x.opts.map((o, oi) => `<button class="opt ${oi===0?'ok':''}">${String.fromCharCode(65+oi)}. ${o}</button>`).join("")}</div>
+          <div class="exp">${x.exp}</div>
+        </div>
+      `).join("")}
+    </div>
+  `).join("");
+  window.scrollTo(0, 0);
+}
+["q","diff","sfx"].forEach(id => document.getElementById(id).addEventListener("input", apply));
+document.getElementById("prev").onclick = () => { if (PAGE > 0) { PAGE--; render(); } };
+document.getElementById("next").onclick = () => { if ((PAGE + 1) * PER < FILT.length) { PAGE++; render(); } };
+init();
+</script>
+</body>
+</html>
