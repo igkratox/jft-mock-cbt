@@ -272,8 +272,8 @@
   {
     "id": "m31",
     "title": "JFT-Basic Mock Test #31",
-    "subtitle": "Full 4-Section CBT · 50 Questions · Hard Tier",
-    "tier": "hard",
+    "subtitle": "Full 4-Section CBT · 50 Questions · Medium Tier",
+    "tier": "medium",
     "totalQ": 50,
     "listenQ": 12,
     "timeMin": 60
@@ -281,8 +281,8 @@
   {
     "id": "m32",
     "title": "JFT-Basic Mock Test #32",
-    "subtitle": "Full 4-Section CBT · 50 Questions · Hard Tier",
-    "tier": "hard",
+    "subtitle": "Full 4-Section CBT · 50 Questions · Medium Tier",
+    "tier": "medium",
     "totalQ": 50,
     "listenQ": 13,
     "timeMin": 60
@@ -401,6 +401,33 @@
     "subtitle": "Full 4-Section CBT · 52 Questions · Hard Tier",
     "tier": "hard",
     "totalQ": 52,
+    "listenQ": 12,
+    "timeMin": 60
+  },
+  {
+    "id": "m46",
+    "title": "JFT-Basic Mock Test #46",
+    "subtitle": "Full 4-Section CBT · 48 Questions · Hard Tier",
+    "tier": "hard",
+    "totalQ": 48,
+    "listenQ": 12,
+    "timeMin": 60
+  },
+  {
+    "id": "m47",
+    "title": "JFT-Basic Mock Test #47",
+    "subtitle": "Full 4-Section CBT · 48 Questions · Hard Tier",
+    "tier": "hard",
+    "totalQ": 48,
+    "listenQ": 12,
+    "timeMin": 60
+  },
+  {
+    "id": "m48",
+    "title": "JFT-Basic Mock Test #48",
+    "subtitle": "Full 4-Section CBT · 49 Questions · Hard Tier",
+    "tier": "hard",
+    "totalQ": 49,
     "listenQ": 12,
     "timeMin": 60
   }

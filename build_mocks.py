@@ -1077,7 +1077,7 @@ async def synth_line(persona, text, out_mp3):
 
 async def build_audio_clip(item):
     out_path = os.path.join(AUDIO_DIR, f"{item['id']}.mp3")
-    if os.path.exists(out_path) and os.path.getsize(out_path) > 1000:
+    if os.path.exists(out_path) and os.path.getsize(out_path) > 15000:
         return
     tmp = tempfile.mkdtemp()
     try:
