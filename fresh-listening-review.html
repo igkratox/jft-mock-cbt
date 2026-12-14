@@ -53,11 +53,12 @@
   </header>
   <div class="tabs">
     <button class="tab sel" data-mode="all">All (550)</button>
+    <button class="tab" data-mode="town12">New Town Maps (12)</button>
     <button class="tab" data-mode="new12">New Map &amp; Step Cards (12)</button>
     <button class="tab" data-mode="scene">New Scene Contexts (48)</button>
-    <button class="tab" data-mode="html">All Cards (56)</button>
+    <button class="tab" data-mode="html">All Cards (68)</button>
     <button class="tab" data-mode="cf">Cloudflare Photos (110)</button>
-    <button class="tab" data-mode="text">Text Only (336)</button>
+    <button class="tab" data-mode="text">Text Only (324)</button>
   </div>
   <div class="bar">
     <input type="text" id="q" placeholder="Search ID (L2001) or text..." style="flex:1;min-width:160px">
@@ -94,6 +95,7 @@ function apply() {
   const d = document.getElementById("diff").value;
   const s = document.getElementById("sfx").value;
   FILT = DATA.filter(c => {
+    if (MODE === "town12" && !c.isTown12) return false;
     if (MODE === "new12" && !c.isNew12) return false;
     if (MODE === "scene" && c.opt_type !== "scene") return false;
     if (MODE === "html" && !c.cardImg) return false;
@@ -124,7 +126,7 @@ function render() {
           <strong>${c.id}</strong>
           <span class="pill tag">sfx:${c.sfx}</span>
           <span class="pill tag">trap:${c.trap}</span>
-          ${c.isNew12 ? '<span class="pill html">NEW Map/Step Card</span>' : (c.cardImg ? '<span class="pill html">Card</span>' : '')}
+          ${c.isTown12 ? '<span class="pill html">NEW Town Map</span>' : (c.isNew12 ? '<span class="pill html">NEW Map/Step Card</span>' : (c.cardImg ? '<span class="pill html">Card</span>' : ''))}
           ${c.sceneImg ? '<span class="pill cf">NEW Scene Context</span>' : ''}
           ${c.cfImgs && c.cfImgs.length ? `<span class="pill cf">Cloudflare (${c.cfImgs.length} imgs)</span>` : ''}
         </div>
