@@ -53,9 +53,11 @@
   </header>
   <div class="tabs">
     <button class="tab sel" data-mode="all">All (550)</button>
-    <button class="tab" data-mode="html">Gemini Cards (44)</button>
-    <button class="tab" data-mode="cf">Cloudflare Photos (330 imgs)</button>
-    <button class="tab" data-mode="text">Text Only (396)</button>
+    <button class="tab" data-mode="new12">New Map &amp; Step Cards (12)</button>
+    <button class="tab" data-mode="scene">New Scene Contexts (48)</button>
+    <button class="tab" data-mode="html">All Cards (56)</button>
+    <button class="tab" data-mode="cf">Cloudflare Photos (110)</button>
+    <button class="tab" data-mode="text">Text Only (336)</button>
   </div>
   <div class="bar">
     <input type="text" id="q" placeholder="Search ID (L2001) or text..." style="flex:1;min-width:160px">
@@ -92,6 +94,8 @@ function apply() {
   const d = document.getElementById("diff").value;
   const s = document.getElementById("sfx").value;
   FILT = DATA.filter(c => {
+    if (MODE === "new12" && !c.isNew12) return false;
+    if (MODE === "scene" && c.opt_type !== "scene") return false;
     if (MODE === "html" && !c.cardImg) return false;
     if (MODE === "cf" && (!c.cfImgs || c.cfImgs.length === 0)) return false;
     if (MODE === "text" && c.opt_type !== "text") return false;
@@ -120,13 +124,15 @@ function render() {
           <strong>${c.id}</strong>
           <span class="pill tag">sfx:${c.sfx}</span>
           <span class="pill tag">trap:${c.trap}</span>
-          ${c.cardImg ? '<span class="pill html">HTML Card</span>' : ''}
+          ${c.isNew12 ? '<span class="pill html">NEW Map/Step Card</span>' : (c.cardImg ? '<span class="pill html">Card</span>' : '')}
+          ${c.sceneImg ? '<span class="pill cf">NEW Scene Context</span>' : ''}
           ${c.cfImgs && c.cfImgs.length ? `<span class="pill cf">Cloudflare (${c.cfImgs.length} imgs)</span>` : ''}
         </div>
         <div>${c.qs.map(x => `<span class="pill ${x.diff}">${x.diff}</span>`).join(" ")}</div>
       </div>
       <audio controls preload="none" src="${c.audio}"></audio>
       ${c.cardImg ? `<img class="card-img" loading="lazy" src="${c.cardImg}" alt="${c.id} card">` : ''}
+      ${c.sceneImg ? `<img class="card-img" loading="lazy" src="${c.sceneImg}" alt="${c.id} scene">` : ''}
       ${c.cfImgs && c.cfImgs.length ? `<div class="cf-grid">${c.cfImgs.map((im, idx) => `<div class="cf-item"><img loading="lazy" src="${im}" alt="${c.id} opt ${idx}"><div class="mu">${String.fromCharCode(65+idx)}</div></div>`).join("")}</div>` : ''}
       <div class="turns">${c.turns.map(t => `<div class="turn"><span class="role">${t.role}:</span>${t.text}</div>`).join("")}</div>
       ${c.qs.map(x => `

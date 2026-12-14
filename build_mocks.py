@@ -1161,18 +1161,15 @@ def merge_pools():
     SEC4_ITEMS.extend(BOOK_READING)
     SEC4_ITEMS.extend(EXTRA_BOOK_READING)
     SEC4_ITEMS.extend(UPG_READING)
-    SEC3_LISTEN_POOL.extend(EXTRA_LISTEN)
-    SEC3_LISTEN_POOL.extend(LISTEN_BATCH_1)
-    SEC3_LISTEN_POOL.extend(LISTEN_BATCH_2)
+    # Fresh Listening Rebuild (550 brand-new clips / 607 Qs from pools_listening_fresh_1..12)
+    SEC3_LISTEN_POOL.clear()
+    for _i in range(1, 13):
+        _mod = __import__(f"pools_listening_fresh_{_i}")
+        SEC3_LISTEN_POOL.extend(getattr(_mod, f"FRESH_LISTEN_{_i}"))
 
-    # V2-V6 A2/N4-bridge upgraded pools
+    # V2-V6 A2/N4-bridge upgraded pools (S1, S2, S4; S3 uses fresh pools 1..12)
     from pools_s1_s2_v2 import V2_KANJI_WRITE, V2_USAGE, V2_GRAMMAR, V2_EXPR
     from pools_s2_v3 import V3_GRAMMAR, V3_EXPR
-    from pools_listening_v2 import V2_LISTEN_POOL
-    from pools_listening_v3 import V3_LISTEN_POOL
-    from pools_listening_v4 import V4_LISTEN_POOL
-    from pools_listening_v5 import V5_LISTEN_POOL
-    from pools_listening_v6 import V6_LISTEN_POOL
     from pools_reading_v2 import V2_READING_ITEMS
     from pools_reading_v3 import V3_READING_ITEMS
     from pools_reading_v4 import V4_READING_ITEMS
@@ -1189,11 +1186,6 @@ def merge_pools():
     SEC2_EXPR.extend(V2_EXPR)
     SEC2_EXPR.extend(V3_EXPR)
     SEC2_EXPR.extend(V7_EXPR)
-    SEC3_LISTEN_POOL.extend(V2_LISTEN_POOL)
-    SEC3_LISTEN_POOL.extend(V3_LISTEN_POOL)
-    SEC3_LISTEN_POOL.extend(V4_LISTEN_POOL)
-    SEC3_LISTEN_POOL.extend(V5_LISTEN_POOL)
-    SEC3_LISTEN_POOL.extend(V6_LISTEN_POOL)
     SEC4_ITEMS.extend(V2_READING_ITEMS)
     SEC4_ITEMS.extend(V3_READING_ITEMS)
     SEC4_ITEMS.extend(V4_READING_ITEMS)
@@ -1358,19 +1350,27 @@ def build_mock(m_num):
         s2_qs.append(make_q(f"m{m_num}_s2_{len(s2_qs)}", "Choose the most appropriate expression.", j, o, d, "Expression", e))
     random.shuffle(s2_qs)
 
-    # Section 3: Listening Comprehension (Multi-persona MP3, supports 1 or 2 Qs per audio)
+    # Section 3: Listening Comprehension (Fresh Hybrid TTS MP3s + Cards/Scenes/CF Photos)
     l_pool = smart_pick_multi(SEC3_LISTEN_POOL, c3, USAGE["ls"], lambda it: it["qs"][0][3], lambda it: it["qs"], sigs_fn=lambda it: [(q[0], q[1], frozenset(q[2])) for q in it["qs"]], seen_sigs=GLOBAL_SEEN["s3"], prefer_diffs=pref)
     s3_qs = []
     for item in l_pool:
         if len(s3_qs) >= c3: break
         transcript = "\n".join(txt for _, txt in item["turns"])
-        aud_url = f"audio/{item['id']}.mp3"
+        aud_url = f"audio_fresh/{item['id']}.mp3"
+        opt_type = item.get("opt_type", "text")
+        att_img = None
+        att_opt_imgs = None
+        if opt_type == "card":
+            att_img = f"images/listen_cards/{item['id']}_card.jpg"
+        elif opt_type == "scene":
+            att_img = item.get("scene_img") or f"images/listen_scenes/{item['id']}_scene.jpg"
         for q_tup in item["qs"]:
             if len(s3_qs) >= c3: break
             pr, jp, o, d, e = q_tup[:5]
             osvgs = q_tup[5] if len(q_tup) > 5 else None
-            att = LISTEN_IMG_ATTACHMENTS.get(item["id"], {})
-            s3_qs.append(make_q(f"m{m_num}_s3_{len(s3_qs)}", pr, jp, o, d, "Listening", e, audio=aud_url, transcript=transcript, opt_svgs=osvgs, img=att.get("img"), opt_imgs=att.get("optImgs")))
+            if opt_type == "photo":
+                att_opt_imgs = [f"images/listen_cf/{item['id']}_{chr(97+k)}.jpg" for k in range(len(o))]
+            s3_qs.append(make_q(f"m{m_num}_s3_{len(s3_qs)}", pr, jp, o, d, "Listening", e, audio=aud_url, transcript=transcript, opt_svgs=osvgs, img=att_img, opt_imgs=att_opt_imgs))
 
     # Section 4: Reading Comprehension (Email, SNS, Coupon, Poster, Ticket)
     r_pool = smart_pick_multi(SEC4_ITEMS, c4, USAGE["rd"], lambda it: it[1][0][3], lambda it: it[1], sigs_fn=lambda it: [(q[0], q[1], frozenset(q[2])) for q in it[1]], seen_sigs=GLOBAL_SEEN["s4"], prefer_diffs=pref)
@@ -1403,8 +1403,7 @@ def build_mock(m_num):
     return {"id": mid, "title": mock_obj["title"], "subtitle": mock_obj["subtitle"], "tier": tier, "totalQ": totalQ, "listenQ": len(s3_qs), "timeMin": 60}
 
 if __name__ == "__main__":
-    print("Generating multi-persona Japanese Listening MP3s...")
-    asyncio.run(generate_all_audio())
+    print("Using pre-rendered fresh listening MP3s in audio_fresh/ (skipping legacy edge-tts)...")
     print("Building 48 Zero-Repeat JFT-Basic Mock Tests (7 Easy, 25 Medium, 16 Hard)...")
     build_order = list(range(1, 8)) + list(range(33, 49)) + list(range(8, 33))
     idx = [build_mock(i) for i in build_order]
