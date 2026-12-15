@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Kana Mastery — Hiragana & Katakana (Bangla)</title>
+<style>
+:root{--bg:#f8fafc;--card:#ffffff;--bd:#e2e8f0;--tx:#0f172a;--mu:#64748b;--ac:#2563eb;--ac2:#7c3aed;--ok:#16a34a;--bad:#dc2626;--warn:#d97706;--sh:0 4px 16px rgba(15,23,42,.06)}
+body.dark{--bg:#0b1120;--card:#111827;--bd:#1f2937;--tx:#f1f5f9;--mu:#94a3b8;--ac:#3b82f6;--ac2:#8b5cf6;--sh:0 6px 20px rgba(0,0,0,.35)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,-apple-system,"Noto Sans Bengali","Noto Sans JP",sans-serif;background:var(--bg);color:var(--tx);line-height:1.5}
+.top{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--bd);padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px}
+.wrap{max-width:860px;margin:0 auto;padding:14px 14px 48px}
+.btn{border:none;border-radius:10px;padding:9px 14px;font-weight:700;font-size:13px;cursor:pointer;background:var(--ac);color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn.sec{background:var(--card);color:var(--tx);border:1px solid var(--bd)}
+.btn.ok{background:var(--ok)}
+.btn.sm{padding:6px 10px;font-size:12px;border-radius:8px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;box-shadow:var(--sh);margin-bottom:12px}
+.stats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.stat-pill{background:var(--card);border:1px solid var(--bd);border-radius:999px;padding:5px 12px;font-size:12px;font-weight:700;display:inline-flex;align-items:center;gap:5px}
+.tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.tab{flex:1;min-width:110px;padding:10px 12px;border-radius:11px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-weight:800;font-size:13px;cursor:pointer;text-align:center}
+.tab.active{background:var(--ac);color:#fff;border-color:var(--ac)}
+.lvl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.lvl-card{background:var(--card);border:1.5px solid var(--bd);border-radius:14px;padding:12px;cursor:pointer;transition:.15s;display:flex;flex-direction:column;gap:6px;position:relative}
+.lvl-card:hover{border-color:var(--ac);transform:translateY(-1px)}
+.lvl-card.done{border-color:var(--ok)}
+.lvl-card.locked{opacity:.55;cursor:not-allowed}
+.lvl-chars{font-size:20px;font-weight:800;letter-spacing:3px;color:var(--ac)}
+.lvl-row{font-size:12px;color:var(--mu);font-weight:700}
+.badge{font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;display:inline-block}
+.badge.ok{background:rgba(22,163,74,.14);color:var(--ok)}
+.badge.cur{background:rgba(37,99,235,.14);color:var(--ac)}
+.badge.lock{background:rgba(100,116,139,.14);color:var(--mu)}
+.subtabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.subtab{padding:8px 12px;border-radius:9px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-weight:700;font-size:12px;cursor:pointer}
+.subtab.active{background:var(--ac2);color:#fff;border-color:var(--ac2)}
+.kana-hero{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.kana-big{width:92px;height:92px;border-radius:18px;background:rgba(37,99,235,.1);border:2px solid rgba(37,99,235,.28);display:flex;align-items:center;justify-content:center;font-size:52px;font-weight:800;color:var(--ac);cursor:pointer;user-select:none}
+.kana-info{flex:1;min-width:200px}
+.kana-pron{font-size:18px;font-weight:800}
+.kana-trick{margin-top:6px;padding:8px 10px;border-radius:9px;background:rgba(245,158,11,.12);border-left:3px solid var(--warn);font-size:13px}
+.kana-ex{margin-top:6px;font-size:12px;color:var(--mu);font-weight:600}
+.draw-wrap{position:relative;width:240px;height:240px;margin:10px auto;border:2px dashed var(--bd);border-radius:16px;background:var(--bg);overflow:hidden;touch-action:none}
+.draw-ghost{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:165px;font-weight:800;color:var(--mu);opacity:.16;pointer-events:none;user-select:none}
+canvas{position:relative;z-index:2;width:240px;height:240px;display:block;cursor:crosshair}
+.opt-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
+.opt-tile{padding:18px 12px;border-radius:14px;border:2px solid var(--bd);background:var(--card);color:var(--tx);font-size:28px;font-weight:800;cursor:pointer;text-align:center}
+.opt-tile.ok{border-color:var(--ok);background:rgba(22,163,74,.16);color:var(--ok)}
+.opt-tile.bad{border-color:var(--bad);background:rgba(220,38,38,.14);color:var(--bad)}
+.mem-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:12px}
+@media(max-width:520px){.mem-grid{grid-template-columns:repeat(4,1fr)}}
+.mem-card{aspect-ratio:1;border-radius:12px;border:2px solid var(--bd);background:var(--ac);color:#fff;font-size:20px;font-weight:800;display:flex;align-items:center;justify-content:center;cursor:pointer;user-select:none;transition:.15s}
+.mem-card.open{background:var(--card);color:var(--tx);border-color:var(--ac)}
+.mem-card.matched{background:rgba(22,163,74,.16);color:var(--ok);border-color:var(--ok);cursor:default}
+.arena{position:relative;height:280px;border-radius:14px;background:linear-gradient(180deg,rgba(37,99,235,.08),rgba(124,58,237,.08));border:1px solid var(--bd);overflow:hidden;margin-top:10px}
+.fall-btn{position:absolute;padding:10px 16px;border-radius:999px;border:2px solid var(--ac);background:var(--card);color:var(--tx);font-size:24px;font-weight:800;cursor:pointer;box-shadow:var(--sh)}
+.daku-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:8px}
+.daku-cell{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:10px 6px;text-align:center;cursor:pointer}
+.daku-cell .jp{font-size:24px;font-weight:800;color:var(--ac)}
+.daku-cell .bn{font-size:12px;color:var(--mu);font-weight:700}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="brand">
+    <a href="index.html" class="btn sec sm">← Mocks</a>
+    <span>🔤 Kana Mastery (5-by-5)</span>
+  </div>
+  <div style="display:flex;gap:6px">
+    <button class="btn sec sm" id="unlockAllBtn" title="Unlock all levels">🔓 Unlock All</button>
+    <button class="btn sec sm" id="themeBtn">🌙</button>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="stats">
+    <div class="stat-pill">⭐ XP: <span id="xpVal">0</span></div>
+    <div class="stat-pill">🔥 Mastered: <span id="mastVal">0/20</span> Levels</div>
+    <div class="stat-pill">🔊 Tap any Japanese letter to hear</div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" data-script="hira">あ Hiragana (46)</button>
+    <button class="tab" data-script="kata">ア Katakana (46)</button>
+    <button class="tab" data-script="daku">が・きゃ Dakuten &amp; Yoon</button>
+  </div>
+
+  <div id="mapView">
+    <div class="card" style="padding:12px 14px;font-size:13px">
+      <b>🎯 5-ta Kore Sikhar Niyom:</b> Proti Level e matro <b>5 ta letter</b>. Age <b>Learn + Draw</b> dekho, tarpor <b>Quiz / Memory / Speed Game</b> khele <b>80%+</b> pele porer 5 ta unlock hobe!
+    </div>
+    <div id="lvlGrid" class="lvl-grid"></div>
+  </div>
+
+  <div id="dakuView" class="hide">
+    <div class="card">
+      <div style="font-weight:800;margin-bottom:8px">Dakuten (゛) &amp; Handakuten (゜) — Tap to Hear</div>
+      <div id="dakuGrid" class="daku-grid"></div>
+    </div>
+    <div class="card">
+      <div style="font-weight:800;margin-bottom:8px">Yoon Combined Sounds (きゃ, しゅ, ちょ...) — Tap to Hear</div>
+      <div id="yoonGrid" class="daku-grid"></div>
+    </div>
+  </div>
+
+  <div id="studyView" class="hide">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap">
+      <button class="btn sec sm" id="backMapBtn">← Levels</button>
+      <strong id="lvlTitle" style="font-size:15px"></strong>
+      <span class="badge cur" id="lvlProgressPill"></span>
+    </div>
+
+    <div class="subtabs">
+      <button class="subtab active" data-mode="learn">1. Learn (5 ta)</button>
+      <button class="subtab" data-mode="draw">2. Draw</button>
+      <button class="subtab" data-mode="quiz">3. Sound Quiz</button>
+      <button class="subtab" data-mode="mem">4. Memory Cards</button>
+      <button class="subtab" data-mode="rain">5. Speed Catch</button>
+    </div>
+
+    <div id="modeArea"></div>
+  </div>
+</div>
+
+<script>
+const HIRA = [
+  { row: "Row 1: Vowels (স্বরবর্ণ)", items: [
+    ["あ","a","আ","মাছ ধরার বড়শি + 'অ' এর মতো পেঁচানো — মুখ খুলে বলো 'আ'","あい (আই) = ভালোবাসা"],
+    ["い","i","ই","দুটো পাশাপাশি লাঠি — ছোট 'ই' এর মতো দাঁড়িয়ে আছে","いえ (ইএ) = বাড়ি"],
+    ["う","u","উ","কানের মতো বাঁকা — কানে হাত দিয়ে বলো 'উ'","うみ (উমি) = সমুদ্র"],
+    ["え","e","এ","দৌড়ানো মানুষের মতো — ডেকে বলো 'এই!' ('এ')","えき (একি) = স্টেশন"],
+    ["お","o","ও","গলফ বল আর ফ্ল্যাগ — শট দেখে অবাক হয়ে বলো 'ও!'","おちゃ (ওচা) = চা"]
+  ]},
+  { row: "Row 2: K-Group (ক)", items: [
+    ["か","ka","কা","কাঁচির মতো দুই ব্লেড + ফোঁটা — 'কা' (কাটা)","かさ (কাসা) = ছাতা"],
+    ["き","ki","কি","চাবির (Key) মতো দেখতে দাঁতওয়ালা অংশ — 'কি'","きた (কিতা) = উত্তর দিক"],
+    ["く","ku","কু","পাখির ঠোঁটের মতো '<' — পাখি ডাকে 'কু-কু'","くつ (কুৎসু) = জুতা"],
+    ["け","ke","কে","গেটের (Gate/Keg) দুই খুঁটি — 'কে'","けさ (কেসা) = আজ সকাল"],
+    ["こ","ko","কো","দুইটা কয়েন উপর-নিচে — 'কো' (Coin)","こえ (কোএ) = কণ্ঠস্বর"]
+  ]},
+  { row: "Row 3: S-Group (স/শ)", items: [
+    ["さ","sa","সা","কাঁচির উল্টো দিকে হাসি (Smile) — 'সা'","さかな (সাকানা) = মাছ"],
+    ["し","shi","শি","মাছ ধরার বড়শি (She/Hook) — 'শি'","しろ (শিরো) = সাদা"],
+    ["す","su","সু","দোলনায় গোল লুপ (Swing) — 'সু'","すし (সুশি) = সুশি"],
+    ["せ","se","সে","চেয়ারে বসে বলো 'সে' (Say)","せかい (সেকাই) = পৃথিবী"],
+    ["そ","so","সো","সেলাইয়ের (Sew) জিগজ্যাগ সুতা — 'সো'","そら (সোরা) = আকাশ"]
+  ]},
+  { row: "Row 4: T-Group (ত/চ/ৎসু)", items: [
+    ["た","ta","তা","'t' আর 'a' পাশাপাশি দেখা যায় — 'তা'","たべる (তাবেরু) = খাওয়া"],
+    ["ち","chi","চি","উল্টো ৫ এর মতো — চিয়ার্স (Cheers) 'চি'","ちず (চিজু) = ম্যাপ"],
+    ["つ","tsu","ৎসু","সমুদ্রের ঢেউ (Tsunami) — 'ৎসু'","つき (ৎসুকি) = চাঁদ"],
+    ["て","te","তে","হাতের তালু/টেবিলের (Table) কোণা — 'তে'","てがみ (তেগামি) = চিঠি"],
+    ["তো"&&"と","to","তো","পায়ের আঙুলে কাঁটা (Toe) ঢুকেছে — 'তো'","とり (তোরি) = পাখি"]
+  ]},
+  { row: "Row 5: N-Group (ন)", items: [
+    ["な","na","না","গিঁট (Knot) দেওয়া দড়ি — 'না'","なつ (নাৎসু) = গ্রীষ্মকাল"],
+    ["に","ni","নি","হাঁটুর (Knee) পাশে দুই দাগ — 'নি'","にほん (নিহোন) = জাপান"],
+    ["ぬ","nu","নু","নুডলসের (Noodles) জট পাকানো — 'নু'","いぬ (ইনু) = কুকুর"],
+    ["ね","ne","নে","বিড়ালের লেজ প্যাঁচানো (Neko) — 'নে'","ねこ (নেকো) = বিড়াল"],
+    ["の","no","নো","'No Entry' গোল সাইনবোর্ড — 'নো'","のみもの (নোমিমোনো) = পানীয়"]
+  ]},
+  { row: "Row 6: H-Group (হ/ফ)", items: [
+    ["は","ha","হা","'H' আর 'a' এর মতো হাসি (Ha!) — 'হা'","はな (হানা) = ফুল"],
+    ["ひ","hi","হি","হাসির ঠোঁট 'হী' (Hee!) — 'হি'","ひと (হিতো) = মানুষ"],
+    ["ふ","fu","ফু","মাউন্ট ফুজি (Fuji) পাহাড়ের চূড়া — 'ফু'","ふゆ (ফুয়ু) = শীতকাল"],
+    ["へ","he","হে","পাহাড়ের ঢাল (Hill) — 'হে'","へや (হেয়া) = রুম"],
+    ["ほ","ho","হো","বাড়ির (Home) দরজা আর জানালা — 'হো'","ほん (হোন) = বই"]
+  ]},
+  { row: "Row 7: M-Group (ম)", items: [
+    ["ま","ma","মা","মাথার টুপি (Mama) + লুপ — 'মা'","まち (মাচি) = শহর"],
+    ["み","mi","মি","'২১' এর মতো দেখতে — মি (Me) ২১ বছর — 'মি'","みず (মিজু) = পানি"],
+    ["む","mu","মু","গরুর মুখ ও শিং (Moo!) — 'মু'","むし (মুশি) = পোকা"],
+    ["め","me","মে","চোখের (Me/Eye) পাতা — নুডলসের মতো — 'মে'","めがね (মেগানে) = চশমা"],
+    ["も","mo","মো","বড়শিতে আরও (More) মাছ — 'মো'","もり (মোরি) = বন"]
+  ]},
+  { row: "Row 8: Y-Group (য়)", items: [
+    ["や","ya","য়া","ইয়াকের (Yak) শিং — 'য়া'","やま (য়ামা) = পাহাড়"],
+    ["ゆ","yu","ইউ","মাছ (U-turn) পানিতে সাঁতার কাটে — 'ইউ'","ゆき (ইউকি) = বরফ"],
+    ["よ","yo","ইয়ো","ইয়ো-ইয়ো (Yo-yo) হাতে ঝুলছে — 'ইয়ো'","よる (ইয়োরু) = রাত"]
+  ]},
+  { row: "Row 9: R-Group (র)", items: [
+    ["ら","ra","রা","খরগোশ (Rabbit) বসে আছে — 'রা'","らいねん (রাইনেন) = আগামী বছর"],
+    ["り","ri","রি","নদীর (River) দুই পাড় — 'রি'","りんご (রিঙ্গো) = আপেল"],
+    ["る","ru","রু","রুবি/রুট (Loop) নিচে গোল — 'রু'","くるま (কুরুমা) = গাড়ি"],
+    ["れ","re","রে","দৌড়ে রেস (Race) জিতছে — 'রে'","れいぞうこ (রেইজৌকো) = ফ্রিজ"],
+    ["ろ","ro","রো","লুপ ছাড়া রাস্তার (Road) মোড় — 'রো'","ろく (রোকু) = ৬"]
+  ]},
+  { row: "Row 10: W & N (ওয়/ন)", items: [
+    ["わ","wa","ওয়া","সাদা রাজহাঁস (Swan) — 'ওয়া'","わたし (ওয়াতাশি) = আমি"],
+    ["を","wo","ও","মানুষটা গর্তে পড়ে বলছে 'ও!' — (Particle)","ほんをよむ = বই পড়া"],
+    ["ん","n","ন","ইংরেজি 'n' এর মতোই দেখতে — 'ন/ং'","ほん (হোন) = বই"]
+  ]}
+];
+HIRA[3].items[4][0]="と";
+
+const KATA = [
+  { row: "Row 1: Vowels (স্বরবর্ণ)", items: [
+    ["ア","a","আ","কুড়ালের (Axe) মতো তীক্ষ্ণ — 'আ'","アイス (আইসু) = আইসক্রিম"],
+    ["イ","i","ই","ঈগল (Eagle) দাঁড়িয়ে আছে — 'ই'","インド (ইন্দো) = ইন্ডিয়া"],
+    ["ウ","u","উ","হিরাগানা う এর সোজা কোণওয়ালা রূপ — 'উ'","ウール (উরু) = উল"],
+    ["エ","e","এ","ইঞ্জিনিয়ারের (Engineer) আই-বিম — 'এ'","エレベーター = লিফট"],
+    ["オ","o","ও","অপেরা গায়ক হাত ছড়িয়ে গায় 'ও!'","オレンジ (ওরেঞ্জি) = কমলা"]
+  ]},
+  { row: "Row 2: K-Group (ক)", items: [
+    ["カ","ka","কা","হিরাগানা か এর ফোঁটা ছাড়া সোজা রূপ — 'কা'","カメラ (কামেরা) = ক্যামেরা"],
+    ["キ","ki","কি","চাবির (Key) সোজা দাঁত — 'কি'","キロ (কিরো) = কিলো"],
+    ["ク","ku","কু","মুরগির (Cuckoo) লেজ — 'কু'","クラス (কুরাসু) = ক্লাস"],
+    ["ケ","ke","কে","ইংরেজি 'K' এর মতো বাঁকা — 'কে'","ケーキ (কেকি) = কেক"],
+    ["コ","ko","কো","চারকোনা কোণ (Corner) — 'কো'","コーヒー (কৌহী) = কফি"]
+  ]},
+  { row: "Row 3: S-Group (স/শ)", items: [
+    ["サ","sa","সা","সার্ডিন মাছ ঝুলছে কাঁটায় — 'সা'","サラダ (সারাডা) = সালাদ"],
+    ["シ","shi","শি","হাসিমুখ (She smiles) — নিচ থেকে উপরে দাগ","シャツ (শাৎসু) = শার্ট"],
+    ["ス","su","সু","সুপারম্যান দৌড়াচ্ছে — 'সু'","スーパー (সুপা) = সুপারশপ"],
+    ["セ","se","সে","হিরাগানা せ এর সোজা রূপ — 'সে'","セーター (সেতা) = সোয়েটার"],
+    ["ソ","so","সো","একটা ফোঁটা আর একটা লম্বা টান — উপর থেকে নিচে","ソファー (সোফা) = সোফা"]
+  ]},
+  { row: "Row 4: T-Group (ত/চ/ৎসু)", items: [
+    ["タ","ta","তা","ট্যাবলেট/টাকো এর কোণা — 'তা'","タクシー (তাকুশী) = ট্যাক্সি"],
+    ["チ","chi","চি","চিয়ারলিডারের (Cheer) হাত — 'চি'","チーズ (চিজু) = চিজ"],
+    ["ツ","tsu","ৎসু","দুটো ফোঁটা উপর থেকে নিচে পড়ে — 'ৎসু'","ツアー (ৎসুয়া) = ট্যুর"],
+    ["テ","te","তে","টেলিফোন পোস্ট (Telephone) — 'তে'","テスト (তেসুতো) = টেস্ট"],
+    ["ト","to","তো","টোটেম পোল (Totem) সোজা দাঁড়ানো — 'তো'","トイレ (তোইরে) = টয়লেট"]
+  ]},
+  { row: "Row 5: N-Group (ন)", items: [
+    ["ナ","na","না","নাইফ (Knife) ছুরির ক্রস — 'না'","ナイフ (নাইফু) = ছুরি"],
+    ["ニ","ni","নি","দুটো সোজা লাইন (দুই = Ni) — 'নি'","ニュース (নিউসু) = নিউজ"],
+    ["ヌ","nu","নু","নুডলস চপস্টিক দিয়ে ধরা — 'নু'","ヌードル (নুদোরু) = নুডলস"],
+    ["ネ","ne","নে","নেট/পাখির বাসা (Nest) — 'নে'","ネクタイ (নেকুতাই) = টাই"],
+    ["ノ","no","নো","স্ল্যাশ '/' মানে 'No' — 'নো'","ノート (নৌতো) = নোটবুক"]
+  ]},
+  { row: "Row 6: H-Group (হ/ফ)", items: [
+    ["ハ","ha","হা","ঘরের ছাদের (House) দুই ঢাল — 'হা'","ハンバーガー = বার্গার"],
+    ["ヒ","hi","হি","হিরাগানা ひ থেকে সোজা 'হিল' — 'হি'","ヒント (হিন্তো) = হিন্ট"],
+    ["フ","fu","ফু","পতাকা উড়ছে (Flag) — 'ফু'","フォーク (ফৌকু) = কাঁটাচামচ"],
+    ["ヘ","he","হে","হিরাগানা へ এর একদম হুবহু! — 'হে'","ヘリコプター = হেলিকপ্টার"],
+    ["ホ","ho","হো","হলিডে ক্রস + ২ ফোঁটা — 'হো'","ホテル (হোতেরু) = হোটেল"]
+  ]},
+  { row: "Row 7: M-Group (ম)", items: [
+    ["マ","ma","মা","ম্যাপের (Map) ভাঁজ করা কোণা — 'মা'","マスク (মাসুকু) = মাস্ক"],
+    ["ミ","mi","মি","তিনটা দাগ — ৩ (Mi) — 'মি'","ミルク (মিরুকু) = দুধ"],
+    ["ム","mu","মু","গরুর শিং/ত্রিভুজ (Moo) — 'মু'","ゲーム (গেমু) = গেম"],
+    ["メ","me","মে","ক্রস 'X' — চোখের উপর দাগ — 'মে'","メール (মেরু) = ইমেইল"],
+    ["モ","mo","মো","হিরাগানা も এর সোজা রূপ — 'মো'","メモ (মেমো) = মেমো"]
+  ]},
+  { row: "Row 8: Y-Group (য়)", items: [
+    ["ヤ","ya","য়া","হিরাগানা や এর সোজা রূপ — 'য়া'","タイヤ (তাইয়া) = টায়ার"],
+    ["ユ","yu","ইউ","ইউ-টার্ন (U) + নিচের লাইন — 'ইউ'","ユニフォーム = ইউনিফর্ম"],
+    ["ヨ","yo","ইয়ো","উল্টো 'E' (Yo!) — 'ইয়ো'","ヨーロッパ = ইউরোপ"]
+  ]},
+  { row: "Row 9: R-Group (র)", items: [
+    ["ラ","ra","রা","র‍্যাকেট/রকিং চেয়ার — 'রা'","ラジオ (রাজিও) = রেডিও"],
+    ["リ","ri","রি","হিরাগানা り এর সোজা রূপ — 'রি'","リボン (রিবন) = রিবন"],
+    ["ル","ru","রু","দুটো পা (Roots) — 'রু'","ルール (রুরু) = রুল"],
+    ["レ","re","রে","ট্রে (Tray) এর কোণা — 'রে'","レストラン = রেস্টুরেন্ট"],
+    ["ロ","ro","রো","চারকোনা রোড ব্লক (Box) — 'রো'","ロボット (রোবোত্তো) = রোবট"]
+  ]},
+  { row: "Row 10: W & N (ওয়/ন)", items: [
+    ["ワ","wa","ওয়া","ওয়াইন গ্লাস (Wine) — 'ওয়া'","ワイン (ওয়াইন) = ওয়াইন"],
+    ["ヲ","wo","ও","র‍্যাকের মতো — 'ও'","(Rarely used)"],
+    ["ン","n","ন","নিচ থেকে উপরে ১ ফোঁটা — 'ন/ং'","パン (পান) = পাউরুটি"]
+  ]}
+];
+
+const DAKU = [
+  ["が","গা (ga)"],["ぎ","গি (gi)"],["ぐ","গু (gu)"],["げ","গে (ge)"],["ご","গো (go)"],
+  ["ざ","জা (za)"],["じ","জি (ji)"],["ず","জু (zu)"],["ぜ","জে (ze)"],["ぞ","জো (zo)"],
+  ["だ","দা (da)"],["ぢ","জি (ji)"],["づ","জু (zu)"],["で","দে (de)"],["ど","দো (do)"],
+  ["ば","বা (ba)"],["び","বি (bi)"],["ぶ","বু (bu)"],["べ","বে (be)"],["ぼ","বো (bo)"],
+  ["ぱ","পা (pa)"],["ぴ","পি (pi)"],["ぷ","পু (pu)"],["ぺ","পে (pe)"],["ぽ","পো (po)"]
+];
+const YOON = [
+  ["きゃ","ক্যা"],["きゅ","কিউ"],["きょ","কিয়ো"],["しゃ","শা"],["しゅ","শু"],["しょ","শো"],
+  ["ちゃ","চা"],["ちゅ","চু"],["ちょ","চো"],["にゃ","ন্যা"],["にゅ","নিউ"],["にょ","নিয়ো"],
+  ["りゃ","র‍্যা"],["りゅ","রিউ"],["りょ","রিয়ো"],["じゃ","জা"],["じゅ","জু"],["じょ","জো"]
+];
+
+const STORE_KEY = "jft_kana_progress_v1";
+let state = JSON.parse(localStorage.getItem(STORE_KEY) || '{"xp":0,"hiraDone":[],"kataDone":[],"unlockAll":false}');
+let curScript = "hira", curLvlIdx = 0, curMode = "learn", curCharIdx = 0;
+
+function saveState(){ localStorage.setItem(STORE_KEY, JSON.stringify(state)); updStats(); }
+function updStats(){
+  document.getElementById("xpVal").textContent = state.xp || 0;
+  const m = (state.hiraDone?.length || 0) + (state.kataDone?.length || 0);
+  document.getElementById("mastVal").textContent = `${m}/20`;
+}
+function speakJp(ch){
+  if(!("speechSynthesis" in window)) return;
+  try{
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(ch);
+    u.lang = "ja-JP"; u.rate = 0.85;
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+function markMastered(){
+  const arr = curScript === "hira" ? state.hiraDone : state.kataDone;
+  if(!arr.includes(curLvlIdx)){ arr.push(curLvlIdx); state.xp += 50; }
+  else { state.xp += 15; }
+  saveState();
+}
+
+function renderMap(){
+  document.getElementById("mapView").classList.remove("hide");
+  document.getElementById("dakuView").classList.add("hide");
+  document.getElementById("studyView").classList.add("hide");
+  const list = curScript === "hira" ? HIRA : KATA;
+  const doneArr = curScript === "hira" ? state.hiraDone : state.kataDone;
+  const maxUnlocked = state.unlockAll ? 99 : (doneArr.length ? Math.max(...doneArr) + 1 : 0);
+  document.getElementById("lvlGrid").innerHTML = list.map((lv, i) => {
+    const isDone = doneArr.includes(i);
+    const isLocked = i > maxUnlocked;
+    const chars = lv.items.map(x => x[0]).join(" ");
+    const badge = isDone ? `<span class="badge ok">✓ Mastered</span>` : isLocked ? `<span class="badge lock">🔒 Locked</span>` : `<span class="badge cur">▶ Ready</span>`;
+    return `<div class="lvl-card ${isDone?"done":""} ${isLocked?"locked":""}" data-i="${i}" data-lock="${isLocked?1:0}">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <strong style="font-size:13px">Level ${i+1}</strong>${badge}
+      </div>
+      <div class="lvl-chars">${chars}</div>
+      <div class="lvl-row">${lv.row}</div>
+    </div>`;
+  }).join("");
+  document.querySelectorAll(".lvl-card").forEach(el => {
+    el.onclick = () => {
+      if(el.dataset.lock === "1") return;
+      curLvlIdx = +el.dataset.i; curMode = "learn"; curCharIdx = 0;
+      openStudy();
+    };
+  });
+}
+
+function renderDaku(){
+  document.getElementById("mapView").classList.add("hide");
+  document.getElementById("studyView").classList.add("hide");
+  document.getElementById("dakuView").classList.remove("hide");
+  document.getElementById("dakuGrid").innerHTML = DAKU.map(([j,b]) => `<div class="daku-cell" onclick="speakJp('${j}')"><div class="jp">${j}</div><div class="bn">${b}</div></div>`).join("");
+  document.getElementById("yoonGrid").innerHTML = YOON.map(([j,b]) => `<div class="daku-cell" onclick="speakJp('${j}')"><div class="jp">${j}</div><div class="bn">${b}</div></div>`).join("");
+}
+
+function openStudy(){
+  document.getElementById("mapView").classList.add("hide");
+  document.getElementById("dakuView").classList.add("hide");
+  document.getElementById("studyView").classList.remove("hide");
+  const lv = (curScript === "hira" ? HIRA : KATA)[curLvlIdx];
+  document.getElementById("lvlTitle").textContent = `${curScript==="hira"?"Hiragana":"Katakana"} Level ${curLvlIdx+1}`;
+  const doneArr = curScript === "hira" ? state.hiraDone : state.kataDone;
+  document.getElementById("lvlProgressPill").textContent = doneArr.includes(curLvlIdx) ? "Mastered ✓" : `${lv.items.length} Characters`;
+  document.querySelectorAll(".subtab").forEach(b => b.classList.toggle("active", b.dataset.mode === curMode));
+  renderMode();
+}
+
+function renderMode(){
+  const lv = (curScript === "hira" ? HIRA : KATA)[curLvlIdx];
+  const area = document.getElementById("modeArea");
+  if(curMode === "learn"){
+    const [jp, rom, bn, trick, ex] = lv.items[curCharIdx];
+    area.innerHTML = `<div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <span class="badge cur">Letter ${curCharIdx+1} of ${lv.items.length}</span>
+        <div style="display:flex;gap:4px">${lv.items.map((it,idx)=>`<button class="btn sm ${idx===curCharIdx?"":"sec"}" onclick="curCharIdx=${idx};renderMode()">${it[0]}</button>`).join("")}</div>
+      </div>
+      <div class="kana-hero">
+        <div class="kana-big" onclick="speakJp('${jp}')">${jp}</div>
+        <div class="kana-info">
+          <div class="kana-pron">${bn} <span style="color:var(--mu);font-size:14px">(${rom})</span> <button class="btn sm" onclick="speakJp('${jp}')">🔊 Suno</button></div>
+          <div class="kana-trick"><b>💡 Bangla Trick:</b> ${trick}</div>
+          <div class="kana-ex">📘 Example: ${ex}</div>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-top:14px">
+        <button class="btn sec" ${curCharIdx===0?"disabled":""} onclick="curCharIdx--;renderMode()">← Prev</button>
+        ${curCharIdx < lv.items.length-1
+          ? `<button class="btn" onclick="curCharIdx++;renderMode();speakJp('${lv.items[curCharIdx+1][0]}')">Next Letter →</button>`
+          : `<button class="btn ok" onclick="curMode='draw';curCharIdx=0;openStudy()">2. Draw Practice →</button>`}
+      </div>
+    </div>`;
+    speakJp(jp);
+  } else if(curMode === "draw"){
+    const [jp, rom, bn] = lv.items[curCharIdx];
+    area.innerHTML = `<div class="card" style="text-align:center">
+      <div style="font-weight:800">Trace &amp; Write: <span style="color:var(--ac);font-size:20px">${jp}</span> (${bn} / ${rom}) <button class="btn sm sec" onclick="speakJp('${jp}')">🔊</button></div>
+      <div class="draw-wrap">
+        <div class="draw-ghost">${jp}</div>
+        <canvas id="drawPad" width="240" height="240"></canvas>
+      </div>
+      <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap">
+        <button class="btn sec" id="clrPadBtn">🧹 Clear</button>
+        ${curCharIdx < lv.items.length-1
+          ? `<button class="btn" onclick="curCharIdx++;renderMode()">Next (${lv.items[curCharIdx+1][0]}) →</button>`
+          : `<button class="btn ok" onclick="curMode='quiz';openStudy()">3. Start Sound Quiz →</button>`}
+      </div>
+    </div>`;
+    initPad();
+  } else if(curMode === "quiz"){
+    startQuiz(lv.items, area);
+  } else if(curMode === "mem"){
+    startMemory(lv.items, area);
+  } else if(curMode === "rain"){
+    startRain(lv.items, area);
+  }
+}
+
+function initPad(){
+  const c = document.getElementById("drawPad"), ctx = c.getContext("2d");
+  ctx.lineWidth = 10; ctx.lineCap = "round"; ctx.lineJoin = "round";
+  ctx.strokeStyle = document.body.classList.contains("dark") ? "#60a5fa" : "#2563eb";
+  let down = false;
+  const pos = e => {
+    const r = c.getBoundingClientRect();
+    const t = e.touches ? e.touches[0] : e;
+    return [t.clientX - r.left, t.clientY - r.top];
+  };
+  const start = e => { down = true; const [x,y] = pos(e); ctx.beginPath(); ctx.moveTo(x,y); };
+  const move = e => { if(!down) return; e.preventDefault(); const [x,y] = pos(e); ctx.lineTo(x,y); ctx.stroke(); };
+  const end = () => { down = false; };
+  c.onmousedown = start; c.onmousemove = move; window.onmouseup = end;
+  c.ontouchstart = start; c.ontouchmove = move; c.ontouchend = end;
+  document.getElementById("clrPadBtn").onclick = () => ctx.clearRect(0,0,240,240);
+}
+
+function startQuiz(items, area){
+  const totalQ = 8; let qNum = 0, score = 0;
+  function nextQ(){
+    if(qNum >= totalQ){
+      const pass = score >= 6;
+      if(pass) markMastered();
+      area.innerHTML = `<div class="card" style="text-align:center">
+        <div style="font-size:32px">${pass?"🎉":"💪"}</div>
+        <h3 style="margin:6px 0">Quiz Score: ${score} / ${totalQ}</h3>
+        <div style="color:var(--mu);font-size:13px;margin-bottom:12px">${pass?"Darun! Porer 5 ta letter Level unlock hoyeche!":"+50 XP pete 6/8 lagbe. Abar try koro!"}</div>
+        <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap">
+          <button class="btn sec" onclick="renderMode()">🔄 Play Again</button>
+          <button class="btn" onclick="curMode='mem';openStudy()">4. Memory Game →</button>
+          ${pass?`<button class="btn ok" onclick="renderMap()">Next Level →</button>`:""}
+        </div>
+      </div>`;
+      return;
+    }
+    const target = items[Math.floor(Math.random()*items.length)];
+    const opts = [...items].sort(()=>Math.random()-.5).slice(0, Math.min(4, items.length));
+    if(!opts.some(x=>x[0]===target[0])){ opts[0] = target; opts.sort(()=>Math.random()-.5); }
+    area.innerHTML = `<div class="card">
+      <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--mu)">
+        <span>Question ${qNum+1} / ${totalQ}</span><span>Score: ${score}</span>
+      </div>
+      <div style="text-align:center;margin:12px 0">
+        <div style="font-size:14px;color:var(--mu);font-weight:700">Kon letter ta <b style="color:var(--tx);font-size:20px">${target[2]} (${target[1]})</b>?</div>
+        <button class="btn sm" style="margin-top:8px" onclick="speakJp('${target[0]}')">🔊 Listen Again</button>
+      </div>
+      <div class="opt-grid">${opts.map(o=>`<button class="opt-tile" data-c="${o[0]}">${o[0]}</button>`).join("")}</div>
+    </div>`;
+    speakJp(target[0]);
+    let locked = false;
+    area.querySelectorAll(".opt-tile").forEach(b => b.onclick = () => {
+      if(locked) return; locked = true;
+      const ok = b.dataset.c === target[0];
+      if(ok){ score++; b.classList.add("ok"); }
+      else { b.classList.add("bad"); area.querySelector(`.opt-tile[data-c="${target[0]}"]`)?.classList.add("ok"); }
+      qNum++; setTimeout(nextQ, 750);
+    });
+  }
+  nextQ();
+}
+
+function startMemory(items, area){
+  const deck = [];
+  items.forEach((it, idx) => {
+    deck.push({ id: idx, txt: it[0], jp: it[0] });
+    deck.push({ id: idx, txt: `${it[2]}\n(${it[1]})`, jp: it[0] });
+  });
+  deck.sort(()=>Math.random()-.5);
+  let open = [], matched = 0, moves = 0;
+  area.innerHTML = `<div class="card">
+    <div style="display:flex;justify-content:space-between;font-weight:700;font-size:13px">
+      <span>🃏 Match Japanese ↔ Bangla</span><span id="memStat">Pairs: 0/${items.length}</span>
+    </div>
+    <div class="mem-grid">${deck.map((d,i)=>`<div class="mem-card" data-i="${i}">?</div>`).join("")}</div>
+  </div>`;
+  const cards = area.querySelectorAll(".mem-card");
+  cards.forEach(c => c.onclick = () => {
+    const i = +c.dataset.i;
+    if(c.classList.contains("open") || c.classList.contains("matched") || open.length >= 2) return;
+    c.classList.add("open"); c.textContent = deck[i].txt;
+    if(deck[i].txt === deck[i].jp) speakJp(deck[i].jp);
+    open.push(i);
+    if(open.length === 2){
+      moves++;
+      const [a,b] = open;
+      if(deck[a].id === deck[b].id){
+        cards[a].classList.add("matched"); cards[b].classList.add("matched");
+        matched++; open = [];
+        document.getElementById("memStat").textContent = `Pairs: ${matched}/${items.length}`;
+        if(matched === items.length){
+          markMastered();
+          setTimeout(()=>{ area.innerHTML += `<div class="card" style="text-align:center"><b>🎉 All Matched in ${moves} moves! (+XP)</b><div style="margin-top:8px"><button class="btn ok" onclick="curMode='rain';openStudy()">5. Speed Catch Game →</button></div></div>`; }, 350);
+        }
+      } else {
+        setTimeout(()=>{ cards[a].classList.remove("open"); cards[b].classList.remove("open"); cards[a].textContent="?"; cards[b].textContent="?"; open=[]; }, 650);
+      }
+    }
+  });
+}
+
+function startRain(items, area){
+  let score = 0, round = 0, totalR = 10, timer = null;
+  area.innerHTML = `<div class="card">
+    <div style="display:flex;justify-content:space-between;font-weight:800;font-size:14px">
+      <span>⚡ Catch: <span id="rainTarget" style="color:var(--ac);font-size:18px">...</span></span>
+      <span id="rainScore">0 / ${totalR}</span>
+    </div>
+    <div class="arena" id="rainArena"></div>
+  </div>`;
+  const arena = document.getElementById("rainArena");
+  function nextRound(){
+    clearInterval(timer);
+    if(round >= totalR){
+      if(score >= 7) markMastered();
+      arena.innerHTML = `<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:10px">
+        <div style="font-size:24px;font-weight:800">⚡ Score: ${score} / ${totalR}</div>
+        <button class="btn ok" onclick="renderMode()">Play Again</button>
+      </div>`;
+      return;
+    }
+    const target = items[Math.floor(Math.random()*items.length)];
+    document.getElementById("rainTarget").textContent = `${target[2]} (${target[1]})`;
+    speakJp(target[0]);
+    arena.innerHTML = "";
+    const shuffled = [...items].sort(()=>Math.random()-.5);
+    shuffled.forEach((it, idx) => {
+      const btn = document.createElement("button");
+      btn.className = "fall-btn";
+      btn.textContent = it[0];
+      btn.style.left = `${8 + idx * (76 / shuffled.length)}%`;
+      btn.style.top = `${-10 - Math.random()*30}px`;
+      btn.onclick = () => {
+        clearInterval(timer);
+        if(it[0] === target[0]){ score++; btn.style.borderColor="var(--ok)"; btn.style.color="var(--ok)"; }
+        else { btn.style.borderColor="var(--bad)"; btn.style.color="var(--bad)"; }
+        document.getElementById("rainScore").textContent = `${score} / ${totalR}`;
+        round++; setTimeout(nextRound, 400);
+      };
+      arena.appendChild(btn);
+    });
+    let y = 0;
+    timer = setInterval(()=>{
+      y += 2.2;
+      arena.querySelectorAll(".fall-btn").forEach(b => b.style.top = (parseFloat(b.style.top)+2.2)+"px");
+      if(y > 290){ clearInterval(timer); round++; nextRound(); }
+    }, 30);
+  }
+  nextRound();
+}
+
+document.querySelectorAll(".tab").forEach(t => t.onclick = () => {
+  document.querySelectorAll(".tab").forEach(x => x.classList.remove("active"));
+  t.classList.add("active");
+  const sc = t.dataset.script;
+  if(sc === "daku") renderDaku();
+  else { curScript = sc; renderMap(); }
+});
+document.querySelectorAll(".subtab").forEach(b => b.onclick = () => { curMode = b.dataset.mode; openStudy(); });
+document.getElementById("backMapBtn").onclick = renderMap;
+document.getElementById("unlockAllBtn").onclick = () => { state.unlockAll = !state.unlockAll; saveState(); renderMap(); };
+document.getElementById("themeBtn").onclick = () => document.body.classList.toggle("dark");
+updStats();
+renderMap();
+</script>
+</body>
+</html>
