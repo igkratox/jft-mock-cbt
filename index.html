@@ -157,6 +157,20 @@ input:focus,select:focus{outline:2px solid var(--ac);border-color:var(--ac)}
 .hist-item{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:10px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);font-size:13px}
 .hist-item.active{border-color:var(--ac);background:var(--ac-soft)}
 .exp-focus{margin-top:6px;padding:7px 10px;border-radius:8px;background:var(--ac-soft);border-left:3px solid var(--ac);font-size:13px}
+.notice-card{border:2px solid #0284c7;border-radius:12px;background:var(--bg);overflow:hidden}
+.notice-hd{background:#0284c7;color:#fff;padding:10px 14px;font-weight:800;font-size:15px;display:flex;justify-content:space-between;align-items:center}
+.notice-bd{padding:14px;white-space:pre-line;font-size:14px;line-height:1.7}
+.zoomable-wrap{position:relative;display:inline-flex;justify-content:center;max-width:100%;cursor:zoom-in}
+.zoom-pill{position:absolute;top:8px;right:8px;background:rgba(15,23,42,.75);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:8px;padding:4px 8px;font-size:12px;font-weight:700;cursor:pointer;z-index:2;line-height:1}
+.zoom-pill:hover{background:#0f172a}
+.zoom-modal{position:fixed;inset:0;z-index:70;background:rgba(2,6,23,.9);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px}
+.zoom-bar{position:fixed;top:14px;right:14px;display:flex;align-items:center;gap:6px;background:rgba(15,23,42,.92);border:1px solid rgba(255,255,255,.2);padding:6px 10px;border-radius:999px;z-index:72}
+.zoom-bar button{background:transparent;color:#fff;border:none;font-size:15px;font-weight:800;padding:4px 9px;border-radius:999px;cursor:pointer}
+.zoom-bar button:hover{background:rgba(255,255,255,.15)}
+.zoom-bar .zoom-close{background:#dc2626;color:#fff}
+.zoom-stage{max-width:96vw;max-height:84vh;overflow:auto;display:flex;align-items:center;justify-content:center}
+.zoom-stage img{max-width:100%;max-height:82vh;border-radius:10px;transition:transform .15s ease;transform-origin:center center;background:#fff}
+.zoom-hint{position:fixed;bottom:14px;color:#cbd5e1;font-size:12px;background:rgba(15,23,42,.75);padding:5px 12px;border-radius:999px}
 @media print{.noprint{display:none!important}body{background:#fff;color:#000}}
 </style>
 </head>
@@ -301,6 +315,19 @@ input:focus,select:focus{outline:2px solid var(--ac);border-color:var(--ac)}
       <button type="button" class="btn sec" id="closeBackupBtn">Close</button>
     </div>
   </div>
+</div>
+
+<!-- IMAGE ZOOM LIGHTBOX -->
+<div id="imgZoomModal" class="zoom-modal hide" role="dialog" aria-modal="true" aria-label="Question Illustration">
+  <div class="zoom-bar">
+    <span id="zoomPct" style="color:#facc15;font-weight:800;font-size:13px;padding:0 6px">100%</span>
+    <button type="button" id="zoomOutBtn" title="Zoom Out">－</button>
+    <button type="button" id="zoomResetBtn" title="Reset">↺</button>
+    <button type="button" id="zoomInBtn" title="Zoom In">＋</button>
+    <button type="button" id="zoomCloseBtn" class="zoom-close" title="Close">✕</button>
+  </div>
+  <div class="zoom-stage" id="zoomStage"><img id="zoomImg" src="" alt="Zoomed illustration"></div>
+  <div class="zoom-hint">Tap outside the image or press ESC to close</div>
 </div>
 
 <script>
@@ -707,14 +734,14 @@ function renderSvg25D(raw){
 function renderStimulus(q,qKey){
   let h='';
   if(q.img){
-    h+=`<div class="stim-box img-box"><img src="${esc(q.img)}" alt="Question illustration" loading="lazy"></div>`;
+    h+=`<div class="stim-box img-box"><div class="zoomable-wrap" data-zoom="${esc(q.img)}"><img src="${esc(q.img)}" alt="Question illustration" loading="lazy"><button type="button" class="zoom-pill" data-zoom="${esc(q.img)}" aria-label="Zoom image">⤢</button></div></div>`;
   }
   if(q.svg&&SVGS[q.svg]){
     h+=`<div class="stim-box svg-box">${renderSvg25D(SVGS[q.svg])}</div>`;
   }
   if(q.cardImg){
     const altTxt=(q.card&&(q.card.title||q.card.subject||q.card.author))||'Reading card';
-    h+=`<div class="stim-box img-box"><img src="${esc(q.cardImg)}" alt="${esc(altTxt)}" style="max-width:min(480px,100%);width:100%;height:auto;border-radius:10px;border:none"></div>`;
+    h+=`<div class="stim-box img-box"><div class="zoomable-wrap" data-zoom="${esc(q.cardImg)}"><img src="${esc(q.cardImg)}" alt="${esc(altTxt)}" style="max-width:min(480px,100%);max-height:none;width:100%;height:auto;border-radius:10px;border:none"><button type="button" class="zoom-pill" data-zoom="${esc(q.cardImg)}" aria-label="Zoom card">⤢</button></div></div>`;
   }else if(q.card){
     const c=q.card;
     if(c.type==='email'){
@@ -727,6 +754,8 @@ function renderStimulus(q,qKey){
       h+=`<div class="stim-box poster-card"><div class="poster-hd">${esc(c.title||'お知らせ')}</div><div class="poster-bd">${esc(c.body)}</div></div>`;
     }else if(c.type==='ticket'){
       h+=`<div class="stim-box ticket-card"><div class="ticket-hd"><span>🎫 ${esc(c.title||'乗車券 / 案内')}</span><span>${esc(c.badge||'JR / BUS')}</span></div><div style="white-space:pre-line;font-size:14px;line-height:1.7">${esc(c.body)}</div></div>`;
+    }else{
+      h+=`<div class="stim-box notice-card"><div class="notice-hd"><span>📢 ${esc(c.title||'お知らせ')}</span><span>${esc(c.badge||'NOTICE')}</span></div><div class="notice-bd">${esc(c.body||'')}</div></div>`;
     }
   }
   if(q.dialogue&&Array.isArray(q.dialogue)){
@@ -781,6 +810,9 @@ function renderQuestion(){
           </button>`).join('')}
         </div>`}`;
 
+  $('qContainer').querySelectorAll('[data-zoom]').forEach(el=>el.onclick=(e)=>{
+    e.stopPropagation();openZoom(el.dataset.zoom);
+  });
   $('qContainer').querySelectorAll('.opt-btn,.opt-svg-btn').forEach(b=>b.onclick=()=>{
     answers[key]=+b.dataset.o;
     renderQuestion();
@@ -1146,9 +1178,28 @@ $('clearDataBtn').onclick=()=>{
     localStorage.removeItem(STORE_KEY);renderHome();toast('Progress reset!');
   });
 };
+let zoomScale=1;
+function applyZoom(){
+  $('zoomImg').style.transform=`scale(${zoomScale})`;
+  $('zoomPct').textContent=Math.round(zoomScale*100)+'%';
+}
+function openZoom(src){
+  if(!src)return;
+  zoomScale=1;applyZoom();
+  $('zoomImg').src=src;
+  $('imgZoomModal').classList.remove('hide');
+}
+function closeZoom(){$('imgZoomModal').classList.add('hide');$('zoomImg').src='';}
+$('zoomInBtn').onclick=e=>{e.stopPropagation();zoomScale=Math.min(3,zoomScale+0.25);applyZoom()};
+$('zoomOutBtn').onclick=e=>{e.stopPropagation();zoomScale=Math.max(0.5,zoomScale-0.25);applyZoom()};
+$('zoomResetBtn').onclick=e=>{e.stopPropagation();zoomScale=1;applyZoom()};
+$('zoomCloseBtn').onclick=closeZoom;
+$('imgZoomModal').onclick=e=>{if(e.target===$('imgZoomModal')||e.target===$('zoomStage'))closeZoom()};
+
 window.addEventListener('keydown',e=>{
   if(e.key!=='Escape')return;
-  if(!$('modalBg').classList.contains('hide'))$('modalBg').classList.add('hide');
+  if(!$('imgZoomModal').classList.contains('hide'))closeZoom();
+  else if(!$('modalBg').classList.contains('hide'))$('modalBg').classList.add('hide');
   else if(!$('backupModal').classList.contains('hide'))$('backupModal').classList.add('hide');
 });
 

@@ -1169,7 +1169,8 @@ def merge_pools():
 
     # V2-V6 A2/N4-bridge upgraded pools (S1, S2, S4; S3 uses fresh pools 1..12)
     from pools_s1_s2_v2 import V2_KANJI_WRITE, V2_USAGE, V2_GRAMMAR, V2_EXPR
-    from pools_s2_v3 import V3_GRAMMAR, V3_EXPR
+    from pools_s2_v3 import V3_GRAMMAR, V3_EXPR, V3_GRAMMAR_BOOST
+    from kanji_normalizer import normalize_question
     from pools_reading_v2 import V2_READING_ITEMS
     from pools_reading_v3 import V3_READING_ITEMS
     from pools_reading_v4 import V4_READING_ITEMS
@@ -1182,9 +1183,15 @@ def merge_pools():
     SEC1_USAGE.extend(V2_USAGE)
     SEC1_USAGE.extend(V7_USAGE)
     SEC2_GRAMMAR.extend(V2_GRAMMAR)
-    SEC2_GRAMMAR.extend(V3_GRAMMAR)
+    SEC2_GRAMMAR.extend([
+        (normalize_question(jp), [normalize_question(o) for o in opts], d, exp)
+        for jp, opts, d, exp in (V3_GRAMMAR + V3_GRAMMAR_BOOST)
+    ])
     SEC2_EXPR.extend(V2_EXPR)
-    SEC2_EXPR.extend(V3_EXPR)
+    SEC2_EXPR.extend([
+        (normalize_question(jp), [normalize_question(o) for o in opts], d, exp)
+        for jp, opts, d, exp in V3_EXPR
+    ])
     SEC2_EXPR.extend(V7_EXPR)
     SEC4_ITEMS.extend(V2_READING_ITEMS)
     SEC4_ITEMS.extend(V3_READING_ITEMS)
@@ -1212,6 +1219,50 @@ def merge_pools():
             seen_rd.add(csig)
             dedup_rd.append((card, qlist))
     SEC4_ITEMS[:] = dedup_rd
+
+    # Attach pre-rendered illustrated Reading cards from images/cards/manifest.json
+    manifest_path = os.path.join(BASE_DIR, "images", "cards", "manifest.json")
+    if os.path.exists(manifest_path):
+        try:
+            manifest = json.load(open(manifest_path, encoding="utf-8"))
+            for card, _ in SEC4_ITEMS:
+                if card.get("cardImg"):
+                    continue
+                k = json.dumps([card.get("type"), card.get("title"), card.get("body")], ensure_ascii=False, separators=(",", ":"))
+                rel = manifest.get(k)
+                if rel and os.path.exists(os.path.join(BASE_DIR, rel)):
+                    card["cardImg"] = rel
+        except Exception as e:
+            print("Warning: failed to load cards manifest:", e)
+
+    # Normalize Reading questions/options & plain HTML cards to ~20-22% A2 Kanji density
+    norm_rd = []
+    for card, qlist in SEC4_ITEMS:
+        c2 = dict(card)
+        if not c2.get("cardImg"):
+            if c2.get("title"): c2["title"] = normalize_question(c2["title"])
+            if c2.get("body"): c2["body"] = normalize_question(c2["body"])
+        q2 = [
+            (pr, normalize_question(jp), [normalize_question(o) for o in opts], d, exp)
+            for pr, jp, opts, d, exp in qlist
+        ]
+        norm_rd.append((c2, q2))
+    SEC4_ITEMS[:] = norm_rd
+
+    # Attach newly rendered visual cards from images/cards/manifest_v2.json
+    manifest_v2_path = os.path.join(BASE_DIR, "images", "cards", "manifest_v2.json")
+    if os.path.exists(manifest_v2_path):
+        try:
+            m2 = json.load(open(manifest_v2_path, encoding="utf-8"))
+            for card, _ in SEC4_ITEMS:
+                if card.get("cardImg"):
+                    continue
+                k = json.dumps([card.get("type"), card.get("title"), card.get("body")], ensure_ascii=False, separators=(",", ":"))
+                rel = m2.get(k)
+                if rel and os.path.exists(os.path.join(BASE_DIR, rel)):
+                    card["cardImg"] = rel
+        except Exception as e:
+            print("Warning: failed to load cards manifest_v2:", e)
 
 merge_pools()
 
