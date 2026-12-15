@@ -1371,7 +1371,14 @@ def build_mock(m_num):
     for p, j, o, d, ct, e, im in bimgs:
         s1_raw.append(make_q(f"m{m_num}_s1_{len(s1_raw)}", p, j, o, d, ct, e, img=im))
     for p, j, o, d, ct, e, sv in svgs:
-        s1_raw.append(make_q(f"m{m_num}_s1_{len(s1_raw)}", p, j, o, d, ct, e, svg=sv))
+        cf_jpg = os.path.join(BASE_DIR, "images", "vocab_cf", f"{sv}.jpg")
+        cf_png = os.path.join(BASE_DIR, "images", "vocab_cf", f"{sv}.png")
+        if os.path.exists(cf_jpg):
+            s1_raw.append(make_q(f"m{m_num}_s1_{len(s1_raw)}", p, j, o, d, ct, e, img=f"images/vocab_cf/{sv}.jpg"))
+        elif os.path.exists(cf_png):
+            s1_raw.append(make_q(f"m{m_num}_s1_{len(s1_raw)}", p, j, o, d, ct, e, img=f"images/vocab_cf/{sv}.png"))
+        else:
+            s1_raw.append(make_q(f"m{m_num}_s1_{len(s1_raw)}", p, j, o, d, ct, e, svg=sv))
     for j, o, d, e in k_reads:
         s1_raw.append(make_q(f"m{m_num}_s1_{len(s1_raw)}", "How do you read the highlighted word?", j, o, d, "Kanji Reading", e))
     for j, o, d, e in k_writes:
