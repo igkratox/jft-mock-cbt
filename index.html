@@ -144,7 +144,17 @@ input:focus,select:focus{outline:2px solid var(--ac);border-color:var(--ac)}
 .rev-item{border:1px solid var(--bd);border-radius:12px;padding:14px;background:var(--card);margin-bottom:10px}
 .rev-item.ok{border-left:5px solid var(--ok)}
 .rev-item.bad{border-left:5px solid var(--bad)}
-.exp-box{margin-top:8px;padding:9px 12px;border-radius:8px;background:var(--bg);font-size:13px;border:1px solid var(--bd)}
+.exp-box{margin-top:8px;padding:10px 12px;border-radius:10px;background:var(--bg);font-size:13px;border:1px solid var(--bd)}
+.exp-tier-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.exp-tier-btn{padding:5px 10px;border-radius:7px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-size:12px;font-weight:700;cursor:pointer}
+.exp-tier-btn.active{background:var(--ac);color:#fff;border-color:var(--ac)}
+.exp-full-panel{margin-top:8px;padding:10px;border-radius:8px;background:var(--card);border:1px solid var(--bd)}
+.exp-formula{display:inline-block;background:rgba(245,158,11,.15);color:#d97706;border:1px solid rgba(245,158,11,.4);padding:3px 9px;border-radius:6px;font-weight:700;font-size:12px;margin-bottom:6px}
+.exp-chip{display:inline-block;background:rgba(239,68,68,.12);color:var(--bad);border:1px solid rgba(239,68,68,.35);padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;margin:0 5px 5px 0}
+.exp-audio-wrap{margin:6px 0 8px}
+.exp-audio-wrap audio{width:100%;height:34px}
+.opt-btn.prac-ok,.opt-svg-btn.prac-ok{border-color:var(--ok)!important;background:rgba(22,163,74,.14)!important}
+.opt-btn.prac-bad,.opt-svg-btn.prac-bad{border-color:var(--bad)!important;background:rgba(220,38,38,.12)!important}
 
 /* Modal & Toast */
 .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:50;display:flex;align-items:center;justify-content:center;padding:16px}
@@ -566,13 +576,15 @@ function renderHome(){
         <span>⏱ ${m.timeMin||60} min</span>
         <span>🎧 ${m.listenQ||12} Audio Qs</span>
       </div>
-      <div style="margin-top:auto;padding-top:6px;display:flex;gap:8px">
-        ${r?`<button type="button" class="btn sec view-hist-btn" data-id="${esc(m.id)}">History / Review</button>`:''}
-        <button type="button" class="btn start-mock-btn" data-id="${esc(m.id)}" style="flex:1">${r?'Retake Mock':'Start Mock'}</button>
+      <div style="margin-top:auto;padding-top:6px;display:flex;gap:6px;flex-wrap:wrap">
+        ${r?`<button type="button" class="btn sec view-hist-btn" data-id="${esc(m.id)}">Review</button>`:''}
+        <button type="button" class="btn sec prac-mock-btn" data-id="${esc(m.id)}" style="flex:1">Practice</button>
+        <button type="button" class="btn start-mock-btn" data-id="${esc(m.id)}" style="flex:1">${r?'Retake':'Start Mock'}</button>
       </div>
     </div>`;
   }).join('');
-  $('mockList').querySelectorAll('.start-mock-btn').forEach(b=>b.onclick=()=>launchMock(b.dataset.id));
+  $('mockList').querySelectorAll('.start-mock-btn').forEach(b=>b.onclick=()=>launchMock(b.dataset.id,false));
+  $('mockList').querySelectorAll('.prac-mock-btn').forEach(b=>b.onclick=()=>launchMock(b.dataset.id,true));
   $('mockList').querySelectorAll('.view-hist-btn').forEach(b=>b.onclick=()=>viewMockHistory(b.dataset.id,0));
 }
 
@@ -598,11 +610,26 @@ $('randomMockBtn').onclick=()=>{
   launchMock(pick.id);
 };
 
-async function launchMock(id){
+let curExpMap={};
+async function loadExpMap(id){
   try{
-    const res=await fetch(`data/${id}.json?v=${Date.now()}`);
+    const r=await fetch(`data/exp/${id}.json?v=${Date.now()}`);
+    if(!r.ok)return{};
+    const d=await r.json();
+    return d.questions||{};
+  }catch(e){return{}}
+}
+
+async function launchMock(id,isPractice){
+  try{
+    const [res,expMap]=await Promise.all([
+      fetch(`data/${id}.json?v=${Date.now()}`),
+      loadExpMap(id)
+    ]);
     if(!res.ok)throw new Error('Mock file not found');
     curMock=await res.json();
+    curMock.isPractice=!!isPractice;
+    curExpMap=expMap;
     startExamSession();
   }catch(e){toast('Mock load kora jayni: '+e.message)}
 }
@@ -683,10 +710,10 @@ function startExamSession(){
   $('pauseOverlay').classList.add('hide');
   secIdx=0;qIdx=0;answers={};flags={};audioPlays={};
   showView('examView');
-  $('exTitle').textContent=curMock.title;
+  $('exTitle').innerHTML=esc(curMock.title)+(curMock.isPractice?' <span class="pill info" style="margin-left:6px">Practice Mode</span>':'');
   examRem=(curMock.timeMin||60)*60;
   updTimer();
-  startExamTimer();
+  if(curMock.isPractice){$('exTimer').textContent='Practice';$('exTimer').classList.remove('low')}else{startExamTimer()}
   startSection(0);
   saveActiveExam();
 }
@@ -794,21 +821,28 @@ function renderQuestion(){
     ${renderStimulus(q,key)}
     ${q.jp?`<div class="q-jp">${formatJp(q.jp)}</div>`:''}
     ${q.optImgs&&Array.isArray(q.optImgs)
-      ?`<div class="opt-svg-grid">${q.optImgs.map((im,oi)=>`<button type="button" class="opt-svg-btn${sel===oi?' sel':''}" data-o="${oi}">
+      ?`<div class="opt-svg-grid">${q.optImgs.map((im,oi)=>{
+          const cls=curMock.isPractice&&sel!==undefined?(oi===q.ans?' prac-ok':(oi===sel?' prac-bad':'')):(sel===oi?' sel':'');
+          return `<button type="button" class="opt-svg-btn${cls}" data-o="${oi}">
           <span class="opt-num">${oi+1}</span>
           <img src="${esc(im)}" alt="Option ${oi+1}" loading="lazy">
-        </button>`).join('')}</div>`
+        </button>`;}).join('')}</div>`
       :q.optSvgs&&Array.isArray(q.optSvgs)
-      ?`<div class="opt-svg-grid">${q.optSvgs.map((sv,oi)=>`<button type="button" class="opt-svg-btn${sel===oi?' sel':''}" data-o="${oi}">
+      ?`<div class="opt-svg-grid">${q.optSvgs.map((sv,oi)=>{
+          const cls=curMock.isPractice&&sel!==undefined?(oi===q.ans?' prac-ok':(oi===sel?' prac-bad':'')):(sel===oi?' sel':'');
+          return `<button type="button" class="opt-svg-btn${cls}" data-o="${oi}">
           <span class="opt-num">${oi+1}</span>
           ${renderSvg25D(SVGS[sv]||'')}
-        </button>`).join('')}</div>`
+        </button>`;}).join('')}</div>`
       :`<div class="opt-list">
-          ${q.opts.map((o,oi)=>`<button type="button" class="opt-btn${sel===oi?' sel':''}" data-o="${oi}">
+          ${q.opts.map((o,oi)=>{
+            const cls=curMock.isPractice&&sel!==undefined?(oi===q.ans?' prac-ok':(oi===sel?' prac-bad':'')):(sel===oi?' sel':'');
+            return `<button type="button" class="opt-btn${cls}" data-o="${oi}">
             <span class="opt-num">${oi+1}</span>
             <span>${formatJp(o)}</span>
-          </button>`).join('')}
-        </div>`}`;
+          </button>`;}).join('')}
+        </div>`}
+    ${curMock.isPractice&&sel!==undefined?`<div style="margin-top:10px">${buildDetailedExp(q,sel,sel===q.ans)}</div>`:''}`;
 
   $('qContainer').querySelectorAll('[data-zoom]').forEach(el=>el.onclick=(e)=>{
     e.stopPropagation();openZoom(el.dataset.zoom);
@@ -998,7 +1032,30 @@ function buildDetailedExp(q,u,isOk){
     if(focus)parts.push(`<div class="exp-focus"><b>🎯 Audio-r Key Line:</b><br>${esc(focus)}</div>`);
   }
 
-  if(q.exp){
+  const e2=curExpMap&&curExpMap[q.id];
+  if(e2){
+    const vc=e2.visual_cues||{};
+    const mid=curMock&&curMock.id?curMock.id:'';
+    const hasFull=!!(e2.full_script||vc.formula||(vc.trap_chips&&vc.trap_chips.length)||(vc.wrong_reasons&&vc.wrong_reasons.length));
+    const canAudio=mid&&e2.type!=='kanji'&&e2.type!=='photo_vocab'&&e2.tts_text;
+    const wrongHtml=(vc.wrong_reasons||[]).map((wr,wi)=>{
+      if(!wr||wi===q.ans)return'';
+      return `<div class="mu" style="margin-top:4px">❌ <b>Option ${wi+1}:</b> ${esc(wr)}</div>`;
+    }).filter(Boolean).join('');
+    parts.push(`<div style="margin-top:${parts.length?6:0}px">
+      <div><b>💡 Normal Explain:</b> ${esc(e2.normal||q.exp||'')}</div>
+      ${hasFull?`<div class="exp-tier-tabs">
+        <button type="button" class="exp-tier-btn" onclick="const p=this.parentElement.nextElementSibling;const show=p.classList.toggle('hide');this.classList.toggle('active',!show);this.textContent=show?'🎧 Explain Full (Bangla Voice)':'🔽 Hide Explain Full'">🎧 Explain Full (Bangla Voice)</button>
+      </div>
+      <div class="exp-full-panel hide">
+        ${canAudio?`<div class="exp-audio-wrap"><audio controls preload="none" src="audio_explain/${esc(mid)}/${esc(q.id)}.mp3" onerror="this.parentElement.style.display='none'"></audio></div>`:''}
+        ${vc.formula?`<div class="exp-formula">📌 ${esc(vc.formula)}</div>`:''}
+        ${(vc.trap_chips&&vc.trap_chips.length)?`<div>${vc.trap_chips.map(c=>`<span class="exp-chip">⚠️ ${esc(c)}</span>`).join('')}</div>`:''}
+        ${e2.full_script?`<div style="margin-top:4px;line-height:1.65">${esc(e2.full_script)}</div>`:''}
+        ${wrongHtml?`<div style="margin-top:6px;border-top:1px dashed var(--bd);padding-top:6px">${wrongHtml}</div>`:''}
+      </div>`:''}
+    </div>`);
+  }else if(q.exp){
     parts.push(`<div style="margin-top:${parts.length?6:0}px"><b>💡 ${cat.includes('kanji')?'Ortho & Note':'Kemne Bujhben (Explanation)'}:</b> ${esc(q.exp)}</div>`);
   }
   if(!parts.length)return'';
@@ -1034,9 +1091,13 @@ async function viewMockHistory(id,attemptIdx){
   const attempts=(Array.isArray(r.attempts)&&r.attempts.length)?r.attempts:[r];
   const att=attempts[attemptIdx]||attempts[0];
   try{
-    const res=await fetch(`data/${id}.json?v=${Date.now()}`);
+    const [res,expMap]=await Promise.all([
+      fetch(`data/${id}.json?v=${Date.now()}`),
+      loadExpMap(id)
+    ]);
     if(!res.ok)throw new Error('Mock file not found');
     curMock=await res.json();
+    curExpMap=expMap;
     const ansMap=att.answers||{};
     const secRes=[],reviewItems=[];
     curMock.sections.forEach((sec,si)=>{
