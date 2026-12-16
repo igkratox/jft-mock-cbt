@@ -91,6 +91,71 @@ def synth_gemini_tts(text: str, voice_name: str, api_key: str, model: str) -> by
     raise RuntimeError("No audio inlineData in Gemini response")
 
 
+def raw_to_wav(raw: bytes, mime: str, out_wav: Path) -> None:
+    tmp = out_wav.with_suffix(".tmp_audio")
+    tmp.write_bytes(raw)
+    try:
+        if "L16" in mime or "pcm" in mime.lower():
+            rate = "24000"
+            m = re.search(r"rate=(\d+)", mime)
+            if m:
+                rate = m.group(1)
+            cmd = ["ffmpeg", "-y", "-f", "s16le", "-ar", rate, "-ac", "1", "-i", str(tmp), str(out_wav)]
+        else:
+            cmd = ["ffmpeg", "-y", "-i", str(tmp), "-ac", "1", str(out_wav)]
+        subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    finally:
+        tmp.unlink(missing_ok=True)
+
+
+def split_batched_wav(wav_path: Path, expected_count: int) -> list[tuple[float, float]] | None:
+    """Detect >=1.0s silences and return (start, end) speech segments if count matches."""
+    dur_res = subprocess.run(
+        ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=noprint_wrappers=1:nokey=1", str(wav_path)],
+        capture_output=True, text=True, check=True,
+    )
+    total_dur = float(dur_res.stdout.strip())
+    sd_res = subprocess.run(
+        ["ffmpeg", "-i", str(wav_path), "-af", "silencedetect=noise=-35dB:d=1.0", "-f", "null", "-"],
+        capture_output=True, text=True,
+    )
+    silences = []
+    cur_start = None
+    for line in sd_res.stderr.splitlines():
+        m_s = re.search(r"silence_start:\s*([0-9.]+)", line)
+        m_e = re.search(r"silence_end:\s*([0-9.]+)", line)
+        if m_s:
+            cur_start = float(m_s.group(1))
+        elif m_e and cur_start is not None:
+            silences.append((cur_start, float(m_e.group(1))))
+            cur_start = None
+    if cur_start is not None:
+        silences.append((cur_start, total_dur))
+
+    # Build speech intervals between silences; ignore tiny <2.5s blips
+    raw_segs = []
+    pos = 0.0
+    for s_start, s_end in silences:
+        if s_start - pos >= 2.5:
+            raw_segs.append((pos, s_start))
+        pos = s_end
+    if total_dur - pos >= 2.5:
+        raw_segs.append((pos, total_dur))
+
+    if len(raw_segs) != expected_count:
+        return None
+    return [(max(0.0, a - 0.12), min(total_dur, b + 0.12)) for a, b in raw_segs]
+
+
+def export_padded_mp3(wav_path: Path, start: float, end: float, out_mp3: Path) -> None:
+    cmd = [
+        "ffmpeg", "-y", "-ss", f"{start:.3f}", "-to", f"{end:.3f}", "-i", str(wav_path),
+        "-af", "adelay=250|250,apad=pad_dur=0.50",
+        "-b:a", "64k", "-ac", "1", str(out_mp3),
+    ]
+    subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+
 def raw_to_mp3(raw: bytes, mime: str, out_mp3: Path) -> None:
     tmp = out_mp3.with_suffix(".tmp_audio")
     tmp.write_bytes(raw)
@@ -117,6 +182,7 @@ def main():
     ap.add_argument("--all-non-kp", action="store_true", help="Include Easy non-Kanji/Photo too (default: Med+Hard only)")
     ap.add_argument("--dry-run", action="store_true", help="Validate and count only, no API calls")
     ap.add_argument("--workers", type=int, default=5, help="Parallel workers")
+    ap.add_argument("--batch-size", type=int, default=1, help="Clips per TTS call (auto-falls back to 1 if split mismatches)")
     args = ap.parse_args()
 
     keys = load_gemini_keys()
@@ -211,10 +277,66 @@ def main():
                 print(f"  [ERR] {kname} + {model}: {e}", flush=True)
                 time.sleep(1.5)
 
-    with ThreadPoolExecutor(max_workers=args.workers) as ex:
-        futs = [ex.submit(process_one, (i, it)) for i, it in enumerate(queue)]
-        for f in as_completed(futs):
-            f.result()
+    def process_batch(batch_items):
+        if len(batch_items) == 1:
+            return process_one((0, batch_items[0]))
+        voice = "Aoede"
+        combined_text = "\n\n... ... ... ... ...\n\n".join(it[2] for it in batch_items)
+        tmp_wav = batch_items[0][3].with_suffix(".batch.wav")
+        try:
+            for _ in range(3):
+                slot = next_slot()
+                if slot is None:
+                    break
+                kname, kval, model = slot
+                try:
+                    raw, mime = synth_gemini_tts(combined_text, voice, kval, model)
+                    raw_to_wav(raw, mime, tmp_wav)
+                    segs = split_batched_wav(tmp_wav, len(batch_items))
+                    if not segs:
+                        print(f"  [BATCH SPLIT MISMATCH] {len(batch_items)} clips ({kname}, {model}) -> falling back 1-by-1", flush=True)
+                        break
+                    for (mid, qid, _, out_mp3), (st, en) in zip(batch_items, segs):
+                        out_mp3.parent.mkdir(parents=True, exist_ok=True)
+                        export_padded_mp3(tmp_wav, st, en, out_mp3)
+                        if out_mp3.stat().st_size < 8000:
+                            raise RuntimeError("Split MP3 too small")
+                        with lock:
+                            done_cnt[0] += 1
+                            n = done_cnt[0]
+                        print(f"[{n}/{len(queue)}] {mid}/{qid} (BATCH {len(batch_items)}x, {kname}, {model}) -> {out_mp3.stat().st_size}B", flush=True)
+                    return True
+                except urllib.error.HTTPError as e:
+                    if e.code in (429, 403, 404):
+                        with lock:
+                            exhausted.add((kname, model))
+                        print(f"  [SLOT EXHAUSTED {e.code}] {kname} + {model}", flush=True)
+                    else:
+                        print(f"  [BATCH HTTP {e.code}] {kname} + {model}", flush=True)
+                        time.sleep(1.5)
+                except Exception as e:
+                    print(f"  [BATCH ERR] {kname} + {model}: {e}", flush=True)
+                    time.sleep(1.5)
+        finally:
+            tmp_wav.unlink(missing_ok=True)
+        # Fallback 1-by-1
+        ok_all = True
+        for it in batch_items:
+            if not process_one((0, it)):
+                ok_all = False
+        return ok_all
+
+    if args.batch_size > 1:
+        batches = [queue[i:i + args.batch_size] for i in range(0, len(queue), args.batch_size)]
+        with ThreadPoolExecutor(max_workers=args.workers) as ex:
+            futs = [ex.submit(process_batch, b) for b in batches]
+            for f in as_completed(futs):
+                f.result()
+    else:
+        with ThreadPoolExecutor(max_workers=args.workers) as ex:
+            futs = [ex.submit(process_one, (i, it)) for i, it in enumerate(queue)]
+            for f in as_completed(futs):
+                f.result()
 
     print(f"Finished batch: {done_cnt[0]}/{len(queue)} generated.", flush=True)
 

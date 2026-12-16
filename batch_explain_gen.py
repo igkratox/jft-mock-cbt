@@ -41,6 +41,7 @@ Given a JFT mock question JSON, return ONLY valid JSON with these keys:
 - "type": one of "kanji", "photo_vocab", "vocab", "grammar", "expression", "listening", "reading_coupon", "reading"
 - "normal": 1-2 line short Bangla explanation (clear, direct, accurate to "ans" index).
 - "full_script": (null for "kanji" and "photo_vocab") Detailed, warm "তুমি / দেখো / শোনো" tutor-style Bangla explanation for display (can include Japanese words). Explain: (1) what the question asks, (2) the core rule or trap, (3) why the correct option ("ans" index, 0-based) is right, and (4) why the wrong options are wrong.
+- CRITICAL OPTION NUMBERING: Options shown to the student are ALWAYS 1-based! Index 0 = অপশন ১ (অপশন এক), index 1 = অপশন ২ (অপশন দুই), index 2 = অপশন ৩ (অপশন তিন), index 3 = অপশন ৪ (অপশন চার). NEVER say "অপশন শূন্য", "অপশন ০", or "Option 0"!
 - "tts_text": (null for "kanji" and "photo_vocab") Same warm "তুমি / দেখো / শোনো" teaching flow as full_script, BUT:
   1. Write EVERY Japanese word and common English word (like অপশন, ফ্রি, পেইড, ডিসকাউন্ট) in natural Bangla script (ZERO Japanese Kanji/Hiragana/Katakana, ZERO A-Z English letters).
   2. Small tsu (っ / ッ, sokuon) MUST double the following consonant in Bangla — NEVER write "ৎসু" for small っ/ッ (e.g., きって = কিত্তে NOT কিৎসুতে, まって = মাত্তে, いっぱい = ইপ্পাই, ゆっくり = ইউক্কুরি, きっぷ = কিপ্পু, ざっし = জাশ্শি). Only full-size つ/ツ is ৎসু (e.g., なつ = নাৎসু, くつ = কুৎসু).
@@ -50,6 +51,7 @@ Given a JFT mock question JSON, return ONLY valid JSON with these keys:
 """
 
 JP_RE = re.compile(r"[\u3040-\u30ff\u4e00-\u9fff]")
+DEV_RE = re.compile(r"[\u0900-\u0963\u0966-\u097f]")
 
 
 def validate_exp(q: dict, res: dict) -> list[str]:
@@ -58,6 +60,17 @@ def validate_exp(q: dict, res: dict) -> list[str]:
         return ["response is not a dict"]
     if not res.get("normal") or not isinstance(res.get("normal"), str):
         errs.append("missing normal")
+
+    all_text = " ".join([
+        str(res.get("normal") or ""),
+        str(res.get("full_script") or ""),
+        str(res.get("tts_text") or ""),
+    ])
+    for bad_opt in ("অপশন শূন্য", "অপশন ০", "অপশন 0", "শূন্য নম্বর", "০ নম্বর"):
+        if bad_opt in all_text:
+            errs.append(f"0-based option phrasing {bad_opt!r}")
+    if DEV_RE.search(all_text):
+        errs.append("contains non-Bangla Devanagari characters")
 
     cat = str(q.get("cat", ""))
     is_kp = cat in ("Kanji Reading", "Kanji Usage", "Word Meaning") or res.get("type") in ("kanji", "photo_vocab")
