@@ -181,6 +181,16 @@ input:focus,select:focus{outline:2px solid var(--ac);border-color:var(--ac)}
 .zoom-stage{max-width:96vw;max-height:84vh;overflow:auto;display:flex;align-items:center;justify-content:center}
 .zoom-stage img{max-width:100%;max-height:82vh;border-radius:10px;transition:transform .15s ease;transform-origin:center center;background:#fff}
 .zoom-hint{position:fixed;bottom:14px;color:#cbd5e1;font-size:12px;background:rgba(15,23,42,.75);padding:5px 12px;border-radius:999px}
+.kj-chip{border-bottom:1.5px dotted var(--ac);border-radius:4px;padding:0 2px;cursor:pointer;transition-property:background-color;transition-duration:150ms;transition-timing-function:ease-out}
+.kj-chip:hover,.kj-chip:focus-visible{background:var(--ac-soft);outline:none}
+.kj-pop{position:fixed;z-index:80;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:11px 14px;max-width:290px;min-width:190px;box-shadow:0 12px 30px rgba(15,23,42,.18),0 2px 6px rgba(15,23,42,.08);text-wrap:pretty;transition-property:opacity,transform;transition-duration:150ms;transition-timing-function:ease-out}
+.kj-pop-hd{display:flex;align-items:baseline;justify-content:space-between;gap:10px;border-bottom:1px solid var(--bd);padding-bottom:6px;margin-bottom:6px}
+.kj-pop-kanji{font-size:19px;font-weight:800;color:var(--tx)}
+.kj-pop-read{font-size:13px;font-weight:700;color:var(--ac)}
+.kj-pop-pron{font-size:12px;color:var(--mu);margin-bottom:3px}
+.kj-pop-mean{font-size:14px;font-weight:700;color:var(--tx)}
+.bn-trans-panel{margin-top:8px;padding:10px 12px;border-radius:10px;background:var(--bg);border:1px solid var(--bd);font-size:13px;line-height:1.6;text-wrap:pretty}
+.bn-opt-row{margin-top:4px;padding:4px 8px;border-radius:6px;background:var(--card);border:1px solid var(--bd)}
 @media print{.noprint{display:none!important}body{background:#fff;color:#000}}
 </style>
 </head>
@@ -344,6 +354,9 @@ input:focus,select:focus{outline:2px solid var(--ac);border-color:var(--ac)}
   <div class="zoom-stage" id="zoomStage"><img id="zoomImg" src="" alt="Zoomed illustration"></div>
   <div class="zoom-hint">Tap outside the image or press ESC to close</div>
 </div>
+
+<!-- KANJI POPUP -->
+<div id="kjPop" class="kj-pop hide" role="dialog" aria-label="Kanji Reading and Meaning"></div>
 
 <script>
 const $=id=>document.getElementById(id);
@@ -631,6 +644,15 @@ $('randomMockBtn').onclick=()=>{
 };
 
 let curExpMap={};
+let kanjiDict=null;
+async function loadKanjiDict(){
+  if(kanjiDict)return kanjiDict;
+  try{
+    const r=await fetch('data/kanji_dict.json?v='+Date.now());
+    if(r.ok)kanjiDict=await r.json();
+  }catch(e){}
+  return kanjiDict||{};
+}
 async function loadExpMap(id){
   try{
     const r=await fetch(`data/exp/${id}.json?v=${Date.now()}`);
@@ -657,6 +679,7 @@ async function launchMock(id,isPractice){
     curMock=await res.json();
     curMock.isPractice=!!isPractice;
     curExpMap=expMap;
+    if(curMock.isPractice)loadKanjiDict();
     startExamSession();
   }catch(e){toast('Mock load kora jayni: '+e.message)}
 }
@@ -766,8 +789,10 @@ function updTimer(){
   $('exTimer').classList.toggle('low',examRem<=300);
 }
 
-function formatJp(text){
-  return esc(text).replace(/【([^】]+)】/g,'<span class="k-hl">$1</span>');
+function formatJp(text,kanjiOn){
+  let s=esc(text).replace(/【([^】]+)】/g,'<span class="k-hl">$1</span>');
+  if(!kanjiOn)return s;
+  return s.replace(/(<[^>]+>)|([\u4e00-\u9fff々〆ヵヶ]+)/g,(m,tag,kj)=>tag?tag:`<span class="kj-chip" tabindex="0" data-kj="${kj}">${kj}</span>`);
 }
 
 function renderSvg25D(raw){
@@ -785,7 +810,7 @@ function renderSvg25D(raw){
     .replace(/<\/svg>/i,`</g><rect x="2" y="2" width="176" height="136" rx="12" fill="url(#${uid}gl)" pointer-events="none"/></svg>`);
   return out;
 }
-function renderStimulus(q,qKey){
+function renderStimulus(q,qKey,kanjiOn){
   let h='';
   if(q.img){
     h+=`<div class="stim-box img-box"><div class="zoomable-wrap" data-zoom="${esc(q.img)}"><img src="${esc(q.img)}" alt="Question illustration" loading="lazy"><button type="button" class="zoom-pill" data-zoom="${esc(q.img)}" aria-label="Zoom image">⤢</button></div></div>`;
@@ -799,21 +824,21 @@ function renderStimulus(q,qKey){
   }else if(q.card){
     const c=q.card;
     if(c.type==='email'){
-      h+=`<div class="stim-box email-card"><div class="email-hd"><div><b>To:</b> ${esc(c.to||'staff@company.jp')}</div><div><b>件名:</b> ${esc(c.subject||'お知らせ')}</div></div><div class="email-bd">${esc(c.body)}</div><div class="email-ft"><span>送信</span><span>A 📎 ☺ 🖼 🔒</span></div></div>`;
+      h+=`<div class="stim-box email-card"><div class="email-hd"><div><b>To:</b> ${esc(c.to||'staff@company.jp')}</div><div><b>件名:</b> ${formatJp(c.subject||'お知らせ',kanjiOn)}</div></div><div class="email-bd">${formatJp(c.body,kanjiOn)}</div><div class="email-ft"><span>送信</span><span>A 📎 ☺ 🖼 🔒</span></div></div>`;
     }else if(c.type==='sns'){
-      h+=`<div class="stim-box sns-card"><div class="sns-bar"><span>🔍 ${esc(c.author||'Community Post')}</span><span>${esc(c.date||'')}</span></div><div class="sns-bd">${esc(c.body)}</div></div>`;
+      h+=`<div class="stim-box sns-card"><div class="sns-bar"><span>🔍 ${esc(c.author||'Community Post')}</span><span>${esc(c.date||'')}</span></div><div class="sns-bd">${formatJp(c.body,kanjiOn)}</div></div>`;
     }else if(c.type==='coupon'){
-      h+=`<div class="stim-box coupon-card"><div class="coupon-badge">${esc(c.badge||'SPECIAL COUPON')}</div><div style="font-weight:800;font-size:16px;margin-bottom:6px">${esc(c.title||'')}</div><div style="white-space:pre-line;font-size:14px;line-height:1.65">${esc(c.body)}</div></div>`;
+      h+=`<div class="stim-box coupon-card"><div class="coupon-badge">${esc(c.badge||'SPECIAL COUPON')}</div><div style="font-weight:800;font-size:16px;margin-bottom:6px">${formatJp(c.title||'',kanjiOn)}</div><div style="white-space:pre-line;font-size:14px;line-height:1.65">${formatJp(c.body,kanjiOn)}</div></div>`;
     }else if(c.type==='poster'){
-      h+=`<div class="stim-box poster-card"><div class="poster-hd">${esc(c.title||'お知らせ')}</div><div class="poster-bd">${esc(c.body)}</div></div>`;
+      h+=`<div class="stim-box poster-card"><div class="poster-hd">${formatJp(c.title||'お知らせ',kanjiOn)}</div><div class="poster-bd">${formatJp(c.body,kanjiOn)}</div></div>`;
     }else if(c.type==='ticket'){
-      h+=`<div class="stim-box ticket-card"><div class="ticket-hd"><span>🎫 ${esc(c.title||'乗車券 / 案内')}</span><span>${esc(c.badge||'JR / BUS')}</span></div><div style="white-space:pre-line;font-size:14px;line-height:1.7">${esc(c.body)}</div></div>`;
+      h+=`<div class="stim-box ticket-card"><div class="ticket-hd"><span>🎫 ${formatJp(c.title||'乗車券 / 案内',kanjiOn)}</span><span>${esc(c.badge||'JR / BUS')}</span></div><div style="white-space:pre-line;font-size:14px;line-height:1.7">${formatJp(c.body,kanjiOn)}</div></div>`;
     }else{
-      h+=`<div class="stim-box notice-card"><div class="notice-hd"><span>📢 ${esc(c.title||'お知らせ')}</span><span>${esc(c.badge||'NOTICE')}</span></div><div class="notice-bd">${esc(c.body||'')}</div></div>`;
+      h+=`<div class="stim-box notice-card"><div class="notice-hd"><span>📢 ${formatJp(c.title||'お知らせ',kanjiOn)}</span><span>${esc(c.badge||'NOTICE')}</span></div><div class="notice-bd">${formatJp(c.body||'',kanjiOn)}</div></div>`;
     }
   }
   if(q.dialogue&&Array.isArray(q.dialogue)){
-    h+=`<div class="stim-box dial-card">${q.dialogue.map(l=>`<div class="dial-line"><span class="dial-spk">${esc(l.spk)}:</span>${formatJp(l.txt)}</div>`).join('')}</div>`;
+    h+=`<div class="stim-box dial-card">${q.dialogue.map(l=>`<div class="dial-line"><span class="dial-spk">${esc(l.spk)}:</span>${formatJp(l.txt,kanjiOn)}</div>`).join('')}</div>`;
   }
   if(q.audio){
     const aKey=qKey||q.id||q.audio;
@@ -839,14 +864,15 @@ function renderQuestion(){
   $('qPalette').querySelectorAll('.q-chip').forEach(b=>b.onclick=()=>{qIdx=+b.dataset.i;renderQuestion();saveActiveExam()});
 
   const sel=answers[key];
+  const kjOn=!!(curMock.isPractice&&sel!==undefined);
   $('qContainer').innerHTML=`
     <div class="q-head">
       <span class="q-badge">Question ${qIdx+1} / ${qs.length}</span>
       <span class="pill info">${esc(q.cat||sec.name)}</span>
     </div>
     ${q.prompt?`<div class="q-prompt">${esc(q.prompt)}</div>`:''}
-    ${renderStimulus(q,key)}
-    ${q.jp?`<div class="q-jp">${formatJp(q.jp)}</div>`:''}
+    ${renderStimulus(q,key,kjOn)}
+    ${q.jp?`<div class="q-jp">${formatJp(q.jp,kjOn)}</div>`:''}
     ${q.optImgs&&Array.isArray(q.optImgs)
       ?`<div class="opt-svg-grid">${q.optImgs.map((im,oi)=>{
           const cls=curMock.isPractice&&sel!==undefined?(oi===q.ans?' prac-ok':(oi===sel?' prac-bad':'')):(sel===oi?' sel':'');
@@ -866,7 +892,7 @@ function renderQuestion(){
             const cls=curMock.isPractice&&sel!==undefined?(oi===q.ans?' prac-ok':(oi===sel?' prac-bad':'')):(sel===oi?' sel':'');
             return `<button type="button" class="opt-btn${cls}" data-o="${oi}">
             <span class="opt-num">${oi+1}</span>
-            <span>${formatJp(o)}</span>
+            <span>${formatJp(o,kjOn)}</span>
           </button>`;}).join('')}
         </div>`}
     ${curMock.isPractice&&sel!==undefined?`<div style="margin-top:10px">${buildDetailedExp(q,sel,sel===q.ans)}</div>`:''}`;
@@ -1069,12 +1095,22 @@ function buildDetailedExp(q,u,isOk){
       if(!wr||wi===q.ans)return'';
       return `<div class="mu" style="margin-top:4px">❌ <b>Option ${wi+1}:</b> ${esc(wr)}</div>`;
     }).filter(Boolean).join('');
+    const isKanjiCat=cat.includes('kanji reading')||cat.includes('kanji usage');
+    const qBn=!isKanjiCat&&e2.q_bn?String(e2.q_bn).trim():'';
+    const optsBn=!isKanjiCat&&Array.isArray(e2.opts_bn)?e2.opts_bn:[];
+    const hasBnTrans=!!(qBn||optsBn.length);
     parts.push(`<div style="margin-top:${parts.length?6:0}px">
+      ${qBn?`<div style="margin-bottom:5px"><b>🇧🇩 প্রশ্ন (বাংলা):</b> ${esc(qBn)}</div>`:''}
       <div><b>💡 Normal Explain:</b> ${esc(e2.normal||q.exp||'')}</div>
-      ${hasFull?`<div class="exp-tier-tabs">
-        <button type="button" class="exp-tier-btn" onclick="const p=this.parentElement.nextElementSibling;const show=p.classList.toggle('hide');this.classList.toggle('active',!show);this.textContent=show?'🎧 Explain Full (Bangla Voice)':'🔽 Hide Explain Full'">🎧 Explain Full (Bangla Voice)</button>
-      </div>
-      <div class="exp-full-panel hide">
+      ${(hasFull||hasBnTrans)?`<div class="exp-tier-tabs">
+        ${hasFull?`<button type="button" class="exp-tier-btn" onclick="const w=this.parentElement.parentElement;const p=w.querySelector('.exp-full-panel');const show=p.classList.toggle('hide');this.classList.toggle('active',!show);this.textContent=show?'🎧 Explain Full (Bangla Voice)':'🔽 Hide Explain Full'">🎧 Explain Full (Bangla Voice)</button>`:''}
+        ${hasBnTrans?`<button type="button" class="exp-tier-btn" onclick="const w=this.parentElement.parentElement;const p=w.querySelector('.bn-trans-panel');const show=p.classList.toggle('hide');this.classList.toggle('active',!show);this.textContent=show?'🇧🇩 বাংলা অনুবাদ দেখো':'🔽 Hide বাংলা অনুবাদ'">🇧🇩 বাংলা অনুবাদ দেখো</button>`:''}
+      </div>`:''}
+      ${hasBnTrans?`<div class="bn-trans-panel hide">
+        ${qBn?`<div><b>প্রশ্ন:</b> ${esc(qBn)}</div>`:''}
+        ${optsBn.length?`<div style="margin-top:6px"><b>অপশনসমূহ:</b>${optsBn.map((ob,oi)=>`<div class="bn-opt-row"><b>${oi+1}.</b> ${esc(ob)}</div>`).join('')}</div>`:''}
+      </div>`:''}
+      ${hasFull?`<div class="exp-full-panel hide">
         ${canAudio?`<div class="exp-audio-wrap"><audio controls preload="none" src="audio_explain/${esc(mid)}/${esc(q.id)}.mp3" onerror="this.parentElement.style.display='none'"></audio></div>`:''}
         ${vc.formula?`<div class="exp-formula">📌 ${esc(vc.formula)}</div>`:''}
         ${(vc.trap_chips&&vc.trap_chips.length)?`<div>${vc.trap_chips.map(c=>`<span class="exp-chip">⚠️ ${esc(c)}</span>`).join('')}</div>`:''}
@@ -1175,6 +1211,7 @@ function renderResult(wrongOnly){
     </div>
   </div>`;
 
+  loadKanjiDict();
   const items=wrongOnly?r.reviewItems.filter(x=>!x.isOk):r.reviewItems;
   $('reviewList').innerHTML=(r.noSavedAnswers?'<div class="pill warn" style="margin-bottom:10px">Ei puraton attempt-er individual answer save chilo na; notun attempt theke sob details save hobe.</div>':'')+(items.length?items.map(x=>{
     const q=x.q;
@@ -1183,11 +1220,11 @@ function renderResult(wrongOnly){
         <strong>${esc(x.sec)} — Q${x.num} <span class="mu">(${esc(q.cat||'')})</span></strong>
         <span class="pill ${x.isOk?'pass':'fail'}">${x.isOk?'✓ Correct':'✕ Wrong'}</span>
       </div>
-      ${q.jp?`<div style="font-size:16px;font-weight:700;margin-bottom:6px">${formatJp(q.jp)}</div>`:''}
-      ${q.transcript?`<div class="dial-card" style="margin-bottom:8px;font-size:13px"><b>Audio Script:</b><br>${esc(q.transcript).replace(/\n/g,'<br>')}</div>`:''}
+      ${q.jp?`<div style="font-size:16px;font-weight:700;margin-bottom:6px">${formatJp(q.jp,true)}</div>`:''}
+      ${q.transcript?`<div class="dial-card" style="margin-bottom:8px;font-size:13px"><b>Audio Script:</b><br>${formatJp(q.transcript,true).replace(/\n/g,'<br>')}</div>`:''}
       <div style="font-size:13px">
-        Your Answer: <b style="color:${x.isOk?'var(--ok)':'var(--bad)'}">${x.u!==undefined?esc(q.opts[x.u]):'Not Answered'}</b>
-        ${!x.isOk?` · Correct: <b style="color:var(--ok)">${esc(q.opts[q.ans])}</b>`:''}
+        Your Answer: <b style="color:${x.isOk?'var(--ok)':'var(--bad)'}">${x.u!==undefined?formatJp(q.opts[x.u],true):'Not Answered'}</b>
+        ${!x.isOk?` · Correct: <b style="color:var(--ok)">${formatJp(q.opts[q.ans],true)}</b>`:''}
       </div>
       ${buildDetailedExp(q,x.u,x.isOk)}
     </div>`;
@@ -1284,9 +1321,43 @@ $('zoomResetBtn').onclick=e=>{e.stopPropagation();zoomScale=1;applyZoom()};
 $('zoomCloseBtn').onclick=closeZoom;
 $('imgZoomModal').onclick=e=>{if(e.target===$('imgZoomModal')||e.target===$('zoomStage'))closeZoom()};
 
+function hideKjPop(){$('kjPop').classList.add('hide')}
+async function showKjPop(el){
+  const kj=el.dataset.kj;if(!kj)return;
+  const dict=await loadKanjiDict();
+  let entry=dict[kj];
+  if(!entry){
+    for(let l=kj.length-1;l>=1;l--){
+      if(dict[kj.slice(0,l)]){entry=dict[kj.slice(0,l)];break;}
+    }
+  }
+  const pop=$('kjPop');
+  pop.innerHTML=`<div class="kj-pop-hd"><span class="kj-pop-kanji">${esc(kj)}</span><span class="kj-pop-read">${esc(entry?entry.r:'—')}</span></div>`
+    +(entry&&entry.p?`<div class="kj-pop-pron">🗣️ উচ্চারণ: <b>${esc(entry.p)}</b></div>`:'')
+    +`<div class="kj-pop-mean">${entry?esc(entry.m):'অর্থ লোড হচ্ছে / পাওয়া যায়নি'}</div>`;
+  pop.classList.remove('hide');
+  const rect=el.getBoundingClientRect(),pw=pop.offsetWidth||240,ph=pop.offsetHeight||90;
+  let left=Math.max(10,Math.min(window.innerWidth-pw-10,rect.left));
+  let top=rect.bottom+8;
+  if(top+ph>window.innerHeight-10)top=Math.max(10,rect.top-ph-8);
+  pop.style.left=left+'px';
+  pop.style.top=top+'px';
+}
+document.addEventListener('click',e=>{
+  const chip=e.target.closest('.kj-chip');
+  if(chip){e.stopPropagation();e.preventDefault();showKjPop(chip);return;}
+  if(!$('kjPop').classList.contains('hide')&&!e.target.closest('#kjPop'))hideKjPop();
+});
+document.addEventListener('keydown',e=>{
+  if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('kj-chip')){
+    e.preventDefault();showKjPop(e.target);
+  }
+});
+
 window.addEventListener('keydown',e=>{
   if(e.key!=='Escape')return;
-  if(!$('imgZoomModal').classList.contains('hide'))closeZoom();
+  if(!$('kjPop').classList.contains('hide'))hideKjPop();
+  else if(!$('imgZoomModal').classList.contains('hide'))closeZoom();
   else if(!$('modalBg').classList.contains('hide'))$('modalBg').classList.add('hide');
   else if(!$('backupModal').classList.contains('hide'))$('backupModal').classList.add('hide');
 });
