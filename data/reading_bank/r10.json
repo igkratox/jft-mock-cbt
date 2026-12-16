@@ -1,0 +1,1221 @@
+{
+  "id": "r10",
+  "title": "Reading Bank #10 · Multi-Trap Notices & Schedules",
+  "tier": "hard",
+  "subtitle": "12 Cards · 24 Questions · Hard Tier",
+  "timeMin": 20,
+  "sections": [
+    {
+      "name": "JFT Reading Topics",
+      "timeMin": 20,
+      "questions": [
+        {
+          "id": "r10_c01_q1",
+          "cardId": "RD_109",
+          "topic": "TICKET",
+          "storeName": "さくらホール チケット売場",
+          "cat": "Reading",
+          "diff": "hard",
+          "prompt": "Read the document and answer.",
+          "jp": "6月10日に大人2人と小学生1人が当日券で入場する場合、合計いくらですか。",
+          "opts": [
+            "6,500円",
+            "7,000円",
+            "5,000円"
+          ],
+          "ans": 0,
+          "exp": "当日券は大人2,500円、子供1,500円です。2,500円×2＋1,500円＝6,500円。",
+          "cardImg": "images/reading_cards/RD_109.jpg",
+          "card": {
+            "type": "ticket",
+            "badge": "チケット",
+            "title": "演劇『春の夢』チケットご案内",
+            "body": "公演日：6月10日（日）\n開場：13:00　開演：14:00\n席番号：B-12\n入場口：西ゲート\n前売券：大人2,000円　子供1,000円\n当日券：大人2,500円　子供1,500円\n※子供は小学生以下のみ"
+          },
+          "geminiPrompt": "A realistic Japanese theater ticket counter sign for 'さくらホール', displaying the ticket information for the play '春の夢'. The sign clearly shows the Japanese text: 演劇『春の夢』チケットご案内, 公演日：6月10日（日）, 開場：13:00　開演：14:00, 席番号：B-12, 入場口：西ゲート, 前売券：大人2,000円　子供1,000円, 当日券：大人2,500円　子供1,500円, ※子供は小学生以下のみ. The layout is neat, high contrast, and all Japanese text is fully legible."
+        },
+        {
+          "id": "r10_c01_q2",
+          "cardId": "RD_109",
+          "topic": "TICKET",
+          "storeName": "さくらホール チケット売場",
+          "cat": "Reading",
+          "diff": "hard",
+          "prompt": "Read the document and answer.",
+          "jp": "中学生1人は子供料金でチケットを買えますか。",
+          "opts": [
+            "はい、買えます",
+            "いいえ、買えません",
+            "どちらでもいいです"
+          ],
+          "ans": 1,
+          "exp": "「※子供は小学生以下のみ」と書いてあるので、中学生は子供料金で買えません。",
+          "cardImg": "images/reading_cards/RD_109.jpg",
+          "card": {
+            "type": "ticket",
+            "badge": "チケット",
+            "title": "演劇『春の夢』チケットご案内",
+            "body": "公演日：6月10日（日）\n開場：13:00　開演：14:00\n席番号：B-12\n入場口：西ゲート\n前売券：大人2,000円　子供1,000円\n当日券：大人2,500円　子供1,500円\n※子供は小学生以下のみ"
+          },
+          "geminiPrompt": "A realistic Japanese theater ticket counter sign for 'さくらホール', displaying the ticket information for the play '春の夢'. The sign clearly shows the Japanese text: 演劇『春の夢』チケットご案内, 公演日：6月10日（日）, 開場：13:00　開演：14:00, 席番号：B-12, 入場口：西ゲート, 前売券：大人2,000円　子供1,000円, 当日券：大人2,500円　子供1,500円, ※子供は小学生以下のみ. The layout is neat, high contrast, and all Japanese text is fully legible."
+        },
+        {
+          "id": "r10_c02_q1",
+          "cardId": "RD_110",
+          "topic": "RECEIPT",
+          "storeName": "スーパーさくら レシート",
+          "cat": "Reading",
+          "diff": "hard",
+          "prompt": "Read the document and answer.",
+          "jp": "お客様は、りんごと牛乳を買いました。どちらも8%の税金ですが、2つの合計金額はいくらですか。",
+          "opts": [
+            "300円",
+            "120円",
+            "180円"
+          ],
+          "ans": 0,
+          "exp": "りんご120円＋牛乳180円＝300円。レシートの2行目と3行目を見てください。",
+          "cardImg": "images/reading_cards/RD_110.jpg",
+          "card": {
+            "type": "receipt",
+            "badge": "レシート",
+            "title": "お買い上げ明細",
+            "body": "2024年6月12日 18:25\nりんご 2個 120円(8%)\n牛乳 1本 180円(8%)\nお弁当 1個 400円(10%)\n合計 700円\n消費税 56円\nお預かり 1,000円\nお釣り 300円"
+          },
+          "geminiPrompt": "A realistic Japanese supermarket receipt from スーパーさくら, dated 2024年6月12日 18:25. The receipt clearly shows the following Japanese text: お買い上げ明細 at the top, then the items りんご 2個 120円(8%), 牛乳 1本 180円(8%), お弁当 1個 400円(10%), then 合計 700円, 消費税 56円, お預かり 1,000円, お釣り 300円. The receipt is white, text is black, layout is typical for Japanese supermarket receipts, and all Japanese text is clear and legible."
+        },
+        {
+          "id": "r10_c02_q2",
+          "cardId": "RD_110",
+          "topic": "RECEIPT",
+          "storeName": "スーパーさくら レシート",
+          "cat": "Reading",
+          "diff": "hard",
+          "prompt": "Read the document and answer.",
+          "jp": "お弁当の税率は10%です。このお弁当を買わなかった場合、合計金額はいくらになりますか。",
+          "opts": [
+            "700円",
+            "300円",
+            "400円"
+          ],
+          "ans": 1,
+          "exp": "お弁当を買わないと、りんごと牛乳だけなので合計は300円になります。",
+          "cardImg": "images/reading_cards/RD_110.jpg",
+          "card": {
+            "type": "receipt",
+            "badge": "レシート",
+            "title": "お買い上げ明細",
+            "body": "2024年6月12日 18:25\nりんご 2個 120円(8%)\n牛乳 1本 180円(8%)\nお弁当 1個 400円(10%)\n合計 700円\n消費税 56円\nお預かり 1,000円\nお釣り 300円"
+          },
+          "geminiPrompt": "A realistic Japanese supermarket receipt from スーパーさくら, dated 2024年6月12日 18:25. The receipt clearly shows the following Japanese text: お買い上げ明細 at the top, then the items りんご 2個 120円(8%), 牛乳 1本 180円(8%), お弁当 1個 400円(10%), then 合計 700円, 消費税 56円, お預かり 1,000円, お釣り 300円. The receipt is white, text is black, layout is typical for Japanese supermarket receipts, and all Japanese text is clear and legible."
+        },
+        {
+          "id": "r10_c03_q1",
+          "cardId": "RD_111",
+          "topic": "PRICE_TABLE",
+          "storeName": "カラオケ花火 料金表",
+          "cat": "Reading",
+          "diff": "hard",
+          "prompt": "Read the document and answer.",
+          "jp": "金曜日の19時から21時まで2時間カラオケを利用すると、いくらかかりますか。（飲み物代は含みません）",
+          "opts": [
+            "1,200円",
+            "800円",
+            "1,600円"
+          ],
+          "ans": 0,
+          "exp": "金曜日19時は平日18:00〜23:00の1時間600円なので、2時間で600円×2＝1,200円かかります。",
+          "cardImg": "images/reading_cards/RD_111.jpg",
+          "card": {
+            "type": "notice",
+            "badge": "料金表",
+            "title": "カラオケ花火 ご利用料金",
+            "body": "平日 10:00〜18:00　1時間 400円\n平日 18:00〜23:00　1時間 600円\n土日祝 10:00〜23:00　1時間 800円\nフリータイム（18:00〜23:00）\n平日 1,800円／土日祝 2,500円\n※飲み物代別　※祝前日は土日祝料金"
+          },
+          "geminiPrompt": "A realistic Japanese karaoke price table poster for 'カラオケ花火'. The poster clearly displays the following Japanese text: title 'カラオケ花火 ご利用料金' and body lines: '平日 10:00〜18:00　1時間 400円', '平日 18:00〜23:00　1時間 600円', '土日祝 10:00〜23:00　1時間 800円', 'フリータイム（18:00〜23:00）', '平日 1,800円／土日祝 2,500円', '※飲み物代別　※祝前日は土日祝料金'. The design is bright, high contrast, and easy to read, with a karaoke shop vibe and no gibberish."
+        },
+        {
+          "id": "r10_c03_q2",
+          "cardId": "RD_111",
+          "topic": "PRICE_TABLE",
+          "storeName": "カラオケ花火 料金表",
+          "cat": "Reading",
+          "diff": "hard",
+          "prompt": "Read the document and answer.",
+          "jp": "土曜日の18時から23時までフリータイムを利用したいです。料金はいくらですか。",
+          "opts": [
+            "1,800円",
+            "2,500円",
+            "3,000円"
+          ],
+          "ans": 1,
+          "exp": "土曜日は土日祝なので、フリータイム（18:00〜23:00）は2,500円です。",
+          "cardImg": "images/reading_cards/RD_111.jpg",
+          "card": {
+            "type": "notice",
+            "badge": "料金表",
+            "title": "カラオケ花火 ご利用料金",
+            "body": "平日 10:00〜18:00　1時間 400円\n平日 18:00〜23:00　1時間 600円\n土日祝 10:00〜23:00　1時間 800円\nフリータイム（18:00〜23:00）\n平日 1,800円／土日祝 2,500円\n※飲み物代別　※祝前日は土日祝料金"
+          },
+          "geminiPrompt": "A realistic Japanese karaoke price table poster for 'カラオケ花火'. The poster clearly displays the following Japanese text: title 'カラオケ花火 ご利用料金' and body lines: '平日 10:00〜18:00　1時間 400円', '平日 18:00〜23:00　1時間 600円', '土日祝 10:00〜23:00　1時間 800円', 'フリータイム（18:00〜23:00）', '平日 1,800円／土日祝 2,500円', '※飲み物代別　※祝前日は土日祝料金'. The design is bright, high contrast, and easy to read, with a karaoke shop vibe and no gibberish."
+        },
+        {
+          "id": "r10_c04_q1",
+          "cardId": "RD_112",
+          "topic": "FLOOR_GUIDE",
+          "storeName": "グリーンモール フロアガイド",
+          "cat": "Reading",
+          "diff": "hard",
+          "prompt": "Read the document and answer.",
+          "jp": "男性が映画を見たあと、すぐ近くのトイレに行きたいです。どの階でトイレが使えますか。",
+          "opts": [
+            "5Fと2F",
+            "3FとB1F",
+            "4Fと1F"
+          ],
+          "ans": 0,
+          "exp": "映画館は4Fにありますが、4Fにはトイレがありません。男性トイレは5Fと2Fにあります。",
+          "cardImg": "images/reading_cards/RD_112.jpg",
+          "card": {
+            "type": "notice",
+            "badge": "フロアガイド",
+            "title": "グリーンモール　フロア案内",
+            "body": "5F　レストラン／トイレ（男性・女性）\n4F　映画館／非常口\n3F　書店／カフェ／トイレ（女性）\n2F　洋服店／子ども広場／トイレ（男性）\n1F　食品売場／総合案内／出口\nB1F　駐車場／トイレ（多目的）"
+          },
+          "geminiPrompt": "A realistic Japanese shopping mall floor guide poster. It clearly displays the title グリーンモール　フロア案内 at the top. Below, show a vertical list with floors 5F, 4F, 3F, 2F, 1F, B1F, and for each, exactly the Japanese text from the card.body, including icons for toilets, exit, emergency exit, etc. The text must be sharp and fully legible, with high contrast. No gibberish."
+        },
+        {
+          "id": "r10_c04_q2",
+          "cardId": "RD_112",
+          "topic": "FLOOR_GUIDE",
+          "storeName": "グリーンモール フロアガイド",
+          "cat": "Reading",
+          "diff": "hard",
+          "prompt": "Read the document and answer.",
+          "jp": "車いすの人が使えるトイレはどの階にありますか。",
+          "opts": [
+            "1F",
+            "B1F",
+            "3F"
+          ],
+          "ans": 1,
+          "exp": "B1Fに「トイレ（多目的）」と書いてあり、車いすの人も使えます。",
+          "cardImg": "images/reading_cards/RD_112.jpg",
+          "card": {
+            "type": "notice",
+            "badge": "フロアガイド",
+            "title": "グリーンモール　フロア案内",
+            "body": "5F　レストラン／トイレ（男性・女性）\n4F　映画館／非常口\n3F　書店／カフェ／トイレ（女性）\n2F　洋服店／子ども広場／トイレ（男性）\n1F　食品売場／総合案内／出口\nB1F　駐車場／トイレ（多目的）"
+          },
+          "geminiPrompt": "A realistic Japanese shopping mall floor guide poster. It clearly displays the title グリーンモール　フロア案内 at the top. Below, show a vertical list with floors 5F, 4F, 3F, 2F, 1F, B1F, and for each, exactly the Japanese text from the card.body, including icons for toilets, exit, emergency exit, etc. The text must be sharp and fully legible, with high contrast. No gibberish."
+        },
+        {
+          "id": "r10_c05_q1",
+          "cardId": "RD_113",
+          "topic": "SIGN_BOARD",
+          "storeName": "オフィス会議室ドア",
+          "cat": "Reading",
+          "diff": "hard",
+          "prompt": "Read the document and answer.",
+          "jp": "金曜日に会議室を使いたいですが、どうなりますか。",
+          "opts": [
+            "使えません。",
+            "スリッパを使えば使えます。",
+            "ランプが赤なら使えます。"
+          ],
+          "ans": 0,
+          "exp": "毎週金曜日は清掃のため使用できません。なので使えません。",
+          "cardImg": "images/reading_cards/RD_113.jpg",
+          "card": {
+            "type": "notice",
+            "badge": "張り紙",
+            "title": "会議室ご利用について",
+            "body": "この会議室は予約制です。\n土足厳禁。スリッパをご利用ください。\n毎週金曜日は清掃のため使用できません。\nドアは「押す」と開きます。\n故障中の場合、隣の部屋をご利用ください。\n使用中はランプが赤になります。\n"
+          },
+          "geminiPrompt": "A realistic Japanese office meeting room door with a white paper notice taped to it. The notice has the header '会議室ご利用について' in bold, and underneath, the following Japanese lines in clear, legible font: 'この会議室は予約制です。 土足厳禁。スリッパをご利用ください。 毎週金曜日は清掃のため使用できません。 ドアは「押す」と開きます。 故障中の場合、隣の部屋をご利用ください。 使用中はランプが赤になります。'. The sign is high contrast and easy to read, with no gibberish."
+        },
+        {
+          "id": "r10_c05_q2",
+          "cardId": "RD_113",
+          "topic": "SIGN_BOARD",
+          "storeName": "オフィス会議室ドア",
+          "cat": "Reading",
+          "diff": "hard",
+          "prompt": "Read the document and answer.",
+          "jp": "会議室のドアが故障中のとき、どうしますか。",
+          "opts": [
+            "スリッパを使います。",
+            "隣の部屋を使います。",
+            "ランプを見ます。"
+          ],
+          "ans": 1,
+          "exp": "「故障中の場合、隣の部屋をご利用ください」と書いてあります。",
+          "cardImg": "images/reading_cards/RD_113.jpg",
+          "card": {
+            "type": "notice",
+            "badge": "張り紙",
+            "title": "会議室ご利用について",
+            "body": "この会議室は予約制です。\n土足厳禁。スリッパをご利用ください。\n毎週金曜日は清掃のため使用できません。\nドアは「押す」と開きます。\n故障中の場合、隣の部屋をご利用ください。\n使用中はランプが赤になります。\n"
+          },
+          "geminiPrompt": "A realistic Japanese office meeting room door with a white paper notice taped to it. The notice has the header '会議室ご利用について' in bold, and underneath, the following Japanese lines in clear, legible font: 'この会議室は予約制です。 土足厳禁。スリッパをご利用ください。 毎週金曜日は清掃のため使用できません。 ドアは「押す」と開きます。 故障中の場合、隣の部屋をご利用ください。 使用中はランプが赤になります。'. The sign is high contrast and easy to read, with no gibberish."
+        },
+        {
+          "id": "r10_c06_q1",
+          "cardId": "RD_114",
+          "topic": "ATM_MACHINE",
+          "storeName": "みずほ銀行ATM 画面案内",
+          "cat": "Reading",
+          "diff": "hard",
+          "prompt": "Read the document and answer.",
+          "jp": "土曜日の19時に現金を引き出すと、手数料はいくらですか。",
+          "opts": [
+            "220円",
+            "110円",
+            "無料"
+          ],
+          "ans": 0,
+          "exp": "18時以降は220円と書いてあるので、19時は220円です。",
+          "cardImg": "images/reading_cards/RD_114.jpg",
+          "card": {
+            "type": "notice",
+            "badge": "ATM案内",
+            "title": "ATMご利用のご案内",
+            "body": "現金引き出し：4:00〜23:00\n振込：8:00〜21:00（平日のみ）\n引き出し手数料：110円（8:00〜18:00）\n引き出し手数料：220円（18:00〜23:00）\n1日の引き出し限度額：20万円\n暗証番号を3回間違えると利用停止\n※祝日は振込できません"
+          },
+          "geminiPrompt": "A realistic Japanese ATM touchscreen interface from Mizuho Bank, showing an informational screen with the title 'ATMご利用のご案内' and the following Japanese text clearly and legibly: '現金引き出し：4:00〜23:00\n振込：8:00〜21:00（平日のみ）\n引き出し手数料：110円（8:00〜18:00）\n引き出し手数料：220円（18:00〜23:00）\n1日の引き出し限度額：20万円\n暗証番号を3回間違えると利用停止\n※祝日は振込できません' in high contrast. No gibberish, all text matches exactly."
+        },
+        {
+          "id": "r10_c06_q2",
+          "cardId": "RD_114",
+          "topic": "ATM_MACHINE",
+          "storeName": "みずほ銀行ATM 画面案内",
+          "cat": "Reading",
+          "diff": "hard",
+          "prompt": "Read the document and answer.",
+          "jp": "祝日にATMで振込をしたいとき、どうなりますか。",
+          "opts": [
+            "できます",
+            "できません",
+            "手数料が高くなります"
+          ],
+          "ans": 1,
+          "exp": "「※祝日は振込できません」と書いてあります。",
+          "cardImg": "images/reading_cards/RD_114.jpg",
+          "card": {
+            "type": "notice",
+            "badge": "ATM案内",
+            "title": "ATMご利用のご案内",
+            "body": "現金引き出し：4:00〜23:00\n振込：8:00〜21:00（平日のみ）\n引き出し手数料：110円（8:00〜18:00）\n引き出し手数料：220円（18:00〜23:00）\n1日の引き出し限度額：20万円\n暗証番号を3回間違えると利用停止\n※祝日は振込できません"
+          },
+          "geminiPrompt": "A realistic Japanese ATM touchscreen interface from Mizuho Bank, showing an informational screen with the title 'ATMご利用のご案内' and the following Japanese text clearly and legibly: '現金引き出し：4:00〜23:00\n振込：8:00〜21:00（平日のみ）\n引き出し手数料：110円（8:00〜18:00）\n引き出し手数料：220円（18:00〜23:00）\n1日の引き出し限度額：20万円\n暗証番号を3回間違えると利用停止\n※祝日は振込できません' in high contrast. No gibberish, all text matches exactly."
+        },
+        {
+          "id": "r10_c07_q1",
+          "cardId": "RD_115",
+          "topic": "APPLIANCE_GUIDE",
+          "storeName": "パナソニック洗濯機 操作パネル",
+          "cat": "Reading",
+          "diff": "hard",
+          "prompt": "Read the document and answer.",
+          "jp": "お急ぎコースを使いたいですが、洗剤を入れるタイミングはいつですか。",
+          "opts": [
+            "最初に入れます。",
+            "途中で入れます。",
+            "終わってから入れます。"
+          ],
+          "ans": 0,
+          "exp": "「洗剤は先に入れてください。」と書いてあるので、最初に入れます。",
+          "cardImg": "images/reading_cards/RD_115.jpg",
+          "card": {
+            "type": "notice",
+            "badge": "使い方",
+            "title": "洗濯機の使い方（標準・お急ぎ・予約）",
+            "body": "1. 電源ボタンを押します。\n2. コースを選びます：\n　標準／お急ぎ／毛布\n3. お急ぎコースは30分で終了します。\n4. 予約ボタンで1〜9時間後に開始できます。\n5. 毛布コースは2kgまでです。\n6. 洗剤は先に入れてください。\n※予約中はコース変更できません。"
+          },
+          "geminiPrompt": "A realistic Japanese washing machine control panel instruction sheet, showing the exact Japanese text from the card.title and card.body. The text should be clearly visible, high-contrast, and legible, with simple icons or button labels for 電源, コース, 予約, and clear step-by-step instructions. No gibberish."
+        },
+        {
+          "id": "r10_c07_q2",
+          "cardId": "RD_115",
+          "topic": "APPLIANCE_GUIDE",
+          "storeName": "パナソニック洗濯機 操作パネル",
+          "cat": "Reading",
+          "diff": "hard",
+          "prompt": "Read the document and answer.",
+          "jp": "予約ボタンを使って5時間後に洗濯を始めたいです。予約中にコースを標準からお急ぎに変えられますか。",
+          "opts": [
+            "はい、変えられます。",
+            "いいえ、変えられません。",
+            "予約をキャンセルすれば変えられます。"
+          ],
+          "ans": 1,
+          "exp": "「※予約中はコース変更できません。」とあるので、予約中は変えられません。",
+          "cardImg": "images/reading_cards/RD_115.jpg",
+          "card": {
+            "type": "notice",
+            "badge": "使い方",
+            "title": "洗濯機の使い方（標準・お急ぎ・予約）",
+            "body": "1. 電源ボタンを押します。\n2. コースを選びます：\n　標準／お急ぎ／毛布\n3. お急ぎコースは30分で終了します。\n4. 予約ボタンで1〜9時間後に開始できます。\n5. 毛布コースは2kgまでです。\n6. 洗剤は先に入れてください。\n※予約中はコース変更できません。"
+          },
+          "geminiPrompt": "A realistic Japanese washing machine control panel instruction sheet, showing the exact Japanese text from the card.title and card.body. The text should be clearly visible, high-contrast, and legible, with simple icons or button labels for 電源, コース, 予約, and clear step-by-step instructions. No gibberish."
+        },
+        {
+          "id": "r10_c08_q1",
+          "cardId": "RD_116",
+          "topic": "RECIPE",
+          "storeName": "さくら食堂　レシピ掲示板",
+          "cat": "Reading",
+          "diff": "hard",
+          "prompt": "Read the document and answer.",
+          "jp": "このレシピで、にんじんがないとき、どうしますか。",
+          "opts": [
+            "ピーマン1こを使います。",
+            "たまねぎを2こ使います。",
+            "カレールーを多く入れます。"
+          ],
+          "ans": 0,
+          "exp": "最後の行に「にんじんがない場合、ピーマン1こでもよい」と書いてあります。",
+          "cardImg": "images/reading_cards/RD_116.jpg",
+          "card": {
+            "type": "notice",
+            "badge": "レシピ",
+            "title": "やさいカレーの作り方",
+            "body": "材料（4人分）\nじゃがいも 2こ\nにんじん 1本\nたまねぎ 1こ\nカレールー 100g\n水 600ml\n作り方\n1. じゃがいも、にんじん、たまねぎを小さく切る。\n2. なべに水と野菜を入れ、15分ゆでる。\n3. 火を止めてカレールーを入れる。\n4. もう一度5分弱火で煮る。\n※にんじんがない場合、ピーマン1こでもよい。"
+          },
+          "geminiPrompt": "A realistic Japanese recipe notice pinned on a kitchen or cafeteria wall. The notice is titled 'やさいカレーの作り方' at the top, with a clear, legible list of ingredients (じゃがいも 2こ, にんじん 1本, たまねぎ 1こ, カレールー 100g, 水 600ml), step-by-step cooking instructions, and a note at the bottom about using ピーマン instead of にんじん. The Japanese text from the card is displayed exactly, with high contrast and neat handwriting or printed font. No gibberish."
+        },
+        {
+          "id": "r10_c08_q2",
+          "cardId": "RD_116",
+          "topic": "RECIPE",
+          "storeName": "さくら食堂　レシピ掲示板",
+          "cat": "Reading",
+          "diff": "hard",
+          "prompt": "Read the document and answer.",
+          "jp": "このカレーを作るとき、野菜と水をなべに入れてから、何分ゆでますか。",
+          "opts": [
+            "5分",
+            "15分",
+            "20分"
+          ],
+          "ans": 1,
+          "exp": "2番の手順に「15分ゆでる」と書いてあるので、答えは15分です。",
+          "cardImg": "images/reading_cards/RD_116.jpg",
+          "card": {
+            "type": "notice",
+            "badge": "レシピ",
+            "title": "やさいカレーの作り方",
+            "body": "材料（4人分）\nじゃがいも 2こ\nにんじん 1本\nたまねぎ 1こ\nカレールー 100g\n水 600ml\n作り方\n1. じゃがいも、にんじん、たまねぎを小さく切る。\n2. なべに水と野菜を入れ、15分ゆでる。\n3. 火を止めてカレールーを入れる。\n4. もう一度5分弱火で煮る。\n※にんじんがない場合、ピーマン1こでもよい。"
+          },
+          "geminiPrompt": "A realistic Japanese recipe notice pinned on a kitchen or cafeteria wall. The notice is titled 'やさいカレーの作り方' at the top, with a clear, legible list of ingredients (じゃがいも 2こ, にんじん 1本, たまねぎ 1こ, カレールー 100g, 水 600ml), step-by-step cooking instructions, and a note at the bottom about using ピーマン instead of にんじん. The Japanese text from the card is displayed exactly, with high contrast and neat handwriting or printed font. No gibberish."
+        },
+        {
+          "id": "r10_c09_q1",
+          "cardId": "RD_117",
+          "topic": "WEATHER",
+          "storeName": "さくら市 天気予報掲示板",
+          "cat": "Reading",
+          "diff": "hard",
+          "prompt": "Read the document and answer.",
+          "jp": "6月15日(土)に外で洗濯物を干したいです。どんなことに気をつけたらいいですか。",
+          "opts": [
+            "強い風で洗濯物が飛ばされるかもしれません。",
+            "雨が降るので洗濯できません。",
+            "傘を必ず持って行きましょう。"
+          ],
+          "ans": 0,
+          "exp": "6月15日(土)は「晴れ時々強風」「外干し注意」と書いて আছে, তাই বাতাসে কাপড় উড়ে যেতে পারে।",
+          "cardImg": "images/reading_cards/RD_117.jpg",
+          "card": {
+            "type": "notice",
+            "badge": "天気予報",
+            "title": "今週の天気とアドバイス",
+            "body": "6月12日(水): 晴れ 最高30℃ 最低20℃ 洗濯おすすめ\n6月13日(木): 雨 最高24℃ 最低19℃ 傘を忘れずに\n6月14日(金): 曇り時々雨 最高26℃ 最低21℃ 洗濯注意\n6月15日(土): 晴れ時々強風 最高28℃ 最低18℃ 洗濯OK ただし外干し注意\n6月16日(日): 雨のち曇り 最高22℃ 最低17℃ 傘必要・洗濯不可\n※強風の日は洗濯物が飛ばされることがあります。"
+          },
+          "geminiPrompt": "A realistic Japanese weather forecast bulletin board for Sakura City, titled '今週の天気とアドバイス' at the top. The board lists daily forecasts from June 12 to June 16, with each day showing weather (sunny, rainy, cloudy, windy), high and low temperatures, and laundry/umbrella advice. At the bottom, a note about strong winds and laundry. All Japanese text from the card.title and card.body is clearly visible, high contrast, no gibberish."
+        },
+        {
+          "id": "r10_c09_q2",
+          "cardId": "RD_117",
+          "topic": "WEATHER",
+          "storeName": "さくら市 天気予報掲示板",
+          "cat": "Reading",
+          "diff": "hard",
+          "prompt": "Read the document and answer.",
+          "jp": "傘が必要で、洗濯ができない日はいつですか。",
+          "opts": [
+            "6月13日(木)",
+            "6月16日(日)",
+            "6月14日(金)"
+          ],
+          "ans": 1,
+          "exp": "6月16日(日)には「傘必要・洗濯不可」と স্পষ্টভাবে লেখা আছে।",
+          "cardImg": "images/reading_cards/RD_117.jpg",
+          "card": {
+            "type": "notice",
+            "badge": "天気予報",
+            "title": "今週の天気とアドバイス",
+            "body": "6月12日(水): 晴れ 最高30℃ 最低20℃ 洗濯おすすめ\n6月13日(木): 雨 最高24℃ 最低19℃ 傘を忘れずに\n6月14日(金): 曇り時々雨 最高26℃ 最低21℃ 洗濯注意\n6月15日(土): 晴れ時々強風 最高28℃ 最低18℃ 洗濯OK ただし外干し注意\n6月16日(日): 雨のち曇り 最高22℃ 最低17℃ 傘必要・洗濯不可\n※強風の日は洗濯物が飛ばされることがあります。"
+          },
+          "geminiPrompt": "A realistic Japanese weather forecast bulletin board for Sakura City, titled '今週の天気とアドバイス' at the top. The board lists daily forecasts from June 12 to June 16, with each day showing weather (sunny, rainy, cloudy, windy), high and low temperatures, and laundry/umbrella advice. At the bottom, a note about strong winds and laundry. All Japanese text from the card.title and card.body is clearly visible, high contrast, no gibberish."
+        },
+        {
+          "id": "c01_c10_q1",
+          "couponId": "CPN_010",
+          "storeName": "ミュージアムカフェ",
+          "cat": "Reading",
+          "diff": "easy",
+          "prompt": "Read the coupon and answer.",
+          "jp": "2024年12月22日に カフェで ラテ 300円 を買います。このクーポンは使えますか。",
+          "opts": [
+            "はい、使えます",
+            "いいえ、使えません",
+            "わかりません"
+          ],
+          "ans": 0,
+          "exp": "কুপনটি 2024/12/20 থেকে 2024/12/31 পর্যন্ত বৈধ, তাই এই তারিখে ব্যবহার করা যাবে।",
+          "cardImg": "images/reading_cards/CPN_010.jpg",
+          "card": {
+            "type": "coupon",
+            "badge": "割引券",
+            "title": "全品 10% OFF",
+            "body": "全品 10% OFF\n有効期限: 2024/12/20〜2024/12/31\n利用条件: 本クーポンは 1 回限り使用できます\n対象外: 既に割引が適用された商品は対象外です"
+          },
+          "geminiPrompt": "Create a realistic flat‑lay Japanese cafe coupon card. The card should display the badge \"割引券\" at the top left, the title \"全品 10% OFF\" prominently, and the body text exactly as: \"全品 10% OFF\\n有効期限: 2024/12/20〜2024/12/31\\n利用条件: 本クーポンは 1 回限り使用できます\\n対象外: 既に割引が適用された商品は対象外です\". Use clean typography, high contrast, and a subtle cafe background (coffee cup, pastry). No extra graphics or gibberish.",
+          "cardId": "CPN_010",
+          "topic": "COUPON"
+        },
+        {
+          "id": "c01_c10_q2",
+          "couponId": "CPN_010",
+          "storeName": "ミュージアムカフェ",
+          "cat": "Reading",
+          "diff": "easy",
+          "prompt": "Read the coupon and answer.",
+          "jp": "2025年1月5日に 同じカフェで コーヒー 250円 を買います。このクーポンは使えますか。",
+          "opts": [
+            "はい、使えます",
+            "いいえ、使えません",
+            "わかりません"
+          ],
+          "ans": 1,
+          "exp": "কুপনটি 2025/01/05 তারিখে অবৈধ, তাই ব্যবহার করা যাবে না।",
+          "cardImg": "images/reading_cards/CPN_010.jpg",
+          "card": {
+            "type": "coupon",
+            "badge": "割引券",
+            "title": "全品 10% OFF",
+            "body": "全品 10% OFF\n有効期限: 2024/12/20〜2024/12/31\n利用条件: 本クーポンは 1 回限り使用できます\n対象外: 既に割引が適用された商品は対象外です"
+          },
+          "geminiPrompt": "Create a realistic flat‑lay Japanese cafe coupon card. The card should display the badge \"割引券\" at the top left, the title \"全品 10% OFF\" prominently, and the body text exactly as: \"全品 10% OFF\\n有効期限: 2024/12/20〜2024/12/31\\n利用条件: 本クーポンは 1 回限り使用できます\\n対象外: 既に割引が適用された商品は対象外です\". Use clean typography, high contrast, and a subtle cafe background (coffee cup, pastry). No extra graphics or gibberish.",
+          "cardId": "CPN_010",
+          "topic": "COUPON"
+        },
+        {
+          "id": "r10_c11_q1",
+          "cardId": "RD_119",
+          "topic": "COURSE_AD",
+          "storeName": "さくら日本語教室",
+          "cat": "Reading",
+          "diff": "hard",
+          "prompt": "Read the document and answer.",
+          "jp": "中級クラスを受けたい20歳の人は、いつまでに申し込む必要がありますか。",
+          "opts": [
+            "3月15日まで",
+            "4月1日まで",
+            "3月10日まで"
+          ],
+          "ans": 0,
+          "exp": "申込締切は「3月15日（金）」と書いてあります。",
+          "cardImg": "images/reading_cards/RD_119.jpg",
+          "card": {
+            "type": "notice",
+            "badge": "コース案内",
+            "title": "2024年 春 日本語コース受講生募集",
+            "body": "初級クラス：月・木 10:00〜12:00\n中級クラス：火・金 14:00〜16:00\n受講料：月8,000円（教材費込）\n申込締切：3月15日（金）\n※中級クラスは18歳以上のみ\n4月1日（月）からスタート"
+          },
+          "geminiPrompt": "A realistic Japanese classroom notice board poster advertising Japanese language courses. The poster clearly displays the EXACT Japanese text: title '2024年 春 日本語コース受講生募集' and body lines about class schedules, fees, deadlines, and age restrictions. The text is high contrast and fully legible, with a neat, organized layout typical of Japanese course ads. No extra text or gibberish."
+        },
+        {
+          "id": "r10_c11_q2",
+          "cardId": "RD_119",
+          "topic": "COURSE_AD",
+          "storeName": "さくら日本語教室",
+          "cat": "Reading",
+          "diff": "hard",
+          "prompt": "Read the document and answer.",
+          "jp": "35歳の人が初級クラスに入りたい場合、週に何回授業がありますか。",
+          "opts": [
+            "1回",
+            "2回",
+            "4回"
+          ],
+          "ans": 1,
+          "exp": "初級クラスは「月・木」なので、週2回授業があります。",
+          "cardImg": "images/reading_cards/RD_119.jpg",
+          "card": {
+            "type": "notice",
+            "badge": "コース案内",
+            "title": "2024年 春 日本語コース受講生募集",
+            "body": "初級クラス：月・木 10:00〜12:00\n中級クラス：火・金 14:00〜16:00\n受講料：月8,000円（教材費込）\n申込締切：3月15日（金）\n※中級クラスは18歳以上のみ\n4月1日（月）からスタート"
+          },
+          "geminiPrompt": "A realistic Japanese classroom notice board poster advertising Japanese language courses. The poster clearly displays the EXACT Japanese text: title '2024年 春 日本語コース受講生募集' and body lines about class schedules, fees, deadlines, and age restrictions. The text is high contrast and fully legible, with a neat, organized layout typical of Japanese course ads. No extra text or gibberish."
+        },
+        {
+          "id": "r10_c12_q1",
+          "cardId": "RD_120",
+          "topic": "LOST_ITEM",
+          "storeName": "JR東口 忘れ物案内所",
+          "cat": "Reading",
+          "diff": "hard",
+          "prompt": "Read the document and answer.",
+          "jp": "青い財布を受け取りたい人は、何が必要ですか。",
+          "opts": [
+            "本人確認書類",
+            "電話予約",
+            "引換券"
+          ],
+          "ans": 0,
+          "exp": "最後の行に「財布は本人確認書類が必要です」と書いてあります。",
+          "cardImg": "images/reading_cards/RD_120.jpg",
+          "card": {
+            "type": "notice",
+            "badge": "忘れ物",
+            "title": "忘れ物のお知らせ",
+            "body": "6月15日 18時ごろ\nJR東口改札付近で\n黒い傘・青い財布・赤い手袋を発見\nお引き取りはJR東口案内所\n受付時間 9:00〜20:00\n6月22日までにご来所ください\n※財布は本人確認書類が必要です"
+          },
+          "geminiPrompt": "A realistic Japanese lost and found notice posted at a train station, with a white background and clear black text. The header reads '忘れ物のお知らせ'. The body lists: '6月15日 18時ごろ', 'JR東口改札付近で', '黒い傘・青い財布・赤い手袋を発見', 'お引き取りはJR東口案内所', '受付時間 9:00〜20:00', '6月22日までにご来所ください', and a note: '※財布は本人確認書類が必要です'. All Japanese text is sharp and legible, with a formal, official look."
+        },
+        {
+          "id": "r10_c12_q2",
+          "cardId": "RD_120",
+          "topic": "LOST_ITEM",
+          "storeName": "JR東口 忘れ物案内所",
+          "cat": "Reading",
+          "diff": "hard",
+          "prompt": "Read the document and answer.",
+          "jp": "赤い手袋をもらいに行く場合、6月21日19時にJR東口案内所で受け取れますか。",
+          "opts": [
+            "できません",
+            "できます",
+            "6月23日ならできます"
+          ],
+          "ans": 1,
+          "exp": "受付時間は9:00〜20:00、6月22日までなので、6月21日19時なら受け取れます。",
+          "cardImg": "images/reading_cards/RD_120.jpg",
+          "card": {
+            "type": "notice",
+            "badge": "忘れ物",
+            "title": "忘れ物のお知らせ",
+            "body": "6月15日 18時ごろ\nJR東口改札付近で\n黒い傘・青い財布・赤い手袋を発見\nお引き取りはJR東口案内所\n受付時間 9:00〜20:00\n6月22日までにご来所ください\n※財布は本人確認書類が必要です"
+          },
+          "geminiPrompt": "A realistic Japanese lost and found notice posted at a train station, with a white background and clear black text. The header reads '忘れ物のお知らせ'. The body lists: '6月15日 18時ごろ', 'JR東口改札付近で', '黒い傘・青い財布・赤い手袋を発見', 'お引き取りはJR東口案内所', '受付時間 9:00〜20:00', '6月22日までにご来所ください', and a note: '※財布は本人確認書類が必要です'. All Japanese text is sharp and legible, with a formal, official look."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "r10_c01_q1",
+      "cardId": "RD_109",
+      "topic": "TICKET",
+      "storeName": "さくらホール チケット売場",
+      "cat": "Reading",
+      "diff": "hard",
+      "prompt": "Read the document and answer.",
+      "jp": "6月10日に大人2人と小学生1人が当日券で入場する場合、合計いくらですか。",
+      "opts": [
+        "6,500円",
+        "7,000円",
+        "5,000円"
+      ],
+      "ans": 0,
+      "exp": "当日券は大人2,500円、子供1,500円です。2,500円×2＋1,500円＝6,500円。",
+      "cardImg": "images/reading_cards/RD_109.jpg",
+      "card": {
+        "type": "ticket",
+        "badge": "チケット",
+        "title": "演劇『春の夢』チケットご案内",
+        "body": "公演日：6月10日（日）\n開場：13:00　開演：14:00\n席番号：B-12\n入場口：西ゲート\n前売券：大人2,000円　子供1,000円\n当日券：大人2,500円　子供1,500円\n※子供は小学生以下のみ"
+      },
+      "geminiPrompt": "A realistic Japanese theater ticket counter sign for 'さくらホール', displaying the ticket information for the play '春の夢'. The sign clearly shows the Japanese text: 演劇『春の夢』チケットご案内, 公演日：6月10日（日）, 開場：13:00　開演：14:00, 席番号：B-12, 入場口：西ゲート, 前売券：大人2,000円　子供1,000円, 当日券：大人2,500円　子供1,500円, ※子供は小学生以下のみ. The layout is neat, high contrast, and all Japanese text is fully legible."
+    },
+    {
+      "id": "r10_c01_q2",
+      "cardId": "RD_109",
+      "topic": "TICKET",
+      "storeName": "さくらホール チケット売場",
+      "cat": "Reading",
+      "diff": "hard",
+      "prompt": "Read the document and answer.",
+      "jp": "中学生1人は子供料金でチケットを買えますか。",
+      "opts": [
+        "はい、買えます",
+        "いいえ、買えません",
+        "どちらでもいいです"
+      ],
+      "ans": 1,
+      "exp": "「※子供は小学生以下のみ」と書いてあるので、中学生は子供料金で買えません。",
+      "cardImg": "images/reading_cards/RD_109.jpg",
+      "card": {
+        "type": "ticket",
+        "badge": "チケット",
+        "title": "演劇『春の夢』チケットご案内",
+        "body": "公演日：6月10日（日）\n開場：13:00　開演：14:00\n席番号：B-12\n入場口：西ゲート\n前売券：大人2,000円　子供1,000円\n当日券：大人2,500円　子供1,500円\n※子供は小学生以下のみ"
+      },
+      "geminiPrompt": "A realistic Japanese theater ticket counter sign for 'さくらホール', displaying the ticket information for the play '春の夢'. The sign clearly shows the Japanese text: 演劇『春の夢』チケットご案内, 公演日：6月10日（日）, 開場：13:00　開演：14:00, 席番号：B-12, 入場口：西ゲート, 前売券：大人2,000円　子供1,000円, 当日券：大人2,500円　子供1,500円, ※子供は小学生以下のみ. The layout is neat, high contrast, and all Japanese text is fully legible."
+    },
+    {
+      "id": "r10_c02_q1",
+      "cardId": "RD_110",
+      "topic": "RECEIPT",
+      "storeName": "スーパーさくら レシート",
+      "cat": "Reading",
+      "diff": "hard",
+      "prompt": "Read the document and answer.",
+      "jp": "お客様は、りんごと牛乳を買いました。どちらも8%の税金ですが、2つの合計金額はいくらですか。",
+      "opts": [
+        "300円",
+        "120円",
+        "180円"
+      ],
+      "ans": 0,
+      "exp": "りんご120円＋牛乳180円＝300円。レシートの2行目と3行目を見てください。",
+      "cardImg": "images/reading_cards/RD_110.jpg",
+      "card": {
+        "type": "receipt",
+        "badge": "レシート",
+        "title": "お買い上げ明細",
+        "body": "2024年6月12日 18:25\nりんご 2個 120円(8%)\n牛乳 1本 180円(8%)\nお弁当 1個 400円(10%)\n合計 700円\n消費税 56円\nお預かり 1,000円\nお釣り 300円"
+      },
+      "geminiPrompt": "A realistic Japanese supermarket receipt from スーパーさくら, dated 2024年6月12日 18:25. The receipt clearly shows the following Japanese text: お買い上げ明細 at the top, then the items りんご 2個 120円(8%), 牛乳 1本 180円(8%), お弁当 1個 400円(10%), then 合計 700円, 消費税 56円, お預かり 1,000円, お釣り 300円. The receipt is white, text is black, layout is typical for Japanese supermarket receipts, and all Japanese text is clear and legible."
+    },
+    {
+      "id": "r10_c02_q2",
+      "cardId": "RD_110",
+      "topic": "RECEIPT",
+      "storeName": "スーパーさくら レシート",
+      "cat": "Reading",
+      "diff": "hard",
+      "prompt": "Read the document and answer.",
+      "jp": "お弁当の税率は10%です。このお弁当を買わなかった場合、合計金額はいくらになりますか。",
+      "opts": [
+        "700円",
+        "300円",
+        "400円"
+      ],
+      "ans": 1,
+      "exp": "お弁当を買わないと、りんごと牛乳だけなので合計は300円になります。",
+      "cardImg": "images/reading_cards/RD_110.jpg",
+      "card": {
+        "type": "receipt",
+        "badge": "レシート",
+        "title": "お買い上げ明細",
+        "body": "2024年6月12日 18:25\nりんご 2個 120円(8%)\n牛乳 1本 180円(8%)\nお弁当 1個 400円(10%)\n合計 700円\n消費税 56円\nお預かり 1,000円\nお釣り 300円"
+      },
+      "geminiPrompt": "A realistic Japanese supermarket receipt from スーパーさくら, dated 2024年6月12日 18:25. The receipt clearly shows the following Japanese text: お買い上げ明細 at the top, then the items りんご 2個 120円(8%), 牛乳 1本 180円(8%), お弁当 1個 400円(10%), then 合計 700円, 消費税 56円, お預かり 1,000円, お釣り 300円. The receipt is white, text is black, layout is typical for Japanese supermarket receipts, and all Japanese text is clear and legible."
+    },
+    {
+      "id": "r10_c03_q1",
+      "cardId": "RD_111",
+      "topic": "PRICE_TABLE",
+      "storeName": "カラオケ花火 料金表",
+      "cat": "Reading",
+      "diff": "hard",
+      "prompt": "Read the document and answer.",
+      "jp": "金曜日の19時から21時まで2時間カラオケを利用すると、いくらかかりますか。（飲み物代は含みません）",
+      "opts": [
+        "1,200円",
+        "800円",
+        "1,600円"
+      ],
+      "ans": 0,
+      "exp": "金曜日19時は平日18:00〜23:00の1時間600円なので、2時間で600円×2＝1,200円かかります。",
+      "cardImg": "images/reading_cards/RD_111.jpg",
+      "card": {
+        "type": "notice",
+        "badge": "料金表",
+        "title": "カラオケ花火 ご利用料金",
+        "body": "平日 10:00〜18:00　1時間 400円\n平日 18:00〜23:00　1時間 600円\n土日祝 10:00〜23:00　1時間 800円\nフリータイム（18:00〜23:00）\n平日 1,800円／土日祝 2,500円\n※飲み物代別　※祝前日は土日祝料金"
+      },
+      "geminiPrompt": "A realistic Japanese karaoke price table poster for 'カラオケ花火'. The poster clearly displays the following Japanese text: title 'カラオケ花火 ご利用料金' and body lines: '平日 10:00〜18:00　1時間 400円', '平日 18:00〜23:00　1時間 600円', '土日祝 10:00〜23:00　1時間 800円', 'フリータイム（18:00〜23:00）', '平日 1,800円／土日祝 2,500円', '※飲み物代別　※祝前日は土日祝料金'. The design is bright, high contrast, and easy to read, with a karaoke shop vibe and no gibberish."
+    },
+    {
+      "id": "r10_c03_q2",
+      "cardId": "RD_111",
+      "topic": "PRICE_TABLE",
+      "storeName": "カラオケ花火 料金表",
+      "cat": "Reading",
+      "diff": "hard",
+      "prompt": "Read the document and answer.",
+      "jp": "土曜日の18時から23時までフリータイムを利用したいです。料金はいくらですか。",
+      "opts": [
+        "1,800円",
+        "2,500円",
+        "3,000円"
+      ],
+      "ans": 1,
+      "exp": "土曜日は土日祝なので、フリータイム（18:00〜23:00）は2,500円です。",
+      "cardImg": "images/reading_cards/RD_111.jpg",
+      "card": {
+        "type": "notice",
+        "badge": "料金表",
+        "title": "カラオケ花火 ご利用料金",
+        "body": "平日 10:00〜18:00　1時間 400円\n平日 18:00〜23:00　1時間 600円\n土日祝 10:00〜23:00　1時間 800円\nフリータイム（18:00〜23:00）\n平日 1,800円／土日祝 2,500円\n※飲み物代別　※祝前日は土日祝料金"
+      },
+      "geminiPrompt": "A realistic Japanese karaoke price table poster for 'カラオケ花火'. The poster clearly displays the following Japanese text: title 'カラオケ花火 ご利用料金' and body lines: '平日 10:00〜18:00　1時間 400円', '平日 18:00〜23:00　1時間 600円', '土日祝 10:00〜23:00　1時間 800円', 'フリータイム（18:00〜23:00）', '平日 1,800円／土日祝 2,500円', '※飲み物代別　※祝前日は土日祝料金'. The design is bright, high contrast, and easy to read, with a karaoke shop vibe and no gibberish."
+    },
+    {
+      "id": "r10_c04_q1",
+      "cardId": "RD_112",
+      "topic": "FLOOR_GUIDE",
+      "storeName": "グリーンモール フロアガイド",
+      "cat": "Reading",
+      "diff": "hard",
+      "prompt": "Read the document and answer.",
+      "jp": "男性が映画を見たあと、すぐ近くのトイレに行きたいです。どの階でトイレが使えますか。",
+      "opts": [
+        "5Fと2F",
+        "3FとB1F",
+        "4Fと1F"
+      ],
+      "ans": 0,
+      "exp": "映画館は4Fにありますが、4Fにはトイレがありません。男性トイレは5Fと2Fにあります。",
+      "cardImg": "images/reading_cards/RD_112.jpg",
+      "card": {
+        "type": "notice",
+        "badge": "フロアガイド",
+        "title": "グリーンモール　フロア案内",
+        "body": "5F　レストラン／トイレ（男性・女性）\n4F　映画館／非常口\n3F　書店／カフェ／トイレ（女性）\n2F　洋服店／子ども広場／トイレ（男性）\n1F　食品売場／総合案内／出口\nB1F　駐車場／トイレ（多目的）"
+      },
+      "geminiPrompt": "A realistic Japanese shopping mall floor guide poster. It clearly displays the title グリーンモール　フロア案内 at the top. Below, show a vertical list with floors 5F, 4F, 3F, 2F, 1F, B1F, and for each, exactly the Japanese text from the card.body, including icons for toilets, exit, emergency exit, etc. The text must be sharp and fully legible, with high contrast. No gibberish."
+    },
+    {
+      "id": "r10_c04_q2",
+      "cardId": "RD_112",
+      "topic": "FLOOR_GUIDE",
+      "storeName": "グリーンモール フロアガイド",
+      "cat": "Reading",
+      "diff": "hard",
+      "prompt": "Read the document and answer.",
+      "jp": "車いすの人が使えるトイレはどの階にありますか。",
+      "opts": [
+        "1F",
+        "B1F",
+        "3F"
+      ],
+      "ans": 1,
+      "exp": "B1Fに「トイレ（多目的）」と書いてあり、車いすの人も使えます。",
+      "cardImg": "images/reading_cards/RD_112.jpg",
+      "card": {
+        "type": "notice",
+        "badge": "フロアガイド",
+        "title": "グリーンモール　フロア案内",
+        "body": "5F　レストラン／トイレ（男性・女性）\n4F　映画館／非常口\n3F　書店／カフェ／トイレ（女性）\n2F　洋服店／子ども広場／トイレ（男性）\n1F　食品売場／総合案内／出口\nB1F　駐車場／トイレ（多目的）"
+      },
+      "geminiPrompt": "A realistic Japanese shopping mall floor guide poster. It clearly displays the title グリーンモール　フロア案内 at the top. Below, show a vertical list with floors 5F, 4F, 3F, 2F, 1F, B1F, and for each, exactly the Japanese text from the card.body, including icons for toilets, exit, emergency exit, etc. The text must be sharp and fully legible, with high contrast. No gibberish."
+    },
+    {
+      "id": "r10_c05_q1",
+      "cardId": "RD_113",
+      "topic": "SIGN_BOARD",
+      "storeName": "オフィス会議室ドア",
+      "cat": "Reading",
+      "diff": "hard",
+      "prompt": "Read the document and answer.",
+      "jp": "金曜日に会議室を使いたいですが、どうなりますか。",
+      "opts": [
+        "使えません。",
+        "スリッパを使えば使えます。",
+        "ランプが赤なら使えます。"
+      ],
+      "ans": 0,
+      "exp": "毎週金曜日は清掃のため使用できません。なので使えません。",
+      "cardImg": "images/reading_cards/RD_113.jpg",
+      "card": {
+        "type": "notice",
+        "badge": "張り紙",
+        "title": "会議室ご利用について",
+        "body": "この会議室は予約制です。\n土足厳禁。スリッパをご利用ください。\n毎週金曜日は清掃のため使用できません。\nドアは「押す」と開きます。\n故障中の場合、隣の部屋をご利用ください。\n使用中はランプが赤になります。\n"
+      },
+      "geminiPrompt": "A realistic Japanese office meeting room door with a white paper notice taped to it. The notice has the header '会議室ご利用について' in bold, and underneath, the following Japanese lines in clear, legible font: 'この会議室は予約制です。 土足厳禁。スリッパをご利用ください。 毎週金曜日は清掃のため使用できません。 ドアは「押す」と開きます。 故障中の場合、隣の部屋をご利用ください。 使用中はランプが赤になります。'. The sign is high contrast and easy to read, with no gibberish."
+    },
+    {
+      "id": "r10_c05_q2",
+      "cardId": "RD_113",
+      "topic": "SIGN_BOARD",
+      "storeName": "オフィス会議室ドア",
+      "cat": "Reading",
+      "diff": "hard",
+      "prompt": "Read the document and answer.",
+      "jp": "会議室のドアが故障中のとき、どうしますか。",
+      "opts": [
+        "スリッパを使います。",
+        "隣の部屋を使います。",
+        "ランプを見ます。"
+      ],
+      "ans": 1,
+      "exp": "「故障中の場合、隣の部屋をご利用ください」と書いてあります。",
+      "cardImg": "images/reading_cards/RD_113.jpg",
+      "card": {
+        "type": "notice",
+        "badge": "張り紙",
+        "title": "会議室ご利用について",
+        "body": "この会議室は予約制です。\n土足厳禁。スリッパをご利用ください。\n毎週金曜日は清掃のため使用できません。\nドアは「押す」と開きます。\n故障中の場合、隣の部屋をご利用ください。\n使用中はランプが赤になります。\n"
+      },
+      "geminiPrompt": "A realistic Japanese office meeting room door with a white paper notice taped to it. The notice has the header '会議室ご利用について' in bold, and underneath, the following Japanese lines in clear, legible font: 'この会議室は予約制です。 土足厳禁。スリッパをご利用ください。 毎週金曜日は清掃のため使用できません。 ドアは「押す」と開きます。 故障中の場合、隣の部屋をご利用ください。 使用中はランプが赤になります。'. The sign is high contrast and easy to read, with no gibberish."
+    },
+    {
+      "id": "r10_c06_q1",
+      "cardId": "RD_114",
+      "topic": "ATM_MACHINE",
+      "storeName": "みずほ銀行ATM 画面案内",
+      "cat": "Reading",
+      "diff": "hard",
+      "prompt": "Read the document and answer.",
+      "jp": "土曜日の19時に現金を引き出すと、手数料はいくらですか。",
+      "opts": [
+        "220円",
+        "110円",
+        "無料"
+      ],
+      "ans": 0,
+      "exp": "18時以降は220円と書いてあるので、19時は220円です。",
+      "cardImg": "images/reading_cards/RD_114.jpg",
+      "card": {
+        "type": "notice",
+        "badge": "ATM案内",
+        "title": "ATMご利用のご案内",
+        "body": "現金引き出し：4:00〜23:00\n振込：8:00〜21:00（平日のみ）\n引き出し手数料：110円（8:00〜18:00）\n引き出し手数料：220円（18:00〜23:00）\n1日の引き出し限度額：20万円\n暗証番号を3回間違えると利用停止\n※祝日は振込できません"
+      },
+      "geminiPrompt": "A realistic Japanese ATM touchscreen interface from Mizuho Bank, showing an informational screen with the title 'ATMご利用のご案内' and the following Japanese text clearly and legibly: '現金引き出し：4:00〜23:00\n振込：8:00〜21:00（平日のみ）\n引き出し手数料：110円（8:00〜18:00）\n引き出し手数料：220円（18:00〜23:00）\n1日の引き出し限度額：20万円\n暗証番号を3回間違えると利用停止\n※祝日は振込できません' in high contrast. No gibberish, all text matches exactly."
+    },
+    {
+      "id": "r10_c06_q2",
+      "cardId": "RD_114",
+      "topic": "ATM_MACHINE",
+      "storeName": "みずほ銀行ATM 画面案内",
+      "cat": "Reading",
+      "diff": "hard",
+      "prompt": "Read the document and answer.",
+      "jp": "祝日にATMで振込をしたいとき、どうなりますか。",
+      "opts": [
+        "できます",
+        "できません",
+        "手数料が高くなります"
+      ],
+      "ans": 1,
+      "exp": "「※祝日は振込できません」と書いてあります。",
+      "cardImg": "images/reading_cards/RD_114.jpg",
+      "card": {
+        "type": "notice",
+        "badge": "ATM案内",
+        "title": "ATMご利用のご案内",
+        "body": "現金引き出し：4:00〜23:00\n振込：8:00〜21:00（平日のみ）\n引き出し手数料：110円（8:00〜18:00）\n引き出し手数料：220円（18:00〜23:00）\n1日の引き出し限度額：20万円\n暗証番号を3回間違えると利用停止\n※祝日は振込できません"
+      },
+      "geminiPrompt": "A realistic Japanese ATM touchscreen interface from Mizuho Bank, showing an informational screen with the title 'ATMご利用のご案内' and the following Japanese text clearly and legibly: '現金引き出し：4:00〜23:00\n振込：8:00〜21:00（平日のみ）\n引き出し手数料：110円（8:00〜18:00）\n引き出し手数料：220円（18:00〜23:00）\n1日の引き出し限度額：20万円\n暗証番号を3回間違えると利用停止\n※祝日は振込できません' in high contrast. No gibberish, all text matches exactly."
+    },
+    {
+      "id": "r10_c07_q1",
+      "cardId": "RD_115",
+      "topic": "APPLIANCE_GUIDE",
+      "storeName": "パナソニック洗濯機 操作パネル",
+      "cat": "Reading",
+      "diff": "hard",
+      "prompt": "Read the document and answer.",
+      "jp": "お急ぎコースを使いたいですが、洗剤を入れるタイミングはいつですか。",
+      "opts": [
+        "最初に入れます。",
+        "途中で入れます。",
+        "終わってから入れます。"
+      ],
+      "ans": 0,
+      "exp": "「洗剤は先に入れてください。」と書いてあるので、最初に入れます。",
+      "cardImg": "images/reading_cards/RD_115.jpg",
+      "card": {
+        "type": "notice",
+        "badge": "使い方",
+        "title": "洗濯機の使い方（標準・お急ぎ・予約）",
+        "body": "1. 電源ボタンを押します。\n2. コースを選びます：\n　標準／お急ぎ／毛布\n3. お急ぎコースは30分で終了します。\n4. 予約ボタンで1〜9時間後に開始できます。\n5. 毛布コースは2kgまでです。\n6. 洗剤は先に入れてください。\n※予約中はコース変更できません。"
+      },
+      "geminiPrompt": "A realistic Japanese washing machine control panel instruction sheet, showing the exact Japanese text from the card.title and card.body. The text should be clearly visible, high-contrast, and legible, with simple icons or button labels for 電源, コース, 予約, and clear step-by-step instructions. No gibberish."
+    },
+    {
+      "id": "r10_c07_q2",
+      "cardId": "RD_115",
+      "topic": "APPLIANCE_GUIDE",
+      "storeName": "パナソニック洗濯機 操作パネル",
+      "cat": "Reading",
+      "diff": "hard",
+      "prompt": "Read the document and answer.",
+      "jp": "予約ボタンを使って5時間後に洗濯を始めたいです。予約中にコースを標準からお急ぎに変えられますか。",
+      "opts": [
+        "はい、変えられます。",
+        "いいえ、変えられません。",
+        "予約をキャンセルすれば変えられます。"
+      ],
+      "ans": 1,
+      "exp": "「※予約中はコース変更できません。」とあるので、予約中は変えられません。",
+      "cardImg": "images/reading_cards/RD_115.jpg",
+      "card": {
+        "type": "notice",
+        "badge": "使い方",
+        "title": "洗濯機の使い方（標準・お急ぎ・予約）",
+        "body": "1. 電源ボタンを押します。\n2. コースを選びます：\n　標準／お急ぎ／毛布\n3. お急ぎコースは30分で終了します。\n4. 予約ボタンで1〜9時間後に開始できます。\n5. 毛布コースは2kgまでです。\n6. 洗剤は先に入れてください。\n※予約中はコース変更できません。"
+      },
+      "geminiPrompt": "A realistic Japanese washing machine control panel instruction sheet, showing the exact Japanese text from the card.title and card.body. The text should be clearly visible, high-contrast, and legible, with simple icons or button labels for 電源, コース, 予約, and clear step-by-step instructions. No gibberish."
+    },
+    {
+      "id": "r10_c08_q1",
+      "cardId": "RD_116",
+      "topic": "RECIPE",
+      "storeName": "さくら食堂　レシピ掲示板",
+      "cat": "Reading",
+      "diff": "hard",
+      "prompt": "Read the document and answer.",
+      "jp": "このレシピで、にんじんがないとき、どうしますか。",
+      "opts": [
+        "ピーマン1こを使います。",
+        "たまねぎを2こ使います。",
+        "カレールーを多く入れます。"
+      ],
+      "ans": 0,
+      "exp": "最後の行に「にんじんがない場合、ピーマン1こでもよい」と書いてあります。",
+      "cardImg": "images/reading_cards/RD_116.jpg",
+      "card": {
+        "type": "notice",
+        "badge": "レシピ",
+        "title": "やさいカレーの作り方",
+        "body": "材料（4人分）\nじゃがいも 2こ\nにんじん 1本\nたまねぎ 1こ\nカレールー 100g\n水 600ml\n作り方\n1. じゃがいも、にんじん、たまねぎを小さく切る。\n2. なべに水と野菜を入れ、15分ゆでる。\n3. 火を止めてカレールーを入れる。\n4. もう一度5分弱火で煮る。\n※にんじんがない場合、ピーマン1こでもよい。"
+      },
+      "geminiPrompt": "A realistic Japanese recipe notice pinned on a kitchen or cafeteria wall. The notice is titled 'やさいカレーの作り方' at the top, with a clear, legible list of ingredients (じゃがいも 2こ, にんじん 1本, たまねぎ 1こ, カレールー 100g, 水 600ml), step-by-step cooking instructions, and a note at the bottom about using ピーマン instead of にんじん. The Japanese text from the card is displayed exactly, with high contrast and neat handwriting or printed font. No gibberish."
+    },
+    {
+      "id": "r10_c08_q2",
+      "cardId": "RD_116",
+      "topic": "RECIPE",
+      "storeName": "さくら食堂　レシピ掲示板",
+      "cat": "Reading",
+      "diff": "hard",
+      "prompt": "Read the document and answer.",
+      "jp": "このカレーを作るとき、野菜と水をなべに入れてから、何分ゆでますか。",
+      "opts": [
+        "5分",
+        "15分",
+        "20分"
+      ],
+      "ans": 1,
+      "exp": "2番の手順に「15分ゆでる」と書いてあるので、答えは15分です。",
+      "cardImg": "images/reading_cards/RD_116.jpg",
+      "card": {
+        "type": "notice",
+        "badge": "レシピ",
+        "title": "やさいカレーの作り方",
+        "body": "材料（4人分）\nじゃがいも 2こ\nにんじん 1本\nたまねぎ 1こ\nカレールー 100g\n水 600ml\n作り方\n1. じゃがいも、にんじん、たまねぎを小さく切る。\n2. なべに水と野菜を入れ、15分ゆでる。\n3. 火を止めてカレールーを入れる。\n4. もう一度5分弱火で煮る。\n※にんじんがない場合、ピーマン1こでもよい。"
+      },
+      "geminiPrompt": "A realistic Japanese recipe notice pinned on a kitchen or cafeteria wall. The notice is titled 'やさいカレーの作り方' at the top, with a clear, legible list of ingredients (じゃがいも 2こ, にんじん 1本, たまねぎ 1こ, カレールー 100g, 水 600ml), step-by-step cooking instructions, and a note at the bottom about using ピーマン instead of にんじん. The Japanese text from the card is displayed exactly, with high contrast and neat handwriting or printed font. No gibberish."
+    },
+    {
+      "id": "r10_c09_q1",
+      "cardId": "RD_117",
+      "topic": "WEATHER",
+      "storeName": "さくら市 天気予報掲示板",
+      "cat": "Reading",
+      "diff": "hard",
+      "prompt": "Read the document and answer.",
+      "jp": "6月15日(土)に外で洗濯物を干したいです。どんなことに気をつけたらいいですか。",
+      "opts": [
+        "強い風で洗濯物が飛ばされるかもしれません。",
+        "雨が降るので洗濯できません。",
+        "傘を必ず持って行きましょう。"
+      ],
+      "ans": 0,
+      "exp": "6月15日(土)は「晴れ時々強風」「外干し注意」と書いて আছে, তাই বাতাসে কাপড় উড়ে যেতে পারে।",
+      "cardImg": "images/reading_cards/RD_117.jpg",
+      "card": {
+        "type": "notice",
+        "badge": "天気予報",
+        "title": "今週の天気とアドバイス",
+        "body": "6月12日(水): 晴れ 最高30℃ 最低20℃ 洗濯おすすめ\n6月13日(木): 雨 最高24℃ 最低19℃ 傘を忘れずに\n6月14日(金): 曇り時々雨 最高26℃ 最低21℃ 洗濯注意\n6月15日(土): 晴れ時々強風 最高28℃ 最低18℃ 洗濯OK ただし外干し注意\n6月16日(日): 雨のち曇り 最高22℃ 最低17℃ 傘必要・洗濯不可\n※強風の日は洗濯物が飛ばされることがあります。"
+      },
+      "geminiPrompt": "A realistic Japanese weather forecast bulletin board for Sakura City, titled '今週の天気とアドバイス' at the top. The board lists daily forecasts from June 12 to June 16, with each day showing weather (sunny, rainy, cloudy, windy), high and low temperatures, and laundry/umbrella advice. At the bottom, a note about strong winds and laundry. All Japanese text from the card.title and card.body is clearly visible, high contrast, no gibberish."
+    },
+    {
+      "id": "r10_c09_q2",
+      "cardId": "RD_117",
+      "topic": "WEATHER",
+      "storeName": "さくら市 天気予報掲示板",
+      "cat": "Reading",
+      "diff": "hard",
+      "prompt": "Read the document and answer.",
+      "jp": "傘が必要で、洗濯ができない日はいつですか。",
+      "opts": [
+        "6月13日(木)",
+        "6月16日(日)",
+        "6月14日(金)"
+      ],
+      "ans": 1,
+      "exp": "6月16日(日)には「傘必要・洗濯不可」と স্পষ্টভাবে লেখা আছে।",
+      "cardImg": "images/reading_cards/RD_117.jpg",
+      "card": {
+        "type": "notice",
+        "badge": "天気予報",
+        "title": "今週の天気とアドバイス",
+        "body": "6月12日(水): 晴れ 最高30℃ 最低20℃ 洗濯おすすめ\n6月13日(木): 雨 最高24℃ 最低19℃ 傘を忘れずに\n6月14日(金): 曇り時々雨 最高26℃ 最低21℃ 洗濯注意\n6月15日(土): 晴れ時々強風 最高28℃ 最低18℃ 洗濯OK ただし外干し注意\n6月16日(日): 雨のち曇り 最高22℃ 最低17℃ 傘必要・洗濯不可\n※強風の日は洗濯物が飛ばされることがあります。"
+      },
+      "geminiPrompt": "A realistic Japanese weather forecast bulletin board for Sakura City, titled '今週の天気とアドバイス' at the top. The board lists daily forecasts from June 12 to June 16, with each day showing weather (sunny, rainy, cloudy, windy), high and low temperatures, and laundry/umbrella advice. At the bottom, a note about strong winds and laundry. All Japanese text from the card.title and card.body is clearly visible, high contrast, no gibberish."
+    },
+    {
+      "id": "c01_c10_q1",
+      "couponId": "CPN_010",
+      "storeName": "ミュージアムカフェ",
+      "cat": "Reading",
+      "diff": "easy",
+      "prompt": "Read the coupon and answer.",
+      "jp": "2024年12月22日に カフェで ラテ 300円 を買います。このクーポンは使えますか。",
+      "opts": [
+        "はい、使えます",
+        "いいえ、使えません",
+        "わかりません"
+      ],
+      "ans": 0,
+      "exp": "কুপনটি 2024/12/20 থেকে 2024/12/31 পর্যন্ত বৈধ, তাই এই তারিখে ব্যবহার করা যাবে।",
+      "cardImg": "images/reading_cards/CPN_010.jpg",
+      "card": {
+        "type": "coupon",
+        "badge": "割引券",
+        "title": "全品 10% OFF",
+        "body": "全品 10% OFF\n有効期限: 2024/12/20〜2024/12/31\n利用条件: 本クーポンは 1 回限り使用できます\n対象外: 既に割引が適用された商品は対象外です"
+      },
+      "geminiPrompt": "Create a realistic flat‑lay Japanese cafe coupon card. The card should display the badge \"割引券\" at the top left, the title \"全品 10% OFF\" prominently, and the body text exactly as: \"全品 10% OFF\\n有効期限: 2024/12/20〜2024/12/31\\n利用条件: 本クーポンは 1 回限り使用できます\\n対象外: 既に割引が適用された商品は対象外です\". Use clean typography, high contrast, and a subtle cafe background (coffee cup, pastry). No extra graphics or gibberish.",
+      "cardId": "CPN_010",
+      "topic": "COUPON"
+    },
+    {
+      "id": "c01_c10_q2",
+      "couponId": "CPN_010",
+      "storeName": "ミュージアムカフェ",
+      "cat": "Reading",
+      "diff": "easy",
+      "prompt": "Read the coupon and answer.",
+      "jp": "2025年1月5日に 同じカフェで コーヒー 250円 を買います。このクーポンは使えますか。",
+      "opts": [
+        "はい、使えます",
+        "いいえ、使えません",
+        "わかりません"
+      ],
+      "ans": 1,
+      "exp": "কুপনটি 2025/01/05 তারিখে অবৈধ, তাই ব্যবহার করা যাবে না।",
+      "cardImg": "images/reading_cards/CPN_010.jpg",
+      "card": {
+        "type": "coupon",
+        "badge": "割引券",
+        "title": "全品 10% OFF",
+        "body": "全品 10% OFF\n有効期限: 2024/12/20〜2024/12/31\n利用条件: 本クーポンは 1 回限り使用できます\n対象外: 既に割引が適用された商品は対象外です"
+      },
+      "geminiPrompt": "Create a realistic flat‑lay Japanese cafe coupon card. The card should display the badge \"割引券\" at the top left, the title \"全品 10% OFF\" prominently, and the body text exactly as: \"全品 10% OFF\\n有効期限: 2024/12/20〜2024/12/31\\n利用条件: 本クーポンは 1 回限り使用できます\\n対象外: 既に割引が適用された商品は対象外です\". Use clean typography, high contrast, and a subtle cafe background (coffee cup, pastry). No extra graphics or gibberish.",
+      "cardId": "CPN_010",
+      "topic": "COUPON"
+    },
+    {
+      "id": "r10_c11_q1",
+      "cardId": "RD_119",
+      "topic": "COURSE_AD",
+      "storeName": "さくら日本語教室",
+      "cat": "Reading",
+      "diff": "hard",
+      "prompt": "Read the document and answer.",
+      "jp": "中級クラスを受けたい20歳の人は、いつまでに申し込む必要がありますか。",
+      "opts": [
+        "3月15日まで",
+        "4月1日まで",
+        "3月10日まで"
+      ],
+      "ans": 0,
+      "exp": "申込締切は「3月15日（金）」と書いてあります。",
+      "cardImg": "images/reading_cards/RD_119.jpg",
+      "card": {
+        "type": "notice",
+        "badge": "コース案内",
+        "title": "2024年 春 日本語コース受講生募集",
+        "body": "初級クラス：月・木 10:00〜12:00\n中級クラス：火・金 14:00〜16:00\n受講料：月8,000円（教材費込）\n申込締切：3月15日（金）\n※中級クラスは18歳以上のみ\n4月1日（月）からスタート"
+      },
+      "geminiPrompt": "A realistic Japanese classroom notice board poster advertising Japanese language courses. The poster clearly displays the EXACT Japanese text: title '2024年 春 日本語コース受講生募集' and body lines about class schedules, fees, deadlines, and age restrictions. The text is high contrast and fully legible, with a neat, organized layout typical of Japanese course ads. No extra text or gibberish."
+    },
+    {
+      "id": "r10_c11_q2",
+      "cardId": "RD_119",
+      "topic": "COURSE_AD",
+      "storeName": "さくら日本語教室",
+      "cat": "Reading",
+      "diff": "hard",
+      "prompt": "Read the document and answer.",
+      "jp": "35歳の人が初級クラスに入りたい場合、週に何回授業がありますか。",
+      "opts": [
+        "1回",
+        "2回",
+        "4回"
+      ],
+      "ans": 1,
+      "exp": "初級クラスは「月・木」なので、週2回授業があります。",
+      "cardImg": "images/reading_cards/RD_119.jpg",
+      "card": {
+        "type": "notice",
+        "badge": "コース案内",
+        "title": "2024年 春 日本語コース受講生募集",
+        "body": "初級クラス：月・木 10:00〜12:00\n中級クラス：火・金 14:00〜16:00\n受講料：月8,000円（教材費込）\n申込締切：3月15日（金）\n※中級クラスは18歳以上のみ\n4月1日（月）からスタート"
+      },
+      "geminiPrompt": "A realistic Japanese classroom notice board poster advertising Japanese language courses. The poster clearly displays the EXACT Japanese text: title '2024年 春 日本語コース受講生募集' and body lines about class schedules, fees, deadlines, and age restrictions. The text is high contrast and fully legible, with a neat, organized layout typical of Japanese course ads. No extra text or gibberish."
+    },
+    {
+      "id": "r10_c12_q1",
+      "cardId": "RD_120",
+      "topic": "LOST_ITEM",
+      "storeName": "JR東口 忘れ物案内所",
+      "cat": "Reading",
+      "diff": "hard",
+      "prompt": "Read the document and answer.",
+      "jp": "青い財布を受け取りたい人は、何が必要ですか。",
+      "opts": [
+        "本人確認書類",
+        "電話予約",
+        "引換券"
+      ],
+      "ans": 0,
+      "exp": "最後の行に「財布は本人確認書類が必要です」と書いてあります。",
+      "cardImg": "images/reading_cards/RD_120.jpg",
+      "card": {
+        "type": "notice",
+        "badge": "忘れ物",
+        "title": "忘れ物のお知らせ",
+        "body": "6月15日 18時ごろ\nJR東口改札付近で\n黒い傘・青い財布・赤い手袋を発見\nお引き取りはJR東口案内所\n受付時間 9:00〜20:00\n6月22日までにご来所ください\n※財布は本人確認書類が必要です"
+      },
+      "geminiPrompt": "A realistic Japanese lost and found notice posted at a train station, with a white background and clear black text. The header reads '忘れ物のお知らせ'. The body lists: '6月15日 18時ごろ', 'JR東口改札付近で', '黒い傘・青い財布・赤い手袋を発見', 'お引き取りはJR東口案内所', '受付時間 9:00〜20:00', '6月22日までにご来所ください', and a note: '※財布は本人確認書類が必要です'. All Japanese text is sharp and legible, with a formal, official look."
+    },
+    {
+      "id": "r10_c12_q2",
+      "cardId": "RD_120",
+      "topic": "LOST_ITEM",
+      "storeName": "JR東口 忘れ物案内所",
+      "cat": "Reading",
+      "diff": "hard",
+      "prompt": "Read the document and answer.",
+      "jp": "赤い手袋をもらいに行く場合、6月21日19時にJR東口案内所で受け取れますか。",
+      "opts": [
+        "できません",
+        "できます",
+        "6月23日ならできます"
+      ],
+      "ans": 1,
+      "exp": "受付時間は9:00〜20:00、6月22日までなので、6月21日19時なら受け取れます。",
+      "cardImg": "images/reading_cards/RD_120.jpg",
+      "card": {
+        "type": "notice",
+        "badge": "忘れ物",
+        "title": "忘れ物のお知らせ",
+        "body": "6月15日 18時ごろ\nJR東口改札付近で\n黒い傘・青い財布・赤い手袋を発見\nお引き取りはJR東口案内所\n受付時間 9:00〜20:00\n6月22日までにご来所ください\n※財布は本人確認書類が必要です"
+      },
+      "geminiPrompt": "A realistic Japanese lost and found notice posted at a train station, with a white background and clear black text. The header reads '忘れ物のお知らせ'. The body lists: '6月15日 18時ごろ', 'JR東口改札付近で', '黒い傘・青い財布・赤い手袋を発見', 'お引き取りはJR東口案内所', '受付時間 9:00〜20:00', '6月22日までにご来所ください', and a note: '※財布は本人確認書類が必要です'. All Japanese text is sharp and legible, with a formal, official look."
+    }
+  ]
+}

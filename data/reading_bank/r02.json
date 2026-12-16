@@ -1,0 +1,1221 @@
+{
+  "id": "r02",
+  "title": "Reading Bank #02 · Daily Menus, Notices & Labels",
+  "tier": "easy",
+  "subtitle": "12 Cards · 24 Questions · Easy Tier",
+  "timeMin": 20,
+  "sections": [
+    {
+      "name": "JFT Reading Topics",
+      "timeMin": 20,
+      "questions": [
+        {
+          "id": "r02_c01_q1",
+          "cardId": "RD_013",
+          "topic": "MESSAGE_EMAIL",
+          "storeName": "田中さんからのメール",
+          "cat": "Reading",
+          "diff": "easy",
+          "prompt": "Read the document and answer.",
+          "jp": "山田さんは、いつ「すし屋 花」に行く予定ですか。",
+          "opts": [
+            "明日の12時15分",
+            "明日の12時30分",
+            "今日（火曜日）の12時30分"
+          ],
+          "ans": 1,
+          "exp": "メールの本文に「明日（水曜日）の12時30分に」と書いてあります。12時15分は田中さんが着く時間です。",
+          "cardImg": "images/reading_cards/RD_013.jpg",
+          "card": {
+            "type": "email",
+            "badge": "メール",
+            "title": "お昼ご飯の約束",
+            "body": "山田さん\n\nこんにちは、田中です。\n\n明日（水曜日）の12時30分に、\n駅前の「すし屋 花」で会いませんか。\n\n私は12時15分に着きます。\n\n返信を待っています。\n\n田中"
+          },
+          "geminiPrompt": "A clean, realistic screenshot of a Japanese email interface on a smartphone or computer screen. The email is from 'Tanaka' to 'Yamada'. The subject line is 'Lunch Appointment'. The body text is in Japanese, clearly legible, black text on white background. The text matches exactly: 'Yamada-san, Hello, Tanaka. How about meeting at Sushi House Hana in front of the station tomorrow (Wednesday) at 12:30? I will arrive at 12:15. Waiting for your reply. Tanaka'. High contrast, no gibberish, professional font."
+        },
+        {
+          "id": "r02_c01_q2",
+          "cardId": "RD_013",
+          "topic": "MESSAGE_EMAIL",
+          "storeName": "田中さんからのメール",
+          "cat": "Reading",
+          "diff": "easy",
+          "prompt": "Read the document and answer.",
+          "jp": "田中さんは、どこで山田さんと会いたいと言っていますか。",
+          "opts": [
+            "駅前の「すし屋 花」",
+            "田中さんの家",
+            "山田さんの会社"
+          ],
+          "ans": 0,
+          "exp": "メールの本文に「駅前の『すし屋 花』で会いませんか」と書いてあります。",
+          "cardImg": "images/reading_cards/RD_013.jpg",
+          "card": {
+            "type": "email",
+            "badge": "メール",
+            "title": "お昼ご飯の約束",
+            "body": "山田さん\n\nこんにちは、田中です。\n\n明日（水曜日）の12時30分に、\n駅前の「すし屋 花」で会いませんか。\n\n私は12時15分に着きます。\n\n返信を待っています。\n\n田中"
+          },
+          "geminiPrompt": "A clean, realistic screenshot of a Japanese email interface on a smartphone or computer screen. The email is from 'Tanaka' to 'Yamada'. The subject line is 'Lunch Appointment'. The body text is in Japanese, clearly legible, black text on white background. The text matches exactly: 'Yamada-san, Hello, Tanaka. How about meeting at Sushi House Hana in front of the station tomorrow (Wednesday) at 12:30? I will arrive at 12:15. Waiting for your reply. Tanaka'. High contrast, no gibberish, professional font."
+        },
+        {
+          "id": "c01_c02_q1",
+          "couponId": "CPN_002",
+          "storeName": "とんこつラーメン店",
+          "cat": "Reading",
+          "diff": "easy",
+          "prompt": "Read the coupon and answer.",
+          "jp": "合計金額が600円のとき、このクーポンは使えますか。",
+          "opts": [
+            "はい、使えます",
+            "いいえ、使えません",
+            "わかりません"
+          ],
+          "ans": 0,
+          "exp": "কুপনে বলা আছে 'お会計合計が500円以上のときに使用可' তাই 600円 হলে ব্যবহার করা যায়।",
+          "cardImg": "images/reading_cards/CPN_002.jpg",
+          "card": {
+            "type": "coupon",
+            "badge": "割引券",
+            "title": "ドリンク 10% OFF",
+            "body": "ドリンク全品 10% 割引\n有効期限: 2024年12月31日まで\nご利用条件: お会計合計が500円以上のときに使用可\n対象外: アルコール飲料\n※ 他のクーポンとの併用はできません"
+          },
+          "geminiPrompt": "Create a realistic flat‑lay image of a Japanese retail coupon card for \"とんこつラーメン店\". The card should clearly display the badge \"割引券\", the title \"ドリンク 10% OFF\", and the body text exactly as provided: each line separated by line breaks, legible and high‑contrast on a white background. Include typical coupon design elements (border, subtle pattern) but keep the focus on the Japanese text.",
+          "cardId": "CPN_002",
+          "topic": "COUPON"
+        },
+        {
+          "id": "c01_c02_q2",
+          "couponId": "CPN_002",
+          "storeName": "とんこつラーメン店",
+          "cat": "Reading",
+          "diff": "easy",
+          "prompt": "Read the coupon and answer.",
+          "jp": "アルコール飲料を1本だけ注文した場合、このクーポンは使えますか。",
+          "opts": [
+            "はい、使えます",
+            "いいえ、使えません",
+            "一部だけ使えます"
+          ],
+          "ans": 1,
+          "exp": "কুপনে '対象外: アルコール飲料' উল্লেখ আছে, তাই অ্যালকোহল পানীয়ে এটি ব্যবহার করা যায় না।",
+          "cardImg": "images/reading_cards/CPN_002.jpg",
+          "card": {
+            "type": "coupon",
+            "badge": "割引券",
+            "title": "ドリンク 10% OFF",
+            "body": "ドリンク全品 10% 割引\n有効期限: 2024年12月31日まで\nご利用条件: お会計合計が500円以上のときに使用可\n対象外: アルコール飲料\n※ 他のクーポンとの併用はできません"
+          },
+          "geminiPrompt": "Create a realistic flat‑lay image of a Japanese retail coupon card for \"とんこつラーメン店\". The card should clearly display the badge \"割引券\", the title \"ドリンク 10% OFF\", and the body text exactly as provided: each line separated by line breaks, legible and high‑contrast on a white background. Include typical coupon design elements (border, subtle pattern) but keep the focus on the Japanese text.",
+          "cardId": "CPN_002",
+          "topic": "COUPON"
+        },
+        {
+          "id": "r02_c03_q1",
+          "cardId": "RD_015",
+          "topic": "PRODUCT_LABEL",
+          "storeName": "フリーズドライいちご",
+          "cat": "Reading",
+          "diff": "easy",
+          "prompt": "Read the document and answer.",
+          "jp": "このいちごの賞味期限はいつですか。",
+          "opts": [
+            "2025年10月31日",
+            "2025年11月30日",
+            "2024年10月31日"
+          ],
+          "ans": 0,
+          "exp": "ラベルの「賞味期限：2025年10月31日」という行に書いてあります。",
+          "cardImg": "images/reading_cards/RD_015.jpg",
+          "card": {
+            "type": "label",
+            "badge": "食品表示",
+            "title": "フリーズドライいちご",
+            "body": "名称：フリーズドライいちご\n原材料：いちご（国産）\n賞味期限：2025年10月31日\n保存方法：直射日光を避け、涼しい所で保存してください。\n栄養成分表示（100g当たり）\nエネルギー：350kcal\nたんぱく質：5.0g\n炭水化物：80.0g"
+          },
+          "geminiPrompt": "A high-resolution, realistic close-up photo of a white rectangular food label sticker on a clear plastic bag containing freeze-dried strawberries. The label is clean and minimalist with black Japanese text. The text is clearly legible and arranged in a standard Japanese food label format. Top line: '名称：フリーズドライいちご'. Second line: '原材料：いちご（国産）'. Third line: '賞味期限：2025年10月31日'. Fourth line: '保存方法：直射日光を避け、涼しい所で保存してください。'. Bottom section titled '栄養成分表示（100g当たり）' followed by 'エネルギー：350kcal' and 'たんぱく質：5.0g'. The background is a soft, neutral beige surface. No other objects or distractions."
+        },
+        {
+          "id": "r02_c03_q2",
+          "cardId": "RD_015",
+          "topic": "PRODUCT_LABEL",
+          "storeName": "フリーズドライいちご",
+          "cat": "Reading",
+          "diff": "easy",
+          "prompt": "Read the document and answer.",
+          "jp": "このいちごを保存するとき、一番いい場所はどこですか。",
+          "opts": [
+            "冷蔵庫の中",
+            "涼しい所",
+            "窓辺の明るい所"
+          ],
+          "ans": 1,
+          "exp": "「保存方法：...涼しい所で保存してください。」と書いてあるからです。",
+          "cardImg": "images/reading_cards/RD_015.jpg",
+          "card": {
+            "type": "label",
+            "badge": "食品表示",
+            "title": "フリーズドライいちご",
+            "body": "名称：フリーズドライいちご\n原材料：いちご（国産）\n賞味期限：2025年10月31日\n保存方法：直射日光を避け、涼しい所で保存してください。\n栄養成分表示（100g当たり）\nエネルギー：350kcal\nたんぱく質：5.0g\n炭水化物：80.0g"
+          },
+          "geminiPrompt": "A high-resolution, realistic close-up photo of a white rectangular food label sticker on a clear plastic bag containing freeze-dried strawberries. The label is clean and minimalist with black Japanese text. The text is clearly legible and arranged in a standard Japanese food label format. Top line: '名称：フリーズドライいちご'. Second line: '原材料：いちご（国産）'. Third line: '賞味期限：2025年10月31日'. Fourth line: '保存方法：直射日光を避け、涼しい所で保存してください。'. Bottom section titled '栄養成分表示（100g当たり）' followed by 'エネルギー：350kcal' and 'たんぱく質：5.0g'. The background is a soft, neutral beige surface. No other objects or distractions."
+        },
+        {
+          "id": "r02_c04_q1",
+          "cardId": "RD_016",
+          "topic": "RESERVATION",
+          "storeName": "レストラン 銀座亭",
+          "cat": "Reading",
+          "diff": "easy",
+          "prompt": "Read the document and answer.",
+          "jp": "予約の人数は何人ですか。",
+          "opts": [
+            "2名",
+            "4名",
+            "5名"
+          ],
+          "ans": 1,
+          "exp": "文書の「人数：4名」という行に書いてあるからです。",
+          "cardImg": "images/reading_cards/RD_016.jpg",
+          "card": {
+            "type": "notice",
+            "badge": "予約確認",
+            "title": "ご予約ありがとうございます",
+            "body": "お客様名：佐藤様\n日付：2024年5月20日（月）\n時間：19時00分\n人数：4名\nキャンセル料：前日18時以降 1,000円"
+          },
+          "geminiPrompt": "A clean, professional digital reservation confirmation card for a Japanese restaurant named 'Ginza Tei'. The background is white with a subtle light gray border. At the top, a red logo circle with the character '亭' inside. Below the logo, the title 'ご予約ありがとうございます' in bold black Japanese text. The body text is left-aligned in a clear sans-serif font, listing details: 'お客様名：佐藤様', '日付：2024年5月20日（月）', '時間：19時00分', '人数：4名', and 'キャンセル料：前日18時以降 1,000円'. The text is sharp, high-contrast, and perfectly legible. No other decorative elements, just a minimal, authentic Japanese business document style."
+        },
+        {
+          "id": "r02_c04_q2",
+          "cardId": "RD_016",
+          "topic": "RESERVATION",
+          "storeName": "レストラン 銀座亭",
+          "cat": "Reading",
+          "diff": "easy",
+          "prompt": "Read the document and answer.",
+          "jp": "キャンセル料はいつからかかりますか。",
+          "opts": [
+            "当日18時以降",
+            "前日18時以降",
+            "前日12時以降"
+          ],
+          "ans": 1,
+          "exp": "文書の「キャンセル料：前日18時以降」という部分に答えがあります。",
+          "cardImg": "images/reading_cards/RD_016.jpg",
+          "card": {
+            "type": "notice",
+            "badge": "予約確認",
+            "title": "ご予約ありがとうございます",
+            "body": "お客様名：佐藤様\n日付：2024年5月20日（月）\n時間：19時00分\n人数：4名\nキャンセル料：前日18時以降 1,000円"
+          },
+          "geminiPrompt": "A clean, professional digital reservation confirmation card for a Japanese restaurant named 'Ginza Tei'. The background is white with a subtle light gray border. At the top, a red logo circle with the character '亭' inside. Below the logo, the title 'ご予約ありがとうございます' in bold black Japanese text. The body text is left-aligned in a clear sans-serif font, listing details: 'お客様名：佐藤様', '日付：2024年5月20日（月）', '時間：19時00分', '人数：4名', and 'キャンセル料：前日18時以降 1,000円'. The text is sharp, high-contrast, and perfectly legible. No other decorative elements, just a minimal, authentic Japanese business document style."
+        },
+        {
+          "id": "r02_c05_q1",
+          "cardId": "RD_017",
+          "topic": "TICKET",
+          "storeName": "東京ディズニーランド",
+          "cat": "Reading",
+          "diff": "easy",
+          "prompt": "Read the document and answer.",
+          "jp": "このチケットの大人用の値段はいくらですか。",
+          "opts": [
+            "5,900円",
+            "8,400円",
+            "9,000円"
+          ],
+          "ans": 1,
+          "exp": "チケットの「大人: 8,400円」という行に書いてあります。",
+          "cardImg": "images/reading_cards/RD_017.jpg",
+          "card": {
+            "type": "ticket",
+            "badge": "入場券",
+            "title": "東京ディズニーランド 入場券",
+            "body": "日付: 2024年5月15日 (水)\n時間: 9:00 - 21:00\n種類: 1日券\n\n大人: 8,400円\n子供: 5,900円\n\n入口: 南ゲート\n座席: なし (立ち見)"
+          },
+          "geminiPrompt": "A realistic, high-quality image of a physical Japanese theme park admission ticket for Tokyo Disneyland. The ticket is rectangular, white with blue and red accents, featuring a subtle castle watermark in the background. The text is printed in clear, bold black Japanese characters. The top header says '東京ディズニーランド 入場券'. Below that, the date '2024年5月15日 (水)' and time '9:00 - 21:00' are visible. In the middle section, the ticket type '1日券' is listed. The pricing section clearly shows '大人: 8,400円' and '子供: 5,900円'. At the bottom, it indicates '入口: 南ゲート' and '座席: なし (立ち見)'. The lighting is bright and even, ensuring all text is legible and sharp, with no gibberish or distorted characters."
+        },
+        {
+          "id": "r02_c05_q2",
+          "cardId": "RD_017",
+          "topic": "TICKET",
+          "storeName": "東京ディズニーランド",
+          "cat": "Reading",
+          "diff": "easy",
+          "prompt": "Read the document and answer.",
+          "jp": "入場する入口はどこですか。",
+          "opts": [
+            "北ゲート",
+            "南ゲート",
+            "東ゲート"
+          ],
+          "ans": 1,
+          "exp": "チケットの下の方に「入口: 南ゲート」と書いてあります。",
+          "cardImg": "images/reading_cards/RD_017.jpg",
+          "card": {
+            "type": "ticket",
+            "badge": "入場券",
+            "title": "東京ディズニーランド 入場券",
+            "body": "日付: 2024年5月15日 (水)\n時間: 9:00 - 21:00\n種類: 1日券\n\n大人: 8,400円\n子供: 5,900円\n\n入口: 南ゲート\n座席: なし (立ち見)"
+          },
+          "geminiPrompt": "A realistic, high-quality image of a physical Japanese theme park admission ticket for Tokyo Disneyland. The ticket is rectangular, white with blue and red accents, featuring a subtle castle watermark in the background. The text is printed in clear, bold black Japanese characters. The top header says '東京ディズニーランド 入場券'. Below that, the date '2024年5月15日 (水)' and time '9:00 - 21:00' are visible. In the middle section, the ticket type '1日券' is listed. The pricing section clearly shows '大人: 8,400円' and '子供: 5,900円'. At the bottom, it indicates '入口: 南ゲート' and '座席: なし (立ち見)'. The lighting is bright and even, ensuring all text is legible and sharp, with no gibberish or distorted characters."
+        },
+        {
+          "id": "r02_c06_q1",
+          "cardId": "RD_018",
+          "topic": "RECEIPT",
+          "storeName": "スーパーマーケット 青果",
+          "cat": "Reading",
+          "diff": "easy",
+          "prompt": "Read the document and answer.",
+          "jp": "りんごはいくらですか。",
+          "opts": [
+            "480円",
+            "960円",
+            "1,440円"
+          ],
+          "ans": 0,
+          "exp": "レシートの「りんご 1kg 480円」という行を見ると、りんごの値段が480円だとわかります。",
+          "cardImg": "images/reading_cards/RD_018.jpg",
+          "card": {
+            "type": "receipt",
+            "badge": "レシート",
+            "title": "スーパーマーケット 青果",
+            "body": "日付 2023年10月15日\n品名 数量 金額\nりんご 1kg 480円\nみかん 2kg 960円\n合計 1,440円\nお支払い 2,000円\nお釣り 560円"
+          },
+          "geminiPrompt": "A realistic, vertical thermal paper receipt from a Japanese supermarket. The top shows the store name 'スーパーマーケット 青果' in bold. Below is the date '2023年10月15日'. The item list is aligned with columns for Name, Quantity, and Price: 'りんご 1kg 480円' and 'みかん 2kg 960円'. The bottom section clearly displays '合計 1,440円', 'お支払い 2,000円', and 'お釣り 560円'. The text is black on white paper, high contrast, sharp focus, no other objects visible."
+        },
+        {
+          "id": "r02_c06_q2",
+          "cardId": "RD_018",
+          "topic": "RECEIPT",
+          "storeName": "スーパーマーケット 青果",
+          "cat": "Reading",
+          "diff": "easy",
+          "prompt": "Read the document and answer.",
+          "jp": "お釣りはいくらですか。",
+          "opts": [
+            "440円",
+            "560円",
+            "1,440円"
+          ],
+          "ans": 1,
+          "exp": "レシートの一番下にある「お釣り 560円」という行から、お釣りが560円だとわかります。",
+          "cardImg": "images/reading_cards/RD_018.jpg",
+          "card": {
+            "type": "receipt",
+            "badge": "レシート",
+            "title": "スーパーマーケット 青果",
+            "body": "日付 2023年10月15日\n品名 数量 金額\nりんご 1kg 480円\nみかん 2kg 960円\n合計 1,440円\nお支払い 2,000円\nお釣り 560円"
+          },
+          "geminiPrompt": "A realistic, vertical thermal paper receipt from a Japanese supermarket. The top shows the store name 'スーパーマーケット 青果' in bold. Below is the date '2023年10月15日'. The item list is aligned with columns for Name, Quantity, and Price: 'りんご 1kg 480円' and 'みかん 2kg 960円'. The bottom section clearly displays '合計 1,440円', 'お支払い 2,000円', and 'お釣り 560円'. The text is black on white paper, high contrast, sharp focus, no other objects visible."
+        },
+        {
+          "id": "r02_c07_q1",
+          "cardId": "RD_019",
+          "topic": "PRICE_TABLE",
+          "storeName": "カラオケルーム料金表",
+          "cat": "Reading",
+          "diff": "easy",
+          "prompt": "Read the document and answer.",
+          "jp": "平日昼間の1時間料金はいくらですか？",
+          "opts": [
+            "500円",
+            "800円",
+            "900円"
+          ],
+          "ans": 0,
+          "exp": "দলিলের প্রথম লাইনে '平日昼間 … 1時間 500円' লেখা আছে, তাই উত্তর 500円।",
+          "cardImg": "images/reading_cards/RD_019.jpg",
+          "card": {
+            "type": "notice",
+            "badge": "料金表",
+            "title": "カラオケ料金表",
+            "body": "平日昼間 (10:00-17:00) 1時間 500円\n平日夜間 (17:00-24:00) 1時間 800円\n土日祝日 1時間 900円\n延長料金 30分ごと 200円\n※深夜 (24:00-5:00) は別料金です"
+          },
+          "geminiPrompt": "Create a realistic Japanese karaoke price table poster. The poster should have the title カラオケ料金表 at the top, a badge showing 料金表, and the following body text displayed clearly in a list format with line breaks: 平日昼間 (10:00-17:00) 1時間 500円, 平日夜間 (17:00-24:00) 1時間 800円, 土日祝日 1時間 900円, 延長料金 30分ごと 200円, ※深夜 (24:00-5:00) は別料金です. Use high contrast black text on white background, simple layout, no extra graphics."
+        },
+        {
+          "id": "r02_c07_q2",
+          "cardId": "RD_019",
+          "topic": "PRICE_TABLE",
+          "storeName": "カラオケルーム料金表",
+          "cat": "Reading",
+          "diff": "easy",
+          "prompt": "Read the document and answer.",
+          "jp": "土日祝日の1時間料金はどれですか？",
+          "opts": [
+            "800円",
+            "900円",
+            "200円"
+          ],
+          "ans": 1,
+          "exp": "দলিলের তৃতীয় লাইনে '土日祝日 1時間 900円' লেখা আছে, তাই উত্তর 900円।",
+          "cardImg": "images/reading_cards/RD_019.jpg",
+          "card": {
+            "type": "notice",
+            "badge": "料金表",
+            "title": "カラオケ料金表",
+            "body": "平日昼間 (10:00-17:00) 1時間 500円\n平日夜間 (17:00-24:00) 1時間 800円\n土日祝日 1時間 900円\n延長料金 30分ごと 200円\n※深夜 (24:00-5:00) は別料金です"
+          },
+          "geminiPrompt": "Create a realistic Japanese karaoke price table poster. The poster should have the title カラオケ料金表 at the top, a badge showing 料金表, and the following body text displayed clearly in a list format with line breaks: 平日昼間 (10:00-17:00) 1時間 500円, 平日夜間 (17:00-24:00) 1時間 800円, 土日祝日 1時間 900円, 延長料金 30分ごと 200円, ※深夜 (24:00-5:00) は別料金です. Use high contrast black text on white background, simple layout, no extra graphics."
+        },
+        {
+          "id": "r02_c11_q1",
+          "cardId": "RD_023",
+          "topic": "APPLIANCE_GUIDE",
+          "storeName": "洗濯機取扱説明書",
+          "cat": "Reading",
+          "diff": "easy",
+          "prompt": "Read the document and answer.",
+          "jp": "「標準」コースで洗濯をするとき、だいたいどのくらいの時間がかかりますか。",
+          "opts": [
+            "約20分",
+            "約45分",
+            "約60分"
+          ],
+          "ans": 1,
+          "exp": "文書の2行目に「『標準』コースは約45分です」と書かれているため、正解は約45分です。",
+          "cardImg": "images/reading_cards/RD_023.jpg",
+          "card": {
+            "type": "notice",
+            "badge": "取扱説明書",
+            "title": "洗濯機の使い方",
+            "body": "1. 電源ボタンを押してください。\n2. 「標準」コースは約45分です。\n3. 「お急ぎ」コースは約20分です。\n4. 乾燥を使う場合は、＋15分です。\n5. 音が鳴ったら、洗濯物を出してください。"
+          },
+          "geminiPrompt": "A clean, minimalist Japanese instruction manual page for a washing machine. White background, black sans-serif Japanese text. The header '洗濯機の使い方' is bold and centered at the top. Below are 5 numbered lines of text exactly as provided: '1. 電源ボタンを押してください。', '2. 「標準」コースは約45分です。', '3. 「お急ぎ」コースは約20分です。', '4. 乾燥を使う場合は、＋15分です。', '5. 音が鳴ったら、洗濯物を出してください。'. To the right, a simple line-art illustration of a front-load washing machine. High contrast, legible, no other text."
+        },
+        {
+          "id": "r02_c11_q2",
+          "cardId": "RD_023",
+          "topic": "APPLIANCE_GUIDE",
+          "storeName": "洗濯機取扱説明書",
+          "cat": "Reading",
+          "diff": "easy",
+          "prompt": "Read the document and answer.",
+          "jp": "「お急ぎ」コースを選んで、乾燥も使う場合、合計でどのくらいの時間がかかりますか。",
+          "opts": [
+            "約20分",
+            "約35分",
+            "約60分"
+          ],
+          "ans": 1,
+          "exp": "3行目に「お急ぎ」コースは約20分、4行目に乾燥を使う場合は＋15分です。20分＋15分＝35分なので、正解は約35分です。",
+          "cardImg": "images/reading_cards/RD_023.jpg",
+          "card": {
+            "type": "notice",
+            "badge": "取扱説明書",
+            "title": "洗濯機の使い方",
+            "body": "1. 電源ボタンを押してください。\n2. 「標準」コースは約45分です。\n3. 「お急ぎ」コースは約20分です。\n4. 乾燥を使う場合は、＋15分です。\n5. 音が鳴ったら、洗濯物を出してください。"
+          },
+          "geminiPrompt": "A clean, minimalist Japanese instruction manual page for a washing machine. White background, black sans-serif Japanese text. The header '洗濯機の使い方' is bold and centered at the top. Below are 5 numbered lines of text exactly as provided: '1. 電源ボタンを押してください。', '2. 「標準」コースは約45分です。', '3. 「お急ぎ」コースは約20分です。', '4. 乾燥を使う場合は、＋15分です。', '5. 音が鳴ったら、洗濯物を出してください。'. To the right, a simple line-art illustration of a front-load washing machine. High contrast, legible, no other text."
+        },
+        {
+          "id": "r02_c12_q1",
+          "cardId": "RD_024",
+          "topic": "RECIPE",
+          "storeName": "家庭料理レシピ",
+          "cat": "Reading",
+          "diff": "easy",
+          "prompt": "Read the document and answer.",
+          "jp": "味噌汁を作るのに、水はいくら必要ですか。",
+          "opts": [
+            "200ml",
+            "300ml",
+            "400ml"
+          ],
+          "ans": 2,
+          "exp": "レシピの「材料」の行に「水 400ml」と書いてあるので、正解は400mlです。",
+          "cardImg": "images/reading_cards/RD_024.jpg",
+          "card": {
+            "type": "recipe",
+            "badge": "レシピ",
+            "title": "簡単味噌汁",
+            "body": "材料：豆腐 1/2丁、味噌 大さじ2、水 400ml\n作り方：\n1. 鍋に水を入れて火にかける。\n2. 水が沸騰したら、豆腐を入れて煮る。\n3. 火を止めて、味噌を入れて混ぜる。\n4. 器によそって完成です。"
+          },
+          "geminiPrompt": "A clean, minimalist Japanese recipe card printed on white paper. The header '簡単味噌汁' is in bold black Japanese font. Below it, the text '材料：豆腐 1/2丁、味噌 大さじ2、水 400ml' is clearly visible. The steps are listed as '1. 鍋に水を入れて火にかける。', '2. 水が沸騰したら、豆腐を入れて煮る。', '3. 火を止めて、味噌を入れて混ぜる。', '4. 器によそって完成です。'. The layout is simple with high contrast black text on a white background, no illustrations, just text."
+        },
+        {
+          "id": "r02_c12_q2",
+          "cardId": "RD_024",
+          "topic": "RECIPE",
+          "storeName": "家庭料理レシピ",
+          "cat": "Reading",
+          "diff": "easy",
+          "prompt": "Read the document and answer.",
+          "jp": "味噌を入れるタイミングはいつですか。",
+          "opts": [
+            "水が沸騰したとき",
+            "火を止めたとき",
+            "豆腐を入れる前"
+          ],
+          "ans": 1,
+          "exp": "作り方3に「火を止めて、味噌を入れて混ぜる」と書いてあるので、火を止めたときに味噌を入れます。",
+          "cardImg": "images/reading_cards/RD_024.jpg",
+          "card": {
+            "type": "recipe",
+            "badge": "レシピ",
+            "title": "簡単味噌汁",
+            "body": "材料：豆腐 1/2丁、味噌 大さじ2、水 400ml\n作り方：\n1. 鍋に水を入れて火にかける。\n2. 水が沸騰したら、豆腐を入れて煮る。\n3. 火を止めて、味噌を入れて混ぜる。\n4. 器によそって完成です。"
+          },
+          "geminiPrompt": "A clean, minimalist Japanese recipe card printed on white paper. The header '簡単味噌汁' is in bold black Japanese font. Below it, the text '材料：豆腐 1/2丁、味噌 大さじ2、水 400ml' is clearly visible. The steps are listed as '1. 鍋に水を入れて火にかける。', '2. 水が沸騰したら、豆腐を入れて煮る。', '3. 火を止めて、味噌を入れて混ぜる。', '4. 器によそって完成です。'. The layout is simple with high contrast black text on a white background, no illustrations, just text."
+        },
+        {
+          "id": "r02_c10_q1",
+          "cardId": "RD_022",
+          "topic": "ATM_MACHINE",
+          "storeName": "みどり銀行ATM",
+          "cat": "Reading",
+          "diff": "easy",
+          "prompt": "Read the document and answer.",
+          "jp": "お金をおろしたいとき、どのボタンを押しますか。",
+          "opts": [
+            "「引き出し」ボタン",
+            "「振込」ボタン",
+            "「残高照会」ボタン"
+          ],
+          "ans": 0,
+          "exp": "「お金をおろすときは『引き出し』ボタンを押してください。」と書いてあります。",
+          "cardImg": "images/reading_cards/RD_022.jpg",
+          "card": {
+            "type": "notice",
+            "badge": "ご案内",
+            "title": "ATMご利用のご注意",
+            "body": "暗証番号は4けたです。\n手数料：110円（8:00〜18:00）\n手数料：220円（18:00〜23:00）\nお金をおろすときは「引き出し」ボタンを押してください。\nカードを忘れずにお取りください。"
+          },
+          "geminiPrompt": "A realistic Japanese ATM machine screen or printed notice at a bank, clearly showing the following Japanese text: ATMご利用のご注意, 暗証番号は4けたです。, 手数料：110円（8:00〜18:00）, 手数料：220円（18:00〜23:00）, お金をおろすときは「引き出し」ボタンを押してください。, カードを忘れずにお取りください。 The text should be high contrast and fully legible, with a simple background resembling an ATM or bank environment."
+        },
+        {
+          "id": "r02_c10_q2",
+          "cardId": "RD_022",
+          "topic": "ATM_MACHINE",
+          "storeName": "みどり銀行ATM",
+          "cat": "Reading",
+          "diff": "easy",
+          "prompt": "Read the document and answer.",
+          "jp": "18時から23時までの手数料はいくらですか。",
+          "opts": [
+            "110円",
+            "220円",
+            "330円"
+          ],
+          "ans": 1,
+          "exp": "「手数料：220円（18:00〜23:00）」と書いてあるので、答えは220円。",
+          "cardImg": "images/reading_cards/RD_022.jpg",
+          "card": {
+            "type": "notice",
+            "badge": "ご案内",
+            "title": "ATMご利用のご注意",
+            "body": "暗証番号は4けたです。\n手数料：110円（8:00〜18:00）\n手数料：220円（18:00〜23:00）\nお金をおろすときは「引き出し」ボタンを押してください。\nカードを忘れずにお取りください。"
+          },
+          "geminiPrompt": "A realistic Japanese ATM machine screen or printed notice at a bank, clearly showing the following Japanese text: ATMご利用のご注意, 暗証番号は4けたです。, 手数料：110円（8:00〜18:00）, 手数料：220円（18:00〜23:00）, お金をおろすときは「引き出し」ボタンを押してください。, カードを忘れずにお取りください。 The text should be high contrast and fully legible, with a simple background resembling an ATM or bank environment."
+        },
+        {
+          "id": "r02_c11_q1",
+          "cardId": "RD_023",
+          "topic": "APPLIANCE_GUIDE",
+          "storeName": "パナソニック炊飯器",
+          "cat": "Reading",
+          "diff": "easy",
+          "prompt": "Read the document and answer.",
+          "jp": "ごはんをたくとき、さいしょになにをしますか。",
+          "opts": [
+            "こめと水を入れます。",
+            "「白米」ボタンをおします。",
+            "ピッとおとがします。"
+          ],
+          "ans": 0,
+          "exp": "প্রথম লাইনে লেখা আছে: こめと水を入れます। তাই এটাই সঠিক উত্তর।",
+          "cardImg": "images/reading_cards/RD_023.jpg",
+          "card": {
+            "type": "notice",
+            "badge": "使い方",
+            "title": "ごはんのたきかた",
+            "body": "1. こめと水を入れます。\n2. 「白米」ボタンをおします。\n3. ランプがつきます。\n4. できあがりまで30分かかります。\n5. ピッとおとがしたらできあがりです。"
+          },
+          "geminiPrompt": "A realistic Japanese rice cooker instruction sticker or quick guide, showing the title 'ごはんのたきかた' and the exact Japanese steps listed, with simple icons or button labels, high contrast, clear Japanese text, no gibberish."
+        },
+        {
+          "id": "r02_c11_q2",
+          "cardId": "RD_023",
+          "topic": "APPLIANCE_GUIDE",
+          "storeName": "パナソニック炊飯器",
+          "cat": "Reading",
+          "diff": "easy",
+          "prompt": "Read the document and answer.",
+          "jp": "ごはんができあがるまで、なんぷんかかりますか。",
+          "opts": [
+            "10分",
+            "30分",
+            "60分"
+          ],
+          "ans": 1,
+          "exp": "৪ নম্বর লাইনে লেখা আছে: できあがりまで30分かかります。 তাই 30分 সঠিক।",
+          "cardImg": "images/reading_cards/RD_023.jpg",
+          "card": {
+            "type": "notice",
+            "badge": "使い方",
+            "title": "ごはんのたきかた",
+            "body": "1. こめと水を入れます。\n2. 「白米」ボタンをおします。\n3. ランプがつきます。\n4. できあがりまで30分かかります。\n5. ピッとおとがしたらできあがりです。"
+          },
+          "geminiPrompt": "A realistic Japanese rice cooker instruction sticker or quick guide, showing the title 'ごはんのたきかた' and the exact Japanese steps listed, with simple icons or button labels, high contrast, clear Japanese text, no gibberish."
+        },
+        {
+          "id": "r02_c12_q1",
+          "cardId": "RD_024",
+          "topic": "RECIPE",
+          "storeName": "おうちレシピ",
+          "cat": "Reading",
+          "diff": "easy",
+          "prompt": "Read the document and answer.",
+          "jp": "このレシピでつかうたまごはいくつですか。",
+          "opts": [
+            "2こ",
+            "1こ",
+            "3こ"
+          ],
+          "ans": 0,
+          "exp": "レシピの『材料』に『たまご 2こ』と書いてあります。",
+          "cardImg": "images/reading_cards/RD_024.jpg",
+          "card": {
+            "type": "notice",
+            "badge": "レシピ",
+            "title": "たまごやきの作り方",
+            "body": "材料：たまご 2こ\nさとう　小さじ1\nしお　少し\n1. たまごをわります。\n2. さとうとしおを入れてまぜます。\n3. フライパンでやきます。"
+          },
+          "geminiPrompt": "A clean, easy-to-read Japanese recipe card titled 'たまごやきの作り方' at the top. The card lists ingredients (材料：たまご 2こ, さとう 小さじ1, しお 少し) and three numbered steps (1. たまごをわります。2. さとうとしおを入れてまぜます。3. フライパンでやきます。). The text is clear, black on white, no extra illustrations, high contrast, and all Japanese text is exactly as provided."
+        },
+        {
+          "id": "r02_c12_q2",
+          "cardId": "RD_024",
+          "topic": "RECIPE",
+          "storeName": "おうちレシピ",
+          "cat": "Reading",
+          "diff": "easy",
+          "prompt": "Read the document and answer.",
+          "jp": "さとうはどのくらいつかいますか。",
+          "opts": [
+            "大さじ1",
+            "小さじ1",
+            "小さじ2"
+          ],
+          "ans": 1,
+          "exp": "『さとう 小さじ1』と材料に書いてあるので、正しい答えは小さじ1です。",
+          "cardImg": "images/reading_cards/RD_024.jpg",
+          "card": {
+            "type": "notice",
+            "badge": "レシピ",
+            "title": "たまごやきの作り方",
+            "body": "材料：たまご 2こ\nさとう　小さじ1\nしお　少し\n1. たまごをわります。\n2. さとうとしおを入れてまぜます。\n3. フライパンでやきます。"
+          },
+          "geminiPrompt": "A clean, easy-to-read Japanese recipe card titled 'たまごやきの作り方' at the top. The card lists ingredients (材料：たまご 2こ, さとう 小さじ1, しお 少し) and three numbered steps (1. たまごをわります。2. さとうとしおを入れてまぜます。3. フライパンでやきます。). The text is clear, black on white, no extra illustrations, high contrast, and all Japanese text is exactly as provided."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "r02_c01_q1",
+      "cardId": "RD_013",
+      "topic": "MESSAGE_EMAIL",
+      "storeName": "田中さんからのメール",
+      "cat": "Reading",
+      "diff": "easy",
+      "prompt": "Read the document and answer.",
+      "jp": "山田さんは、いつ「すし屋 花」に行く予定ですか。",
+      "opts": [
+        "明日の12時15分",
+        "明日の12時30分",
+        "今日（火曜日）の12時30分"
+      ],
+      "ans": 1,
+      "exp": "メールの本文に「明日（水曜日）の12時30分に」と書いてあります。12時15分は田中さんが着く時間です。",
+      "cardImg": "images/reading_cards/RD_013.jpg",
+      "card": {
+        "type": "email",
+        "badge": "メール",
+        "title": "お昼ご飯の約束",
+        "body": "山田さん\n\nこんにちは、田中です。\n\n明日（水曜日）の12時30分に、\n駅前の「すし屋 花」で会いませんか。\n\n私は12時15分に着きます。\n\n返信を待っています。\n\n田中"
+      },
+      "geminiPrompt": "A clean, realistic screenshot of a Japanese email interface on a smartphone or computer screen. The email is from 'Tanaka' to 'Yamada'. The subject line is 'Lunch Appointment'. The body text is in Japanese, clearly legible, black text on white background. The text matches exactly: 'Yamada-san, Hello, Tanaka. How about meeting at Sushi House Hana in front of the station tomorrow (Wednesday) at 12:30? I will arrive at 12:15. Waiting for your reply. Tanaka'. High contrast, no gibberish, professional font."
+    },
+    {
+      "id": "r02_c01_q2",
+      "cardId": "RD_013",
+      "topic": "MESSAGE_EMAIL",
+      "storeName": "田中さんからのメール",
+      "cat": "Reading",
+      "diff": "easy",
+      "prompt": "Read the document and answer.",
+      "jp": "田中さんは、どこで山田さんと会いたいと言っていますか。",
+      "opts": [
+        "駅前の「すし屋 花」",
+        "田中さんの家",
+        "山田さんの会社"
+      ],
+      "ans": 0,
+      "exp": "メールの本文に「駅前の『すし屋 花』で会いませんか」と書いてあります。",
+      "cardImg": "images/reading_cards/RD_013.jpg",
+      "card": {
+        "type": "email",
+        "badge": "メール",
+        "title": "お昼ご飯の約束",
+        "body": "山田さん\n\nこんにちは、田中です。\n\n明日（水曜日）の12時30分に、\n駅前の「すし屋 花」で会いませんか。\n\n私は12時15分に着きます。\n\n返信を待っています。\n\n田中"
+      },
+      "geminiPrompt": "A clean, realistic screenshot of a Japanese email interface on a smartphone or computer screen. The email is from 'Tanaka' to 'Yamada'. The subject line is 'Lunch Appointment'. The body text is in Japanese, clearly legible, black text on white background. The text matches exactly: 'Yamada-san, Hello, Tanaka. How about meeting at Sushi House Hana in front of the station tomorrow (Wednesday) at 12:30? I will arrive at 12:15. Waiting for your reply. Tanaka'. High contrast, no gibberish, professional font."
+    },
+    {
+      "id": "c01_c02_q1",
+      "couponId": "CPN_002",
+      "storeName": "とんこつラーメン店",
+      "cat": "Reading",
+      "diff": "easy",
+      "prompt": "Read the coupon and answer.",
+      "jp": "合計金額が600円のとき、このクーポンは使えますか。",
+      "opts": [
+        "はい、使えます",
+        "いいえ、使えません",
+        "わかりません"
+      ],
+      "ans": 0,
+      "exp": "কুপনে বলা আছে 'お会計合計が500円以上のときに使用可' তাই 600円 হলে ব্যবহার করা যায়।",
+      "cardImg": "images/reading_cards/CPN_002.jpg",
+      "card": {
+        "type": "coupon",
+        "badge": "割引券",
+        "title": "ドリンク 10% OFF",
+        "body": "ドリンク全品 10% 割引\n有効期限: 2024年12月31日まで\nご利用条件: お会計合計が500円以上のときに使用可\n対象外: アルコール飲料\n※ 他のクーポンとの併用はできません"
+      },
+      "geminiPrompt": "Create a realistic flat‑lay image of a Japanese retail coupon card for \"とんこつラーメン店\". The card should clearly display the badge \"割引券\", the title \"ドリンク 10% OFF\", and the body text exactly as provided: each line separated by line breaks, legible and high‑contrast on a white background. Include typical coupon design elements (border, subtle pattern) but keep the focus on the Japanese text.",
+      "cardId": "CPN_002",
+      "topic": "COUPON"
+    },
+    {
+      "id": "c01_c02_q2",
+      "couponId": "CPN_002",
+      "storeName": "とんこつラーメン店",
+      "cat": "Reading",
+      "diff": "easy",
+      "prompt": "Read the coupon and answer.",
+      "jp": "アルコール飲料を1本だけ注文した場合、このクーポンは使えますか。",
+      "opts": [
+        "はい、使えます",
+        "いいえ、使えません",
+        "一部だけ使えます"
+      ],
+      "ans": 1,
+      "exp": "কুপনে '対象外: アルコール飲料' উল্লেখ আছে, তাই অ্যালকোহল পানীয়ে এটি ব্যবহার করা যায় না।",
+      "cardImg": "images/reading_cards/CPN_002.jpg",
+      "card": {
+        "type": "coupon",
+        "badge": "割引券",
+        "title": "ドリンク 10% OFF",
+        "body": "ドリンク全品 10% 割引\n有効期限: 2024年12月31日まで\nご利用条件: お会計合計が500円以上のときに使用可\n対象外: アルコール飲料\n※ 他のクーポンとの併用はできません"
+      },
+      "geminiPrompt": "Create a realistic flat‑lay image of a Japanese retail coupon card for \"とんこつラーメン店\". The card should clearly display the badge \"割引券\", the title \"ドリンク 10% OFF\", and the body text exactly as provided: each line separated by line breaks, legible and high‑contrast on a white background. Include typical coupon design elements (border, subtle pattern) but keep the focus on the Japanese text.",
+      "cardId": "CPN_002",
+      "topic": "COUPON"
+    },
+    {
+      "id": "r02_c03_q1",
+      "cardId": "RD_015",
+      "topic": "PRODUCT_LABEL",
+      "storeName": "フリーズドライいちご",
+      "cat": "Reading",
+      "diff": "easy",
+      "prompt": "Read the document and answer.",
+      "jp": "このいちごの賞味期限はいつですか。",
+      "opts": [
+        "2025年10月31日",
+        "2025年11月30日",
+        "2024年10月31日"
+      ],
+      "ans": 0,
+      "exp": "ラベルの「賞味期限：2025年10月31日」という行に書いてあります。",
+      "cardImg": "images/reading_cards/RD_015.jpg",
+      "card": {
+        "type": "label",
+        "badge": "食品表示",
+        "title": "フリーズドライいちご",
+        "body": "名称：フリーズドライいちご\n原材料：いちご（国産）\n賞味期限：2025年10月31日\n保存方法：直射日光を避け、涼しい所で保存してください。\n栄養成分表示（100g当たり）\nエネルギー：350kcal\nたんぱく質：5.0g\n炭水化物：80.0g"
+      },
+      "geminiPrompt": "A high-resolution, realistic close-up photo of a white rectangular food label sticker on a clear plastic bag containing freeze-dried strawberries. The label is clean and minimalist with black Japanese text. The text is clearly legible and arranged in a standard Japanese food label format. Top line: '名称：フリーズドライいちご'. Second line: '原材料：いちご（国産）'. Third line: '賞味期限：2025年10月31日'. Fourth line: '保存方法：直射日光を避け、涼しい所で保存してください。'. Bottom section titled '栄養成分表示（100g当たり）' followed by 'エネルギー：350kcal' and 'たんぱく質：5.0g'. The background is a soft, neutral beige surface. No other objects or distractions."
+    },
+    {
+      "id": "r02_c03_q2",
+      "cardId": "RD_015",
+      "topic": "PRODUCT_LABEL",
+      "storeName": "フリーズドライいちご",
+      "cat": "Reading",
+      "diff": "easy",
+      "prompt": "Read the document and answer.",
+      "jp": "このいちごを保存するとき、一番いい場所はどこですか。",
+      "opts": [
+        "冷蔵庫の中",
+        "涼しい所",
+        "窓辺の明るい所"
+      ],
+      "ans": 1,
+      "exp": "「保存方法：...涼しい所で保存してください。」と書いてあるからです。",
+      "cardImg": "images/reading_cards/RD_015.jpg",
+      "card": {
+        "type": "label",
+        "badge": "食品表示",
+        "title": "フリーズドライいちご",
+        "body": "名称：フリーズドライいちご\n原材料：いちご（国産）\n賞味期限：2025年10月31日\n保存方法：直射日光を避け、涼しい所で保存してください。\n栄養成分表示（100g当たり）\nエネルギー：350kcal\nたんぱく質：5.0g\n炭水化物：80.0g"
+      },
+      "geminiPrompt": "A high-resolution, realistic close-up photo of a white rectangular food label sticker on a clear plastic bag containing freeze-dried strawberries. The label is clean and minimalist with black Japanese text. The text is clearly legible and arranged in a standard Japanese food label format. Top line: '名称：フリーズドライいちご'. Second line: '原材料：いちご（国産）'. Third line: '賞味期限：2025年10月31日'. Fourth line: '保存方法：直射日光を避け、涼しい所で保存してください。'. Bottom section titled '栄養成分表示（100g当たり）' followed by 'エネルギー：350kcal' and 'たんぱく質：5.0g'. The background is a soft, neutral beige surface. No other objects or distractions."
+    },
+    {
+      "id": "r02_c04_q1",
+      "cardId": "RD_016",
+      "topic": "RESERVATION",
+      "storeName": "レストラン 銀座亭",
+      "cat": "Reading",
+      "diff": "easy",
+      "prompt": "Read the document and answer.",
+      "jp": "予約の人数は何人ですか。",
+      "opts": [
+        "2名",
+        "4名",
+        "5名"
+      ],
+      "ans": 1,
+      "exp": "文書の「人数：4名」という行に書いてあるからです。",
+      "cardImg": "images/reading_cards/RD_016.jpg",
+      "card": {
+        "type": "notice",
+        "badge": "予約確認",
+        "title": "ご予約ありがとうございます",
+        "body": "お客様名：佐藤様\n日付：2024年5月20日（月）\n時間：19時00分\n人数：4名\nキャンセル料：前日18時以降 1,000円"
+      },
+      "geminiPrompt": "A clean, professional digital reservation confirmation card for a Japanese restaurant named 'Ginza Tei'. The background is white with a subtle light gray border. At the top, a red logo circle with the character '亭' inside. Below the logo, the title 'ご予約ありがとうございます' in bold black Japanese text. The body text is left-aligned in a clear sans-serif font, listing details: 'お客様名：佐藤様', '日付：2024年5月20日（月）', '時間：19時00分', '人数：4名', and 'キャンセル料：前日18時以降 1,000円'. The text is sharp, high-contrast, and perfectly legible. No other decorative elements, just a minimal, authentic Japanese business document style."
+    },
+    {
+      "id": "r02_c04_q2",
+      "cardId": "RD_016",
+      "topic": "RESERVATION",
+      "storeName": "レストラン 銀座亭",
+      "cat": "Reading",
+      "diff": "easy",
+      "prompt": "Read the document and answer.",
+      "jp": "キャンセル料はいつからかかりますか。",
+      "opts": [
+        "当日18時以降",
+        "前日18時以降",
+        "前日12時以降"
+      ],
+      "ans": 1,
+      "exp": "文書の「キャンセル料：前日18時以降」という部分に答えがあります。",
+      "cardImg": "images/reading_cards/RD_016.jpg",
+      "card": {
+        "type": "notice",
+        "badge": "予約確認",
+        "title": "ご予約ありがとうございます",
+        "body": "お客様名：佐藤様\n日付：2024年5月20日（月）\n時間：19時00分\n人数：4名\nキャンセル料：前日18時以降 1,000円"
+      },
+      "geminiPrompt": "A clean, professional digital reservation confirmation card for a Japanese restaurant named 'Ginza Tei'. The background is white with a subtle light gray border. At the top, a red logo circle with the character '亭' inside. Below the logo, the title 'ご予約ありがとうございます' in bold black Japanese text. The body text is left-aligned in a clear sans-serif font, listing details: 'お客様名：佐藤様', '日付：2024年5月20日（月）', '時間：19時00分', '人数：4名', and 'キャンセル料：前日18時以降 1,000円'. The text is sharp, high-contrast, and perfectly legible. No other decorative elements, just a minimal, authentic Japanese business document style."
+    },
+    {
+      "id": "r02_c05_q1",
+      "cardId": "RD_017",
+      "topic": "TICKET",
+      "storeName": "東京ディズニーランド",
+      "cat": "Reading",
+      "diff": "easy",
+      "prompt": "Read the document and answer.",
+      "jp": "このチケットの大人用の値段はいくらですか。",
+      "opts": [
+        "5,900円",
+        "8,400円",
+        "9,000円"
+      ],
+      "ans": 1,
+      "exp": "チケットの「大人: 8,400円」という行に書いてあります。",
+      "cardImg": "images/reading_cards/RD_017.jpg",
+      "card": {
+        "type": "ticket",
+        "badge": "入場券",
+        "title": "東京ディズニーランド 入場券",
+        "body": "日付: 2024年5月15日 (水)\n時間: 9:00 - 21:00\n種類: 1日券\n\n大人: 8,400円\n子供: 5,900円\n\n入口: 南ゲート\n座席: なし (立ち見)"
+      },
+      "geminiPrompt": "A realistic, high-quality image of a physical Japanese theme park admission ticket for Tokyo Disneyland. The ticket is rectangular, white with blue and red accents, featuring a subtle castle watermark in the background. The text is printed in clear, bold black Japanese characters. The top header says '東京ディズニーランド 入場券'. Below that, the date '2024年5月15日 (水)' and time '9:00 - 21:00' are visible. In the middle section, the ticket type '1日券' is listed. The pricing section clearly shows '大人: 8,400円' and '子供: 5,900円'. At the bottom, it indicates '入口: 南ゲート' and '座席: なし (立ち見)'. The lighting is bright and even, ensuring all text is legible and sharp, with no gibberish or distorted characters."
+    },
+    {
+      "id": "r02_c05_q2",
+      "cardId": "RD_017",
+      "topic": "TICKET",
+      "storeName": "東京ディズニーランド",
+      "cat": "Reading",
+      "diff": "easy",
+      "prompt": "Read the document and answer.",
+      "jp": "入場する入口はどこですか。",
+      "opts": [
+        "北ゲート",
+        "南ゲート",
+        "東ゲート"
+      ],
+      "ans": 1,
+      "exp": "チケットの下の方に「入口: 南ゲート」と書いてあります。",
+      "cardImg": "images/reading_cards/RD_017.jpg",
+      "card": {
+        "type": "ticket",
+        "badge": "入場券",
+        "title": "東京ディズニーランド 入場券",
+        "body": "日付: 2024年5月15日 (水)\n時間: 9:00 - 21:00\n種類: 1日券\n\n大人: 8,400円\n子供: 5,900円\n\n入口: 南ゲート\n座席: なし (立ち見)"
+      },
+      "geminiPrompt": "A realistic, high-quality image of a physical Japanese theme park admission ticket for Tokyo Disneyland. The ticket is rectangular, white with blue and red accents, featuring a subtle castle watermark in the background. The text is printed in clear, bold black Japanese characters. The top header says '東京ディズニーランド 入場券'. Below that, the date '2024年5月15日 (水)' and time '9:00 - 21:00' are visible. In the middle section, the ticket type '1日券' is listed. The pricing section clearly shows '大人: 8,400円' and '子供: 5,900円'. At the bottom, it indicates '入口: 南ゲート' and '座席: なし (立ち見)'. The lighting is bright and even, ensuring all text is legible and sharp, with no gibberish or distorted characters."
+    },
+    {
+      "id": "r02_c06_q1",
+      "cardId": "RD_018",
+      "topic": "RECEIPT",
+      "storeName": "スーパーマーケット 青果",
+      "cat": "Reading",
+      "diff": "easy",
+      "prompt": "Read the document and answer.",
+      "jp": "りんごはいくらですか。",
+      "opts": [
+        "480円",
+        "960円",
+        "1,440円"
+      ],
+      "ans": 0,
+      "exp": "レシートの「りんご 1kg 480円」という行を見ると、りんごの値段が480円だとわかります。",
+      "cardImg": "images/reading_cards/RD_018.jpg",
+      "card": {
+        "type": "receipt",
+        "badge": "レシート",
+        "title": "スーパーマーケット 青果",
+        "body": "日付 2023年10月15日\n品名 数量 金額\nりんご 1kg 480円\nみかん 2kg 960円\n合計 1,440円\nお支払い 2,000円\nお釣り 560円"
+      },
+      "geminiPrompt": "A realistic, vertical thermal paper receipt from a Japanese supermarket. The top shows the store name 'スーパーマーケット 青果' in bold. Below is the date '2023年10月15日'. The item list is aligned with columns for Name, Quantity, and Price: 'りんご 1kg 480円' and 'みかん 2kg 960円'. The bottom section clearly displays '合計 1,440円', 'お支払い 2,000円', and 'お釣り 560円'. The text is black on white paper, high contrast, sharp focus, no other objects visible."
+    },
+    {
+      "id": "r02_c06_q2",
+      "cardId": "RD_018",
+      "topic": "RECEIPT",
+      "storeName": "スーパーマーケット 青果",
+      "cat": "Reading",
+      "diff": "easy",
+      "prompt": "Read the document and answer.",
+      "jp": "お釣りはいくらですか。",
+      "opts": [
+        "440円",
+        "560円",
+        "1,440円"
+      ],
+      "ans": 1,
+      "exp": "レシートの一番下にある「お釣り 560円」という行から、お釣りが560円だとわかります。",
+      "cardImg": "images/reading_cards/RD_018.jpg",
+      "card": {
+        "type": "receipt",
+        "badge": "レシート",
+        "title": "スーパーマーケット 青果",
+        "body": "日付 2023年10月15日\n品名 数量 金額\nりんご 1kg 480円\nみかん 2kg 960円\n合計 1,440円\nお支払い 2,000円\nお釣り 560円"
+      },
+      "geminiPrompt": "A realistic, vertical thermal paper receipt from a Japanese supermarket. The top shows the store name 'スーパーマーケット 青果' in bold. Below is the date '2023年10月15日'. The item list is aligned with columns for Name, Quantity, and Price: 'りんご 1kg 480円' and 'みかん 2kg 960円'. The bottom section clearly displays '合計 1,440円', 'お支払い 2,000円', and 'お釣り 560円'. The text is black on white paper, high contrast, sharp focus, no other objects visible."
+    },
+    {
+      "id": "r02_c07_q1",
+      "cardId": "RD_019",
+      "topic": "PRICE_TABLE",
+      "storeName": "カラオケルーム料金表",
+      "cat": "Reading",
+      "diff": "easy",
+      "prompt": "Read the document and answer.",
+      "jp": "平日昼間の1時間料金はいくらですか？",
+      "opts": [
+        "500円",
+        "800円",
+        "900円"
+      ],
+      "ans": 0,
+      "exp": "দলিলের প্রথম লাইনে '平日昼間 … 1時間 500円' লেখা আছে, তাই উত্তর 500円।",
+      "cardImg": "images/reading_cards/RD_019.jpg",
+      "card": {
+        "type": "notice",
+        "badge": "料金表",
+        "title": "カラオケ料金表",
+        "body": "平日昼間 (10:00-17:00) 1時間 500円\n平日夜間 (17:00-24:00) 1時間 800円\n土日祝日 1時間 900円\n延長料金 30分ごと 200円\n※深夜 (24:00-5:00) は別料金です"
+      },
+      "geminiPrompt": "Create a realistic Japanese karaoke price table poster. The poster should have the title カラオケ料金表 at the top, a badge showing 料金表, and the following body text displayed clearly in a list format with line breaks: 平日昼間 (10:00-17:00) 1時間 500円, 平日夜間 (17:00-24:00) 1時間 800円, 土日祝日 1時間 900円, 延長料金 30分ごと 200円, ※深夜 (24:00-5:00) は別料金です. Use high contrast black text on white background, simple layout, no extra graphics."
+    },
+    {
+      "id": "r02_c07_q2",
+      "cardId": "RD_019",
+      "topic": "PRICE_TABLE",
+      "storeName": "カラオケルーム料金表",
+      "cat": "Reading",
+      "diff": "easy",
+      "prompt": "Read the document and answer.",
+      "jp": "土日祝日の1時間料金はどれですか？",
+      "opts": [
+        "800円",
+        "900円",
+        "200円"
+      ],
+      "ans": 1,
+      "exp": "দলিলের তৃতীয় লাইনে '土日祝日 1時間 900円' লেখা আছে, তাই উত্তর 900円।",
+      "cardImg": "images/reading_cards/RD_019.jpg",
+      "card": {
+        "type": "notice",
+        "badge": "料金表",
+        "title": "カラオケ料金表",
+        "body": "平日昼間 (10:00-17:00) 1時間 500円\n平日夜間 (17:00-24:00) 1時間 800円\n土日祝日 1時間 900円\n延長料金 30分ごと 200円\n※深夜 (24:00-5:00) は別料金です"
+      },
+      "geminiPrompt": "Create a realistic Japanese karaoke price table poster. The poster should have the title カラオケ料金表 at the top, a badge showing 料金表, and the following body text displayed clearly in a list format with line breaks: 平日昼間 (10:00-17:00) 1時間 500円, 平日夜間 (17:00-24:00) 1時間 800円, 土日祝日 1時間 900円, 延長料金 30分ごと 200円, ※深夜 (24:00-5:00) は別料金です. Use high contrast black text on white background, simple layout, no extra graphics."
+    },
+    {
+      "id": "r02_c11_q1",
+      "cardId": "RD_023",
+      "topic": "APPLIANCE_GUIDE",
+      "storeName": "洗濯機取扱説明書",
+      "cat": "Reading",
+      "diff": "easy",
+      "prompt": "Read the document and answer.",
+      "jp": "「標準」コースで洗濯をするとき、だいたいどのくらいの時間がかかりますか。",
+      "opts": [
+        "約20分",
+        "約45分",
+        "約60分"
+      ],
+      "ans": 1,
+      "exp": "文書の2行目に「『標準』コースは約45分です」と書かれているため、正解は約45分です。",
+      "cardImg": "images/reading_cards/RD_023.jpg",
+      "card": {
+        "type": "notice",
+        "badge": "取扱説明書",
+        "title": "洗濯機の使い方",
+        "body": "1. 電源ボタンを押してください。\n2. 「標準」コースは約45分です。\n3. 「お急ぎ」コースは約20分です。\n4. 乾燥を使う場合は、＋15分です。\n5. 音が鳴ったら、洗濯物を出してください。"
+      },
+      "geminiPrompt": "A clean, minimalist Japanese instruction manual page for a washing machine. White background, black sans-serif Japanese text. The header '洗濯機の使い方' is bold and centered at the top. Below are 5 numbered lines of text exactly as provided: '1. 電源ボタンを押してください。', '2. 「標準」コースは約45分です。', '3. 「お急ぎ」コースは約20分です。', '4. 乾燥を使う場合は、＋15分です。', '5. 音が鳴ったら、洗濯物を出してください。'. To the right, a simple line-art illustration of a front-load washing machine. High contrast, legible, no other text."
+    },
+    {
+      "id": "r02_c11_q2",
+      "cardId": "RD_023",
+      "topic": "APPLIANCE_GUIDE",
+      "storeName": "洗濯機取扱説明書",
+      "cat": "Reading",
+      "diff": "easy",
+      "prompt": "Read the document and answer.",
+      "jp": "「お急ぎ」コースを選んで、乾燥も使う場合、合計でどのくらいの時間がかかりますか。",
+      "opts": [
+        "約20分",
+        "約35分",
+        "約60分"
+      ],
+      "ans": 1,
+      "exp": "3行目に「お急ぎ」コースは約20分、4行目に乾燥を使う場合は＋15分です。20分＋15分＝35分なので、正解は約35分です。",
+      "cardImg": "images/reading_cards/RD_023.jpg",
+      "card": {
+        "type": "notice",
+        "badge": "取扱説明書",
+        "title": "洗濯機の使い方",
+        "body": "1. 電源ボタンを押してください。\n2. 「標準」コースは約45分です。\n3. 「お急ぎ」コースは約20分です。\n4. 乾燥を使う場合は、＋15分です。\n5. 音が鳴ったら、洗濯物を出してください。"
+      },
+      "geminiPrompt": "A clean, minimalist Japanese instruction manual page for a washing machine. White background, black sans-serif Japanese text. The header '洗濯機の使い方' is bold and centered at the top. Below are 5 numbered lines of text exactly as provided: '1. 電源ボタンを押してください。', '2. 「標準」コースは約45分です。', '3. 「お急ぎ」コースは約20分です。', '4. 乾燥を使う場合は、＋15分です。', '5. 音が鳴ったら、洗濯物を出してください。'. To the right, a simple line-art illustration of a front-load washing machine. High contrast, legible, no other text."
+    },
+    {
+      "id": "r02_c12_q1",
+      "cardId": "RD_024",
+      "topic": "RECIPE",
+      "storeName": "家庭料理レシピ",
+      "cat": "Reading",
+      "diff": "easy",
+      "prompt": "Read the document and answer.",
+      "jp": "味噌汁を作るのに、水はいくら必要ですか。",
+      "opts": [
+        "200ml",
+        "300ml",
+        "400ml"
+      ],
+      "ans": 2,
+      "exp": "レシピの「材料」の行に「水 400ml」と書いてあるので、正解は400mlです。",
+      "cardImg": "images/reading_cards/RD_024.jpg",
+      "card": {
+        "type": "recipe",
+        "badge": "レシピ",
+        "title": "簡単味噌汁",
+        "body": "材料：豆腐 1/2丁、味噌 大さじ2、水 400ml\n作り方：\n1. 鍋に水を入れて火にかける。\n2. 水が沸騰したら、豆腐を入れて煮る。\n3. 火を止めて、味噌を入れて混ぜる。\n4. 器によそって完成です。"
+      },
+      "geminiPrompt": "A clean, minimalist Japanese recipe card printed on white paper. The header '簡単味噌汁' is in bold black Japanese font. Below it, the text '材料：豆腐 1/2丁、味噌 大さじ2、水 400ml' is clearly visible. The steps are listed as '1. 鍋に水を入れて火にかける。', '2. 水が沸騰したら、豆腐を入れて煮る。', '3. 火を止めて、味噌を入れて混ぜる。', '4. 器によそって完成です。'. The layout is simple with high contrast black text on a white background, no illustrations, just text."
+    },
+    {
+      "id": "r02_c12_q2",
+      "cardId": "RD_024",
+      "topic": "RECIPE",
+      "storeName": "家庭料理レシピ",
+      "cat": "Reading",
+      "diff": "easy",
+      "prompt": "Read the document and answer.",
+      "jp": "味噌を入れるタイミングはいつですか。",
+      "opts": [
+        "水が沸騰したとき",
+        "火を止めたとき",
+        "豆腐を入れる前"
+      ],
+      "ans": 1,
+      "exp": "作り方3に「火を止めて、味噌を入れて混ぜる」と書いてあるので、火を止めたときに味噌を入れます。",
+      "cardImg": "images/reading_cards/RD_024.jpg",
+      "card": {
+        "type": "recipe",
+        "badge": "レシピ",
+        "title": "簡単味噌汁",
+        "body": "材料：豆腐 1/2丁、味噌 大さじ2、水 400ml\n作り方：\n1. 鍋に水を入れて火にかける。\n2. 水が沸騰したら、豆腐を入れて煮る。\n3. 火を止めて、味噌を入れて混ぜる。\n4. 器によそって完成です。"
+      },
+      "geminiPrompt": "A clean, minimalist Japanese recipe card printed on white paper. The header '簡単味噌汁' is in bold black Japanese font. Below it, the text '材料：豆腐 1/2丁、味噌 大さじ2、水 400ml' is clearly visible. The steps are listed as '1. 鍋に水を入れて火にかける。', '2. 水が沸騰したら、豆腐を入れて煮る。', '3. 火を止めて、味噌を入れて混ぜる。', '4. 器によそって完成です。'. The layout is simple with high contrast black text on a white background, no illustrations, just text."
+    },
+    {
+      "id": "r02_c10_q1",
+      "cardId": "RD_022",
+      "topic": "ATM_MACHINE",
+      "storeName": "みどり銀行ATM",
+      "cat": "Reading",
+      "diff": "easy",
+      "prompt": "Read the document and answer.",
+      "jp": "お金をおろしたいとき、どのボタンを押しますか。",
+      "opts": [
+        "「引き出し」ボタン",
+        "「振込」ボタン",
+        "「残高照会」ボタン"
+      ],
+      "ans": 0,
+      "exp": "「お金をおろすときは『引き出し』ボタンを押してください。」と書いてあります。",
+      "cardImg": "images/reading_cards/RD_022.jpg",
+      "card": {
+        "type": "notice",
+        "badge": "ご案内",
+        "title": "ATMご利用のご注意",
+        "body": "暗証番号は4けたです。\n手数料：110円（8:00〜18:00）\n手数料：220円（18:00〜23:00）\nお金をおろすときは「引き出し」ボタンを押してください。\nカードを忘れずにお取りください。"
+      },
+      "geminiPrompt": "A realistic Japanese ATM machine screen or printed notice at a bank, clearly showing the following Japanese text: ATMご利用のご注意, 暗証番号は4けたです。, 手数料：110円（8:00〜18:00）, 手数料：220円（18:00〜23:00）, お金をおろすときは「引き出し」ボタンを押してください。, カードを忘れずにお取りください。 The text should be high contrast and fully legible, with a simple background resembling an ATM or bank environment."
+    },
+    {
+      "id": "r02_c10_q2",
+      "cardId": "RD_022",
+      "topic": "ATM_MACHINE",
+      "storeName": "みどり銀行ATM",
+      "cat": "Reading",
+      "diff": "easy",
+      "prompt": "Read the document and answer.",
+      "jp": "18時から23時までの手数料はいくらですか。",
+      "opts": [
+        "110円",
+        "220円",
+        "330円"
+      ],
+      "ans": 1,
+      "exp": "「手数料：220円（18:00〜23:00）」と書いてあるので、答えは220円。",
+      "cardImg": "images/reading_cards/RD_022.jpg",
+      "card": {
+        "type": "notice",
+        "badge": "ご案内",
+        "title": "ATMご利用のご注意",
+        "body": "暗証番号は4けたです。\n手数料：110円（8:00〜18:00）\n手数料：220円（18:00〜23:00）\nお金をおろすときは「引き出し」ボタンを押してください。\nカードを忘れずにお取りください。"
+      },
+      "geminiPrompt": "A realistic Japanese ATM machine screen or printed notice at a bank, clearly showing the following Japanese text: ATMご利用のご注意, 暗証番号は4けたです。, 手数料：110円（8:00〜18:00）, 手数料：220円（18:00〜23:00）, お金をおろすときは「引き出し」ボタンを押してください。, カードを忘れずにお取りください。 The text should be high contrast and fully legible, with a simple background resembling an ATM or bank environment."
+    },
+    {
+      "id": "r02_c11_q1",
+      "cardId": "RD_023",
+      "topic": "APPLIANCE_GUIDE",
+      "storeName": "パナソニック炊飯器",
+      "cat": "Reading",
+      "diff": "easy",
+      "prompt": "Read the document and answer.",
+      "jp": "ごはんをたくとき、さいしょになにをしますか。",
+      "opts": [
+        "こめと水を入れます。",
+        "「白米」ボタンをおします。",
+        "ピッとおとがします。"
+      ],
+      "ans": 0,
+      "exp": "প্রথম লাইনে লেখা আছে: こめと水を入れます। তাই এটাই সঠিক উত্তর।",
+      "cardImg": "images/reading_cards/RD_023.jpg",
+      "card": {
+        "type": "notice",
+        "badge": "使い方",
+        "title": "ごはんのたきかた",
+        "body": "1. こめと水を入れます。\n2. 「白米」ボタンをおします。\n3. ランプがつきます。\n4. できあがりまで30分かかります。\n5. ピッとおとがしたらできあがりです。"
+      },
+      "geminiPrompt": "A realistic Japanese rice cooker instruction sticker or quick guide, showing the title 'ごはんのたきかた' and the exact Japanese steps listed, with simple icons or button labels, high contrast, clear Japanese text, no gibberish."
+    },
+    {
+      "id": "r02_c11_q2",
+      "cardId": "RD_023",
+      "topic": "APPLIANCE_GUIDE",
+      "storeName": "パナソニック炊飯器",
+      "cat": "Reading",
+      "diff": "easy",
+      "prompt": "Read the document and answer.",
+      "jp": "ごはんができあがるまで、なんぷんかかりますか。",
+      "opts": [
+        "10分",
+        "30分",
+        "60分"
+      ],
+      "ans": 1,
+      "exp": "৪ নম্বর লাইনে লেখা আছে: できあがりまで30分かかります。 তাই 30分 সঠিক।",
+      "cardImg": "images/reading_cards/RD_023.jpg",
+      "card": {
+        "type": "notice",
+        "badge": "使い方",
+        "title": "ごはんのたきかた",
+        "body": "1. こめと水を入れます。\n2. 「白米」ボタンをおします。\n3. ランプがつきます。\n4. できあがりまで30分かかります。\n5. ピッとおとがしたらできあがりです。"
+      },
+      "geminiPrompt": "A realistic Japanese rice cooker instruction sticker or quick guide, showing the title 'ごはんのたきかた' and the exact Japanese steps listed, with simple icons or button labels, high contrast, clear Japanese text, no gibberish."
+    },
+    {
+      "id": "r02_c12_q1",
+      "cardId": "RD_024",
+      "topic": "RECIPE",
+      "storeName": "おうちレシピ",
+      "cat": "Reading",
+      "diff": "easy",
+      "prompt": "Read the document and answer.",
+      "jp": "このレシピでつかうたまごはいくつですか。",
+      "opts": [
+        "2こ",
+        "1こ",
+        "3こ"
+      ],
+      "ans": 0,
+      "exp": "レシピの『材料』に『たまご 2こ』と書いてあります。",
+      "cardImg": "images/reading_cards/RD_024.jpg",
+      "card": {
+        "type": "notice",
+        "badge": "レシピ",
+        "title": "たまごやきの作り方",
+        "body": "材料：たまご 2こ\nさとう　小さじ1\nしお　少し\n1. たまごをわります。\n2. さとうとしおを入れてまぜます。\n3. フライパンでやきます。"
+      },
+      "geminiPrompt": "A clean, easy-to-read Japanese recipe card titled 'たまごやきの作り方' at the top. The card lists ingredients (材料：たまご 2こ, さとう 小さじ1, しお 少し) and three numbered steps (1. たまごをわります。2. さとうとしおを入れてまぜます。3. フライパンでやきます。). The text is clear, black on white, no extra illustrations, high contrast, and all Japanese text is exactly as provided."
+    },
+    {
+      "id": "r02_c12_q2",
+      "cardId": "RD_024",
+      "topic": "RECIPE",
+      "storeName": "おうちレシピ",
+      "cat": "Reading",
+      "diff": "easy",
+      "prompt": "Read the document and answer.",
+      "jp": "さとうはどのくらいつかいますか。",
+      "opts": [
+        "大さじ1",
+        "小さじ1",
+        "小さじ2"
+      ],
+      "ans": 1,
+      "exp": "『さとう 小さじ1』と材料に書いてあるので、正しい答えは小さじ1です。",
+      "cardImg": "images/reading_cards/RD_024.jpg",
+      "card": {
+        "type": "notice",
+        "badge": "レシピ",
+        "title": "たまごやきの作り方",
+        "body": "材料：たまご 2こ\nさとう　小さじ1\nしお　少し\n1. たまごをわります。\n2. さとうとしおを入れてまぜます。\n3. フライパンでやきます。"
+      },
+      "geminiPrompt": "A clean, easy-to-read Japanese recipe card titled 'たまごやきの作り方' at the top. The card lists ingredients (材料：たまご 2こ, さとう 小さじ1, しお 少し) and three numbered steps (1. たまごをわります。2. さとうとしおを入れてまぜます。3. フライパンでやきます。). The text is clear, black on white, no extra illustrations, high contrast, and all Japanese text is exactly as provided."
+    }
+  ]
+}

@@ -1,0 +1,1221 @@
+{
+  "id": "r01",
+  "title": "Reading Bank #01 · Coupons & Store Sales",
+  "tier": "easy",
+  "subtitle": "Mixed JFT Reading Topics · 12 Cards · 24 Questions · Easy Tier",
+  "timeMin": 20,
+  "sections": [
+    {
+      "name": "JFT Reading Topics",
+      "timeMin": 20,
+      "questions": [
+        {
+          "id": "c01_c01_q1",
+          "couponId": "CPN_001",
+          "storeName": "さくらカフェ",
+          "cat": "Reading",
+          "diff": "easy",
+          "prompt": "Read the coupon and answer.",
+          "jp": "2024年12月15日に コーヒーを 300円で 買います。この クーポンは 使えますか。",
+          "opts": [
+            "はい、使えます。",
+            "いいえ、使えません。",
+            "わかりません。"
+          ],
+          "ans": 0,
+          "exp": "ক্লিপে বলা আছে ১ ডিসেম্বর ২০২৪ থেকে ৩১ ডিসেম্বর ২০২৪ পর্যন্ত ব্যবহার করা যাবে, তাই ১৫ ডিসেম্বর ব্যবহার করা যায়।",
+          "cardImg": "images/reading_cards/CPN_001.jpg",
+          "card": {
+            "type": "coupon",
+            "badge": "割引券",
+            "title": "全品 10% OFF",
+            "body": "全品 10% OFF\n有効期限: 2024年12月31日まで\n利用条件: 本クーポンは2024年12月1日から2024年12月31日までの期間に限りご利用いただけます\n対象外: 既に割引が適用された商品は対象外です\n注意事項: 他のクーポンとの併用はできません"
+          },
+          "geminiPrompt": "Create a realistic flat‑lay image of a Japanese cafe coupon card. The card should display the title \"全品 10% OFF\" and the body text exactly as provided, with clear, legible Japanese characters. Use a clean white background, simple border, and include subtle coffee‑shop graphics (e.g., coffee cup icon). High contrast, no extra text, suitable for a mobile app display.",
+          "cardId": "CPN_001",
+          "topic": "COUPON"
+        },
+        {
+          "id": "c01_c01_q2",
+          "couponId": "CPN_001",
+          "storeName": "さくらカフェ",
+          "cat": "Reading",
+          "diff": "easy",
+          "prompt": "Read the coupon and answer.",
+          "jp": "2025年1月5日に サンドイッチを 500円で 買います。この クーポンは 使えますか。",
+          "opts": [
+            "はい、使えます。",
+            "いいえ、使えません。",
+            "わかりません。"
+          ],
+          "ans": 1,
+          "exp": "ক্লিপের মেয়াদ ৩১ ডিসেম্বর ২০২৪ পর্যন্ত, তাই ৫ জানুয়ারি ২০২৫-এ ব্যবহার করা যাবে না।",
+          "cardImg": "images/reading_cards/CPN_001.jpg",
+          "card": {
+            "type": "coupon",
+            "badge": "割引券",
+            "title": "全品 10% OFF",
+            "body": "全品 10% OFF\n有効期限: 2024年12月31日まで\n利用条件: 本クーポンは2024年12月1日から2024年12月31日までの期間に限りご利用いただけます\n対象外: 既に割引が適用された商品は対象外です\n注意事項: 他のクーポンとの併用はできません"
+          },
+          "geminiPrompt": "Create a realistic flat‑lay image of a Japanese cafe coupon card. The card should display the title \"全品 10% OFF\" and the body text exactly as provided, with clear, legible Japanese characters. Use a clean white background, simple border, and include subtle coffee‑shop graphics (e.g., coffee cup icon). High contrast, no extra text, suitable for a mobile app display.",
+          "cardId": "CPN_001",
+          "topic": "COUPON"
+        },
+        {
+          "id": "r02_c02_q1",
+          "cardId": "RD_014",
+          "topic": "JOB_AD",
+          "storeName": "ヤマザキ書店",
+          "cat": "Reading",
+          "diff": "easy",
+          "prompt": "Read the document and answer.",
+          "jp": "このアルバイトの時給はいくらですか。",
+          "opts": [
+            "1,000円",
+            "1,100円",
+            "1,200円"
+          ],
+          "ans": 1,
+          "exp": "書類の「時給：1,100円～」という行に書いてあります。",
+          "cardImg": "images/reading_cards/RD_014.jpg",
+          "card": {
+            "type": "notice",
+            "badge": "求人",
+            "title": "アルバイト募集",
+            "body": "職種：書店スタッフ\n勤務時間：10:00～19:00（シフト制）\n時給：1,100円～\n交通費：全額支給\n条件：高校生以上\n連絡先：03-1234-5678（平日 10:00～17:00）"
+          },
+          "geminiPrompt": "A clean, professional Japanese part-time job advertisement poster for a bookstore named 'Yamazaki Bookstore'. The background is white with a subtle light blue border. The header 'アルバイト募集' is in large, bold black font. Below it, the details are listed clearly in standard Japanese Mincho font: '職種：書店スタッフ', '勤務時間：10:00～19:00（シフト制）', '時給：1,100円～', '交通費：全額支給', '条件：高校生以上', '連絡先：03-1234-5678（平日 10:00～17:00）'. A small, simple illustration of a bookshelf is in the corner. High contrast, legible text, no gibberish, realistic office document style."
+        },
+        {
+          "id": "r02_c02_q2",
+          "cardId": "RD_014",
+          "topic": "JOB_AD",
+          "storeName": "ヤマザキ書店",
+          "cat": "Reading",
+          "diff": "easy",
+          "prompt": "Read the document and answer.",
+          "jp": "この求人に応募できる人は誰ですか。",
+          "opts": [
+            "中学生",
+            "高校生",
+            "小学生"
+          ],
+          "ans": 1,
+          "exp": "書類の「条件：高校生以上」という行に、高校生以上である必要がありますと書いてあります。",
+          "cardImg": "images/reading_cards/RD_014.jpg",
+          "card": {
+            "type": "notice",
+            "badge": "求人",
+            "title": "アルバイト募集",
+            "body": "職種：書店スタッフ\n勤務時間：10:00～19:00（シフト制）\n時給：1,100円～\n交通費：全額支給\n条件：高校生以上\n連絡先：03-1234-5678（平日 10:00～17:00）"
+          },
+          "geminiPrompt": "A clean, professional Japanese part-time job advertisement poster for a bookstore named 'Yamazaki Bookstore'. The background is white with a subtle light blue border. The header 'アルバイト募集' is in large, bold black font. Below it, the details are listed clearly in standard Japanese Mincho font: '職種：書店スタッフ', '勤務時間：10:00～19:00（シフト制）', '時給：1,100円～', '交通費：全額支給', '条件：高校生以上', '連絡先：03-1234-5678（平日 10:00～17:00）'. A small, simple illustration of a bookshelf is in the corner. High contrast, legible text, no gibberish, realistic office document style."
+        },
+        {
+          "id": "r03_c03_q1",
+          "cardId": "RD_027",
+          "topic": "COURSE_AD",
+          "storeName": "ひまわり語学スクール",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the document and answer.",
+          "jp": "このコースはいつから始まりますか？",
+          "opts": [
+            "2024年5月20日（月）スタート",
+            "2024年6月1日（土）スタート",
+            "2024年5月10日（金）スタート"
+          ],
+          "ans": 0,
+          "exp": "ক্লাসটি ২০২৪ সালের ২০ মে (সোমবার) থেকে শুরু হয়, যা 6 নম্বর লাইনে লেখা আছে।",
+          "cardImg": "images/reading_cards/RD_027.jpg",
+          "card": {
+            "type": "notice",
+            "badge": "講座案内",
+            "title": "日本語初級Ⅰ コース募集",
+            "body": "コース名：日本語初級Ⅰ（N5相当）\n開講日：毎週火曜・金曜 19:00〜21:00\n受講料：月額 12,000円（教材費別途3,000円）\n定員：15名（先着順）\n申込締切：5月10日（火）まで\n開講日：2024年5月20日（月）スタート"
+          },
+          "geminiPrompt": "Create a realistic Japanese flyer for a language school. The flyer should have the header '日本語初級Ⅰ コース募集' in bold, a badge '講座案内' at the top left, and the following body text exactly as shown, each line separated clearly: \nコース名：日本語初級Ⅰ（N5相当）\n開講日：毎週火曜・金曜 19:00〜21:00\n受講料：月額 12,000円（教材費別途3,000円）\n定員：15名（先着順）\n申込締切：5月10日（火）まで\n開講日：2024年5月20日（月）スタート\nThe layout should be clean, high contrast black text on white background, suitable for printing."
+        },
+        {
+          "id": "r03_c03_q2",
+          "cardId": "RD_027",
+          "topic": "COURSE_AD",
+          "storeName": "ひまわり語学スクール",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the document and answer.",
+          "jp": "1か月目に必要な総費用はいくらですか？（受講料＋教材費）",
+          "opts": [
+            "12,000円",
+            "15,000円",
+            "18,000円"
+          ],
+          "ans": 1,
+          "exp": "প্রথম মাসে শিক্ষার্থীর মোট খরচ 12,000円 + 3,000円 = 15,000円, যা ৩ নম্বর অপশনে আছে।",
+          "cardImg": "images/reading_cards/RD_027.jpg",
+          "card": {
+            "type": "notice",
+            "badge": "講座案内",
+            "title": "日本語初級Ⅰ コース募集",
+            "body": "コース名：日本語初級Ⅰ（N5相当）\n開講日：毎週火曜・金曜 19:00〜21:00\n受講料：月額 12,000円（教材費別途3,000円）\n定員：15名（先着順）\n申込締切：5月10日（火）まで\n開講日：2024年5月20日（月）スタート"
+          },
+          "geminiPrompt": "Create a realistic Japanese flyer for a language school. The flyer should have the header '日本語初級Ⅰ コース募集' in bold, a badge '講座案内' at the top left, and the following body text exactly as shown, each line separated clearly: \nコース名：日本語初級Ⅰ（N5相当）\n開講日：毎週火曜・金曜 19:00〜21:00\n受講料：月額 12,000円（教材費別途3,000円）\n定員：15名（先着順）\n申込締切：5月10日（火）まで\n開講日：2024年5月20日（月）スタート\nThe layout should be clean, high contrast black text on white background, suitable for printing."
+        },
+        {
+          "id": "r04_c04_q1",
+          "cardId": "RD_040",
+          "topic": "POST_PACKAGE_FORM",
+          "storeName": "ゆうパック伝票",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the document and answer.",
+          "jp": "このゆうパックの配達時間（時間帯）はいつですか。",
+          "opts": [
+            "午前中",
+            "14時～16時",
+            "18時～20時"
+          ],
+          "ans": 2,
+          "exp": "伝票の「配達日時」の欄に「18時～20時」と書いてあります。",
+          "cardImg": "images/reading_cards/RD_040.jpg",
+          "card": {
+            "type": "notice",
+            "badge": "伝票",
+            "title": "ゆうパック 発送伝票",
+            "body": "受取人：田中 太郎\n住所：東京都新宿区西新宿1-2-3\n配達日時：10月20日（土） 18時～20時\n配達時間：午前中 14時～16時\n品名：ガラス食器\n備考：ワレモノ注意\n代金引換：2,500円"
+          },
+          "geminiPrompt": "A realistic, close-up photo of a Japanese postal parcel form (Yu-Pack waybill) printed on white paper. The document features a clean layout with black text. Key visible fields include '受取人' (Recipient) with '田中 太郎', '住所' (Address) with '東京都新宿区西新宿1-2-3', '配達日時' (Delivery Date/Time) showing '10月20日（土） 18時～20時', '配達時間' (Delivery Time Slot) showing '午前中 14時～16時', '品名' (Item Name) showing 'ガラス食器', '備考' (Remarks) showing 'ワレモノ注意' with a fragile icon, and '代金引換' (COD) showing '2,500円'. The text is sharp, high-contrast, and legible. No other background objects, just the form on a neutral surface."
+        },
+        {
+          "id": "r04_c04_q2",
+          "cardId": "RD_040",
+          "topic": "POST_PACKAGE_FORM",
+          "storeName": "ゆうパック伝票",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the document and answer.",
+          "jp": "この荷物を受け取るとき、いくら払う必要がありますか。",
+          "opts": [
+            "2,500円",
+            "無料",
+            "500円"
+          ],
+          "ans": 0,
+          "exp": "伝票の「代金引換」の欄に「2,500円」と書いてあるため、受け取り時にこの金額を支払う必要があります。",
+          "cardImg": "images/reading_cards/RD_040.jpg",
+          "card": {
+            "type": "notice",
+            "badge": "伝票",
+            "title": "ゆうパック 発送伝票",
+            "body": "受取人：田中 太郎\n住所：東京都新宿区西新宿1-2-3\n配達日時：10月20日（土） 18時～20時\n配達時間：午前中 14時～16時\n品名：ガラス食器\n備考：ワレモノ注意\n代金引換：2,500円"
+          },
+          "geminiPrompt": "A realistic, close-up photo of a Japanese postal parcel form (Yu-Pack waybill) printed on white paper. The document features a clean layout with black text. Key visible fields include '受取人' (Recipient) with '田中 太郎', '住所' (Address) with '東京都新宿区西新宿1-2-3', '配達日時' (Delivery Date/Time) showing '10月20日（土） 18時～20時', '配達時間' (Delivery Time Slot) showing '午前中 14時～16時', '品名' (Item Name) showing 'ガラス食器', '備考' (Remarks) showing 'ワレモノ注意' with a fragile icon, and '代金引換' (COD) showing '2,500円'. The text is sharp, high-contrast, and legible. No other background objects, just the form on a neutral surface."
+        },
+        {
+          "id": "r05_c05_q1",
+          "cardId": "RD_053",
+          "topic": "APARTMENT_NOTICE",
+          "storeName": "グリーンハイツ管理室",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the document and answer.",
+          "jp": "燃えるゴミは何色の袋に入れますか。",
+          "opts": [
+            "赤い袋",
+            "青い袋",
+            "白い袋"
+          ],
+          "ans": 0,
+          "exp": "「燃えるゴミは赤い袋」と書いてあります。",
+          "cardImg": "images/reading_cards/RD_053.jpg",
+          "card": {
+            "type": "notice",
+            "badge": "お知らせ",
+            "title": "ゴミ出し・停電について",
+            "body": "ゴミ出しは毎週火曜日と金曜日の朝8時までです。\n燃えるゴミは赤い袋、燃えないゴミは青い袋に入れてください。\n4月12日(金) 午前9時～11時は停電になります。\nエレベーターと水道は使えません。\nご協力をお願いします。"
+          },
+          "geminiPrompt": "A realistic Japanese apartment notice posted on a wall, titled ゴミ出し・停電について, with the following text in clear, legible Japanese: ゴミ出しは毎週火曜日と金曜日の朝8時までです。 燃えるゴミは赤い袋、燃えないゴミは青い袋に入れてください。 4月12日(金) 午前9時～11時は停電になります。 エレベーターと水道は使えません。 ご協力をお願いします。 The notice should look official, with a simple border, and use high-contrast black text on a white background."
+        },
+        {
+          "id": "r05_c05_q2",
+          "cardId": "RD_053",
+          "topic": "APARTMENT_NOTICE",
+          "storeName": "グリーンハイツ管理室",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the document and answer.",
+          "jp": "4月12日(金)の午前10時にエレベーターは使えますか。",
+          "opts": [
+            "はい、使えます。",
+            "いいえ、使えません。",
+            "午後なら使えます。"
+          ],
+          "ans": 1,
+          "exp": "午前9時～11時は停電でエレベーターが使えないと書いてあります。",
+          "cardImg": "images/reading_cards/RD_053.jpg",
+          "card": {
+            "type": "notice",
+            "badge": "お知らせ",
+            "title": "ゴミ出し・停電について",
+            "body": "ゴミ出しは毎週火曜日と金曜日の朝8時までです。\n燃えるゴミは赤い袋、燃えないゴミは青い袋に入れてください。\n4月12日(金) 午前9時～11時は停電になります。\nエレベーターと水道は使えません。\nご協力をお願いします。"
+          },
+          "geminiPrompt": "A realistic Japanese apartment notice posted on a wall, titled ゴミ出し・停電について, with the following text in clear, legible Japanese: ゴミ出しは毎週火曜日と金曜日の朝8時までです。 燃えるゴミは赤い袋、燃えないゴミは青い袋に入れてください。 4月12日(金) 午前9時～11時は停電になります。 エレベーターと水道は使えません。 ご協力をお願いします。 The notice should look official, with a simple border, and use high-contrast black text on a white background."
+        },
+        {
+          "id": "r06_c06_q1",
+          "cardId": "RD_066",
+          "topic": "FLOOR_GUIDE",
+          "storeName": "サンシャインビル フロアガイド",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the document and answer.",
+          "jp": "レストランで食事をしたあと、トイレに行きたいです。どこに行きますか。",
+          "opts": [
+            "B1Fに行きます",
+            "4Fに行きます",
+            "1Fに行きます"
+          ],
+          "ans": 0,
+          "exp": "最後の行に「トイレはB1Fのみです」と書いてあります。",
+          "cardImg": "images/reading_cards/RD_066.jpg",
+          "card": {
+            "type": "notice",
+            "badge": "フロアガイド",
+            "title": "フロアごあんない",
+            "body": "5F　会議室・多目的ホール\n4F　レストラン・カフェ\n3F　書店・文房具\n2F　衣料品・くつ\n1F　入口・インフォメーション・ATM\nB1F　スーパー・トイレ\n※トイレはB1Fのみです"
+          },
+          "geminiPrompt": "A realistic Japanese floor guide poster for 'サンシャインビル' showing a vertical list of floors from B1F to 5F, each with facilities written in Japanese. The header 'フロアごあんない' is prominent at the top. Each floor has its description, exactly as: 5F　会議室・多目的ホール, 4F　レストラン・カフェ, 3F　書店・文房具, 2F　衣料品・くつ, 1F　入口・インフォメーション・ATM, B1F　スーパー・トイレ. At the bottom, a note: '※トイレはB1Fのみです'. Modern, clear, high-contrast, all Japanese text is legible."
+        },
+        {
+          "id": "r06_c06_q2",
+          "cardId": "RD_066",
+          "topic": "FLOOR_GUIDE",
+          "storeName": "サンシャインビル フロアガイド",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the document and answer.",
+          "jp": "ATMを使いたいです。どのフロアにありますか。",
+          "opts": [
+            "B1F",
+            "1F",
+            "2F"
+          ],
+          "ans": 1,
+          "exp": "1Fの行に「ATM」と書いてあります。",
+          "cardImg": "images/reading_cards/RD_066.jpg",
+          "card": {
+            "type": "notice",
+            "badge": "フロアガイド",
+            "title": "フロアごあんない",
+            "body": "5F　会議室・多目的ホール\n4F　レストラン・カフェ\n3F　書店・文房具\n2F　衣料品・くつ\n1F　入口・インフォメーション・ATM\nB1F　スーパー・トイレ\n※トイレはB1Fのみです"
+          },
+          "geminiPrompt": "A realistic Japanese floor guide poster for 'サンシャインビル' showing a vertical list of floors from B1F to 5F, each with facilities written in Japanese. The header 'フロアごあんない' is prominent at the top. Each floor has its description, exactly as: 5F　会議室・多目的ホール, 4F　レストラン・カフェ, 3F　書店・文房具, 2F　衣料品・くつ, 1F　入口・インフォメーション・ATM, B1F　スーパー・トイレ. At the bottom, a note: '※トイレはB1Fのみです'. Modern, clear, high-contrast, all Japanese text is legible."
+        },
+        {
+          "id": "r07_c07_q1",
+          "cardId": "RD_079",
+          "topic": "POINT_STAMP_CARD",
+          "storeName": "パン工房もみじ スタンプカード",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the document and answer.",
+          "jp": "スタンプを10個ためると、何がもらえますか。",
+          "opts": [
+            "100円引きクーポン",
+            "パン1個",
+            "スタンプ2倍デーの招待状"
+          ],
+          "ans": 0,
+          "exp": "「10個で100円引きクーポン進呈」と書いてあります。スタンプ10個でクーポン পাওয়া যায়।",
+          "cardImg": "images/reading_cards/RD_079.jpg",
+          "card": {
+            "type": "notice",
+            "badge": "スタンプカード",
+            "title": "スタンプカードご案内",
+            "body": "パン1個ごとにスタンプ1つ\n10個で100円引きクーポン進呈\n有効期限：発行日から6か月\n毎月15日はスタンプ2倍デー\n※クーポンは次回のお会計で使えます"
+          },
+          "geminiPrompt": "A realistic Japanese bakery stamp card notice, displayed on a counter or as a card. The card shows the header 'スタンプカードご案内' and the following Japanese text in 5 clear lines: 'パン1個ごとにスタンプ1つ', '10個で100円引きクーポン進呈', '有効期限：発行日から6か月', '毎月15日はスタンプ2倍デー', '※クーポンは次回のお会計で使えます'. The design is friendly, high-contrast, and all Japanese text is fully legible."
+        },
+        {
+          "id": "r07_c07_q2",
+          "cardId": "RD_079",
+          "topic": "POINT_STAMP_CARD",
+          "storeName": "パン工房もみじ スタンプカード",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the document and answer.",
+          "jp": "毎月15日にパンを2個買うと、スタンプはいくつもらえますか。",
+          "opts": [
+            "2つ",
+            "4つ",
+            "3つ"
+          ],
+          "ans": 1,
+          "exp": "「毎月15日はスタンプ2倍デー」とあるので、2個買うと2×2=4つスタンプ পাওয়া যাবে।",
+          "cardImg": "images/reading_cards/RD_079.jpg",
+          "card": {
+            "type": "notice",
+            "badge": "スタンプカード",
+            "title": "スタンプカードご案内",
+            "body": "パン1個ごとにスタンプ1つ\n10個で100円引きクーポン進呈\n有効期限：発行日から6か月\n毎月15日はスタンプ2倍デー\n※クーポンは次回のお会計で使えます"
+          },
+          "geminiPrompt": "A realistic Japanese bakery stamp card notice, displayed on a counter or as a card. The card shows the header 'スタンプカードご案内' and the following Japanese text in 5 clear lines: 'パン1個ごとにスタンプ1つ', '10個で100円引きクーポン進呈', '有効期限：発行日から6か月', '毎月15日はスタンプ2倍デー', '※クーポンは次回のお会計で使えます'. The design is friendly, high-contrast, and all Japanese text is fully legible."
+        },
+        {
+          "id": "r08_c08_q1",
+          "cardId": "RD_092",
+          "topic": "APP_WEB_SCREEN",
+          "storeName": "さくら美容院 予約画面",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the document and answer.",
+          "jp": "予約日を6月19日にしたいです。どのボタンを押しますか。",
+          "opts": [
+            "【変更】",
+            "【キャンセル】",
+            "【完了】"
+          ],
+          "ans": 0,
+          "exp": "6月19日に変えたい場合、「【変更】」ボタンを押します。",
+          "cardImg": "images/reading_cards/RD_092.jpg",
+          "card": {
+            "type": "notice",
+            "badge": "予約・注文",
+            "title": "ご予約内容の確認",
+            "body": "予約日時：6月18日（火）14:00\nメニュー：カット＆カラー\n担当：田中\n【変更】　【キャンセル】　【完了】\n※予約の変更は前日18:00まで\n※当日キャンセルは電話のみ"
+          },
+          "geminiPrompt": "A realistic Japanese beauty salon app booking confirmation screen. Display the title ご予約内容の確認 at the top. Below, show a summary: 予約日時：6月18日（火）14:00, メニュー：カット＆カラー, 担当：田中. Under this, show three large buttons: 【変更】, 【キャンセル】, and 【完了】. At the bottom, include two notes: ※予約の変更は前日18:00まで and ※当日キャンセルは電話のみ. The screen should look like a modern Japanese mobile app, with all Japanese text clear and legible, high contrast, no gibberish."
+        },
+        {
+          "id": "r08_c08_q2",
+          "cardId": "RD_092",
+          "topic": "APP_WEB_SCREEN",
+          "storeName": "さくら美容院 予約画面",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the document and answer.",
+          "jp": "今日が6月18日ですが、予約をやめたいです。どうしますか。",
+          "opts": [
+            "【変更】ボタンを押す",
+            "電話でキャンセルする",
+            "【完了】ボタンを押す"
+          ],
+          "ans": 1,
+          "exp": "当日キャンセルは電話のみと書いてあります（※当日キャンセルは電話のみ）。",
+          "cardImg": "images/reading_cards/RD_092.jpg",
+          "card": {
+            "type": "notice",
+            "badge": "予約・注文",
+            "title": "ご予約内容の確認",
+            "body": "予約日時：6月18日（火）14:00\nメニュー：カット＆カラー\n担当：田中\n【変更】　【キャンセル】　【完了】\n※予約の変更は前日18:00まで\n※当日キャンセルは電話のみ"
+          },
+          "geminiPrompt": "A realistic Japanese beauty salon app booking confirmation screen. Display the title ご予約内容の確認 at the top. Below, show a summary: 予約日時：6月18日（火）14:00, メニュー：カット＆カラー, 担当：田中. Under this, show three large buttons: 【変更】, 【キャンセル】, and 【完了】. At the bottom, include two notes: ※予約の変更は前日18:00まで and ※当日キャンセルは電話のみ. The screen should look like a modern Japanese mobile app, with all Japanese text clear and legible, high contrast, no gibberish."
+        },
+        {
+          "id": "r09_c09_q1",
+          "cardId": "RD_105",
+          "topic": "MESSAGE_EMAIL",
+          "storeName": "田中部長 メール",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the document and answer.",
+          "jp": "山田さんは資料をいつまでに送らなければなりませんか。",
+          "opts": [
+            "9時半まで",
+            "10時まで",
+            "会議の後"
+          ],
+          "ans": 0,
+          "exp": "メールで「資料を9時半までにメールで送ってください」と書いてあります。",
+          "cardImg": "images/reading_cards/RD_105.jpg",
+          "card": {
+            "type": "notice",
+            "badge": "メール",
+            "title": "会議の時間について",
+            "body": "山田さんへ\n明日の会議は10時から第2会議室で行います。\n資料を9時半までにメールで送ってください。\n会議の後、ランチに行きましょう。\n田中"
+          },
+          "geminiPrompt": "A realistic Japanese business email interface on a laptop screen. The email is from 田中部長 to 山田さん. The subject line reads 会議の時間について. The body of the email is displayed clearly with the following lines: 山田さんへ, 明日の会議は10時から第2会議室で行います。, 資料を9時半までにメールで送ってください。, 会議の後、ランチに行きましょう。, 田中. All Japanese text is clear, high contrast, and legible. No gibberish."
+        },
+        {
+          "id": "r09_c09_q2",
+          "cardId": "RD_105",
+          "topic": "MESSAGE_EMAIL",
+          "storeName": "田中部長 メール",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the document and answer.",
+          "jp": "会議はどこで行われますか。",
+          "opts": [
+            "第1会議室",
+            "第2会議室",
+            "食堂"
+          ],
+          "ans": 1,
+          "exp": "「明日の会議は10時から第2会議室で行います」と書いてあります。",
+          "cardImg": "images/reading_cards/RD_105.jpg",
+          "card": {
+            "type": "notice",
+            "badge": "メール",
+            "title": "会議の時間について",
+            "body": "山田さんへ\n明日の会議は10時から第2会議室で行います。\n資料を9時半までにメールで送ってください。\n会議の後、ランチに行きましょう。\n田中"
+          },
+          "geminiPrompt": "A realistic Japanese business email interface on a laptop screen. The email is from 田中部長 to 山田さん. The subject line reads 会議の時間について. The body of the email is displayed clearly with the following lines: 山田さんへ, 明日の会議は10時から第2会議室で行います。, 資料を9時半までにメールで送ってください。, 会議の後、ランチに行きましょう。, 田中. All Japanese text is clear, high contrast, and legible. No gibberish."
+        },
+        {
+          "id": "r10_c10_q1",
+          "cardId": "RD_118",
+          "topic": "DISASTER_NOTICE",
+          "storeName": "さくら町 防災センター",
+          "cat": "Reading",
+          "diff": "hard",
+          "prompt": "Read the document and answer.",
+          "jp": "ペットといっしょに避難したい人は、どこを使えますか。",
+          "opts": [
+            "体育館",
+            "すべての避難所",
+            "使えません"
+          ],
+          "ans": 0,
+          "exp": "「ペット同伴は体育館のみ可」と書いてあるので、体育館だけ使えます。",
+          "cardImg": "images/reading_cards/RD_118.jpg",
+          "card": {
+            "type": "notice",
+            "badge": "防災案内",
+            "title": "台風接近時の避難について",
+            "body": "台風12号は6月18日夜に接近します。\n避難所は18日17時から開設。\n高齢者・子どもは先に避難してください。\nペット同伴は体育館のみ可。\n持ち物：水、懐中電灯、マスク、非常食\n車での来場はご遠慮ください。\n19日朝7時まで避難所利用可能です。"
+          },
+          "geminiPrompt": "A realistic Japanese disaster notice poster at a community center. The heading reads 台風接近時の避難について. The body text is clear and legible, with crisp Japanese lines: 台風12号は6月18日夜に接近します。避難所は18日17時から開設。高齢者・子どもは先に避難してください。ペット同伴は体育館のみ可。持ち物：水、懐中電灯、マスク、非常食。車での来場はご遠慮ください。19日朝7時まで避難所利用可能です。 The design is official, high-contrast, with no gibberish."
+        },
+        {
+          "id": "r10_c10_q2",
+          "cardId": "RD_118",
+          "topic": "DISASTER_NOTICE",
+          "storeName": "さくら町 防災センター",
+          "cat": "Reading",
+          "diff": "hard",
+          "prompt": "Read the document and answer.",
+          "jp": "避難所はいつまで使えますか。",
+          "opts": [
+            "6月18日夜まで",
+            "6月19日朝7時まで",
+            "6月20日まで"
+          ],
+          "ans": 1,
+          "exp": "「19日朝7時まで避難所利用可能」と書いてあるので、6月19日朝7時まで使えます。",
+          "cardImg": "images/reading_cards/RD_118.jpg",
+          "card": {
+            "type": "notice",
+            "badge": "防災案内",
+            "title": "台風接近時の避難について",
+            "body": "台風12号は6月18日夜に接近します。\n避難所は18日17時から開設。\n高齢者・子どもは先に避難してください。\nペット同伴は体育館のみ可。\n持ち物：水、懐中電灯、マスク、非常食\n車での来場はご遠慮ください。\n19日朝7時まで避難所利用可能です。"
+          },
+          "geminiPrompt": "A realistic Japanese disaster notice poster at a community center. The heading reads 台風接近時の避難について. The body text is clear and legible, with crisp Japanese lines: 台風12号は6月18日夜に接近します。避難所は18日17時から開設。高齢者・子どもは先に避難してください。ペット同伴は体育館のみ可。持ち物：水、懐中電灯、マスク、非常食。車での来場はご遠慮ください。19日朝7時まで避難所利用可能です。 The design is official, high-contrast, with no gibberish."
+        },
+        {
+          "id": "r01_c11_q1",
+          "cardId": "RD_011",
+          "topic": "LIBRARY_PUBLIC",
+          "storeName": "中央図書館",
+          "cat": "Reading",
+          "diff": "easy",
+          "prompt": "Read the document and answer.",
+          "jp": "本を何冊まで借りることができますか。",
+          "opts": [
+            "10冊",
+            "2冊",
+            "2週間"
+          ],
+          "ans": 0,
+          "exp": "নোটের দ্বিতীয় লাইনে বলা আছে '本は10冊まで借りられます' (১০টি বই পর্যন্ত ধার করা যাবে)।",
+          "cardImg": "images/reading_cards/RD_011.jpg",
+          "card": {
+            "type": "notice",
+            "badge": "お知らせ",
+            "title": "図書館のルール",
+            "body": "・本を借りる時はカードが必要です。\n・本は10冊まで借りられます。\n・借りられる期間は2週間です。\n・図書館の中では食べ物を食べないでください。\n・写真は撮らないでください。\n・ここは禁煙です。"
+          },
+          "geminiPrompt": "A realistic photo of a clean, modern Japanese public library notice board. The notice is a white paper with black text, clearly displaying the title '図書館のルール' at the top. The body text is written in clear, legible Japanese: '・本を借りる時はカードが必要です。\n・本は10冊まで借りられます。\n・借りられる期間は2週間です。\n・図書館の中では食べ物を食べないでください。\n・写真は撮らないでください。\n・ここは禁煙です。'. The background shows a blurred library setting with bookshelves."
+        },
+        {
+          "id": "r01_c11_q2",
+          "cardId": "RD_011",
+          "topic": "LIBRARY_PUBLIC",
+          "storeName": "中央図書館",
+          "cat": "Reading",
+          "diff": "easy",
+          "prompt": "Read the document and answer.",
+          "jp": "図書館の中でしてもいいことは何ですか。",
+          "opts": [
+            "写真を撮る",
+            "食べ物を食べる",
+            "カードを使って本を借りる"
+          ],
+          "ans": 2,
+          "exp": "নোট অনুযায়ী ছবি তোলা এবং খাবার খাওয়া নিষেধ, কিন্তু কার্ড ব্যবহার করে বই ধার করা যাবে।",
+          "cardImg": "images/reading_cards/RD_011.jpg",
+          "card": {
+            "type": "notice",
+            "badge": "お知らせ",
+            "title": "図書館のルール",
+            "body": "・本を借りる時はカードが必要です。\n・本は10冊まで借りられます。\n・借りられる期間は2週間です。\n・図書館の中では食べ物を食べないでください。\n・写真は撮らないでください。\n・ここは禁煙です。"
+          },
+          "geminiPrompt": "A realistic photo of a clean, modern Japanese public library notice board. The notice is a white paper with black text, clearly displaying the title '図書館のルール' at the top. The body text is written in clear, legible Japanese: '・本を借りる時はカードが必要です。\n・本は10冊まで借りられます。\n・借りられる期間は2週間です。\n・図書館の中では食べ物を食べないでください。\n・写真は撮らないでください。\n・ここは禁煙です。'. The background shows a blurred library setting with bookshelves."
+        },
+        {
+          "id": "r01_c12_q1",
+          "cardId": "RD_012",
+          "topic": "DELIVERY_SLIP",
+          "storeName": "クロネコヤマト不在票",
+          "cat": "Reading",
+          "diff": "easy",
+          "prompt": "Read the document and answer.",
+          "jp": "この荷物の保管期限はいつですか。",
+          "opts": [
+            "6月10日",
+            "6月8日",
+            "6月15日"
+          ],
+          "ans": 0,
+          "exp": "保管期限：6月10日 と書いてあるので、正解は6月10日です。",
+          "cardImg": "images/reading_cards/RD_012.jpg",
+          "card": {
+            "type": "notice",
+            "badge": "不在票",
+            "title": "ご不在連絡票",
+            "body": "お届けにまいりましたが\nご不在でした。\n再配達ご希望時間\n午前中／14-16時／18-20時\n保管期限：6月10日\nお問い合わせ：0120-123-456"
+          },
+          "geminiPrompt": "A realistic Japanese delivery slip (不在票) from Kuroneko Yamato. It should have the title ご不在連絡票 at the top, and the following Japanese text clearly and legibly: お届けにまいりましたが, ご不在でした。, 再配達ご希望時間, 午前中／14-16時／18-20時, 保管期限：6月10日, お問い合わせ：0120-123-456. The design should look like an actual slip left at the door, with high contrast and no gibberish."
+        },
+        {
+          "id": "r01_c12_q2",
+          "cardId": "RD_012",
+          "topic": "DELIVERY_SLIP",
+          "storeName": "クロネコヤマト不在票",
+          "cat": "Reading",
+          "diff": "easy",
+          "prompt": "Read the document and answer.",
+          "jp": "再配達は何時にお願いできますか。",
+          "opts": [
+            "午後9時",
+            "午前中",
+            "21-23時"
+          ],
+          "ans": 1,
+          "exp": "再配達ご希望時間に「午前中」と書いてあるので、それが選べます。",
+          "cardImg": "images/reading_cards/RD_012.jpg",
+          "card": {
+            "type": "notice",
+            "badge": "不在票",
+            "title": "ご不在連絡票",
+            "body": "お届けにまいりましたが\nご不在でした。\n再配達ご希望時間\n午前中／14-16時／18-20時\n保管期限：6月10日\nお問い合わせ：0120-123-456"
+          },
+          "geminiPrompt": "A realistic Japanese delivery slip (不在票) from Kuroneko Yamato. It should have the title ご不在連絡票 at the top, and the following Japanese text clearly and legibly: お届けにまいりましたが, ご不在でした。, 再配達ご希望時間, 午前中／14-16時／18-20時, 保管期限：6月10日, お問い合わせ：0120-123-456. The design should look like an actual slip left at the door, with high contrast and no gibberish."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "c01_c01_q1",
+      "couponId": "CPN_001",
+      "storeName": "さくらカフェ",
+      "cat": "Reading",
+      "diff": "easy",
+      "prompt": "Read the coupon and answer.",
+      "jp": "2024年12月15日に コーヒーを 300円で 買います。この クーポンは 使えますか。",
+      "opts": [
+        "はい、使えます。",
+        "いいえ、使えません。",
+        "わかりません。"
+      ],
+      "ans": 0,
+      "exp": "ক্লিপে বলা আছে ১ ডিসেম্বর ২০২৪ থেকে ৩১ ডিসেম্বর ২০২৪ পর্যন্ত ব্যবহার করা যাবে, তাই ১৫ ডিসেম্বর ব্যবহার করা যায়।",
+      "cardImg": "images/reading_cards/CPN_001.jpg",
+      "card": {
+        "type": "coupon",
+        "badge": "割引券",
+        "title": "全品 10% OFF",
+        "body": "全品 10% OFF\n有効期限: 2024年12月31日まで\n利用条件: 本クーポンは2024年12月1日から2024年12月31日までの期間に限りご利用いただけます\n対象外: 既に割引が適用された商品は対象外です\n注意事項: 他のクーポンとの併用はできません"
+      },
+      "geminiPrompt": "Create a realistic flat‑lay image of a Japanese cafe coupon card. The card should display the title \"全品 10% OFF\" and the body text exactly as provided, with clear, legible Japanese characters. Use a clean white background, simple border, and include subtle coffee‑shop graphics (e.g., coffee cup icon). High contrast, no extra text, suitable for a mobile app display.",
+      "cardId": "CPN_001",
+      "topic": "COUPON"
+    },
+    {
+      "id": "c01_c01_q2",
+      "couponId": "CPN_001",
+      "storeName": "さくらカフェ",
+      "cat": "Reading",
+      "diff": "easy",
+      "prompt": "Read the coupon and answer.",
+      "jp": "2025年1月5日に サンドイッチを 500円で 買います。この クーポンは 使えますか。",
+      "opts": [
+        "はい、使えます。",
+        "いいえ、使えません。",
+        "わかりません。"
+      ],
+      "ans": 1,
+      "exp": "ক্লিপের মেয়াদ ৩১ ডিসেম্বর ২০২৪ পর্যন্ত, তাই ৫ জানুয়ারি ২০২৫-এ ব্যবহার করা যাবে না।",
+      "cardImg": "images/reading_cards/CPN_001.jpg",
+      "card": {
+        "type": "coupon",
+        "badge": "割引券",
+        "title": "全品 10% OFF",
+        "body": "全品 10% OFF\n有効期限: 2024年12月31日まで\n利用条件: 本クーポンは2024年12月1日から2024年12月31日までの期間に限りご利用いただけます\n対象外: 既に割引が適用された商品は対象外です\n注意事項: 他のクーポンとの併用はできません"
+      },
+      "geminiPrompt": "Create a realistic flat‑lay image of a Japanese cafe coupon card. The card should display the title \"全品 10% OFF\" and the body text exactly as provided, with clear, legible Japanese characters. Use a clean white background, simple border, and include subtle coffee‑shop graphics (e.g., coffee cup icon). High contrast, no extra text, suitable for a mobile app display.",
+      "cardId": "CPN_001",
+      "topic": "COUPON"
+    },
+    {
+      "id": "r02_c02_q1",
+      "cardId": "RD_014",
+      "topic": "JOB_AD",
+      "storeName": "ヤマザキ書店",
+      "cat": "Reading",
+      "diff": "easy",
+      "prompt": "Read the document and answer.",
+      "jp": "このアルバイトの時給はいくらですか。",
+      "opts": [
+        "1,000円",
+        "1,100円",
+        "1,200円"
+      ],
+      "ans": 1,
+      "exp": "書類の「時給：1,100円～」という行に書いてあります。",
+      "cardImg": "images/reading_cards/RD_014.jpg",
+      "card": {
+        "type": "notice",
+        "badge": "求人",
+        "title": "アルバイト募集",
+        "body": "職種：書店スタッフ\n勤務時間：10:00～19:00（シフト制）\n時給：1,100円～\n交通費：全額支給\n条件：高校生以上\n連絡先：03-1234-5678（平日 10:00～17:00）"
+      },
+      "geminiPrompt": "A clean, professional Japanese part-time job advertisement poster for a bookstore named 'Yamazaki Bookstore'. The background is white with a subtle light blue border. The header 'アルバイト募集' is in large, bold black font. Below it, the details are listed clearly in standard Japanese Mincho font: '職種：書店スタッフ', '勤務時間：10:00～19:00（シフト制）', '時給：1,100円～', '交通費：全額支給', '条件：高校生以上', '連絡先：03-1234-5678（平日 10:00～17:00）'. A small, simple illustration of a bookshelf is in the corner. High contrast, legible text, no gibberish, realistic office document style."
+    },
+    {
+      "id": "r02_c02_q2",
+      "cardId": "RD_014",
+      "topic": "JOB_AD",
+      "storeName": "ヤマザキ書店",
+      "cat": "Reading",
+      "diff": "easy",
+      "prompt": "Read the document and answer.",
+      "jp": "この求人に応募できる人は誰ですか。",
+      "opts": [
+        "中学生",
+        "高校生",
+        "小学生"
+      ],
+      "ans": 1,
+      "exp": "書類の「条件：高校生以上」という行に、高校生以上である必要がありますと書いてあります。",
+      "cardImg": "images/reading_cards/RD_014.jpg",
+      "card": {
+        "type": "notice",
+        "badge": "求人",
+        "title": "アルバイト募集",
+        "body": "職種：書店スタッフ\n勤務時間：10:00～19:00（シフト制）\n時給：1,100円～\n交通費：全額支給\n条件：高校生以上\n連絡先：03-1234-5678（平日 10:00～17:00）"
+      },
+      "geminiPrompt": "A clean, professional Japanese part-time job advertisement poster for a bookstore named 'Yamazaki Bookstore'. The background is white with a subtle light blue border. The header 'アルバイト募集' is in large, bold black font. Below it, the details are listed clearly in standard Japanese Mincho font: '職種：書店スタッフ', '勤務時間：10:00～19:00（シフト制）', '時給：1,100円～', '交通費：全額支給', '条件：高校生以上', '連絡先：03-1234-5678（平日 10:00～17:00）'. A small, simple illustration of a bookshelf is in the corner. High contrast, legible text, no gibberish, realistic office document style."
+    },
+    {
+      "id": "r03_c03_q1",
+      "cardId": "RD_027",
+      "topic": "COURSE_AD",
+      "storeName": "ひまわり語学スクール",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the document and answer.",
+      "jp": "このコースはいつから始まりますか？",
+      "opts": [
+        "2024年5月20日（月）スタート",
+        "2024年6月1日（土）スタート",
+        "2024年5月10日（金）スタート"
+      ],
+      "ans": 0,
+      "exp": "ক্লাসটি ২০২৪ সালের ২০ মে (সোমবার) থেকে শুরু হয়, যা 6 নম্বর লাইনে লেখা আছে।",
+      "cardImg": "images/reading_cards/RD_027.jpg",
+      "card": {
+        "type": "notice",
+        "badge": "講座案内",
+        "title": "日本語初級Ⅰ コース募集",
+        "body": "コース名：日本語初級Ⅰ（N5相当）\n開講日：毎週火曜・金曜 19:00〜21:00\n受講料：月額 12,000円（教材費別途3,000円）\n定員：15名（先着順）\n申込締切：5月10日（火）まで\n開講日：2024年5月20日（月）スタート"
+      },
+      "geminiPrompt": "Create a realistic Japanese flyer for a language school. The flyer should have the header '日本語初級Ⅰ コース募集' in bold, a badge '講座案内' at the top left, and the following body text exactly as shown, each line separated clearly: \nコース名：日本語初級Ⅰ（N5相当）\n開講日：毎週火曜・金曜 19:00〜21:00\n受講料：月額 12,000円（教材費別途3,000円）\n定員：15名（先着順）\n申込締切：5月10日（火）まで\n開講日：2024年5月20日（月）スタート\nThe layout should be clean, high contrast black text on white background, suitable for printing."
+    },
+    {
+      "id": "r03_c03_q2",
+      "cardId": "RD_027",
+      "topic": "COURSE_AD",
+      "storeName": "ひまわり語学スクール",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the document and answer.",
+      "jp": "1か月目に必要な総費用はいくらですか？（受講料＋教材費）",
+      "opts": [
+        "12,000円",
+        "15,000円",
+        "18,000円"
+      ],
+      "ans": 1,
+      "exp": "প্রথম মাসে শিক্ষার্থীর মোট খরচ 12,000円 + 3,000円 = 15,000円, যা ৩ নম্বর অপশনে আছে।",
+      "cardImg": "images/reading_cards/RD_027.jpg",
+      "card": {
+        "type": "notice",
+        "badge": "講座案内",
+        "title": "日本語初級Ⅰ コース募集",
+        "body": "コース名：日本語初級Ⅰ（N5相当）\n開講日：毎週火曜・金曜 19:00〜21:00\n受講料：月額 12,000円（教材費別途3,000円）\n定員：15名（先着順）\n申込締切：5月10日（火）まで\n開講日：2024年5月20日（月）スタート"
+      },
+      "geminiPrompt": "Create a realistic Japanese flyer for a language school. The flyer should have the header '日本語初級Ⅰ コース募集' in bold, a badge '講座案内' at the top left, and the following body text exactly as shown, each line separated clearly: \nコース名：日本語初級Ⅰ（N5相当）\n開講日：毎週火曜・金曜 19:00〜21:00\n受講料：月額 12,000円（教材費別途3,000円）\n定員：15名（先着順）\n申込締切：5月10日（火）まで\n開講日：2024年5月20日（月）スタート\nThe layout should be clean, high contrast black text on white background, suitable for printing."
+    },
+    {
+      "id": "r04_c04_q1",
+      "cardId": "RD_040",
+      "topic": "POST_PACKAGE_FORM",
+      "storeName": "ゆうパック伝票",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the document and answer.",
+      "jp": "このゆうパックの配達時間（時間帯）はいつですか。",
+      "opts": [
+        "午前中",
+        "14時～16時",
+        "18時～20時"
+      ],
+      "ans": 2,
+      "exp": "伝票の「配達日時」の欄に「18時～20時」と書いてあります。",
+      "cardImg": "images/reading_cards/RD_040.jpg",
+      "card": {
+        "type": "notice",
+        "badge": "伝票",
+        "title": "ゆうパック 発送伝票",
+        "body": "受取人：田中 太郎\n住所：東京都新宿区西新宿1-2-3\n配達日時：10月20日（土） 18時～20時\n配達時間：午前中 14時～16時\n品名：ガラス食器\n備考：ワレモノ注意\n代金引換：2,500円"
+      },
+      "geminiPrompt": "A realistic, close-up photo of a Japanese postal parcel form (Yu-Pack waybill) printed on white paper. The document features a clean layout with black text. Key visible fields include '受取人' (Recipient) with '田中 太郎', '住所' (Address) with '東京都新宿区西新宿1-2-3', '配達日時' (Delivery Date/Time) showing '10月20日（土） 18時～20時', '配達時間' (Delivery Time Slot) showing '午前中 14時～16時', '品名' (Item Name) showing 'ガラス食器', '備考' (Remarks) showing 'ワレモノ注意' with a fragile icon, and '代金引換' (COD) showing '2,500円'. The text is sharp, high-contrast, and legible. No other background objects, just the form on a neutral surface."
+    },
+    {
+      "id": "r04_c04_q2",
+      "cardId": "RD_040",
+      "topic": "POST_PACKAGE_FORM",
+      "storeName": "ゆうパック伝票",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the document and answer.",
+      "jp": "この荷物を受け取るとき、いくら払う必要がありますか。",
+      "opts": [
+        "2,500円",
+        "無料",
+        "500円"
+      ],
+      "ans": 0,
+      "exp": "伝票の「代金引換」の欄に「2,500円」と書いてあるため、受け取り時にこの金額を支払う必要があります。",
+      "cardImg": "images/reading_cards/RD_040.jpg",
+      "card": {
+        "type": "notice",
+        "badge": "伝票",
+        "title": "ゆうパック 発送伝票",
+        "body": "受取人：田中 太郎\n住所：東京都新宿区西新宿1-2-3\n配達日時：10月20日（土） 18時～20時\n配達時間：午前中 14時～16時\n品名：ガラス食器\n備考：ワレモノ注意\n代金引換：2,500円"
+      },
+      "geminiPrompt": "A realistic, close-up photo of a Japanese postal parcel form (Yu-Pack waybill) printed on white paper. The document features a clean layout with black text. Key visible fields include '受取人' (Recipient) with '田中 太郎', '住所' (Address) with '東京都新宿区西新宿1-2-3', '配達日時' (Delivery Date/Time) showing '10月20日（土） 18時～20時', '配達時間' (Delivery Time Slot) showing '午前中 14時～16時', '品名' (Item Name) showing 'ガラス食器', '備考' (Remarks) showing 'ワレモノ注意' with a fragile icon, and '代金引換' (COD) showing '2,500円'. The text is sharp, high-contrast, and legible. No other background objects, just the form on a neutral surface."
+    },
+    {
+      "id": "r05_c05_q1",
+      "cardId": "RD_053",
+      "topic": "APARTMENT_NOTICE",
+      "storeName": "グリーンハイツ管理室",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the document and answer.",
+      "jp": "燃えるゴミは何色の袋に入れますか。",
+      "opts": [
+        "赤い袋",
+        "青い袋",
+        "白い袋"
+      ],
+      "ans": 0,
+      "exp": "「燃えるゴミは赤い袋」と書いてあります。",
+      "cardImg": "images/reading_cards/RD_053.jpg",
+      "card": {
+        "type": "notice",
+        "badge": "お知らせ",
+        "title": "ゴミ出し・停電について",
+        "body": "ゴミ出しは毎週火曜日と金曜日の朝8時までです。\n燃えるゴミは赤い袋、燃えないゴミは青い袋に入れてください。\n4月12日(金) 午前9時～11時は停電になります。\nエレベーターと水道は使えません。\nご協力をお願いします。"
+      },
+      "geminiPrompt": "A realistic Japanese apartment notice posted on a wall, titled ゴミ出し・停電について, with the following text in clear, legible Japanese: ゴミ出しは毎週火曜日と金曜日の朝8時までです。 燃えるゴミは赤い袋、燃えないゴミは青い袋に入れてください。 4月12日(金) 午前9時～11時は停電になります。 エレベーターと水道は使えません。 ご協力をお願いします。 The notice should look official, with a simple border, and use high-contrast black text on a white background."
+    },
+    {
+      "id": "r05_c05_q2",
+      "cardId": "RD_053",
+      "topic": "APARTMENT_NOTICE",
+      "storeName": "グリーンハイツ管理室",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the document and answer.",
+      "jp": "4月12日(金)の午前10時にエレベーターは使えますか。",
+      "opts": [
+        "はい、使えます。",
+        "いいえ、使えません。",
+        "午後なら使えます。"
+      ],
+      "ans": 1,
+      "exp": "午前9時～11時は停電でエレベーターが使えないと書いてあります。",
+      "cardImg": "images/reading_cards/RD_053.jpg",
+      "card": {
+        "type": "notice",
+        "badge": "お知らせ",
+        "title": "ゴミ出し・停電について",
+        "body": "ゴミ出しは毎週火曜日と金曜日の朝8時までです。\n燃えるゴミは赤い袋、燃えないゴミは青い袋に入れてください。\n4月12日(金) 午前9時～11時は停電になります。\nエレベーターと水道は使えません。\nご協力をお願いします。"
+      },
+      "geminiPrompt": "A realistic Japanese apartment notice posted on a wall, titled ゴミ出し・停電について, with the following text in clear, legible Japanese: ゴミ出しは毎週火曜日と金曜日の朝8時までです。 燃えるゴミは赤い袋、燃えないゴミは青い袋に入れてください。 4月12日(金) 午前9時～11時は停電になります。 エレベーターと水道は使えません。 ご協力をお願いします。 The notice should look official, with a simple border, and use high-contrast black text on a white background."
+    },
+    {
+      "id": "r06_c06_q1",
+      "cardId": "RD_066",
+      "topic": "FLOOR_GUIDE",
+      "storeName": "サンシャインビル フロアガイド",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the document and answer.",
+      "jp": "レストランで食事をしたあと、トイレに行きたいです。どこに行きますか。",
+      "opts": [
+        "B1Fに行きます",
+        "4Fに行きます",
+        "1Fに行きます"
+      ],
+      "ans": 0,
+      "exp": "最後の行に「トイレはB1Fのみです」と書いてあります。",
+      "cardImg": "images/reading_cards/RD_066.jpg",
+      "card": {
+        "type": "notice",
+        "badge": "フロアガイド",
+        "title": "フロアごあんない",
+        "body": "5F　会議室・多目的ホール\n4F　レストラン・カフェ\n3F　書店・文房具\n2F　衣料品・くつ\n1F　入口・インフォメーション・ATM\nB1F　スーパー・トイレ\n※トイレはB1Fのみです"
+      },
+      "geminiPrompt": "A realistic Japanese floor guide poster for 'サンシャインビル' showing a vertical list of floors from B1F to 5F, each with facilities written in Japanese. The header 'フロアごあんない' is prominent at the top. Each floor has its description, exactly as: 5F　会議室・多目的ホール, 4F　レストラン・カフェ, 3F　書店・文房具, 2F　衣料品・くつ, 1F　入口・インフォメーション・ATM, B1F　スーパー・トイレ. At the bottom, a note: '※トイレはB1Fのみです'. Modern, clear, high-contrast, all Japanese text is legible."
+    },
+    {
+      "id": "r06_c06_q2",
+      "cardId": "RD_066",
+      "topic": "FLOOR_GUIDE",
+      "storeName": "サンシャインビル フロアガイド",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the document and answer.",
+      "jp": "ATMを使いたいです。どのフロアにありますか。",
+      "opts": [
+        "B1F",
+        "1F",
+        "2F"
+      ],
+      "ans": 1,
+      "exp": "1Fの行に「ATM」と書いてあります。",
+      "cardImg": "images/reading_cards/RD_066.jpg",
+      "card": {
+        "type": "notice",
+        "badge": "フロアガイド",
+        "title": "フロアごあんない",
+        "body": "5F　会議室・多目的ホール\n4F　レストラン・カフェ\n3F　書店・文房具\n2F　衣料品・くつ\n1F　入口・インフォメーション・ATM\nB1F　スーパー・トイレ\n※トイレはB1Fのみです"
+      },
+      "geminiPrompt": "A realistic Japanese floor guide poster for 'サンシャインビル' showing a vertical list of floors from B1F to 5F, each with facilities written in Japanese. The header 'フロアごあんない' is prominent at the top. Each floor has its description, exactly as: 5F　会議室・多目的ホール, 4F　レストラン・カフェ, 3F　書店・文房具, 2F　衣料品・くつ, 1F　入口・インフォメーション・ATM, B1F　スーパー・トイレ. At the bottom, a note: '※トイレはB1Fのみです'. Modern, clear, high-contrast, all Japanese text is legible."
+    },
+    {
+      "id": "r07_c07_q1",
+      "cardId": "RD_079",
+      "topic": "POINT_STAMP_CARD",
+      "storeName": "パン工房もみじ スタンプカード",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the document and answer.",
+      "jp": "スタンプを10個ためると、何がもらえますか。",
+      "opts": [
+        "100円引きクーポン",
+        "パン1個",
+        "スタンプ2倍デーの招待状"
+      ],
+      "ans": 0,
+      "exp": "「10個で100円引きクーポン進呈」と書いてあります。スタンプ10個でクーポン পাওয়া যায়।",
+      "cardImg": "images/reading_cards/RD_079.jpg",
+      "card": {
+        "type": "notice",
+        "badge": "スタンプカード",
+        "title": "スタンプカードご案内",
+        "body": "パン1個ごとにスタンプ1つ\n10個で100円引きクーポン進呈\n有効期限：発行日から6か月\n毎月15日はスタンプ2倍デー\n※クーポンは次回のお会計で使えます"
+      },
+      "geminiPrompt": "A realistic Japanese bakery stamp card notice, displayed on a counter or as a card. The card shows the header 'スタンプカードご案内' and the following Japanese text in 5 clear lines: 'パン1個ごとにスタンプ1つ', '10個で100円引きクーポン進呈', '有効期限：発行日から6か月', '毎月15日はスタンプ2倍デー', '※クーポンは次回のお会計で使えます'. The design is friendly, high-contrast, and all Japanese text is fully legible."
+    },
+    {
+      "id": "r07_c07_q2",
+      "cardId": "RD_079",
+      "topic": "POINT_STAMP_CARD",
+      "storeName": "パン工房もみじ スタンプカード",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the document and answer.",
+      "jp": "毎月15日にパンを2個買うと、スタンプはいくつもらえますか。",
+      "opts": [
+        "2つ",
+        "4つ",
+        "3つ"
+      ],
+      "ans": 1,
+      "exp": "「毎月15日はスタンプ2倍デー」とあるので、2個買うと2×2=4つスタンプ পাওয়া যাবে।",
+      "cardImg": "images/reading_cards/RD_079.jpg",
+      "card": {
+        "type": "notice",
+        "badge": "スタンプカード",
+        "title": "スタンプカードご案内",
+        "body": "パン1個ごとにスタンプ1つ\n10個で100円引きクーポン進呈\n有効期限：発行日から6か月\n毎月15日はスタンプ2倍デー\n※クーポンは次回のお会計で使えます"
+      },
+      "geminiPrompt": "A realistic Japanese bakery stamp card notice, displayed on a counter or as a card. The card shows the header 'スタンプカードご案内' and the following Japanese text in 5 clear lines: 'パン1個ごとにスタンプ1つ', '10個で100円引きクーポン進呈', '有効期限：発行日から6か月', '毎月15日はスタンプ2倍デー', '※クーポンは次回のお会計で使えます'. The design is friendly, high-contrast, and all Japanese text is fully legible."
+    },
+    {
+      "id": "r08_c08_q1",
+      "cardId": "RD_092",
+      "topic": "APP_WEB_SCREEN",
+      "storeName": "さくら美容院 予約画面",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the document and answer.",
+      "jp": "予約日を6月19日にしたいです。どのボタンを押しますか。",
+      "opts": [
+        "【変更】",
+        "【キャンセル】",
+        "【完了】"
+      ],
+      "ans": 0,
+      "exp": "6月19日に変えたい場合、「【変更】」ボタンを押します。",
+      "cardImg": "images/reading_cards/RD_092.jpg",
+      "card": {
+        "type": "notice",
+        "badge": "予約・注文",
+        "title": "ご予約内容の確認",
+        "body": "予約日時：6月18日（火）14:00\nメニュー：カット＆カラー\n担当：田中\n【変更】　【キャンセル】　【完了】\n※予約の変更は前日18:00まで\n※当日キャンセルは電話のみ"
+      },
+      "geminiPrompt": "A realistic Japanese beauty salon app booking confirmation screen. Display the title ご予約内容の確認 at the top. Below, show a summary: 予約日時：6月18日（火）14:00, メニュー：カット＆カラー, 担当：田中. Under this, show three large buttons: 【変更】, 【キャンセル】, and 【完了】. At the bottom, include two notes: ※予約の変更は前日18:00まで and ※当日キャンセルは電話のみ. The screen should look like a modern Japanese mobile app, with all Japanese text clear and legible, high contrast, no gibberish."
+    },
+    {
+      "id": "r08_c08_q2",
+      "cardId": "RD_092",
+      "topic": "APP_WEB_SCREEN",
+      "storeName": "さくら美容院 予約画面",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the document and answer.",
+      "jp": "今日が6月18日ですが、予約をやめたいです。どうしますか。",
+      "opts": [
+        "【変更】ボタンを押す",
+        "電話でキャンセルする",
+        "【完了】ボタンを押す"
+      ],
+      "ans": 1,
+      "exp": "当日キャンセルは電話のみと書いてあります（※当日キャンセルは電話のみ）。",
+      "cardImg": "images/reading_cards/RD_092.jpg",
+      "card": {
+        "type": "notice",
+        "badge": "予約・注文",
+        "title": "ご予約内容の確認",
+        "body": "予約日時：6月18日（火）14:00\nメニュー：カット＆カラー\n担当：田中\n【変更】　【キャンセル】　【完了】\n※予約の変更は前日18:00まで\n※当日キャンセルは電話のみ"
+      },
+      "geminiPrompt": "A realistic Japanese beauty salon app booking confirmation screen. Display the title ご予約内容の確認 at the top. Below, show a summary: 予約日時：6月18日（火）14:00, メニュー：カット＆カラー, 担当：田中. Under this, show three large buttons: 【変更】, 【キャンセル】, and 【完了】. At the bottom, include two notes: ※予約の変更は前日18:00まで and ※当日キャンセルは電話のみ. The screen should look like a modern Japanese mobile app, with all Japanese text clear and legible, high contrast, no gibberish."
+    },
+    {
+      "id": "r09_c09_q1",
+      "cardId": "RD_105",
+      "topic": "MESSAGE_EMAIL",
+      "storeName": "田中部長 メール",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the document and answer.",
+      "jp": "山田さんは資料をいつまでに送らなければなりませんか。",
+      "opts": [
+        "9時半まで",
+        "10時まで",
+        "会議の後"
+      ],
+      "ans": 0,
+      "exp": "メールで「資料を9時半までにメールで送ってください」と書いてあります。",
+      "cardImg": "images/reading_cards/RD_105.jpg",
+      "card": {
+        "type": "notice",
+        "badge": "メール",
+        "title": "会議の時間について",
+        "body": "山田さんへ\n明日の会議は10時から第2会議室で行います。\n資料を9時半までにメールで送ってください。\n会議の後、ランチに行きましょう。\n田中"
+      },
+      "geminiPrompt": "A realistic Japanese business email interface on a laptop screen. The email is from 田中部長 to 山田さん. The subject line reads 会議の時間について. The body of the email is displayed clearly with the following lines: 山田さんへ, 明日の会議は10時から第2会議室で行います。, 資料を9時半までにメールで送ってください。, 会議の後、ランチに行きましょう。, 田中. All Japanese text is clear, high contrast, and legible. No gibberish."
+    },
+    {
+      "id": "r09_c09_q2",
+      "cardId": "RD_105",
+      "topic": "MESSAGE_EMAIL",
+      "storeName": "田中部長 メール",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the document and answer.",
+      "jp": "会議はどこで行われますか。",
+      "opts": [
+        "第1会議室",
+        "第2会議室",
+        "食堂"
+      ],
+      "ans": 1,
+      "exp": "「明日の会議は10時から第2会議室で行います」と書いてあります。",
+      "cardImg": "images/reading_cards/RD_105.jpg",
+      "card": {
+        "type": "notice",
+        "badge": "メール",
+        "title": "会議の時間について",
+        "body": "山田さんへ\n明日の会議は10時から第2会議室で行います。\n資料を9時半までにメールで送ってください。\n会議の後、ランチに行きましょう。\n田中"
+      },
+      "geminiPrompt": "A realistic Japanese business email interface on a laptop screen. The email is from 田中部長 to 山田さん. The subject line reads 会議の時間について. The body of the email is displayed clearly with the following lines: 山田さんへ, 明日の会議は10時から第2会議室で行います。, 資料を9時半までにメールで送ってください。, 会議の後、ランチに行きましょう。, 田中. All Japanese text is clear, high contrast, and legible. No gibberish."
+    },
+    {
+      "id": "r10_c10_q1",
+      "cardId": "RD_118",
+      "topic": "DISASTER_NOTICE",
+      "storeName": "さくら町 防災センター",
+      "cat": "Reading",
+      "diff": "hard",
+      "prompt": "Read the document and answer.",
+      "jp": "ペットといっしょに避難したい人は、どこを使えますか。",
+      "opts": [
+        "体育館",
+        "すべての避難所",
+        "使えません"
+      ],
+      "ans": 0,
+      "exp": "「ペット同伴は体育館のみ可」と書いてあるので、体育館だけ使えます。",
+      "cardImg": "images/reading_cards/RD_118.jpg",
+      "card": {
+        "type": "notice",
+        "badge": "防災案内",
+        "title": "台風接近時の避難について",
+        "body": "台風12号は6月18日夜に接近します。\n避難所は18日17時から開設。\n高齢者・子どもは先に避難してください。\nペット同伴は体育館のみ可。\n持ち物：水、懐中電灯、マスク、非常食\n車での来場はご遠慮ください。\n19日朝7時まで避難所利用可能です。"
+      },
+      "geminiPrompt": "A realistic Japanese disaster notice poster at a community center. The heading reads 台風接近時の避難について. The body text is clear and legible, with crisp Japanese lines: 台風12号は6月18日夜に接近します。避難所は18日17時から開設。高齢者・子どもは先に避難してください。ペット同伴は体育館のみ可。持ち物：水、懐中電灯、マスク、非常食。車での来場はご遠慮ください。19日朝7時まで避難所利用可能です。 The design is official, high-contrast, with no gibberish."
+    },
+    {
+      "id": "r10_c10_q2",
+      "cardId": "RD_118",
+      "topic": "DISASTER_NOTICE",
+      "storeName": "さくら町 防災センター",
+      "cat": "Reading",
+      "diff": "hard",
+      "prompt": "Read the document and answer.",
+      "jp": "避難所はいつまで使えますか。",
+      "opts": [
+        "6月18日夜まで",
+        "6月19日朝7時まで",
+        "6月20日まで"
+      ],
+      "ans": 1,
+      "exp": "「19日朝7時まで避難所利用可能」と書いてあるので、6月19日朝7時まで使えます。",
+      "cardImg": "images/reading_cards/RD_118.jpg",
+      "card": {
+        "type": "notice",
+        "badge": "防災案内",
+        "title": "台風接近時の避難について",
+        "body": "台風12号は6月18日夜に接近します。\n避難所は18日17時から開設。\n高齢者・子どもは先に避難してください。\nペット同伴は体育館のみ可。\n持ち物：水、懐中電灯、マスク、非常食\n車での来場はご遠慮ください。\n19日朝7時まで避難所利用可能です。"
+      },
+      "geminiPrompt": "A realistic Japanese disaster notice poster at a community center. The heading reads 台風接近時の避難について. The body text is clear and legible, with crisp Japanese lines: 台風12号は6月18日夜に接近します。避難所は18日17時から開設。高齢者・子どもは先に避難してください。ペット同伴は体育館のみ可。持ち物：水、懐中電灯、マスク、非常食。車での来場はご遠慮ください。19日朝7時まで避難所利用可能です。 The design is official, high-contrast, with no gibberish."
+    },
+    {
+      "id": "r01_c11_q1",
+      "cardId": "RD_011",
+      "topic": "LIBRARY_PUBLIC",
+      "storeName": "中央図書館",
+      "cat": "Reading",
+      "diff": "easy",
+      "prompt": "Read the document and answer.",
+      "jp": "本を何冊まで借りることができますか。",
+      "opts": [
+        "10冊",
+        "2冊",
+        "2週間"
+      ],
+      "ans": 0,
+      "exp": "নোটের দ্বিতীয় লাইনে বলা আছে '本は10冊まで借りられます' (১০টি বই পর্যন্ত ধার করা যাবে)।",
+      "cardImg": "images/reading_cards/RD_011.jpg",
+      "card": {
+        "type": "notice",
+        "badge": "お知らせ",
+        "title": "図書館のルール",
+        "body": "・本を借りる時はカードが必要です。\n・本は10冊まで借りられます。\n・借りられる期間は2週間です。\n・図書館の中では食べ物を食べないでください。\n・写真は撮らないでください。\n・ここは禁煙です。"
+      },
+      "geminiPrompt": "A realistic photo of a clean, modern Japanese public library notice board. The notice is a white paper with black text, clearly displaying the title '図書館のルール' at the top. The body text is written in clear, legible Japanese: '・本を借りる時はカードが必要です。\n・本は10冊まで借りられます。\n・借りられる期間は2週間です。\n・図書館の中では食べ物を食べないでください。\n・写真は撮らないでください。\n・ここは禁煙です。'. The background shows a blurred library setting with bookshelves."
+    },
+    {
+      "id": "r01_c11_q2",
+      "cardId": "RD_011",
+      "topic": "LIBRARY_PUBLIC",
+      "storeName": "中央図書館",
+      "cat": "Reading",
+      "diff": "easy",
+      "prompt": "Read the document and answer.",
+      "jp": "図書館の中でしてもいいことは何ですか。",
+      "opts": [
+        "写真を撮る",
+        "食べ物を食べる",
+        "カードを使って本を借りる"
+      ],
+      "ans": 2,
+      "exp": "নোট অনুযায়ী ছবি তোলা এবং খাবার খাওয়া নিষেধ, কিন্তু কার্ড ব্যবহার করে বই ধার করা যাবে।",
+      "cardImg": "images/reading_cards/RD_011.jpg",
+      "card": {
+        "type": "notice",
+        "badge": "お知らせ",
+        "title": "図書館のルール",
+        "body": "・本を借りる時はカードが必要です。\n・本は10冊まで借りられます。\n・借りられる期間は2週間です。\n・図書館の中では食べ物を食べないでください。\n・写真は撮らないでください。\n・ここは禁煙です。"
+      },
+      "geminiPrompt": "A realistic photo of a clean, modern Japanese public library notice board. The notice is a white paper with black text, clearly displaying the title '図書館のルール' at the top. The body text is written in clear, legible Japanese: '・本を借りる時はカードが必要です。\n・本は10冊まで借りられます。\n・借りられる期間は2週間です。\n・図書館の中では食べ物を食べないでください。\n・写真は撮らないでください。\n・ここは禁煙です。'. The background shows a blurred library setting with bookshelves."
+    },
+    {
+      "id": "r01_c12_q1",
+      "cardId": "RD_012",
+      "topic": "DELIVERY_SLIP",
+      "storeName": "クロネコヤマト不在票",
+      "cat": "Reading",
+      "diff": "easy",
+      "prompt": "Read the document and answer.",
+      "jp": "この荷物の保管期限はいつですか。",
+      "opts": [
+        "6月10日",
+        "6月8日",
+        "6月15日"
+      ],
+      "ans": 0,
+      "exp": "保管期限：6月10日 と書いてあるので、正解は6月10日です。",
+      "cardImg": "images/reading_cards/RD_012.jpg",
+      "card": {
+        "type": "notice",
+        "badge": "不在票",
+        "title": "ご不在連絡票",
+        "body": "お届けにまいりましたが\nご不在でした。\n再配達ご希望時間\n午前中／14-16時／18-20時\n保管期限：6月10日\nお問い合わせ：0120-123-456"
+      },
+      "geminiPrompt": "A realistic Japanese delivery slip (不在票) from Kuroneko Yamato. It should have the title ご不在連絡票 at the top, and the following Japanese text clearly and legibly: お届けにまいりましたが, ご不在でした。, 再配達ご希望時間, 午前中／14-16時／18-20時, 保管期限：6月10日, お問い合わせ：0120-123-456. The design should look like an actual slip left at the door, with high contrast and no gibberish."
+    },
+    {
+      "id": "r01_c12_q2",
+      "cardId": "RD_012",
+      "topic": "DELIVERY_SLIP",
+      "storeName": "クロネコヤマト不在票",
+      "cat": "Reading",
+      "diff": "easy",
+      "prompt": "Read the document and answer.",
+      "jp": "再配達は何時にお願いできますか。",
+      "opts": [
+        "午後9時",
+        "午前中",
+        "21-23時"
+      ],
+      "ans": 1,
+      "exp": "再配達ご希望時間に「午前中」と書いてあるので、それが選べます。",
+      "cardImg": "images/reading_cards/RD_012.jpg",
+      "card": {
+        "type": "notice",
+        "badge": "不在票",
+        "title": "ご不在連絡票",
+        "body": "お届けにまいりましたが\nご不在でした。\n再配達ご希望時間\n午前中／14-16時／18-20時\n保管期限：6月10日\nお問い合わせ：0120-123-456"
+      },
+      "geminiPrompt": "A realistic Japanese delivery slip (不在票) from Kuroneko Yamato. It should have the title ご不在連絡票 at the top, and the following Japanese text clearly and legibly: お届けにまいりましたが, ご不在でした。, 再配達ご希望時間, 午前中／14-16時／18-20時, 保管期限：6月10日, お問い合わせ：0120-123-456. The design should look like an actual slip left at the door, with high contrast and no gibberish."
+    }
+  ]
+}

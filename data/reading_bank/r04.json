@@ -1,0 +1,1221 @@
+{
+  "id": "r04",
+  "title": "Reading Bank #04 · Transport, Tickets & Floor Guides",
+  "tier": "medium",
+  "subtitle": "12 Cards · 24 Questions · Medium Tier",
+  "timeMin": 20,
+  "sections": [
+    {
+      "name": "JFT Reading Topics",
+      "timeMin": 20,
+      "questions": [
+        {
+          "id": "r04_c01_q1",
+          "cardId": "RD_037",
+          "topic": "MOBILE_SIM_FLYER",
+          "storeName": "モバイル・ジャパン",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the document and answer.",
+          "jp": "このプランの月額料金はいくらですか。",
+          "opts": [
+            "2,980円",
+            "3,980円",
+            "2,580円"
+          ],
+          "ans": 0,
+          "exp": "文書の「月額料金：2,980円（税別）」という行から、料金が2,980円だと分かります。",
+          "cardImg": "images/reading_cards/RD_037.jpg",
+          "card": {
+            "type": "flyer",
+            "badge": "プラン案内",
+            "title": "スマホプラン 3GB",
+            "body": "月額料金：2,980円（税別）\nデータ容量：3GB\n条件：1年間の契約が必要\nキャンペーン：2024年3月31日までに申し込むと、初月無料\n注意：契約期間中の解約は、解約金がかかります"
+          },
+          "geminiPrompt": "A clean, modern Japanese mobile phone SIM plan flyer. White background with blue and green accents. Large bold title 'スマホプラン 3GB' at the top. Below, clear bullet points listing '月額料金：2,980円（税別）', 'データ容量：3GB', '条件：1年間の契約が必要', 'キャンペーン：2024年3月31日までに申し込むと、初月無料', and '注意：契約期間中の解約は、解約金がかかります'. Professional typography, high contrast, legible Japanese text, no gibberish, realistic marketing layout."
+        },
+        {
+          "id": "r04_c01_q2",
+          "cardId": "RD_037",
+          "topic": "MOBILE_SIM_FLYER",
+          "storeName": "モバイル・ジャパン",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the document and answer.",
+          "jp": "2024年4月1日に申し込むと、初月は無料になりますか。",
+          "opts": [
+            "はい、無料です",
+            "いいえ、有料です",
+            "わかりません"
+          ],
+          "ans": 1,
+          "exp": "文書の「キャンペーン：2024年3月31日までに申し込むと、初月無料」という条件から、4月1日は期限を過ぎているため有料になります。",
+          "cardImg": "images/reading_cards/RD_037.jpg",
+          "card": {
+            "type": "flyer",
+            "badge": "プラン案内",
+            "title": "スマホプラン 3GB",
+            "body": "月額料金：2,980円（税別）\nデータ容量：3GB\n条件：1年間の契約が必要\nキャンペーン：2024年3月31日までに申し込むと、初月無料\n注意：契約期間中の解約は、解約金がかかります"
+          },
+          "geminiPrompt": "A clean, modern Japanese mobile phone SIM plan flyer. White background with blue and green accents. Large bold title 'スマホプラン 3GB' at the top. Below, clear bullet points listing '月額料金：2,980円（税別）', 'データ容量：3GB', '条件：1年間の契約が必要', 'キャンペーン：2024年3月31日までに申し込むと、初月無料', and '注意：契約期間中の解約は、解約金がかかります'. Professional typography, high contrast, legible Japanese text, no gibberish, realistic marketing layout."
+        },
+        {
+          "id": "r04_c02_q1",
+          "cardId": "RD_038",
+          "topic": "CLEANING_CARE_TAG",
+          "storeName": "クリーニング店 山田",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the document and answer.",
+          "jp": "このスーツの返却予定日はいつですか。",
+          "opts": [
+            "10月12日（金）",
+            "10月14日（日）",
+            "10月15日（月）"
+          ],
+          "ans": 1,
+          "exp": "伝票の「返却予定日」の欄に「10月14日（日）」と書いてあります。",
+          "cardImg": "images/reading_cards/RD_038.jpg",
+          "card": {
+            "type": "receipt",
+            "badge": "伝票",
+            "title": "クリーニング伝票",
+            "body": "受取日：10月12日（金）\n返却予定日：10月14日（日）\n品物：スーツ（紺） 1着\n料金：2,200円\n備考：ドライクリーニングのみ\n※雨の日の返却は翌日になります。"
+          },
+          "geminiPrompt": "A realistic, close-up photo of a Japanese dry cleaning receipt (伝票) printed on white thermal paper. The text is in clear, black Japanese font. The header says 'クリーニング伝票'. The body text lists: '受取日：10月12日（金）', '返却予定日：10月14日（日）', '品物：スーツ（紺） 1着', '料金：2,200円', '備考：ドライクリーニングのみ', and a note '※雨の日の返却は翌日になります。'. The paper is slightly crumpled and placed on a wooden counter. High contrast, sharp focus, no other text visible."
+        },
+        {
+          "id": "r04_c02_q2",
+          "cardId": "RD_038",
+          "topic": "CLEANING_CARE_TAG",
+          "storeName": "クリーニング店 山田",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the document and answer.",
+          "jp": "10月14日（日）に雨が降ったら、いつに返却されますか。",
+          "opts": [
+            "10月14日（日）",
+            "10月15日（月）",
+            "10月16日（火）"
+          ],
+          "ans": 1,
+          "exp": "伝票の最後の注釈に「雨の日の返却は翌日になります」とあります。10月14日の翌日は10月15日です。",
+          "cardImg": "images/reading_cards/RD_038.jpg",
+          "card": {
+            "type": "receipt",
+            "badge": "伝票",
+            "title": "クリーニング伝票",
+            "body": "受取日：10月12日（金）\n返却予定日：10月14日（日）\n品物：スーツ（紺） 1着\n料金：2,200円\n備考：ドライクリーニングのみ\n※雨の日の返却は翌日になります。"
+          },
+          "geminiPrompt": "A realistic, close-up photo of a Japanese dry cleaning receipt (伝票) printed on white thermal paper. The text is in clear, black Japanese font. The header says 'クリーニング伝票'. The body text lists: '受取日：10月12日（金）', '返却予定日：10月14日（日）', '品物：スーツ（紺） 1着', '料金：2,200円', '備考：ドライクリーニングのみ', and a note '※雨の日の返却は翌日になります。'. The paper is slightly crumpled and placed on a wooden counter. High contrast, sharp focus, no other text visible."
+        },
+        {
+          "id": "r04_c03_q1",
+          "cardId": "RD_039",
+          "topic": "BICYCLE_PARKING",
+          "storeName": "駅南口駐輪場",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the document and answer.",
+          "jp": "2ヶ月目から月額で駐輪場を利用する場合、1ヶ月の料金はどのくらいですか。",
+          "opts": [
+            "2,000円",
+            "2,500円",
+            "4,500円"
+          ],
+          "ans": 1,
+          "exp": "文書の「月額：2,500円（2ヶ月目～）」の行に、2ヶ月目以降の料金が2,500円と書いてあります。",
+          "cardImg": "images/reading_cards/RD_039.jpg",
+          "card": {
+            "type": "notice",
+            "badge": "料金表",
+            "title": "駐輪場 利用案内",
+            "body": "■ 料金\n・1日：100円\n・月額：2,000円（1ヶ月目）\n・月額：2,500円（2ヶ月目～）\n\n■ 利用ルール\n・毎朝8:00に料金が変わります。\n・月極利用者は「ステッカー」が必要です。\n・ステッカーのない自転車は、3日間で「撤去」されます。"
+          },
+          "geminiPrompt": "A realistic, vertical Japanese parking lot notice board sign. White background with black text and a red header. The header says '駐輪場 利用案内'. The body text is clearly legible Japanese: '■ 料金', '・1日：100円', '・月額：2,000円（1ヶ月目）', '・月額：2,500円（2ヶ月目～）', '■ 利用ルール', '・毎朝8:00に料金が変わります。', '・月極利用者は「ステッカー」が必要です。', '・ステッカーのない自転車は、3日間で「撤去」されます。'. High contrast, clean sans-serif font, no gibberish, photorealistic texture of a plastic or metal sign."
+        },
+        {
+          "id": "r04_c03_q2",
+          "cardId": "RD_039",
+          "topic": "BICYCLE_PARKING",
+          "storeName": "駅南口駐輪場",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the document and answer.",
+          "jp": "月極利用者の自転車が「撤去」されるのは、ステッカーがない場合、何日後ですか。",
+          "opts": [
+            "1日後",
+            "3日後",
+            "7日後"
+          ],
+          "ans": 1,
+          "exp": "文書の「ステッカーのない自転車は、3日間で「撤去」されます。」という行から、3日後に撤去されることが分かります。",
+          "cardImg": "images/reading_cards/RD_039.jpg",
+          "card": {
+            "type": "notice",
+            "badge": "料金表",
+            "title": "駐輪場 利用案内",
+            "body": "■ 料金\n・1日：100円\n・月額：2,000円（1ヶ月目）\n・月額：2,500円（2ヶ月目～）\n\n■ 利用ルール\n・毎朝8:00に料金が変わります。\n・月極利用者は「ステッカー」が必要です。\n・ステッカーのない自転車は、3日間で「撤去」されます。"
+          },
+          "geminiPrompt": "A realistic, vertical Japanese parking lot notice board sign. White background with black text and a red header. The header says '駐輪場 利用案内'. The body text is clearly legible Japanese: '■ 料金', '・1日：100円', '・月額：2,000円（1ヶ月目）', '・月額：2,500円（2ヶ月目～）', '■ 利用ルール', '・毎朝8:00に料金が変わります。', '・月極利用者は「ステッカー」が必要です。', '・ステッカーのない自転車は、3日間で「撤去」されます。'. High contrast, clean sans-serif font, no gibberish, photorealistic texture of a plastic or metal sign."
+        },
+        {
+          "id": "c01_c04_q1",
+          "couponId": "CPN_004",
+          "storeName": "フラワー薬局カフェ",
+          "cat": "Reading",
+          "diff": "easy",
+          "prompt": "Read the coupon and answer.",
+          "jp": "2024年5月10日に このクーポンを使って コーヒー を 買います。この クーポンは 使えますか。",
+          "opts": [
+            "はい、使えます",
+            "いいえ、使えません",
+            "わかりません"
+          ],
+          "ans": 0,
+          "exp": "কুপনটি 2024年5月31日 পর্যন্ত বৈধ, তাই 5月10日に ব্যবহার করা যায়।",
+          "cardImg": "images/reading_cards/CPN_004.jpg",
+          "card": {
+            "type": "coupon",
+            "badge": "COUPON",
+            "title": "全品 10% OFF",
+            "body": "全品 10% OFF\n有効期限: 2024年5月31日\n利用条件: なし\n対象外: アルコール飲料\n※レジで提示してください"
+          },
+          "geminiPrompt": "Create a realistic flat‑lay image of a Japanese pharmacy‑cafe coupon card. The card should display the exact Japanese text: title \"全品 10% OFF\" and body lines \"全品 10% OFF\", \"有効期限: 2024年5月31日\", \"利用条件: なし\", \"対象外: アルコール飲料\", \"※レジで提示してください\". Use clean typography, high contrast, and a simple white background with subtle shadow. No extra graphics, just the coupon text clearly legible.",
+          "cardId": "CPN_004",
+          "topic": "COUPON"
+        },
+        {
+          "id": "c01_c04_q2",
+          "couponId": "CPN_004",
+          "storeName": "フラワー薬局カフェ",
+          "cat": "Reading",
+          "diff": "easy",
+          "prompt": "Read the coupon and answer.",
+          "jp": "2024年6月1日に このクーポンを使って サンドイッチ を 買います。この クーポンは 使えますか。",
+          "opts": [
+            "はい、使えます",
+            "いいえ、使えません",
+            "わかりません"
+          ],
+          "ans": 1,
+          "exp": "কুপনের 有効期限 2024年5月31日で শেষ হয়েছে, তাই 6月1日に ব্যবহার করা যায় না।",
+          "cardImg": "images/reading_cards/CPN_004.jpg",
+          "card": {
+            "type": "coupon",
+            "badge": "COUPON",
+            "title": "全品 10% OFF",
+            "body": "全品 10% OFF\n有効期限: 2024年5月31日\n利用条件: なし\n対象外: アルコール飲料\n※レジで提示してください"
+          },
+          "geminiPrompt": "Create a realistic flat‑lay image of a Japanese pharmacy‑cafe coupon card. The card should display the exact Japanese text: title \"全品 10% OFF\" and body lines \"全品 10% OFF\", \"有効期限: 2024年5月31日\", \"利用条件: なし\", \"対象外: アルコール飲料\", \"※レジで提示してください\". Use clean typography, high contrast, and a simple white background with subtle shadow. No extra graphics, just the coupon text clearly legible.",
+          "cardId": "CPN_004",
+          "topic": "COUPON"
+        },
+        {
+          "id": "r04_c05_q1",
+          "cardId": "RD_041",
+          "topic": "CAMPAIGN_LOTTERY",
+          "storeName": "イオンモール 抽選キャンペーン",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the document and answer.",
+          "jp": "このキャンペーンに参加するには、1回でいくら以上のお買い物をする必要がありますか。",
+          "opts": [
+            "3,000円以上",
+            "5,000円以上",
+            "10,000円以上"
+          ],
+          "ans": 1,
+          "exp": "文書の「参加条件：1回で5,000円以上のお買い物」という行から、最低5,000円必要だとわかります。",
+          "cardImg": "images/reading_cards/RD_041.jpg",
+          "card": {
+            "type": "notice",
+            "badge": "キャンペーン",
+            "title": "豪華プレゼント抽選キャンペーン",
+            "body": "期間：2023年5月1日～5月31日\n参加条件：1回で5,000円以上のお買い物\n応募方法：レシートをフロントへ提出\n当選者：100名様に5,000円分のギフトカード\n※5月1日以前のお買い物は対象外です。"
+          },
+          "geminiPrompt": "A realistic, bright promotional poster for a Japanese shopping mall campaign. The background is a clean white with subtle blue accents. At the top, a bold red header reads '豪華プレゼント抽選キャンペーン' (Grand Prize Lottery Campaign). Below, clear black text lists the details: '期間：2023年5月1日～5月31日', '参加条件：1回で5,000円以上のお買い物', '応募方法：レシートをフロントへ提出', '当選者：100名様に5,000円分のギフトカード', and a footnote '※5月1日以前のお買い物は対象外です。'. Include a simple illustration of a gift card and a shopping bag. High contrast, legible Japanese fonts, professional design."
+        },
+        {
+          "id": "r04_c05_q2",
+          "cardId": "RD_041",
+          "topic": "CAMPAIGN_LOTTERY",
+          "storeName": "イオンモール 抽選キャンペーン",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the document and answer.",
+          "jp": "4月30日に4,000円のお買い物をして、5月1日に1,000円のお買い物をした場合、このキャンペーンに参加できますか。",
+          "opts": [
+            "はい、参加できます。",
+            "いいえ、参加できません。",
+            "はい、5,000円分になるので参加できます。"
+          ],
+          "ans": 1,
+          "exp": "文書には「1回で5,000円以上」とあり、また「5月1日以前のお買い物は対象外」とあるので、4月30日の買い物は対象外です。5月1日の1,000円だけでは条件を満たしません。",
+          "cardImg": "images/reading_cards/RD_041.jpg",
+          "card": {
+            "type": "notice",
+            "badge": "キャンペーン",
+            "title": "豪華プレゼント抽選キャンペーン",
+            "body": "期間：2023年5月1日～5月31日\n参加条件：1回で5,000円以上のお買い物\n応募方法：レシートをフロントへ提出\n当選者：100名様に5,000円分のギフトカード\n※5月1日以前のお買い物は対象外です。"
+          },
+          "geminiPrompt": "A realistic, bright promotional poster for a Japanese shopping mall campaign. The background is a clean white with subtle blue accents. At the top, a bold red header reads '豪華プレゼント抽選キャンペーン' (Grand Prize Lottery Campaign). Below, clear black text lists the details: '期間：2023年5月1日～5月31日', '参加条件：1回で5,000円以上のお買い物', '応募方法：レシートをフロントへ提出', '当選者：100名様に5,000円分のギフトカード', and a footnote '※5月1日以前のお買い物は対象外です。'. Include a simple illustration of a gift card and a shopping bag. High contrast, legible Japanese fonts, professional design."
+        },
+        {
+          "id": "r04_c06_q1",
+          "cardId": "RD_042",
+          "topic": "SECOND_HAND_FREE",
+          "storeName": "フリーマーケット掲示板",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the document and answer.",
+          "jp": "ベビーカーをもらいたい人は、いつどこで受け取れますか。",
+          "opts": [
+            "土曜日の10時から12時に、中央公園の東門で",
+            "日曜日の10時から12時に、中央公園の東門で",
+            "土曜日の10時から12時に、中央公園の西門で"
+          ],
+          "ans": 0,
+          "exp": "文書には「引き渡し時間：土曜 10:00〜12:00」と「引き渡し場所：中央公園 東門」と書いてあります。また、「日曜日は引き渡し不可」とあるので、土曜日の東門が正解です。",
+          "cardImg": "images/reading_cards/RD_042.jpg",
+          "card": {
+            "type": "notice",
+            "badge": "あげます・ゆずります",
+            "title": "フリーマーケット掲示板",
+            "body": "品名：ベビーカー\n状態：新品同様（1回のみ使用）\n価格：無料（あげます）\n引き渡し場所：中央公園 東門\n引き渡し時間：土曜 10:00〜12:00\n※日曜日は引き渡し不可"
+          },
+          "geminiPrompt": "A realistic photograph of a community bulletin board in a Japanese park or community center. The board features a clean, white paper notice pinned to the center. The paper has the title 'フリーマーケット掲示板' at the top in bold black font. Below, the text lists: '品名：ベビーカー', '状態：新品同様（1回のみ使用）', '価格：無料（あげます）', '引き渡し場所：中央公園 東門', '引き渡し時間：土曜 10:00〜12:00', and '※日曜日は引き渡し不可'. The background shows blurred green trees and a wooden frame of the board, natural daylight, high resolution, sharp focus on the Japanese text."
+        },
+        {
+          "id": "r04_c06_q2",
+          "cardId": "RD_042",
+          "topic": "SECOND_HAND_FREE",
+          "storeName": "フリーマーケット掲示板",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the document and answer.",
+          "jp": "このベビーカーは、いくらで手に入りますか。",
+          "opts": [
+            "1,000円",
+            "無料",
+            "500円"
+          ],
+          "ans": 1,
+          "exp": "文書の「価格」の欄に「無料（あげます）」と明記されているため、お金はかかりません。",
+          "cardImg": "images/reading_cards/RD_042.jpg",
+          "card": {
+            "type": "notice",
+            "badge": "あげます・ゆずります",
+            "title": "フリーマーケット掲示板",
+            "body": "品名：ベビーカー\n状態：新品同様（1回のみ使用）\n価格：無料（あげます）\n引き渡し場所：中央公園 東門\n引き渡し時間：土曜 10:00〜12:00\n※日曜日は引き渡し不可"
+          },
+          "geminiPrompt": "A realistic photograph of a community bulletin board in a Japanese park or community center. The board features a clean, white paper notice pinned to the center. The paper has the title 'フリーマーケット掲示板' at the top in bold black font. Below, the text lists: '品名：ベビーカー', '状態：新品同様（1回のみ使用）', '価格：無料（あげます）', '引き渡し場所：中央公園 東門', '引き渡し時間：土曜 10:00〜12:00', and '※日曜日は引き渡し不可'. The background shows blurred green trees and a wooden frame of the board, natural daylight, high resolution, sharp focus on the Japanese text."
+        },
+        {
+          "id": "r04_c08_q1",
+          "cardId": "RD_044",
+          "topic": "SALARY_TIMESHEET",
+          "storeName": "株式会社 山田 給与明細",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the document and answer.",
+          "jp": "田中さんの残業時間はどれくらいですか。",
+          "opts": [
+            "5時間",
+            "10時間",
+            "15時間"
+          ],
+          "ans": 1,
+          "exp": "文書の「残業代：10時間 × 1,500円」の行を見ると、残業時間が10時間だと分かります。",
+          "cardImg": "images/reading_cards/RD_044.jpg",
+          "card": {
+            "type": "notice",
+            "badge": "給与明細",
+            "title": "令和6年10月分 給与明細",
+            "body": "氏名：田中 太郎\n基本給：150,000円\n残業代：10時間 × 1,500円 = 15,000円\n社会保険料：-12,000円\n源泉所得税：-5,000円\n支給額：148,000円"
+          },
+          "geminiPrompt": "A realistic, clean Japanese salary slip (kyuuyo meisai) document on white paper. The header '令和6年10月分 給与明細' is bold at the top. Below, clearly printed lines list: '氏名：田中 太郎', '基本給：150,000円', '残業代：10時間 × 1,500円 = 15,000円', '社会保険料：-12,000円', '源泉所得税：-5,000円', and finally '支給額：148,000円'. The font is a standard Japanese Mincho or Gothic typeface, black text on white background, high contrast, no watermarks, professional corporate style."
+        },
+        {
+          "id": "r04_c08_q2",
+          "cardId": "RD_044",
+          "topic": "SALARY_TIMESHEET",
+          "storeName": "株式会社 山田 給与明細",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the document and answer.",
+          "jp": "田中さんが実際に受け取った金額（支給額）はどれですか。",
+          "opts": [
+            "165,000円",
+            "148,000円",
+            "150,000円"
+          ],
+          "ans": 1,
+          "exp": "文書の最後の行「支給額：148,000円」に、実際に受け取る金額が記載されています。基本給と残業代の合計から、社会保険料と税金を引いた金額です。",
+          "cardImg": "images/reading_cards/RD_044.jpg",
+          "card": {
+            "type": "notice",
+            "badge": "給与明細",
+            "title": "令和6年10月分 給与明細",
+            "body": "氏名：田中 太郎\n基本給：150,000円\n残業代：10時間 × 1,500円 = 15,000円\n社会保険料：-12,000円\n源泉所得税：-5,000円\n支給額：148,000円"
+          },
+          "geminiPrompt": "A realistic, clean Japanese salary slip (kyuuyo meisai) document on white paper. The header '令和6年10月分 給与明細' is bold at the top. Below, clearly printed lines list: '氏名：田中 太郎', '基本給：150,000円', '残業代：10時間 × 1,500円 = 15,000円', '社会保険料：-12,000円', '源泉所得税：-5,000円', and finally '支給額：148,000円'. The font is a standard Japanese Mincho or Gothic typeface, black text on white background, high contrast, no watermarks, professional corporate style."
+        },
+        {
+          "id": "r04_c09_q1",
+          "cardId": "RD_045",
+          "topic": "POOL_ONSEN_RULE",
+          "storeName": "ひまわり温泉プール",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the document and answer.",
+          "jp": "プールに入る前に、まず何をしなければなりませんか。",
+          "opts": [
+            "水着を着替えること",
+            "シャワーを浴びること",
+            "カプを被ること"
+          ],
+          "ans": 1,
+          "exp": "文書の1番目に「入水前に必ずシャワーを浴びてください」と書いてあるので、シャワーを浴びることが正しいです。",
+          "cardImg": "images/reading_cards/RD_045.jpg",
+          "card": {
+            "type": "notice",
+            "badge": "注意事項",
+            "title": "プール・温泉のルール",
+            "body": "1. 入水前に必ずシャワーを浴びてください。\n2. プールでは水着の上からカプを被ってください。\n3. タトゥー（入れ墨）のある方は温泉に入れません。\n4. 携帯電話の撮影は禁止です。\n5. 料金：大人 1,200円 / 子供 600円"
+          },
+          "geminiPrompt": "A clean, professional Japanese notice sign posted on the wall of a public swimming pool and onsen facility. The sign has a white background with a blue header bar. The title 'プール・温泉のルール' is in large, bold black Japanese characters at the top. Below, there are 5 numbered lines of text in clear, legible Japanese font: '1. 入水前に必ずシャワーを浴びてください。', '2. プールでは水着の上からカプを被ってください。', '3. タトゥー（入れ墨）のある方は温泉に入れません。', '4. 携帯電話の撮影は禁止です。', '5. 料金：大人 1,200円 / 子供 600円'. The lighting is bright and even, typical of a public facility, with high contrast for readability. No other distracting elements."
+        },
+        {
+          "id": "r04_c09_q2",
+          "cardId": "RD_045",
+          "topic": "POOL_ONSEN_RULE",
+          "storeName": "ひまわり温泉プール",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the document and answer.",
+          "jp": "大人2人と子供1人が温泉に入るとき、合計でいくらになりますか。",
+          "opts": [
+            "3,000円",
+            "3,600円",
+            "4,200円"
+          ],
+          "ans": 1,
+          "exp": "料金は大人1,200円、子供600円です。計算は 1,200円 × 2人 + 600円 = 3,000円 + 600円 = 3,600円 になります。",
+          "cardImg": "images/reading_cards/RD_045.jpg",
+          "card": {
+            "type": "notice",
+            "badge": "注意事項",
+            "title": "プール・温泉のルール",
+            "body": "1. 入水前に必ずシャワーを浴びてください。\n2. プールでは水着の上からカプを被ってください。\n3. タトゥー（入れ墨）のある方は温泉に入れません。\n4. 携帯電話の撮影は禁止です。\n5. 料金：大人 1,200円 / 子供 600円"
+          },
+          "geminiPrompt": "A clean, professional Japanese notice sign posted on the wall of a public swimming pool and onsen facility. The sign has a white background with a blue header bar. The title 'プール・温泉のルール' is in large, bold black Japanese characters at the top. Below, there are 5 numbered lines of text in clear, legible Japanese font: '1. 入水前に必ずシャワーを浴びてください。', '2. プールでは水着の上からカプを被ってください。', '3. タトゥー（入れ墨）のある方は温泉に入れません。', '4. 携帯電話の撮影は禁止です。', '5. 料金：大人 1,200円 / 子供 600円'. The lighting is bright and even, typical of a public facility, with high contrast for readability. No other distracting elements."
+        },
+        {
+          "id": "r04_c09_q1",
+          "cardId": "RD_045",
+          "topic": "POOL_ONSEN_RULE",
+          "storeName": "さくら温泉プール",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the document and answer.",
+          "jp": "プールを使うとき、何をしなければなりませんか。",
+          "opts": [
+            "スイムキャップをかぶる",
+            "スマートフォンを使う",
+            "タトゥーを見せる"
+          ],
+          "ans": 0,
+          "exp": "第一行ে লেখা আছে: プールでは必ずスイムキャップを着用してください। তাই সঠিক উত্তর হচ্ছে সাঁতারের টুপি পরা।",
+          "cardImg": "images/reading_cards/RD_045.jpg",
+          "card": {
+            "type": "notice",
+            "badge": "利用案内",
+            "title": "プール・温泉ご利用の注意",
+            "body": "・プールでは必ずスイムキャップを着用してください。\n・温泉に入る前にシャワーを浴びてください。\n・タトゥーのある方はご利用できません。\n・プール・温泉内でのスマートフォンの使用は禁止です。\n・お子様は保護者と一緒にご利用ください。\n・営業時間　9:00〜21:00"
+          },
+          "geminiPrompt": "A realistic Japanese public swimming pool and onsen rules poster at the entrance of 'さくら温泉プール'. The sign is vertical, with the heading 'プール・温泉ご利用の注意' at the top, and the following rules clearly listed in Japanese: ・プールでは必ずスイムキャップを着用してください。 ・温泉に入る前にシャワーを浴びてください。 ・タトゥーのある方はご利用できません。 ・プール・温泉内でのスマートフォンの使用は禁止です。 ・お子様は保護者と一緒にご利用ください。 ・営業時間　9:00〜21:00. The text is high contrast and easy to read, with simple icons next to each rule."
+        },
+        {
+          "id": "r04_c09_q2",
+          "cardId": "RD_045",
+          "topic": "POOL_ONSEN_RULE",
+          "storeName": "さくら温泉プール",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the document and answer.",
+          "jp": "タトゥーがある人は、さくら温泉プールを利用できますか。",
+          "opts": [
+            "はい、できます",
+            "いいえ、できません",
+            "子どもだけできます"
+          ],
+          "ans": 1,
+          "exp": "তৃতীয় লাইনে লেখা আছে: タトゥーのある方はご利用できません। অর্থাৎ ট্যাটু থাকলে ব্যবহার করা যাবে না।",
+          "cardImg": "images/reading_cards/RD_045.jpg",
+          "card": {
+            "type": "notice",
+            "badge": "利用案内",
+            "title": "プール・温泉ご利用の注意",
+            "body": "・プールでは必ずスイムキャップを着用してください。\n・温泉に入る前にシャワーを浴びてください。\n・タトゥーのある方はご利用できません。\n・プール・温泉内でのスマートフォンの使用は禁止です。\n・お子様は保護者と一緒にご利用ください。\n・営業時間　9:00〜21:00"
+          },
+          "geminiPrompt": "A realistic Japanese public swimming pool and onsen rules poster at the entrance of 'さくら温泉プール'. The sign is vertical, with the heading 'プール・温泉ご利用の注意' at the top, and the following rules clearly listed in Japanese: ・プールでは必ずスイムキャップを着用してください。 ・温泉に入る前にシャワーを浴びてください。 ・タトゥーのある方はご利用できません。 ・プール・温泉内でのスマートフォンの使用は禁止です。 ・お子様は保護者と一緒にご利用ください。 ・営業時間　9:00〜21:00. The text is high contrast and easy to read, with simple icons next to each rule."
+        },
+        {
+          "id": "r04_c10_q1",
+          "cardId": "RD_046",
+          "topic": "APP_WEB_SCREEN",
+          "storeName": "トラベル予約アプリ",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the document and answer.",
+          "jp": "ホテルの予約日を6月18日にしたいとき、どのボタンを押しますか。",
+          "opts": [
+            "予約を変更する",
+            "キャンセルする",
+            "完了"
+          ],
+          "ans": 0,
+          "exp": "প্রশ্নে বলা হয়েছে তারিখ পরিবর্তন করতে হবে, তাই '予約を変更する' (পরিবর্তন করুন) বাটন চাপতে হবে।",
+          "cardImg": "images/reading_cards/RD_046.jpg",
+          "card": {
+            "type": "notice",
+            "badge": "予約画面",
+            "title": "予約内容の確認",
+            "body": "ご予約内容\nホテル名：グリーンホテル\n宿泊日：6月15日〜6月17日\n人数：2名\n\n予約を変更する　キャンセルする　完了"
+          },
+          "geminiPrompt": "A realistic Japanese smartphone app screen for hotel booking confirmation, titled '予約内容の確認'. The screen shows booking details: 'ご予約内容', 'ホテル名：グリーンホテル', '宿泊日：6月15日〜6月17日', '人数：2名'. At the bottom, three clear buttons: '予約を変更する', 'キャンセルする', and '完了'. All Japanese text from the card.title and card.body is clearly visible and legible, with high contrast and no gibberish."
+        },
+        {
+          "id": "r04_c10_q2",
+          "cardId": "RD_046",
+          "topic": "APP_WEB_SCREEN",
+          "storeName": "トラベル予約アプリ",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the document and answer.",
+          "jp": "この予約をやめたいとき、どのボタンを押しますか。",
+          "opts": [
+            "予約を変更する",
+            "キャンセルする",
+            "完了"
+          ],
+          "ans": 1,
+          "exp": "'キャンセルする' মানে বাতিল করা, তাই এই বাটন চাপলে রিজার্ভেশন বাতিল হবে।",
+          "cardImg": "images/reading_cards/RD_046.jpg",
+          "card": {
+            "type": "notice",
+            "badge": "予約画面",
+            "title": "予約内容の確認",
+            "body": "ご予約内容\nホテル名：グリーンホテル\n宿泊日：6月15日〜6月17日\n人数：2名\n\n予約を変更する　キャンセルする　完了"
+          },
+          "geminiPrompt": "A realistic Japanese smartphone app screen for hotel booking confirmation, titled '予約内容の確認'. The screen shows booking details: 'ご予約内容', 'ホテル名：グリーンホテル', '宿泊日：6月15日〜6月17日', '人数：2名'. At the bottom, three clear buttons: '予約を変更する', 'キャンセルする', and '完了'. All Japanese text from the card.title and card.body is clearly visible and legible, with high contrast and no gibberish."
+        },
+        {
+          "id": "r04_c11_q1",
+          "cardId": "RD_047",
+          "topic": "COUPON",
+          "storeName": "ラーメン一番 クーポン",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the document and answer.",
+          "jp": "このクーポンは土曜日の14時に使えますか。",
+          "opts": [
+            "いいえ、使えません。",
+            "はい、使えます。",
+            "日曜日だけ使えます。"
+          ],
+          "ans": 0,
+          "exp": "クーポンは「平日11:00〜15:00のみ利用可」と書いてあるので、土曜日は使えません。",
+          "cardImg": "images/reading_cards/RD_047.jpg",
+          "card": {
+            "type": "notice",
+            "badge": "クーポン",
+            "title": "500円割引クーポン",
+            "body": "有効期限：2024年7月31日まで\n平日11:00〜15:00のみ利用可\n1,000円以上ご注文の場合\nセットメニューは対象外\n他の割引と併用不可\nご注文時にご提示ください"
+          },
+          "geminiPrompt": "A realistic Japanese ramen shop coupon printed on a small card, with the title '500円割引クーポン' and the following Japanese text clearly and legibly: '有効期限：2024年7月31日まで', '平日11:00〜15:00のみ利用可', '1,000円以上ご注文の場合', 'セットメニューは対象外', '他の割引と併用不可', 'ご注文時にご提示ください'. The design should look authentic, with high contrast and no gibberish."
+        },
+        {
+          "id": "r04_c11_q2",
+          "cardId": "RD_047",
+          "topic": "COUPON",
+          "storeName": "ラーメン一番 クーポン",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the document and answer.",
+          "jp": "1,200円のセットメニューを平日12時に注文した場合、このクーポンは使えますか。",
+          "opts": [
+            "はい、使えます。",
+            "いいえ、使えません。",
+            "500円しか使えません。"
+          ],
+          "ans": 1,
+          "exp": "「セットメニューは対象外」とあるので、セットメニューにはクーポンが使えません。",
+          "cardImg": "images/reading_cards/RD_047.jpg",
+          "card": {
+            "type": "notice",
+            "badge": "クーポン",
+            "title": "500円割引クーポン",
+            "body": "有効期限：2024年7月31日まで\n平日11:00〜15:00のみ利用可\n1,000円以上ご注文の場合\nセットメニューは対象外\n他の割引と併用不可\nご注文時にご提示ください"
+          },
+          "geminiPrompt": "A realistic Japanese ramen shop coupon printed on a small card, with the title '500円割引クーポン' and the following Japanese text clearly and legibly: '有効期限：2024年7月31日まで', '平日11:00〜15:00のみ利用可', '1,000円以上ご注文の場合', 'セットメニューは対象外', '他の割引と併用不可', 'ご注文時にご提示ください'. The design should look authentic, with high contrast and no gibberish."
+        },
+        {
+          "id": "r04_c12_q1",
+          "cardId": "RD_048",
+          "topic": "STORE_SALE",
+          "storeName": "スーパー みなみ セール",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the document and answer.",
+          "jp": "牛乳を2本買うと、どうなりますか。",
+          "opts": [
+            "もう1本牛乳がもらえます。",
+            "5%引きになります。",
+            "野菜ももらえます。"
+          ],
+          "ans": 0,
+          "exp": "牛乳 2本買うと1本無料 と書いてあるので、2本買うともう1本もらえます。",
+          "cardImg": "images/reading_cards/RD_048.jpg",
+          "card": {
+            "type": "notice",
+            "badge": "セール",
+            "title": "今週の特別セール",
+            "body": "6月15日(金)〜6月18日(月)\n野菜 全品 2割引\n牛乳 2本買うと1本無料\n会員カードで さらに5%引き\n※一部商品は対象外です\n営業時間 9:00〜20:00"
+          },
+          "geminiPrompt": "A realistic Japanese supermarket sale poster displayed at the entrance. The poster has bold, clear Japanese text with the heading 今週の特別セール and the following lines: 6月15日(金)〜6月18日(月), 野菜 全品 2割引, 牛乳 2本買うと1本無料, 会員カードで さらに5%引き, ※一部商品は対象外です, 営業時間 9:00〜20:00. The text is high contrast and easy to read, with some color highlights for the discounts."
+        },
+        {
+          "id": "r04_c12_q2",
+          "cardId": "RD_048",
+          "topic": "STORE_SALE",
+          "storeName": "スーパー みなみ セール",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the document and answer.",
+          "jp": "会員カードを使うと、何ができますか。",
+          "opts": [
+            "営業時間が長くなります。",
+            "さらに5%引きになります。",
+            "牛乳が2割引になります。"
+          ],
+          "ans": 1,
+          "exp": "会員カードで さらに5%引き と書いてあるので、5%割引が受けられます。",
+          "cardImg": "images/reading_cards/RD_048.jpg",
+          "card": {
+            "type": "notice",
+            "badge": "セール",
+            "title": "今週の特別セール",
+            "body": "6月15日(金)〜6月18日(月)\n野菜 全品 2割引\n牛乳 2本買うと1本無料\n会員カードで さらに5%引き\n※一部商品は対象外です\n営業時間 9:00〜20:00"
+          },
+          "geminiPrompt": "A realistic Japanese supermarket sale poster displayed at the entrance. The poster has bold, clear Japanese text with the heading 今週の特別セール and the following lines: 6月15日(金)〜6月18日(月), 野菜 全品 2割引, 牛乳 2本買うと1本無料, 会員カードで さらに5%引き, ※一部商品は対象外です, 営業時間 9:00〜20:00. The text is high contrast and easy to read, with some color highlights for the discounts."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "r04_c01_q1",
+      "cardId": "RD_037",
+      "topic": "MOBILE_SIM_FLYER",
+      "storeName": "モバイル・ジャパン",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the document and answer.",
+      "jp": "このプランの月額料金はいくらですか。",
+      "opts": [
+        "2,980円",
+        "3,980円",
+        "2,580円"
+      ],
+      "ans": 0,
+      "exp": "文書の「月額料金：2,980円（税別）」という行から、料金が2,980円だと分かります。",
+      "cardImg": "images/reading_cards/RD_037.jpg",
+      "card": {
+        "type": "flyer",
+        "badge": "プラン案内",
+        "title": "スマホプラン 3GB",
+        "body": "月額料金：2,980円（税別）\nデータ容量：3GB\n条件：1年間の契約が必要\nキャンペーン：2024年3月31日までに申し込むと、初月無料\n注意：契約期間中の解約は、解約金がかかります"
+      },
+      "geminiPrompt": "A clean, modern Japanese mobile phone SIM plan flyer. White background with blue and green accents. Large bold title 'スマホプラン 3GB' at the top. Below, clear bullet points listing '月額料金：2,980円（税別）', 'データ容量：3GB', '条件：1年間の契約が必要', 'キャンペーン：2024年3月31日までに申し込むと、初月無料', and '注意：契約期間中の解約は、解約金がかかります'. Professional typography, high contrast, legible Japanese text, no gibberish, realistic marketing layout."
+    },
+    {
+      "id": "r04_c01_q2",
+      "cardId": "RD_037",
+      "topic": "MOBILE_SIM_FLYER",
+      "storeName": "モバイル・ジャパン",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the document and answer.",
+      "jp": "2024年4月1日に申し込むと、初月は無料になりますか。",
+      "opts": [
+        "はい、無料です",
+        "いいえ、有料です",
+        "わかりません"
+      ],
+      "ans": 1,
+      "exp": "文書の「キャンペーン：2024年3月31日までに申し込むと、初月無料」という条件から、4月1日は期限を過ぎているため有料になります。",
+      "cardImg": "images/reading_cards/RD_037.jpg",
+      "card": {
+        "type": "flyer",
+        "badge": "プラン案内",
+        "title": "スマホプラン 3GB",
+        "body": "月額料金：2,980円（税別）\nデータ容量：3GB\n条件：1年間の契約が必要\nキャンペーン：2024年3月31日までに申し込むと、初月無料\n注意：契約期間中の解約は、解約金がかかります"
+      },
+      "geminiPrompt": "A clean, modern Japanese mobile phone SIM plan flyer. White background with blue and green accents. Large bold title 'スマホプラン 3GB' at the top. Below, clear bullet points listing '月額料金：2,980円（税別）', 'データ容量：3GB', '条件：1年間の契約が必要', 'キャンペーン：2024年3月31日までに申し込むと、初月無料', and '注意：契約期間中の解約は、解約金がかかります'. Professional typography, high contrast, legible Japanese text, no gibberish, realistic marketing layout."
+    },
+    {
+      "id": "r04_c02_q1",
+      "cardId": "RD_038",
+      "topic": "CLEANING_CARE_TAG",
+      "storeName": "クリーニング店 山田",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the document and answer.",
+      "jp": "このスーツの返却予定日はいつですか。",
+      "opts": [
+        "10月12日（金）",
+        "10月14日（日）",
+        "10月15日（月）"
+      ],
+      "ans": 1,
+      "exp": "伝票の「返却予定日」の欄に「10月14日（日）」と書いてあります。",
+      "cardImg": "images/reading_cards/RD_038.jpg",
+      "card": {
+        "type": "receipt",
+        "badge": "伝票",
+        "title": "クリーニング伝票",
+        "body": "受取日：10月12日（金）\n返却予定日：10月14日（日）\n品物：スーツ（紺） 1着\n料金：2,200円\n備考：ドライクリーニングのみ\n※雨の日の返却は翌日になります。"
+      },
+      "geminiPrompt": "A realistic, close-up photo of a Japanese dry cleaning receipt (伝票) printed on white thermal paper. The text is in clear, black Japanese font. The header says 'クリーニング伝票'. The body text lists: '受取日：10月12日（金）', '返却予定日：10月14日（日）', '品物：スーツ（紺） 1着', '料金：2,200円', '備考：ドライクリーニングのみ', and a note '※雨の日の返却は翌日になります。'. The paper is slightly crumpled and placed on a wooden counter. High contrast, sharp focus, no other text visible."
+    },
+    {
+      "id": "r04_c02_q2",
+      "cardId": "RD_038",
+      "topic": "CLEANING_CARE_TAG",
+      "storeName": "クリーニング店 山田",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the document and answer.",
+      "jp": "10月14日（日）に雨が降ったら、いつに返却されますか。",
+      "opts": [
+        "10月14日（日）",
+        "10月15日（月）",
+        "10月16日（火）"
+      ],
+      "ans": 1,
+      "exp": "伝票の最後の注釈に「雨の日の返却は翌日になります」とあります。10月14日の翌日は10月15日です。",
+      "cardImg": "images/reading_cards/RD_038.jpg",
+      "card": {
+        "type": "receipt",
+        "badge": "伝票",
+        "title": "クリーニング伝票",
+        "body": "受取日：10月12日（金）\n返却予定日：10月14日（日）\n品物：スーツ（紺） 1着\n料金：2,200円\n備考：ドライクリーニングのみ\n※雨の日の返却は翌日になります。"
+      },
+      "geminiPrompt": "A realistic, close-up photo of a Japanese dry cleaning receipt (伝票) printed on white thermal paper. The text is in clear, black Japanese font. The header says 'クリーニング伝票'. The body text lists: '受取日：10月12日（金）', '返却予定日：10月14日（日）', '品物：スーツ（紺） 1着', '料金：2,200円', '備考：ドライクリーニングのみ', and a note '※雨の日の返却は翌日になります。'. The paper is slightly crumpled and placed on a wooden counter. High contrast, sharp focus, no other text visible."
+    },
+    {
+      "id": "r04_c03_q1",
+      "cardId": "RD_039",
+      "topic": "BICYCLE_PARKING",
+      "storeName": "駅南口駐輪場",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the document and answer.",
+      "jp": "2ヶ月目から月額で駐輪場を利用する場合、1ヶ月の料金はどのくらいですか。",
+      "opts": [
+        "2,000円",
+        "2,500円",
+        "4,500円"
+      ],
+      "ans": 1,
+      "exp": "文書の「月額：2,500円（2ヶ月目～）」の行に、2ヶ月目以降の料金が2,500円と書いてあります。",
+      "cardImg": "images/reading_cards/RD_039.jpg",
+      "card": {
+        "type": "notice",
+        "badge": "料金表",
+        "title": "駐輪場 利用案内",
+        "body": "■ 料金\n・1日：100円\n・月額：2,000円（1ヶ月目）\n・月額：2,500円（2ヶ月目～）\n\n■ 利用ルール\n・毎朝8:00に料金が変わります。\n・月極利用者は「ステッカー」が必要です。\n・ステッカーのない自転車は、3日間で「撤去」されます。"
+      },
+      "geminiPrompt": "A realistic, vertical Japanese parking lot notice board sign. White background with black text and a red header. The header says '駐輪場 利用案内'. The body text is clearly legible Japanese: '■ 料金', '・1日：100円', '・月額：2,000円（1ヶ月目）', '・月額：2,500円（2ヶ月目～）', '■ 利用ルール', '・毎朝8:00に料金が変わります。', '・月極利用者は「ステッカー」が必要です。', '・ステッカーのない自転車は、3日間で「撤去」されます。'. High contrast, clean sans-serif font, no gibberish, photorealistic texture of a plastic or metal sign."
+    },
+    {
+      "id": "r04_c03_q2",
+      "cardId": "RD_039",
+      "topic": "BICYCLE_PARKING",
+      "storeName": "駅南口駐輪場",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the document and answer.",
+      "jp": "月極利用者の自転車が「撤去」されるのは、ステッカーがない場合、何日後ですか。",
+      "opts": [
+        "1日後",
+        "3日後",
+        "7日後"
+      ],
+      "ans": 1,
+      "exp": "文書の「ステッカーのない自転車は、3日間で「撤去」されます。」という行から、3日後に撤去されることが分かります。",
+      "cardImg": "images/reading_cards/RD_039.jpg",
+      "card": {
+        "type": "notice",
+        "badge": "料金表",
+        "title": "駐輪場 利用案内",
+        "body": "■ 料金\n・1日：100円\n・月額：2,000円（1ヶ月目）\n・月額：2,500円（2ヶ月目～）\n\n■ 利用ルール\n・毎朝8:00に料金が変わります。\n・月極利用者は「ステッカー」が必要です。\n・ステッカーのない自転車は、3日間で「撤去」されます。"
+      },
+      "geminiPrompt": "A realistic, vertical Japanese parking lot notice board sign. White background with black text and a red header. The header says '駐輪場 利用案内'. The body text is clearly legible Japanese: '■ 料金', '・1日：100円', '・月額：2,000円（1ヶ月目）', '・月額：2,500円（2ヶ月目～）', '■ 利用ルール', '・毎朝8:00に料金が変わります。', '・月極利用者は「ステッカー」が必要です。', '・ステッカーのない自転車は、3日間で「撤去」されます。'. High contrast, clean sans-serif font, no gibberish, photorealistic texture of a plastic or metal sign."
+    },
+    {
+      "id": "c01_c04_q1",
+      "couponId": "CPN_004",
+      "storeName": "フラワー薬局カフェ",
+      "cat": "Reading",
+      "diff": "easy",
+      "prompt": "Read the coupon and answer.",
+      "jp": "2024年5月10日に このクーポンを使って コーヒー を 買います。この クーポンは 使えますか。",
+      "opts": [
+        "はい、使えます",
+        "いいえ、使えません",
+        "わかりません"
+      ],
+      "ans": 0,
+      "exp": "কুপনটি 2024年5月31日 পর্যন্ত বৈধ, তাই 5月10日に ব্যবহার করা যায়।",
+      "cardImg": "images/reading_cards/CPN_004.jpg",
+      "card": {
+        "type": "coupon",
+        "badge": "COUPON",
+        "title": "全品 10% OFF",
+        "body": "全品 10% OFF\n有効期限: 2024年5月31日\n利用条件: なし\n対象外: アルコール飲料\n※レジで提示してください"
+      },
+      "geminiPrompt": "Create a realistic flat‑lay image of a Japanese pharmacy‑cafe coupon card. The card should display the exact Japanese text: title \"全品 10% OFF\" and body lines \"全品 10% OFF\", \"有効期限: 2024年5月31日\", \"利用条件: なし\", \"対象外: アルコール飲料\", \"※レジで提示してください\". Use clean typography, high contrast, and a simple white background with subtle shadow. No extra graphics, just the coupon text clearly legible.",
+      "cardId": "CPN_004",
+      "topic": "COUPON"
+    },
+    {
+      "id": "c01_c04_q2",
+      "couponId": "CPN_004",
+      "storeName": "フラワー薬局カフェ",
+      "cat": "Reading",
+      "diff": "easy",
+      "prompt": "Read the coupon and answer.",
+      "jp": "2024年6月1日に このクーポンを使って サンドイッチ を 買います。この クーポンは 使えますか。",
+      "opts": [
+        "はい、使えます",
+        "いいえ、使えません",
+        "わかりません"
+      ],
+      "ans": 1,
+      "exp": "কুপনের 有効期限 2024年5月31日で শেষ হয়েছে, তাই 6月1日に ব্যবহার করা যায় না।",
+      "cardImg": "images/reading_cards/CPN_004.jpg",
+      "card": {
+        "type": "coupon",
+        "badge": "COUPON",
+        "title": "全品 10% OFF",
+        "body": "全品 10% OFF\n有効期限: 2024年5月31日\n利用条件: なし\n対象外: アルコール飲料\n※レジで提示してください"
+      },
+      "geminiPrompt": "Create a realistic flat‑lay image of a Japanese pharmacy‑cafe coupon card. The card should display the exact Japanese text: title \"全品 10% OFF\" and body lines \"全品 10% OFF\", \"有効期限: 2024年5月31日\", \"利用条件: なし\", \"対象外: アルコール飲料\", \"※レジで提示してください\". Use clean typography, high contrast, and a simple white background with subtle shadow. No extra graphics, just the coupon text clearly legible.",
+      "cardId": "CPN_004",
+      "topic": "COUPON"
+    },
+    {
+      "id": "r04_c05_q1",
+      "cardId": "RD_041",
+      "topic": "CAMPAIGN_LOTTERY",
+      "storeName": "イオンモール 抽選キャンペーン",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the document and answer.",
+      "jp": "このキャンペーンに参加するには、1回でいくら以上のお買い物をする必要がありますか。",
+      "opts": [
+        "3,000円以上",
+        "5,000円以上",
+        "10,000円以上"
+      ],
+      "ans": 1,
+      "exp": "文書の「参加条件：1回で5,000円以上のお買い物」という行から、最低5,000円必要だとわかります。",
+      "cardImg": "images/reading_cards/RD_041.jpg",
+      "card": {
+        "type": "notice",
+        "badge": "キャンペーン",
+        "title": "豪華プレゼント抽選キャンペーン",
+        "body": "期間：2023年5月1日～5月31日\n参加条件：1回で5,000円以上のお買い物\n応募方法：レシートをフロントへ提出\n当選者：100名様に5,000円分のギフトカード\n※5月1日以前のお買い物は対象外です。"
+      },
+      "geminiPrompt": "A realistic, bright promotional poster for a Japanese shopping mall campaign. The background is a clean white with subtle blue accents. At the top, a bold red header reads '豪華プレゼント抽選キャンペーン' (Grand Prize Lottery Campaign). Below, clear black text lists the details: '期間：2023年5月1日～5月31日', '参加条件：1回で5,000円以上のお買い物', '応募方法：レシートをフロントへ提出', '当選者：100名様に5,000円分のギフトカード', and a footnote '※5月1日以前のお買い物は対象外です。'. Include a simple illustration of a gift card and a shopping bag. High contrast, legible Japanese fonts, professional design."
+    },
+    {
+      "id": "r04_c05_q2",
+      "cardId": "RD_041",
+      "topic": "CAMPAIGN_LOTTERY",
+      "storeName": "イオンモール 抽選キャンペーン",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the document and answer.",
+      "jp": "4月30日に4,000円のお買い物をして、5月1日に1,000円のお買い物をした場合、このキャンペーンに参加できますか。",
+      "opts": [
+        "はい、参加できます。",
+        "いいえ、参加できません。",
+        "はい、5,000円分になるので参加できます。"
+      ],
+      "ans": 1,
+      "exp": "文書には「1回で5,000円以上」とあり、また「5月1日以前のお買い物は対象外」とあるので、4月30日の買い物は対象外です。5月1日の1,000円だけでは条件を満たしません。",
+      "cardImg": "images/reading_cards/RD_041.jpg",
+      "card": {
+        "type": "notice",
+        "badge": "キャンペーン",
+        "title": "豪華プレゼント抽選キャンペーン",
+        "body": "期間：2023年5月1日～5月31日\n参加条件：1回で5,000円以上のお買い物\n応募方法：レシートをフロントへ提出\n当選者：100名様に5,000円分のギフトカード\n※5月1日以前のお買い物は対象外です。"
+      },
+      "geminiPrompt": "A realistic, bright promotional poster for a Japanese shopping mall campaign. The background is a clean white with subtle blue accents. At the top, a bold red header reads '豪華プレゼント抽選キャンペーン' (Grand Prize Lottery Campaign). Below, clear black text lists the details: '期間：2023年5月1日～5月31日', '参加条件：1回で5,000円以上のお買い物', '応募方法：レシートをフロントへ提出', '当選者：100名様に5,000円分のギフトカード', and a footnote '※5月1日以前のお買い物は対象外です。'. Include a simple illustration of a gift card and a shopping bag. High contrast, legible Japanese fonts, professional design."
+    },
+    {
+      "id": "r04_c06_q1",
+      "cardId": "RD_042",
+      "topic": "SECOND_HAND_FREE",
+      "storeName": "フリーマーケット掲示板",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the document and answer.",
+      "jp": "ベビーカーをもらいたい人は、いつどこで受け取れますか。",
+      "opts": [
+        "土曜日の10時から12時に、中央公園の東門で",
+        "日曜日の10時から12時に、中央公園の東門で",
+        "土曜日の10時から12時に、中央公園の西門で"
+      ],
+      "ans": 0,
+      "exp": "文書には「引き渡し時間：土曜 10:00〜12:00」と「引き渡し場所：中央公園 東門」と書いてあります。また、「日曜日は引き渡し不可」とあるので、土曜日の東門が正解です。",
+      "cardImg": "images/reading_cards/RD_042.jpg",
+      "card": {
+        "type": "notice",
+        "badge": "あげます・ゆずります",
+        "title": "フリーマーケット掲示板",
+        "body": "品名：ベビーカー\n状態：新品同様（1回のみ使用）\n価格：無料（あげます）\n引き渡し場所：中央公園 東門\n引き渡し時間：土曜 10:00〜12:00\n※日曜日は引き渡し不可"
+      },
+      "geminiPrompt": "A realistic photograph of a community bulletin board in a Japanese park or community center. The board features a clean, white paper notice pinned to the center. The paper has the title 'フリーマーケット掲示板' at the top in bold black font. Below, the text lists: '品名：ベビーカー', '状態：新品同様（1回のみ使用）', '価格：無料（あげます）', '引き渡し場所：中央公園 東門', '引き渡し時間：土曜 10:00〜12:00', and '※日曜日は引き渡し不可'. The background shows blurred green trees and a wooden frame of the board, natural daylight, high resolution, sharp focus on the Japanese text."
+    },
+    {
+      "id": "r04_c06_q2",
+      "cardId": "RD_042",
+      "topic": "SECOND_HAND_FREE",
+      "storeName": "フリーマーケット掲示板",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the document and answer.",
+      "jp": "このベビーカーは、いくらで手に入りますか。",
+      "opts": [
+        "1,000円",
+        "無料",
+        "500円"
+      ],
+      "ans": 1,
+      "exp": "文書の「価格」の欄に「無料（あげます）」と明記されているため、お金はかかりません。",
+      "cardImg": "images/reading_cards/RD_042.jpg",
+      "card": {
+        "type": "notice",
+        "badge": "あげます・ゆずります",
+        "title": "フリーマーケット掲示板",
+        "body": "品名：ベビーカー\n状態：新品同様（1回のみ使用）\n価格：無料（あげます）\n引き渡し場所：中央公園 東門\n引き渡し時間：土曜 10:00〜12:00\n※日曜日は引き渡し不可"
+      },
+      "geminiPrompt": "A realistic photograph of a community bulletin board in a Japanese park or community center. The board features a clean, white paper notice pinned to the center. The paper has the title 'フリーマーケット掲示板' at the top in bold black font. Below, the text lists: '品名：ベビーカー', '状態：新品同様（1回のみ使用）', '価格：無料（あげます）', '引き渡し場所：中央公園 東門', '引き渡し時間：土曜 10:00〜12:00', and '※日曜日は引き渡し不可'. The background shows blurred green trees and a wooden frame of the board, natural daylight, high resolution, sharp focus on the Japanese text."
+    },
+    {
+      "id": "r04_c08_q1",
+      "cardId": "RD_044",
+      "topic": "SALARY_TIMESHEET",
+      "storeName": "株式会社 山田 給与明細",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the document and answer.",
+      "jp": "田中さんの残業時間はどれくらいですか。",
+      "opts": [
+        "5時間",
+        "10時間",
+        "15時間"
+      ],
+      "ans": 1,
+      "exp": "文書の「残業代：10時間 × 1,500円」の行を見ると、残業時間が10時間だと分かります。",
+      "cardImg": "images/reading_cards/RD_044.jpg",
+      "card": {
+        "type": "notice",
+        "badge": "給与明細",
+        "title": "令和6年10月分 給与明細",
+        "body": "氏名：田中 太郎\n基本給：150,000円\n残業代：10時間 × 1,500円 = 15,000円\n社会保険料：-12,000円\n源泉所得税：-5,000円\n支給額：148,000円"
+      },
+      "geminiPrompt": "A realistic, clean Japanese salary slip (kyuuyo meisai) document on white paper. The header '令和6年10月分 給与明細' is bold at the top. Below, clearly printed lines list: '氏名：田中 太郎', '基本給：150,000円', '残業代：10時間 × 1,500円 = 15,000円', '社会保険料：-12,000円', '源泉所得税：-5,000円', and finally '支給額：148,000円'. The font is a standard Japanese Mincho or Gothic typeface, black text on white background, high contrast, no watermarks, professional corporate style."
+    },
+    {
+      "id": "r04_c08_q2",
+      "cardId": "RD_044",
+      "topic": "SALARY_TIMESHEET",
+      "storeName": "株式会社 山田 給与明細",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the document and answer.",
+      "jp": "田中さんが実際に受け取った金額（支給額）はどれですか。",
+      "opts": [
+        "165,000円",
+        "148,000円",
+        "150,000円"
+      ],
+      "ans": 1,
+      "exp": "文書の最後の行「支給額：148,000円」に、実際に受け取る金額が記載されています。基本給と残業代の合計から、社会保険料と税金を引いた金額です。",
+      "cardImg": "images/reading_cards/RD_044.jpg",
+      "card": {
+        "type": "notice",
+        "badge": "給与明細",
+        "title": "令和6年10月分 給与明細",
+        "body": "氏名：田中 太郎\n基本給：150,000円\n残業代：10時間 × 1,500円 = 15,000円\n社会保険料：-12,000円\n源泉所得税：-5,000円\n支給額：148,000円"
+      },
+      "geminiPrompt": "A realistic, clean Japanese salary slip (kyuuyo meisai) document on white paper. The header '令和6年10月分 給与明細' is bold at the top. Below, clearly printed lines list: '氏名：田中 太郎', '基本給：150,000円', '残業代：10時間 × 1,500円 = 15,000円', '社会保険料：-12,000円', '源泉所得税：-5,000円', and finally '支給額：148,000円'. The font is a standard Japanese Mincho or Gothic typeface, black text on white background, high contrast, no watermarks, professional corporate style."
+    },
+    {
+      "id": "r04_c09_q1",
+      "cardId": "RD_045",
+      "topic": "POOL_ONSEN_RULE",
+      "storeName": "ひまわり温泉プール",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the document and answer.",
+      "jp": "プールに入る前に、まず何をしなければなりませんか。",
+      "opts": [
+        "水着を着替えること",
+        "シャワーを浴びること",
+        "カプを被ること"
+      ],
+      "ans": 1,
+      "exp": "文書の1番目に「入水前に必ずシャワーを浴びてください」と書いてあるので、シャワーを浴びることが正しいです。",
+      "cardImg": "images/reading_cards/RD_045.jpg",
+      "card": {
+        "type": "notice",
+        "badge": "注意事項",
+        "title": "プール・温泉のルール",
+        "body": "1. 入水前に必ずシャワーを浴びてください。\n2. プールでは水着の上からカプを被ってください。\n3. タトゥー（入れ墨）のある方は温泉に入れません。\n4. 携帯電話の撮影は禁止です。\n5. 料金：大人 1,200円 / 子供 600円"
+      },
+      "geminiPrompt": "A clean, professional Japanese notice sign posted on the wall of a public swimming pool and onsen facility. The sign has a white background with a blue header bar. The title 'プール・温泉のルール' is in large, bold black Japanese characters at the top. Below, there are 5 numbered lines of text in clear, legible Japanese font: '1. 入水前に必ずシャワーを浴びてください。', '2. プールでは水着の上からカプを被ってください。', '3. タトゥー（入れ墨）のある方は温泉に入れません。', '4. 携帯電話の撮影は禁止です。', '5. 料金：大人 1,200円 / 子供 600円'. The lighting is bright and even, typical of a public facility, with high contrast for readability. No other distracting elements."
+    },
+    {
+      "id": "r04_c09_q2",
+      "cardId": "RD_045",
+      "topic": "POOL_ONSEN_RULE",
+      "storeName": "ひまわり温泉プール",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the document and answer.",
+      "jp": "大人2人と子供1人が温泉に入るとき、合計でいくらになりますか。",
+      "opts": [
+        "3,000円",
+        "3,600円",
+        "4,200円"
+      ],
+      "ans": 1,
+      "exp": "料金は大人1,200円、子供600円です。計算は 1,200円 × 2人 + 600円 = 3,000円 + 600円 = 3,600円 になります。",
+      "cardImg": "images/reading_cards/RD_045.jpg",
+      "card": {
+        "type": "notice",
+        "badge": "注意事項",
+        "title": "プール・温泉のルール",
+        "body": "1. 入水前に必ずシャワーを浴びてください。\n2. プールでは水着の上からカプを被ってください。\n3. タトゥー（入れ墨）のある方は温泉に入れません。\n4. 携帯電話の撮影は禁止です。\n5. 料金：大人 1,200円 / 子供 600円"
+      },
+      "geminiPrompt": "A clean, professional Japanese notice sign posted on the wall of a public swimming pool and onsen facility. The sign has a white background with a blue header bar. The title 'プール・温泉のルール' is in large, bold black Japanese characters at the top. Below, there are 5 numbered lines of text in clear, legible Japanese font: '1. 入水前に必ずシャワーを浴びてください。', '2. プールでは水着の上からカプを被ってください。', '3. タトゥー（入れ墨）のある方は温泉に入れません。', '4. 携帯電話の撮影は禁止です。', '5. 料金：大人 1,200円 / 子供 600円'. The lighting is bright and even, typical of a public facility, with high contrast for readability. No other distracting elements."
+    },
+    {
+      "id": "r04_c09_q1",
+      "cardId": "RD_045",
+      "topic": "POOL_ONSEN_RULE",
+      "storeName": "さくら温泉プール",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the document and answer.",
+      "jp": "プールを使うとき、何をしなければなりませんか。",
+      "opts": [
+        "スイムキャップをかぶる",
+        "スマートフォンを使う",
+        "タトゥーを見せる"
+      ],
+      "ans": 0,
+      "exp": "第一行ে লেখা আছে: プールでは必ずスイムキャップを着用してください। তাই সঠিক উত্তর হচ্ছে সাঁতারের টুপি পরা।",
+      "cardImg": "images/reading_cards/RD_045.jpg",
+      "card": {
+        "type": "notice",
+        "badge": "利用案内",
+        "title": "プール・温泉ご利用の注意",
+        "body": "・プールでは必ずスイムキャップを着用してください。\n・温泉に入る前にシャワーを浴びてください。\n・タトゥーのある方はご利用できません。\n・プール・温泉内でのスマートフォンの使用は禁止です。\n・お子様は保護者と一緒にご利用ください。\n・営業時間　9:00〜21:00"
+      },
+      "geminiPrompt": "A realistic Japanese public swimming pool and onsen rules poster at the entrance of 'さくら温泉プール'. The sign is vertical, with the heading 'プール・温泉ご利用の注意' at the top, and the following rules clearly listed in Japanese: ・プールでは必ずスイムキャップを着用してください。 ・温泉に入る前にシャワーを浴びてください。 ・タトゥーのある方はご利用できません。 ・プール・温泉内でのスマートフォンの使用は禁止です。 ・お子様は保護者と一緒にご利用ください。 ・営業時間　9:00〜21:00. The text is high contrast and easy to read, with simple icons next to each rule."
+    },
+    {
+      "id": "r04_c09_q2",
+      "cardId": "RD_045",
+      "topic": "POOL_ONSEN_RULE",
+      "storeName": "さくら温泉プール",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the document and answer.",
+      "jp": "タトゥーがある人は、さくら温泉プールを利用できますか。",
+      "opts": [
+        "はい、できます",
+        "いいえ、できません",
+        "子どもだけできます"
+      ],
+      "ans": 1,
+      "exp": "তৃতীয় লাইনে লেখা আছে: タトゥーのある方はご利用できません। অর্থাৎ ট্যাটু থাকলে ব্যবহার করা যাবে না।",
+      "cardImg": "images/reading_cards/RD_045.jpg",
+      "card": {
+        "type": "notice",
+        "badge": "利用案内",
+        "title": "プール・温泉ご利用の注意",
+        "body": "・プールでは必ずスイムキャップを着用してください。\n・温泉に入る前にシャワーを浴びてください。\n・タトゥーのある方はご利用できません。\n・プール・温泉内でのスマートフォンの使用は禁止です。\n・お子様は保護者と一緒にご利用ください。\n・営業時間　9:00〜21:00"
+      },
+      "geminiPrompt": "A realistic Japanese public swimming pool and onsen rules poster at the entrance of 'さくら温泉プール'. The sign is vertical, with the heading 'プール・温泉ご利用の注意' at the top, and the following rules clearly listed in Japanese: ・プールでは必ずスイムキャップを着用してください。 ・温泉に入る前にシャワーを浴びてください。 ・タトゥーのある方はご利用できません。 ・プール・温泉内でのスマートフォンの使用は禁止です。 ・お子様は保護者と一緒にご利用ください。 ・営業時間　9:00〜21:00. The text is high contrast and easy to read, with simple icons next to each rule."
+    },
+    {
+      "id": "r04_c10_q1",
+      "cardId": "RD_046",
+      "topic": "APP_WEB_SCREEN",
+      "storeName": "トラベル予約アプリ",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the document and answer.",
+      "jp": "ホテルの予約日を6月18日にしたいとき、どのボタンを押しますか。",
+      "opts": [
+        "予約を変更する",
+        "キャンセルする",
+        "完了"
+      ],
+      "ans": 0,
+      "exp": "প্রশ্নে বলা হয়েছে তারিখ পরিবর্তন করতে হবে, তাই '予約を変更する' (পরিবর্তন করুন) বাটন চাপতে হবে।",
+      "cardImg": "images/reading_cards/RD_046.jpg",
+      "card": {
+        "type": "notice",
+        "badge": "予約画面",
+        "title": "予約内容の確認",
+        "body": "ご予約内容\nホテル名：グリーンホテル\n宿泊日：6月15日〜6月17日\n人数：2名\n\n予約を変更する　キャンセルする　完了"
+      },
+      "geminiPrompt": "A realistic Japanese smartphone app screen for hotel booking confirmation, titled '予約内容の確認'. The screen shows booking details: 'ご予約内容', 'ホテル名：グリーンホテル', '宿泊日：6月15日〜6月17日', '人数：2名'. At the bottom, three clear buttons: '予約を変更する', 'キャンセルする', and '完了'. All Japanese text from the card.title and card.body is clearly visible and legible, with high contrast and no gibberish."
+    },
+    {
+      "id": "r04_c10_q2",
+      "cardId": "RD_046",
+      "topic": "APP_WEB_SCREEN",
+      "storeName": "トラベル予約アプリ",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the document and answer.",
+      "jp": "この予約をやめたいとき、どのボタンを押しますか。",
+      "opts": [
+        "予約を変更する",
+        "キャンセルする",
+        "完了"
+      ],
+      "ans": 1,
+      "exp": "'キャンセルする' মানে বাতিল করা, তাই এই বাটন চাপলে রিজার্ভেশন বাতিল হবে।",
+      "cardImg": "images/reading_cards/RD_046.jpg",
+      "card": {
+        "type": "notice",
+        "badge": "予約画面",
+        "title": "予約内容の確認",
+        "body": "ご予約内容\nホテル名：グリーンホテル\n宿泊日：6月15日〜6月17日\n人数：2名\n\n予約を変更する　キャンセルする　完了"
+      },
+      "geminiPrompt": "A realistic Japanese smartphone app screen for hotel booking confirmation, titled '予約内容の確認'. The screen shows booking details: 'ご予約内容', 'ホテル名：グリーンホテル', '宿泊日：6月15日〜6月17日', '人数：2名'. At the bottom, three clear buttons: '予約を変更する', 'キャンセルする', and '完了'. All Japanese text from the card.title and card.body is clearly visible and legible, with high contrast and no gibberish."
+    },
+    {
+      "id": "r04_c11_q1",
+      "cardId": "RD_047",
+      "topic": "COUPON",
+      "storeName": "ラーメン一番 クーポン",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the document and answer.",
+      "jp": "このクーポンは土曜日の14時に使えますか。",
+      "opts": [
+        "いいえ、使えません。",
+        "はい、使えます。",
+        "日曜日だけ使えます。"
+      ],
+      "ans": 0,
+      "exp": "クーポンは「平日11:00〜15:00のみ利用可」と書いてあるので、土曜日は使えません。",
+      "cardImg": "images/reading_cards/RD_047.jpg",
+      "card": {
+        "type": "notice",
+        "badge": "クーポン",
+        "title": "500円割引クーポン",
+        "body": "有効期限：2024年7月31日まで\n平日11:00〜15:00のみ利用可\n1,000円以上ご注文の場合\nセットメニューは対象外\n他の割引と併用不可\nご注文時にご提示ください"
+      },
+      "geminiPrompt": "A realistic Japanese ramen shop coupon printed on a small card, with the title '500円割引クーポン' and the following Japanese text clearly and legibly: '有効期限：2024年7月31日まで', '平日11:00〜15:00のみ利用可', '1,000円以上ご注文の場合', 'セットメニューは対象外', '他の割引と併用不可', 'ご注文時にご提示ください'. The design should look authentic, with high contrast and no gibberish."
+    },
+    {
+      "id": "r04_c11_q2",
+      "cardId": "RD_047",
+      "topic": "COUPON",
+      "storeName": "ラーメン一番 クーポン",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the document and answer.",
+      "jp": "1,200円のセットメニューを平日12時に注文した場合、このクーポンは使えますか。",
+      "opts": [
+        "はい、使えます。",
+        "いいえ、使えません。",
+        "500円しか使えません。"
+      ],
+      "ans": 1,
+      "exp": "「セットメニューは対象外」とあるので、セットメニューにはクーポンが使えません。",
+      "cardImg": "images/reading_cards/RD_047.jpg",
+      "card": {
+        "type": "notice",
+        "badge": "クーポン",
+        "title": "500円割引クーポン",
+        "body": "有効期限：2024年7月31日まで\n平日11:00〜15:00のみ利用可\n1,000円以上ご注文の場合\nセットメニューは対象外\n他の割引と併用不可\nご注文時にご提示ください"
+      },
+      "geminiPrompt": "A realistic Japanese ramen shop coupon printed on a small card, with the title '500円割引クーポン' and the following Japanese text clearly and legibly: '有効期限：2024年7月31日まで', '平日11:00〜15:00のみ利用可', '1,000円以上ご注文の場合', 'セットメニューは対象外', '他の割引と併用不可', 'ご注文時にご提示ください'. The design should look authentic, with high contrast and no gibberish."
+    },
+    {
+      "id": "r04_c12_q1",
+      "cardId": "RD_048",
+      "topic": "STORE_SALE",
+      "storeName": "スーパー みなみ セール",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the document and answer.",
+      "jp": "牛乳を2本買うと、どうなりますか。",
+      "opts": [
+        "もう1本牛乳がもらえます。",
+        "5%引きになります。",
+        "野菜ももらえます。"
+      ],
+      "ans": 0,
+      "exp": "牛乳 2本買うと1本無料 と書いてあるので、2本買うともう1本もらえます。",
+      "cardImg": "images/reading_cards/RD_048.jpg",
+      "card": {
+        "type": "notice",
+        "badge": "セール",
+        "title": "今週の特別セール",
+        "body": "6月15日(金)〜6月18日(月)\n野菜 全品 2割引\n牛乳 2本買うと1本無料\n会員カードで さらに5%引き\n※一部商品は対象外です\n営業時間 9:00〜20:00"
+      },
+      "geminiPrompt": "A realistic Japanese supermarket sale poster displayed at the entrance. The poster has bold, clear Japanese text with the heading 今週の特別セール and the following lines: 6月15日(金)〜6月18日(月), 野菜 全品 2割引, 牛乳 2本買うと1本無料, 会員カードで さらに5%引き, ※一部商品は対象外です, 営業時間 9:00〜20:00. The text is high contrast and easy to read, with some color highlights for the discounts."
+    },
+    {
+      "id": "r04_c12_q2",
+      "cardId": "RD_048",
+      "topic": "STORE_SALE",
+      "storeName": "スーパー みなみ セール",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the document and answer.",
+      "jp": "会員カードを使うと、何ができますか。",
+      "opts": [
+        "営業時間が長くなります。",
+        "さらに5%引きになります。",
+        "牛乳が2割引になります。"
+      ],
+      "ans": 1,
+      "exp": "会員カードで さらに5%引き と書いてあるので、5%割引が受けられます。",
+      "cardImg": "images/reading_cards/RD_048.jpg",
+      "card": {
+        "type": "notice",
+        "badge": "セール",
+        "title": "今週の特別セール",
+        "body": "6月15日(金)〜6月18日(月)\n野菜 全品 2割引\n牛乳 2本買うと1本無料\n会員カードで さらに5%引き\n※一部商品は対象外です\n営業時間 9:00〜20:00"
+      },
+      "geminiPrompt": "A realistic Japanese supermarket sale poster displayed at the entrance. The poster has bold, clear Japanese text with the heading 今週の特別セール and the following lines: 6月15日(金)〜6月18日(月), 野菜 全品 2割引, 牛乳 2本買うと1本無料, 会員カードで さらに5%引き, ※一部商品は対象外です, 営業時間 9:00〜20:00. The text is high contrast and easy to read, with some color highlights for the discounts."
+    }
+  ]
+}

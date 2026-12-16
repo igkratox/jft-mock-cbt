@@ -138,6 +138,8 @@ def main():
 
     for mock_id in args.mock:
         mock_path = ROOT / "data" / f"{mock_id}.json"
+        if not mock_path.exists():
+            mock_path = ROOT / "data" / "reading_bank" / f"{mock_id}.json"
         mock = json.loads(mock_path.read_text(encoding="utf-8"))
         out_path = out_dir / f"{mock_id}.json"
 

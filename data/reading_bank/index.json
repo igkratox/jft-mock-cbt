@@ -1,0 +1,137 @@
+[
+  {
+    "id": "r01",
+    "title": "Reading Bank #01 · Coupons & Store Sales",
+    "subtitle": "12 Cards · 24 Questions · Easy Tier",
+    "tier": "easy",
+    "totalQ": 24,
+    "cardCount": 12,
+    "timeMin": 20
+  },
+  {
+    "id": "r02",
+    "title": "Reading Bank #02 · Daily Menus, Notices & Labels",
+    "subtitle": "12 Cards · 24 Questions · Easy Tier",
+    "tier": "easy",
+    "totalQ": 24,
+    "cardCount": 12,
+    "timeMin": 20
+  },
+  {
+    "id": "r03",
+    "title": "Reading Bank #03 · Town Life: Shops, Apartments & Trash",
+    "subtitle": "12 Cards · 24 Questions · Medium Tier",
+    "tier": "medium",
+    "totalQ": 24,
+    "cardCount": 12,
+    "timeMin": 20
+  },
+  {
+    "id": "r04",
+    "title": "Reading Bank #04 · Transport, Tickets & Floor Guides",
+    "subtitle": "12 Cards · 24 Questions · Medium Tier",
+    "tier": "medium",
+    "totalQ": 24,
+    "cardCount": 12,
+    "timeMin": 20
+  },
+  {
+    "id": "r05",
+    "title": "Reading Bank #05 · Work, School & Email Memos",
+    "subtitle": "12 Cards · 24 Questions · Medium Tier",
+    "tier": "medium",
+    "totalQ": 24,
+    "cardCount": 12,
+    "timeMin": 20
+  },
+  {
+    "id": "r06",
+    "title": "Reading Bank #06 · Clinic, Library & Public Rules",
+    "subtitle": "12 Cards · 24 Questions · Medium Tier",
+    "tier": "medium",
+    "totalQ": 24,
+    "cardCount": 12,
+    "timeMin": 20
+  },
+  {
+    "id": "r07",
+    "title": "Reading Bank #07 · Delivery Slips, Receipts & Price Tables",
+    "subtitle": "12 Cards · 24 Questions · Medium Tier",
+    "tier": "medium",
+    "totalQ": 24,
+    "cardCount": 12,
+    "timeMin": 20
+  },
+  {
+    "id": "r08",
+    "title": "Reading Bank #08 · Machines, Appliances & Recipes",
+    "subtitle": "12 Cards · 24 Questions · Medium Tier",
+    "tier": "medium",
+    "totalQ": 24,
+    "cardCount": 12,
+    "timeMin": 20
+  },
+  {
+    "id": "r09",
+    "title": "Reading Bank #09 · Weather, Events & Courses",
+    "subtitle": "12 Cards · 24 Questions · Medium Tier",
+    "tier": "medium",
+    "totalQ": 24,
+    "cardCount": 12,
+    "timeMin": 20
+  },
+  {
+    "id": "r10",
+    "title": "Reading Bank #10 · Multi-Trap Notices & Schedules",
+    "subtitle": "12 Cards · 24 Questions · Hard Tier",
+    "tier": "hard",
+    "totalQ": 24,
+    "cardCount": 12,
+    "timeMin": 20
+  },
+  {
+    "id": "r11",
+    "title": "Reading Bank #11 · Timetable, Reservation & Math Traps",
+    "subtitle": "12 Cards · 24 Questions · Hard Tier",
+    "tier": "hard",
+    "totalQ": 24,
+    "cardCount": 12,
+    "timeMin": 20
+  },
+  {
+    "id": "r12",
+    "title": "Reading Bank #12 · City Office, Bank & Job Ad Traps",
+    "subtitle": "12 Cards · 24 Questions · Hard Tier",
+    "tier": "hard",
+    "totalQ": 24,
+    "cardCount": 12,
+    "timeMin": 20
+  },
+  {
+    "id": "r13",
+    "title": "Reading Bank #13 · Disaster, Hospital & Label Traps",
+    "subtitle": "12 Cards · 24 Questions · Hard Tier",
+    "tier": "hard",
+    "totalQ": 24,
+    "cardCount": 12,
+    "timeMin": 20
+  },
+  {
+    "id": "r14",
+    "title": "Reading Bank #14 · Apartment, Office & Machine Traps",
+    "subtitle": "12 Cards · 24 Questions · Hard Tier",
+    "tier": "hard",
+    "totalQ": 24,
+    "cardCount": 12,
+    "timeMin": 20
+  },
+  {
+    "id": "r15",
+    "title": "Reading Bank #15 · Final Boss All-30-Topics Challenge",
+    "subtitle": "12 Cards · 24 Questions · Hard Tier",
+    "tier": "hard",
+    "totalQ": 24,
+    "cardCount": 12,
+    "timeMin": 20
+  }
+]
