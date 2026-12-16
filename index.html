@@ -1036,7 +1036,7 @@ function buildDetailedExp(q,u,isOk){
   if(e2){
     const vc=e2.visual_cues||{};
     const mid=curMock&&curMock.id?curMock.id:'';
-    const hasFull=!!(e2.full_script||vc.formula||(vc.trap_chips&&vc.trap_chips.length)||(vc.wrong_reasons&&vc.wrong_reasons.length));
+    const hasFull=!!(e2.full_script&&String(e2.full_script).trim());
     const canAudio=mid&&e2.type!=='kanji'&&e2.type!=='photo_vocab'&&e2.tts_text;
     const wrongHtml=(vc.wrong_reasons||[]).map((wr,wi)=>{
       if(!wr||wi===q.ans)return'';
