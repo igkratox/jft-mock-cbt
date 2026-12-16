@@ -1,0 +1,1169 @@
+{
+  "id": "c05",
+  "title": "Coupon Mock #05 · App & QR Member Coupons",
+  "tier": "medium",
+  "subtitle": "Smartphone app coupons (1-time use, screen presentation, member-only)",
+  "timeMin": 20,
+  "sections": [
+    {
+      "name": "Coupon & Notice Reading",
+      "timeMin": 20,
+      "questions": [
+        {
+          "id": "c05_c01_q1",
+          "couponId": "CPN_049",
+          "storeName": "星空カフェ",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the coupon and answer.",
+          "jp": "このクーポンは土曜日に使えますか。",
+          "opts": [
+            "はい",
+            "いいえ",
+            "わかりません"
+          ],
+          "ans": 1,
+          "exp": "ক্লিপে লেখা আছে \"利用条件：平日のみ\" তাই শনিবারে ব্যবহার করা যাবে না।",
+          "cardImg": "images/coupon_cards/CPN_049.jpg",
+          "card": {
+            "type": "coupon",
+            "badge": "アプリ限定",
+            "title": "ドリンク 1杯無料",
+            "body": "ドリンク1杯無料（※通常価格200円相当）\n有効期限：2024年12月31日まで\n利用条件：平日のみ、会員限定、1回限り\n対象外：アルコール飲料、季節限定メニュー\n注意事項：他の割引と併用不可"
+          },
+          "geminiPrompt": "Create a realistic flat‑lay image of a Japanese coffee shop coupon card. The card should display the exact Japanese text: title \"ドリンク 1杯無料\" and the body lines exactly as provided, with clear legible fonts. Use a clean white background, high contrast black text, and include a small app logo icon indicating \"アプリ限定\" at the top. The style should look like a digital coupon displayed on a smartphone screen, with realistic shadows and crisp edges."
+        },
+        {
+          "id": "c05_c01_q2",
+          "couponId": "CPN_049",
+          "storeName": "星空カフェ",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the coupon and answer.",
+          "jp": "このクーポンは会員でなくても使えますか。",
+          "opts": [
+            "はい",
+            "いいえ",
+            "場合によります"
+          ],
+          "ans": 1,
+          "exp": "ক্লিপে \"会員限定\" শর্ত আছে, তাই অ-সদস্যরা ব্যবহার করতে পারবে না।",
+          "cardImg": "images/coupon_cards/CPN_049.jpg",
+          "card": {
+            "type": "coupon",
+            "badge": "アプリ限定",
+            "title": "ドリンク 1杯無料",
+            "body": "ドリンク1杯無料（※通常価格200円相当）\n有効期限：2024年12月31日まで\n利用条件：平日のみ、会員限定、1回限り\n対象外：アルコール飲料、季節限定メニュー\n注意事項：他の割引と併用不可"
+          },
+          "geminiPrompt": "Create a realistic flat‑lay image of a Japanese coffee shop coupon card. The card should display the exact Japanese text: title \"ドリンク 1杯無料\" and the body lines exactly as provided, with clear legible fonts. Use a clean white background, high contrast black text, and include a small app logo icon indicating \"アプリ限定\" at the top. The style should look like a digital coupon displayed on a smartphone screen, with realistic shadows and crisp edges."
+        },
+        {
+          "id": "c05_c02_q1",
+          "couponId": "CPN_050",
+          "storeName": "とんこつラーメン ひかり",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the coupon and answer.",
+          "jp": "日曜日に ラーメン を 注文したら このクーポンは 使えますか。",
+          "opts": [
+            "はい",
+            "いいえ",
+            "わかりません"
+          ],
+          "ans": 1,
+          "exp": "কুপনটি শুধুমাত্র সোমবার‑শুক্রবারে (平日のみ) ব্যবহার করা যায়, তাই রবিবারে ব্যবহার করা যাবে না।",
+          "cardImg": "images/coupon_cards/CPN_050.jpg",
+          "card": {
+            "type": "coupon",
+            "badge": "アプリ限定",
+            "title": "全品 500円 OFF",
+            "body": "全品 500円 OFF（1回限り）\n有効期限：2024年12月31日まで\n利用条件：アプリ会員限定、平日のみ（月〜金）\n対象外：カスタムトッピング、セットメニュー\n注意事項：他の割引と併用不可、画面提示のみ"
+          },
+          "geminiPrompt": "Create a realistic flat‑lay Japanese restaurant coupon card for \"とんこつラーメン ひかり\". The card should have a badge that reads \"アプリ限定\", a title \"全品 500円 OFF\", and the body text exactly as follows, each line clearly legible:\n全品 500円 OFF（1回限り）\n有効期限：2024年12月31日まで\n利用条件：アプリ会員限定、平日のみ（月〜金）\n対象外：カスタムトッピング、セットメニュー\n注意事項：他の割引と併用不可、画面提示のみ\nUse high contrast colors, clean typography, and a smartphone screen illustration indicating the coupon is displayed on a phone. No extra graphics or gibberish."
+        },
+        {
+          "id": "c05_c02_q2",
+          "couponId": "CPN_050",
+          "storeName": "とんこつラーメン ひかり",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the coupon and answer.",
+          "jp": "すでに このクーポンを 使った後、同じ日に もう一つ の ラーメン を 注文したら 使えますか。",
+          "opts": [
+            "はい",
+            "いいえ",
+            "たぶん"
+          ],
+          "ans": 1,
+          "exp": "কুপনটি \"1回限り\" বলে, তাই একবার ব্যবহার করার পর একই দিনে আবার ব্যবহার করা যাবে না।",
+          "cardImg": "images/coupon_cards/CPN_050.jpg",
+          "card": {
+            "type": "coupon",
+            "badge": "アプリ限定",
+            "title": "全品 500円 OFF",
+            "body": "全品 500円 OFF（1回限り）\n有効期限：2024年12月31日まで\n利用条件：アプリ会員限定、平日のみ（月〜金）\n対象外：カスタムトッピング、セットメニュー\n注意事項：他の割引と併用不可、画面提示のみ"
+          },
+          "geminiPrompt": "Create a realistic flat‑lay Japanese restaurant coupon card for \"とんこつラーメン ひかり\". The card should have a badge that reads \"アプリ限定\", a title \"全品 500円 OFF\", and the body text exactly as follows, each line clearly legible:\n全品 500円 OFF（1回限り）\n有効期限：2024年12月31日まで\n利用条件：アプリ会員限定、平日のみ（月〜金）\n対象外：カスタムトッピング、セットメニュー\n注意事項：他の割引と併用不可、画面提示のみ\nUse high contrast colors, clean typography, and a smartphone screen illustration indicating the coupon is displayed on a phone. No extra graphics or gibberish."
+        },
+        {
+          "id": "c05_c03_q1",
+          "couponId": "CPN_051",
+          "storeName": "ひまわりスーパーマーケット",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the coupon and answer.",
+          "jp": "2025年1月4日（土）に、会員の私は6000円の食料品（生鮮食品を除く）を購入します。このクーポンは使えますか。",
+          "opts": [
+            "使える",
+            "使えない",
+            "条件が不明"
+          ],
+          "ans": 0,
+          "exp": "কুপনে \"会員限定、1回限り使用\" এবং \"全品 10% OFF (5000円以上)\" শর্ত আছে, তাই সদস্য হলে এবং মোট 6000円 হলে ব্যবহার করা যায়।",
+          "cardImg": "images/coupon_cards/CPN_051.jpg",
+          "card": {
+            "type": "coupon",
+            "badge": "アプリ限定",
+            "title": "全品 10% OFF",
+            "body": "全品 10% OFF\n有効期限: 2024年12月20日〜2025年1月31日\n利用条件: 会員限定、1回限り使用\n対象外: 生鮮食品・酒類\n注意事項: アプリ画面でコードを提示してください"
+          },
+          "geminiPrompt": "Create a realistic flat‑lay image of a Japanese supermarket coupon card. The card should display the badge \"アプリ限定\" at the top left, the title \"全品 10% OFF\" prominently, and the body text exactly as: \"全品 10% OFF\\n有効期限: 2024年12月20日〜2025年1月31日\\n利用条件: 会員限定、1回限り使用\\n対象外: 生鮮食品・酒類\\n注意事項: アプリ画面でコードを提示してください\". Use clean, high‑contrast typography, white background, and a subtle shadow to make the text legible. No extra graphics or gibberish."
+        },
+        {
+          "id": "c05_c03_q2",
+          "couponId": "CPN_051",
+          "storeName": "ひまわりスーパーマーケット",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the coupon and answer.",
+          "jp": "会員の私は、4000円の生鮮魚を購入しました。このクーポンは使えますか。",
+          "opts": [
+            "使える",
+            "使えない",
+            "一部だけ使える"
+          ],
+          "ans": 1,
+          "exp": "কুপনে \"対象外: 生鮮食品・酒類\" এবং \"5000円以上のお買い上げで\" শর্ত আছে, তাই 4000円 এবং 生鮮食品 হওয়ায় ব্যবহার করা যায় না।",
+          "cardImg": "images/coupon_cards/CPN_051.jpg",
+          "card": {
+            "type": "coupon",
+            "badge": "アプリ限定",
+            "title": "全品 10% OFF",
+            "body": "全品 10% OFF\n有効期限: 2024年12月20日〜2025年1月31日\n利用条件: 会員限定、1回限り使用\n対象外: 生鮮食品・酒類\n注意事項: アプリ画面でコードを提示してください"
+          },
+          "geminiPrompt": "Create a realistic flat‑lay image of a Japanese supermarket coupon card. The card should display the badge \"アプリ限定\" at the top left, the title \"全品 10% OFF\" prominently, and the body text exactly as: \"全品 10% OFF\\n有効期限: 2024年12月20日〜2025年1月31日\\n利用条件: 会員限定、1回限り使用\\n対象外: 生鮮食品・酒類\\n注意事項: アプリ画面でコードを提示してください\". Use clean, high‑contrast typography, white background, and a subtle shadow to make the text legible. No extra graphics or gibberish."
+        },
+        {
+          "id": "c05_c04_q1",
+          "couponId": "CPN_052",
+          "storeName": "やすみ薬局",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the coupon and answer.",
+          "jp": "あなたはアプリに登録していません。10% OFF のクーポンは使えますか。",
+          "opts": [
+            "はい",
+            "いいえ",
+            "わかりません"
+          ],
+          "ans": 1,
+          "exp": "ক্লিপে লেখা আছে 'アプリ会員限定', তাই না হলে ব্যবহার করা যাবে না। তাই উত্তর 'いいえ'।",
+          "cardImg": "images/coupon_cards/CPN_052.jpg",
+          "card": {
+            "type": "coupon",
+            "badge": "アプリ限定",
+            "title": "全商品 10% OFF",
+            "body": "全商品 10% OFF\n有効期限 2024年12月31日まで\n利用条件: アプリ会員限定、1回限り使用\n対象外: 処方薬\n注意事項: スクリーン提示のみ、他の割引と併用不可"
+          },
+          "geminiPrompt": "Create a clean, realistic flat‑lay image of a Japanese drugstore coupon card titled \"全商品 10% OFF\". The card should display the following Japanese text clearly and legibly in a vertical list: \n全商品 10% OFF\n有効期限 2024年12月31日まで\n利用条件: アプリ会員限定、1回限り使用\n対象外: 処方薬\n注意事項: スクリーン提示のみ、他の割引と併用不可. Use a simple white background, high contrast, and a smartphone UI style indicating it is an app‑only coupon."
+        },
+        {
+          "id": "c05_c04_q2",
+          "couponId": "CPN_052",
+          "storeName": "やすみ薬局",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the coupon and answer.",
+          "jp": "あなたはアプリ会員で、まだこのクーポンを使っていません。割引は受けられますか。",
+          "opts": [
+            "はい",
+            "いいえ",
+            "わかりません"
+          ],
+          "ans": 0,
+          "exp": "ক্লিপে 'アプリ会員限定、1回限り使用' আছে, এবং শর্ত পূরণ হয়েছে, তাই উত্তর 'はい'।",
+          "cardImg": "images/coupon_cards/CPN_052.jpg",
+          "card": {
+            "type": "coupon",
+            "badge": "アプリ限定",
+            "title": "全商品 10% OFF",
+            "body": "全商品 10% OFF\n有効期限 2024年12月31日まで\n利用条件: アプリ会員限定、1回限り使用\n対象外: 処方薬\n注意事項: スクリーン提示のみ、他の割引と併用不可"
+          },
+          "geminiPrompt": "Create a clean, realistic flat‑lay image of a Japanese drugstore coupon card titled \"全商品 10% OFF\". The card should display the following Japanese text clearly and legibly in a vertical list: \n全商品 10% OFF\n有効期限 2024年12月31日まで\n利用条件: アプリ会員限定、1回限り使用\n対象外: 処方薬\n注意事項: スクリーン提示のみ、他の割引と併用不可. Use a simple white background, high contrast, and a smartphone UI style indicating it is an app‑only coupon."
+        },
+        {
+          "id": "c05_c05_q1",
+          "couponId": "CPN_053",
+          "storeName": "星野コンビニ",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the coupon and answer.",
+          "jp": "あなたはアプリ会員です。土曜日に500円のおにぎりを買います。このクーポンは使えますか。",
+          "opts": [
+            "使える",
+            "使えない",
+            "会員でないと使えない"
+          ],
+          "ans": 0,
+          "exp": "কুপনটি অ্যাপ সদস্যদের জন্য এবং দিনে কোন সীমা না থাকায় শনিবারেও ব্যবহার করা যায়।",
+          "cardImg": "images/coupon_cards/CPN_053.jpg",
+          "card": {
+            "type": "coupon",
+            "badge": "アプリ限定",
+            "title": "全商品 10% OFF",
+            "body": "全商品 10% OFF\n有効期限：2024年12月31日まで\n利用条件：アプリ会員限定、1回限り使用可\n対象外：酒類・タバコは対象外\n注意事項：他の割引と併用できません"
+          },
+          "geminiPrompt": "Create a realistic flat‑lay image of a Japanese convenience‑store coupon card. The card should display the exact Japanese text: title \"全商品 10% OFF\" and body lines \"全商品 10% OFF\", \"有効期限：2024年12月31日まで\", \"利用条件：アプリ会員限定、1回限り使用可\", \"対象外：酒類・タバコは対象外\", \"注意事項：他の割引と併用できません\". Use clear, high‑contrast typography, a simple white background, and include a small badge icon labeled \"アプリ限定\". No extra graphics, only the coupon text clearly legible."
+        },
+        {
+          "id": "c05_c05_q2",
+          "couponId": "CPN_053",
+          "storeName": "星野コンビニ",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the coupon and answer.",
+          "jp": "昨日このクーポンを使いました。今日また同じ商品を買いました。このクーポンは使えますか。",
+          "opts": [
+            "使える",
+            "使えない",
+            "使えるが他の割引と併用できない"
+          ],
+          "ans": 1,
+          "exp": "কুপনটি একবারই ব্যবহার করা যায়, তাই দ্বিতীয় দিনে আর ব্যবহার করা যায় না।",
+          "cardImg": "images/coupon_cards/CPN_053.jpg",
+          "card": {
+            "type": "coupon",
+            "badge": "アプリ限定",
+            "title": "全商品 10% OFF",
+            "body": "全商品 10% OFF\n有効期限：2024年12月31日まで\n利用条件：アプリ会員限定、1回限り使用可\n対象外：酒類・タバコは対象外\n注意事項：他の割引と併用できません"
+          },
+          "geminiPrompt": "Create a realistic flat‑lay image of a Japanese convenience‑store coupon card. The card should display the exact Japanese text: title \"全商品 10% OFF\" and body lines \"全商品 10% OFF\", \"有効期限：2024年12月31日まで\", \"利用条件：アプリ会員限定、1回限り使用可\", \"対象外：酒類・タバコは対象外\", \"注意事項：他の割引と併用できません\". Use clear, high‑contrast typography, a simple white background, and include a small badge icon labeled \"アプリ限定\". No extra graphics, only the coupon text clearly legible."
+        },
+        {
+          "id": "c05_c06_q1",
+          "couponId": "CPN_054",
+          "storeName": "スマイルバーガー",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the coupon and answer.",
+          "jp": "このクーポンは土曜日に使えますか。",
+          "opts": [
+            "はい",
+            "いいえ",
+            "わかりません"
+          ],
+          "ans": 1,
+          "exp": "কুপনটি শুধুমাত্র মঙ্গলবার‑শুক্রবারে ব্যবহার করা যায়, তাই শনিবারে ব্যবহার করা যায় না।",
+          "cardImg": "images/coupon_cards/CPN_054.jpg",
+          "card": {
+            "type": "coupon",
+            "badge": "アプリ限定割引券",
+            "title": "ハンバーガーセット 300円 OFF",
+            "body": "ハンバーガーセット 300円 OFF\n有効期限：2024年12月20日〜2025年1月31日\n利用条件：アプリ限定、会員のみ、平日のみ（火〜金）にご利用ください\n対象外：セットメニュー以外の単品は対象外です\n注意事項：1人1回限り、他の割引と併用不可"
+          },
+          "geminiPrompt": "Create a realistic flat‑lay Japanese coupon card for a fast‑food restaurant. The card should display the exact Japanese text: title \"ハンバーガーセット 300円 OFF\" and body lines exactly as provided, with clear legible fonts, high contrast colors, and a smartphone app icon indicating \"アプリ限定割引券\". Render the coupon as a digital screen screenshot style, showing the whole coupon clearly."
+        },
+        {
+          "id": "c05_c06_q2",
+          "couponId": "CPN_054",
+          "storeName": "スマイルバーガー",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the coupon and answer.",
+          "jp": "会員が火曜日にハンバーガーセットを900円で購入した場合、支払う金額はいくらですか。",
+          "opts": [
+            "600円",
+            "700円",
+            "900円"
+          ],
+          "ans": 0,
+          "exp": "হ্যামবার্গার সেটে 300円割引 আছে, তাই 900円‑300円＝600円 হবে।",
+          "cardImg": "images/coupon_cards/CPN_054.jpg",
+          "card": {
+            "type": "coupon",
+            "badge": "アプリ限定割引券",
+            "title": "ハンバーガーセット 300円 OFF",
+            "body": "ハンバーガーセット 300円 OFF\n有効期限：2024年12月20日〜2025年1月31日\n利用条件：アプリ限定、会員のみ、平日のみ（火〜金）にご利用ください\n対象外：セットメニュー以外の単品は対象外です\n注意事項：1人1回限り、他の割引と併用不可"
+          },
+          "geminiPrompt": "Create a realistic flat‑lay Japanese coupon card for a fast‑food restaurant. The card should display the exact Japanese text: title \"ハンバーガーセット 300円 OFF\" and body lines exactly as provided, with clear legible fonts, high contrast colors, and a smartphone app icon indicating \"アプリ限定割引券\". Render the coupon as a digital screen screenshot style, showing the whole coupon clearly."
+        },
+        {
+          "id": "c05_c07_q1",
+          "couponId": "CPN_055",
+          "storeName": "モードシューズ",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the coupon and answer.",
+          "jp": "あなたは アプリに 登録していません。この クーポンは 使えますか。",
+          "opts": [
+            "はい、使えます",
+            "いいえ、使えません",
+            "わかりません"
+          ],
+          "ans": 1,
+          "exp": "কুপনটি অ্যাপ সদস্যদের জন্য, তাই আপনি সদস্য না হলে ব্যবহার করা যাবে না।",
+          "cardImg": "images/coupon_cards/CPN_055.jpg",
+          "card": {
+            "type": "coupon",
+            "badge": "アプリ限定",
+            "title": "全商品 30% OFF",
+            "body": "全商品 30% OFF\n有効期限: 2024年12月31日\n利用条件: アプリ会員限定、1回限り\n対象外: 既に割引されている商品\n注意事項: 他のクーポンとの併用不可"
+          },
+          "geminiPrompt": "Create a realistic flat‑lay Japanese retail coupon card for a shoe store named モードシューズ. The card should clearly display the badge \"アプリ限定\" at the top, the title \"全商品 30% OFF\", and the body text exactly as provided, with each line legible and high contrast. Use a clean UI style with a smartphone screen background, showing the coupon as it would appear in an app. No extra graphics, only the text and simple decorative borders."
+        },
+        {
+          "id": "c05_c07_q2",
+          "couponId": "CPN_055",
+          "storeName": "モードシューズ",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the coupon and answer.",
+          "jp": "今日は セールで 2000円 の 靴を 買いました。この クーポンは 使えますか。",
+          "opts": [
+            "はい、使える",
+            "いいえ、使えない",
+            "一部だけ使える"
+          ],
+          "ans": 1,
+          "exp": "সেল পণ্যগুলো কুপনের \"対象外\" এ আছে, তাই এই ক্রয়ে কুপন ব্যবহার করা যাবে না।",
+          "cardImg": "images/coupon_cards/CPN_055.jpg",
+          "card": {
+            "type": "coupon",
+            "badge": "アプリ限定",
+            "title": "全商品 30% OFF",
+            "body": "全商品 30% OFF\n有効期限: 2024年12月31日\n利用条件: アプリ会員限定、1回限り\n対象外: 既に割引されている商品\n注意事項: 他のクーポンとの併用不可"
+          },
+          "geminiPrompt": "Create a realistic flat‑lay Japanese retail coupon card for a shoe store named モードシューズ. The card should clearly display the badge \"アプリ限定\" at the top, the title \"全商品 30% OFF\", and the body text exactly as provided, with each line legible and high contrast. Use a clean UI style with a smartphone screen background, showing the coupon as it would appear in an app. No extra graphics, only the text and simple decorative borders."
+        },
+        {
+          "id": "c05_c08_q1",
+          "couponId": "CPN_056",
+          "storeName": "音楽の森カラオケ",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the coupon and answer.",
+          "jp": "土曜日に映画を見に行きます。このクーポンは使えますか。",
+          "opts": [
+            "はい、使えます",
+            "いいえ、使えません",
+            "わかりません"
+          ],
+          "ans": 1,
+          "exp": "কুপনে লেখা আছে \"利用条件: 会員限定、平日のみ\" তাই শনিবারে (週末) ব্যবহার করা যায় না।",
+          "cardImg": "images/coupon_cards/CPN_056.jpg",
+          "card": {
+            "type": "coupon",
+            "badge": "アプリ限定",
+            "title": "映画チケット 10% OFF",
+            "body": "全映画チケット 10% OFF\n有効期限: 2024年12月31日\n利用条件: 会員限定、平日のみ\n対象外: 3D映画、プレミアムシート\n注意事項: アプリで 1回限り使用"
+          },
+          "geminiPrompt": "Create a realistic flat‑lay Japanese coupon card for a movie theater app. The card should display the exact Japanese text: title \"映画チケット 10% OFF\" and body lines exactly as provided, with clear legible fonts, high contrast colors, and a small app icon indicating \"アプリ限定\". Show the coupon on a white background with subtle shadows, resembling a mobile screen screenshot."
+        },
+        {
+          "id": "c05_c08_q2",
+          "couponId": "CPN_056",
+          "storeName": "音楽の森カラオケ",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the coupon and answer.",
+          "jp": "3D映画を観る予定です。このクーポンは適用できますか。",
+          "opts": [
+            "はい、適用できる",
+            "いいえ、適用できない",
+            "一部だけ適用できる"
+          ],
+          "ans": 1,
+          "exp": "কুপনে \"対象外: 3D映画\" লেখা আছে, তাই 3D সিনেমায় এই ছাড় ব্যবহার করা যাবে না।",
+          "cardImg": "images/coupon_cards/CPN_056.jpg",
+          "card": {
+            "type": "coupon",
+            "badge": "アプリ限定",
+            "title": "映画チケット 10% OFF",
+            "body": "全映画チケット 10% OFF\n有効期限: 2024年12月31日\n利用条件: 会員限定、平日のみ\n対象外: 3D映画、プレミアムシート\n注意事項: アプリで 1回限り使用"
+          },
+          "geminiPrompt": "Create a realistic flat‑lay Japanese coupon card for a movie theater app. The card should display the exact Japanese text: title \"映画チケット 10% OFF\" and body lines exactly as provided, with clear legible fonts, high contrast colors, and a small app icon indicating \"アプリ限定\". Show the coupon on a white background with subtle shadows, resembling a mobile screen screenshot."
+        },
+        {
+          "id": "c05_c09_q1",
+          "couponId": "CPN_057",
+          "storeName": "ノートの森 100円ショップ",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the coupon and answer.",
+          "jp": "2027年4月1日に 文房具を 500円で 買います。この クーポンは 使えますか。",
+          "opts": [
+            "はい",
+            "いいえ",
+            "わかりません"
+          ],
+          "ans": 1,
+          "exp": "কুপনের有効期限は2027年3月31日までなので, 4月1日は期限外で使用できません।",
+          "cardImg": "images/coupon_cards/CPN_057.jpg",
+          "card": {
+            "type": "coupon",
+            "badge": "アプリ限定",
+            "title": "全商品 10% OFF",
+            "body": "全商品 10% OFF\n有効期限: 2027年3月31日\n利用条件: アプリ会員限定、1回限り、平日10:00〜18:00\n対象外: 食品・飲料\n注意事項: 他の割引と併用不可"
+          },
+          "geminiPrompt": "Create a realistic flat‑lay image of a Japanese retail coupon card for a 100‑yen shop. The card should display the exact Japanese text: title \"全商品 10% OFF\" and body lines \"全商品 10% OFF\", \"有効期限: 2027年3月31日\", \"利用条件: アプリ会員限定、1回限り、平日10:00〜18:00\", \"対象外: 食品・飲料\", \"注意事項: 他の割引と併用不可\". Use clean typography, high contrast, and a smartphone app screen background to emphasize the app‑only nature."
+        },
+        {
+          "id": "c05_c09_q2",
+          "couponId": "CPN_057",
+          "storeName": "ノートの森 100円ショップ",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the coupon and answer.",
+          "jp": "2027年3月15日 火曜日の 11:30に 100円商品を 3つ 買います。この クーポンは 何回 使えますか。",
+          "opts": [
+            "1回だけ",
+            "2回まで",
+            "何度でも"
+          ],
+          "ans": 0,
+          "exp": "利用条件に「1回限り」と書かれているので, このクーポンは1回だけ使用できます。",
+          "cardImg": "images/coupon_cards/CPN_057.jpg",
+          "card": {
+            "type": "coupon",
+            "badge": "アプリ限定",
+            "title": "全商品 10% OFF",
+            "body": "全商品 10% OFF\n有効期限: 2027年3月31日\n利用条件: アプリ会員限定、1回限り、平日10:00〜18:00\n対象外: 食品・飲料\n注意事項: 他の割引と併用不可"
+          },
+          "geminiPrompt": "Create a realistic flat‑lay image of a Japanese retail coupon card for a 100‑yen shop. The card should display the exact Japanese text: title \"全商品 10% OFF\" and body lines \"全商品 10% OFF\", \"有効期限: 2027年3月31日\", \"利用条件: アプリ会員限定、1回限り、平日10:00〜18:00\", \"対象外: 食品・飲料\", \"注意事項: 他の割引と併用不可\". Use clean typography, high contrast, and a smartphone app screen background to emphasize the app‑only nature."
+        },
+        {
+          "id": "c05_c10_q1",
+          "couponId": "CPN_058",
+          "storeName": "温泉の森",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the coupon and answer.",
+          "jp": "このクーポンは土曜日に使えますか。",
+          "opts": [
+            "はい、使えます",
+            "いいえ、使えません",
+            "わかりません"
+          ],
+          "ans": 1,
+          "exp": "কুপনে লেখা আছে \"利用時間: 平日のみ 10:00〜16:00\" তাই শনি-রবিবারে ব্যবহার করা যাবে না।",
+          "cardImg": "images/coupon_cards/CPN_058.jpg",
+          "card": {
+            "type": "coupon",
+            "badge": "アプリ限定",
+            "title": "入館料 30% OFF",
+            "body": "入館料が全品30% OFF\n有効期限: 2024年12月31日まで\n利用条件: アプリ会員限定、1回限り使用可\n利用時間: 平日のみ 10:00〜16:00\n対象外: 特別展示入場料\n注意事項: 他の割引との併用はできません"
+          },
+          "geminiPrompt": "Create a realistic flat‑lay image of a Japanese museum coupon card. The card should display the badge \"アプリ限定\" at the top left, the title \"入館料 30% OFF\" prominently, and the body text exactly as provided, each line clearly legible. Use clean white background, high contrast black text, and include a smartphone screen illustration showing the coupon being presented. No extra graphics, just the coupon details."
+        },
+        {
+          "id": "c05_c10_q2",
+          "couponId": "CPN_058",
+          "storeName": "温泉の森",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the coupon and answer.",
+          "jp": "このクーポンは同じ人が2回使うことができますか。",
+          "opts": [
+            "はい、2回使える",
+            "いいえ、1回だけ使える",
+            "はい、何回でも使える"
+          ],
+          "ans": 1,
+          "exp": "কুপনের শর্তে \"1回限り使用可\" লেখা আছে, তাই একবারের পর আবার ব্যবহার করা যাবে না।",
+          "cardImg": "images/coupon_cards/CPN_058.jpg",
+          "card": {
+            "type": "coupon",
+            "badge": "アプリ限定",
+            "title": "入館料 30% OFF",
+            "body": "入館料が全品30% OFF\n有効期限: 2024年12月31日まで\n利用条件: アプリ会員限定、1回限り使用可\n利用時間: 平日のみ 10:00〜16:00\n対象外: 特別展示入場料\n注意事項: 他の割引との併用はできません"
+          },
+          "geminiPrompt": "Create a realistic flat‑lay image of a Japanese museum coupon card. The card should display the badge \"アプリ限定\" at the top left, the title \"入館料 30% OFF\" prominently, and the body text exactly as provided, each line clearly legible. Use clean white background, high contrast black text, and include a smartphone screen illustration showing the coupon being presented. No extra graphics, just the coupon details."
+        },
+        {
+          "id": "c05_c11_q1",
+          "couponId": "CPN_059",
+          "storeName": "山の弁当屋",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the coupon and answer.",
+          "jp": "土曜日に お弁当 を 買います。この クーポンは 使えますか。",
+          "opts": [
+            "はい",
+            "いいえ",
+            "わかりません"
+          ],
+          "ans": 1,
+          "exp": "কুপনটি শুধুমাত্র সোমবার থেকে শুক্রবারে ব্যবহার করা যায়, তাই শনিবারে ব্যবহার করা যাবে না।",
+          "cardImg": "images/coupon_cards/CPN_059.jpg",
+          "card": {
+            "type": "coupon",
+            "badge": "アプリ限定",
+            "title": "全品 30% OFF",
+            "body": "全品 30% OFF\n有効期限：2024年12月31日まで\n利用条件：平日（月〜金）に限り、1回限り使用可\n対象外：弁当セットと季節限定メニュー\n注意事項：他の割引と併用できません。アプリ画面で提示してください。"
+          },
+          "geminiPrompt": "Create a clean, realistic flat‑lay image of a Japanese mobile app coupon card for a takeout bento shop. The card should display the badge \"アプリ限定\" at the top left, the title \"全品 30% OFF\" prominently, and the body text exactly as provided: \n\"全品 30% OFF\\n有効期限：2024年12月31日まで\\n利用条件：平日（月〜金）に限り、1回限り使用可\\n対象外：弁当セットと季節限定メニュー\\n注意事項：他の割引と併用できません。アプリ画面で提示してください。\" Ensure high contrast, legible Japanese characters, and a modern UI coupon style."
+        },
+        {
+          "id": "c05_c11_q2",
+          "couponId": "CPN_059",
+          "storeName": "山の弁当屋",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the coupon and answer.",
+          "jp": "同じ クーポンを 2回 使おう と しています。この場合、クーポンは 有効ですか。",
+          "opts": [
+            "はい",
+            "いいえ",
+            "場合によります"
+          ],
+          "ans": 1,
+          "exp": "কুপনটি একবারই ব্যবহার করা যায়; একই কুপন দুবার ব্যবহার করা সম্ভব নয়।",
+          "cardImg": "images/coupon_cards/CPN_059.jpg",
+          "card": {
+            "type": "coupon",
+            "badge": "アプリ限定",
+            "title": "全品 30% OFF",
+            "body": "全品 30% OFF\n有効期限：2024年12月31日まで\n利用条件：平日（月〜金）に限り、1回限り使用可\n対象外：弁当セットと季節限定メニュー\n注意事項：他の割引と併用できません。アプリ画面で提示してください。"
+          },
+          "geminiPrompt": "Create a clean, realistic flat‑lay image of a Japanese mobile app coupon card for a takeout bento shop. The card should display the badge \"アプリ限定\" at the top left, the title \"全品 30% OFF\" prominently, and the body text exactly as provided: \n\"全品 30% OFF\\n有効期限：2024年12月31日まで\\n利用条件：平日（月〜金）に限り、1回限り使用可\\n対象外：弁当セットと季節限定メニュー\\n注意事項：他の割引と併用できません。アプリ画面で提示してください。\" Ensure high contrast, legible Japanese characters, and a modern UI coupon style."
+        },
+        {
+          "id": "c05_c12_q1",
+          "couponId": "CPN_060",
+          "storeName": "リュクスヘアサロン",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the coupon and answer.",
+          "jp": "土曜日に カット を 受けます。この クーポンは 使えますか。",
+          "opts": [
+            "はい、使えます",
+            "いいえ、使えません",
+            "わかりません"
+          ],
+          "ans": 1,
+          "exp": "কুপনে বলা আছে \"平日のみ（月〜金）\" তাই শনিবারে ব্যবহার করা যাবে না।",
+          "cardImg": "images/coupon_cards/CPN_060.jpg",
+          "card": {
+            "type": "coupon",
+            "badge": "アプリ限定割引券",
+            "title": "全メニュー 30% OFF",
+            "body": "全メニュー 30% OFF\n有効期限 2024年12月31日まで\n利用条件 アプリ会員限定・平日のみ（月〜金）\n対象外 カラーリング・パーマ\n注意事項 1回限りの使用、他の割引と併用不可"
+          },
+          "geminiPrompt": "Create a realistic flat‑lay Japanese coupon card for a hair salon. The card should show the exact Japanese text: title \"全メニュー 30% OFF\" and body lines exactly as provided, with clear legible fonts. Include the badge \"アプリ限定割引券\" at the top. Use a clean white background, high contrast black text, and subtle pastel salon branding elements. Render as a digital screen view, no extra graphics."
+        },
+        {
+          "id": "c05_c12_q2",
+          "couponId": "CPN_060",
+          "storeName": "リュクスヘアサロン",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the coupon and answer.",
+          "jp": "カラーリング を 受けます。この クーポンは 使えますか。",
+          "opts": [
+            "はい、使えます",
+            "いいえ、使えません",
+            "条件が不明"
+          ],
+          "ans": 1,
+          "exp": "কুপনের \"対象外 カラーリング・パーマ\" অনুযায়ী রঙ করা সেবায় এটি প্রযোজ্য নয়।",
+          "cardImg": "images/coupon_cards/CPN_060.jpg",
+          "card": {
+            "type": "coupon",
+            "badge": "アプリ限定割引券",
+            "title": "全メニュー 30% OFF",
+            "body": "全メニュー 30% OFF\n有効期限 2024年12月31日まで\n利用条件 アプリ会員限定・平日のみ（月〜金）\n対象外 カラーリング・パーマ\n注意事項 1回限りの使用、他の割引と併用不可"
+          },
+          "geminiPrompt": "Create a realistic flat‑lay Japanese coupon card for a hair salon. The card should show the exact Japanese text: title \"全メニュー 30% OFF\" and body lines exactly as provided, with clear legible fonts. Include the badge \"アプリ限定割引券\" at the top. Use a clean white background, high contrast black text, and subtle pastel salon branding elements. Render as a digital screen view, no extra graphics."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "c05_c01_q1",
+      "couponId": "CPN_049",
+      "storeName": "星空カフェ",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the coupon and answer.",
+      "jp": "このクーポンは土曜日に使えますか。",
+      "opts": [
+        "はい",
+        "いいえ",
+        "わかりません"
+      ],
+      "ans": 1,
+      "exp": "ক্লিপে লেখা আছে \"利用条件：平日のみ\" তাই শনিবারে ব্যবহার করা যাবে না।",
+      "cardImg": "images/coupon_cards/CPN_049.jpg",
+      "card": {
+        "type": "coupon",
+        "badge": "アプリ限定",
+        "title": "ドリンク 1杯無料",
+        "body": "ドリンク1杯無料（※通常価格200円相当）\n有効期限：2024年12月31日まで\n利用条件：平日のみ、会員限定、1回限り\n対象外：アルコール飲料、季節限定メニュー\n注意事項：他の割引と併用不可"
+      },
+      "geminiPrompt": "Create a realistic flat‑lay image of a Japanese coffee shop coupon card. The card should display the exact Japanese text: title \"ドリンク 1杯無料\" and the body lines exactly as provided, with clear legible fonts. Use a clean white background, high contrast black text, and include a small app logo icon indicating \"アプリ限定\" at the top. The style should look like a digital coupon displayed on a smartphone screen, with realistic shadows and crisp edges."
+    },
+    {
+      "id": "c05_c01_q2",
+      "couponId": "CPN_049",
+      "storeName": "星空カフェ",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the coupon and answer.",
+      "jp": "このクーポンは会員でなくても使えますか。",
+      "opts": [
+        "はい",
+        "いいえ",
+        "場合によります"
+      ],
+      "ans": 1,
+      "exp": "ক্লিপে \"会員限定\" শর্ত আছে, তাই অ-সদস্যরা ব্যবহার করতে পারবে না।",
+      "cardImg": "images/coupon_cards/CPN_049.jpg",
+      "card": {
+        "type": "coupon",
+        "badge": "アプリ限定",
+        "title": "ドリンク 1杯無料",
+        "body": "ドリンク1杯無料（※通常価格200円相当）\n有効期限：2024年12月31日まで\n利用条件：平日のみ、会員限定、1回限り\n対象外：アルコール飲料、季節限定メニュー\n注意事項：他の割引と併用不可"
+      },
+      "geminiPrompt": "Create a realistic flat‑lay image of a Japanese coffee shop coupon card. The card should display the exact Japanese text: title \"ドリンク 1杯無料\" and the body lines exactly as provided, with clear legible fonts. Use a clean white background, high contrast black text, and include a small app logo icon indicating \"アプリ限定\" at the top. The style should look like a digital coupon displayed on a smartphone screen, with realistic shadows and crisp edges."
+    },
+    {
+      "id": "c05_c02_q1",
+      "couponId": "CPN_050",
+      "storeName": "とんこつラーメン ひかり",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the coupon and answer.",
+      "jp": "日曜日に ラーメン を 注文したら このクーポンは 使えますか。",
+      "opts": [
+        "はい",
+        "いいえ",
+        "わかりません"
+      ],
+      "ans": 1,
+      "exp": "কুপনটি শুধুমাত্র সোমবার‑শুক্রবারে (平日のみ) ব্যবহার করা যায়, তাই রবিবারে ব্যবহার করা যাবে না।",
+      "cardImg": "images/coupon_cards/CPN_050.jpg",
+      "card": {
+        "type": "coupon",
+        "badge": "アプリ限定",
+        "title": "全品 500円 OFF",
+        "body": "全品 500円 OFF（1回限り）\n有効期限：2024年12月31日まで\n利用条件：アプリ会員限定、平日のみ（月〜金）\n対象外：カスタムトッピング、セットメニュー\n注意事項：他の割引と併用不可、画面提示のみ"
+      },
+      "geminiPrompt": "Create a realistic flat‑lay Japanese restaurant coupon card for \"とんこつラーメン ひかり\". The card should have a badge that reads \"アプリ限定\", a title \"全品 500円 OFF\", and the body text exactly as follows, each line clearly legible:\n全品 500円 OFF（1回限り）\n有効期限：2024年12月31日まで\n利用条件：アプリ会員限定、平日のみ（月〜金）\n対象外：カスタムトッピング、セットメニュー\n注意事項：他の割引と併用不可、画面提示のみ\nUse high contrast colors, clean typography, and a smartphone screen illustration indicating the coupon is displayed on a phone. No extra graphics or gibberish."
+    },
+    {
+      "id": "c05_c02_q2",
+      "couponId": "CPN_050",
+      "storeName": "とんこつラーメン ひかり",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the coupon and answer.",
+      "jp": "すでに このクーポンを 使った後、同じ日に もう一つ の ラーメン を 注文したら 使えますか。",
+      "opts": [
+        "はい",
+        "いいえ",
+        "たぶん"
+      ],
+      "ans": 1,
+      "exp": "কুপনটি \"1回限り\" বলে, তাই একবার ব্যবহার করার পর একই দিনে আবার ব্যবহার করা যাবে না।",
+      "cardImg": "images/coupon_cards/CPN_050.jpg",
+      "card": {
+        "type": "coupon",
+        "badge": "アプリ限定",
+        "title": "全品 500円 OFF",
+        "body": "全品 500円 OFF（1回限り）\n有効期限：2024年12月31日まで\n利用条件：アプリ会員限定、平日のみ（月〜金）\n対象外：カスタムトッピング、セットメニュー\n注意事項：他の割引と併用不可、画面提示のみ"
+      },
+      "geminiPrompt": "Create a realistic flat‑lay Japanese restaurant coupon card for \"とんこつラーメン ひかり\". The card should have a badge that reads \"アプリ限定\", a title \"全品 500円 OFF\", and the body text exactly as follows, each line clearly legible:\n全品 500円 OFF（1回限り）\n有効期限：2024年12月31日まで\n利用条件：アプリ会員限定、平日のみ（月〜金）\n対象外：カスタムトッピング、セットメニュー\n注意事項：他の割引と併用不可、画面提示のみ\nUse high contrast colors, clean typography, and a smartphone screen illustration indicating the coupon is displayed on a phone. No extra graphics or gibberish."
+    },
+    {
+      "id": "c05_c03_q1",
+      "couponId": "CPN_051",
+      "storeName": "ひまわりスーパーマーケット",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the coupon and answer.",
+      "jp": "2025年1月4日（土）に、会員の私は6000円の食料品（生鮮食品を除く）を購入します。このクーポンは使えますか。",
+      "opts": [
+        "使える",
+        "使えない",
+        "条件が不明"
+      ],
+      "ans": 0,
+      "exp": "কুপনে \"会員限定、1回限り使用\" এবং \"全品 10% OFF (5000円以上)\" শর্ত আছে, তাই সদস্য হলে এবং মোট 6000円 হলে ব্যবহার করা যায়।",
+      "cardImg": "images/coupon_cards/CPN_051.jpg",
+      "card": {
+        "type": "coupon",
+        "badge": "アプリ限定",
+        "title": "全品 10% OFF",
+        "body": "全品 10% OFF\n有効期限: 2024年12月20日〜2025年1月31日\n利用条件: 会員限定、1回限り使用\n対象外: 生鮮食品・酒類\n注意事項: アプリ画面でコードを提示してください"
+      },
+      "geminiPrompt": "Create a realistic flat‑lay image of a Japanese supermarket coupon card. The card should display the badge \"アプリ限定\" at the top left, the title \"全品 10% OFF\" prominently, and the body text exactly as: \"全品 10% OFF\\n有効期限: 2024年12月20日〜2025年1月31日\\n利用条件: 会員限定、1回限り使用\\n対象外: 生鮮食品・酒類\\n注意事項: アプリ画面でコードを提示してください\". Use clean, high‑contrast typography, white background, and a subtle shadow to make the text legible. No extra graphics or gibberish."
+    },
+    {
+      "id": "c05_c03_q2",
+      "couponId": "CPN_051",
+      "storeName": "ひまわりスーパーマーケット",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the coupon and answer.",
+      "jp": "会員の私は、4000円の生鮮魚を購入しました。このクーポンは使えますか。",
+      "opts": [
+        "使える",
+        "使えない",
+        "一部だけ使える"
+      ],
+      "ans": 1,
+      "exp": "কুপনে \"対象外: 生鮮食品・酒類\" এবং \"5000円以上のお買い上げで\" শর্ত আছে, তাই 4000円 এবং 生鮮食品 হওয়ায় ব্যবহার করা যায় না।",
+      "cardImg": "images/coupon_cards/CPN_051.jpg",
+      "card": {
+        "type": "coupon",
+        "badge": "アプリ限定",
+        "title": "全品 10% OFF",
+        "body": "全品 10% OFF\n有効期限: 2024年12月20日〜2025年1月31日\n利用条件: 会員限定、1回限り使用\n対象外: 生鮮食品・酒類\n注意事項: アプリ画面でコードを提示してください"
+      },
+      "geminiPrompt": "Create a realistic flat‑lay image of a Japanese supermarket coupon card. The card should display the badge \"アプリ限定\" at the top left, the title \"全品 10% OFF\" prominently, and the body text exactly as: \"全品 10% OFF\\n有効期限: 2024年12月20日〜2025年1月31日\\n利用条件: 会員限定、1回限り使用\\n対象外: 生鮮食品・酒類\\n注意事項: アプリ画面でコードを提示してください\". Use clean, high‑contrast typography, white background, and a subtle shadow to make the text legible. No extra graphics or gibberish."
+    },
+    {
+      "id": "c05_c04_q1",
+      "couponId": "CPN_052",
+      "storeName": "やすみ薬局",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the coupon and answer.",
+      "jp": "あなたはアプリに登録していません。10% OFF のクーポンは使えますか。",
+      "opts": [
+        "はい",
+        "いいえ",
+        "わかりません"
+      ],
+      "ans": 1,
+      "exp": "ক্লিপে লেখা আছে 'アプリ会員限定', তাই না হলে ব্যবহার করা যাবে না। তাই উত্তর 'いいえ'।",
+      "cardImg": "images/coupon_cards/CPN_052.jpg",
+      "card": {
+        "type": "coupon",
+        "badge": "アプリ限定",
+        "title": "全商品 10% OFF",
+        "body": "全商品 10% OFF\n有効期限 2024年12月31日まで\n利用条件: アプリ会員限定、1回限り使用\n対象外: 処方薬\n注意事項: スクリーン提示のみ、他の割引と併用不可"
+      },
+      "geminiPrompt": "Create a clean, realistic flat‑lay image of a Japanese drugstore coupon card titled \"全商品 10% OFF\". The card should display the following Japanese text clearly and legibly in a vertical list: \n全商品 10% OFF\n有効期限 2024年12月31日まで\n利用条件: アプリ会員限定、1回限り使用\n対象外: 処方薬\n注意事項: スクリーン提示のみ、他の割引と併用不可. Use a simple white background, high contrast, and a smartphone UI style indicating it is an app‑only coupon."
+    },
+    {
+      "id": "c05_c04_q2",
+      "couponId": "CPN_052",
+      "storeName": "やすみ薬局",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the coupon and answer.",
+      "jp": "あなたはアプリ会員で、まだこのクーポンを使っていません。割引は受けられますか。",
+      "opts": [
+        "はい",
+        "いいえ",
+        "わかりません"
+      ],
+      "ans": 0,
+      "exp": "ক্লিপে 'アプリ会員限定、1回限り使用' আছে, এবং শর্ত পূরণ হয়েছে, তাই উত্তর 'はい'।",
+      "cardImg": "images/coupon_cards/CPN_052.jpg",
+      "card": {
+        "type": "coupon",
+        "badge": "アプリ限定",
+        "title": "全商品 10% OFF",
+        "body": "全商品 10% OFF\n有効期限 2024年12月31日まで\n利用条件: アプリ会員限定、1回限り使用\n対象外: 処方薬\n注意事項: スクリーン提示のみ、他の割引と併用不可"
+      },
+      "geminiPrompt": "Create a clean, realistic flat‑lay image of a Japanese drugstore coupon card titled \"全商品 10% OFF\". The card should display the following Japanese text clearly and legibly in a vertical list: \n全商品 10% OFF\n有効期限 2024年12月31日まで\n利用条件: アプリ会員限定、1回限り使用\n対象外: 処方薬\n注意事項: スクリーン提示のみ、他の割引と併用不可. Use a simple white background, high contrast, and a smartphone UI style indicating it is an app‑only coupon."
+    },
+    {
+      "id": "c05_c05_q1",
+      "couponId": "CPN_053",
+      "storeName": "星野コンビニ",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the coupon and answer.",
+      "jp": "あなたはアプリ会員です。土曜日に500円のおにぎりを買います。このクーポンは使えますか。",
+      "opts": [
+        "使える",
+        "使えない",
+        "会員でないと使えない"
+      ],
+      "ans": 0,
+      "exp": "কুপনটি অ্যাপ সদস্যদের জন্য এবং দিনে কোন সীমা না থাকায় শনিবারেও ব্যবহার করা যায়।",
+      "cardImg": "images/coupon_cards/CPN_053.jpg",
+      "card": {
+        "type": "coupon",
+        "badge": "アプリ限定",
+        "title": "全商品 10% OFF",
+        "body": "全商品 10% OFF\n有効期限：2024年12月31日まで\n利用条件：アプリ会員限定、1回限り使用可\n対象外：酒類・タバコは対象外\n注意事項：他の割引と併用できません"
+      },
+      "geminiPrompt": "Create a realistic flat‑lay image of a Japanese convenience‑store coupon card. The card should display the exact Japanese text: title \"全商品 10% OFF\" and body lines \"全商品 10% OFF\", \"有効期限：2024年12月31日まで\", \"利用条件：アプリ会員限定、1回限り使用可\", \"対象外：酒類・タバコは対象外\", \"注意事項：他の割引と併用できません\". Use clear, high‑contrast typography, a simple white background, and include a small badge icon labeled \"アプリ限定\". No extra graphics, only the coupon text clearly legible."
+    },
+    {
+      "id": "c05_c05_q2",
+      "couponId": "CPN_053",
+      "storeName": "星野コンビニ",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the coupon and answer.",
+      "jp": "昨日このクーポンを使いました。今日また同じ商品を買いました。このクーポンは使えますか。",
+      "opts": [
+        "使える",
+        "使えない",
+        "使えるが他の割引と併用できない"
+      ],
+      "ans": 1,
+      "exp": "কুপনটি একবারই ব্যবহার করা যায়, তাই দ্বিতীয় দিনে আর ব্যবহার করা যায় না।",
+      "cardImg": "images/coupon_cards/CPN_053.jpg",
+      "card": {
+        "type": "coupon",
+        "badge": "アプリ限定",
+        "title": "全商品 10% OFF",
+        "body": "全商品 10% OFF\n有効期限：2024年12月31日まで\n利用条件：アプリ会員限定、1回限り使用可\n対象外：酒類・タバコは対象外\n注意事項：他の割引と併用できません"
+      },
+      "geminiPrompt": "Create a realistic flat‑lay image of a Japanese convenience‑store coupon card. The card should display the exact Japanese text: title \"全商品 10% OFF\" and body lines \"全商品 10% OFF\", \"有効期限：2024年12月31日まで\", \"利用条件：アプリ会員限定、1回限り使用可\", \"対象外：酒類・タバコは対象外\", \"注意事項：他の割引と併用できません\". Use clear, high‑contrast typography, a simple white background, and include a small badge icon labeled \"アプリ限定\". No extra graphics, only the coupon text clearly legible."
+    },
+    {
+      "id": "c05_c06_q1",
+      "couponId": "CPN_054",
+      "storeName": "スマイルバーガー",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the coupon and answer.",
+      "jp": "このクーポンは土曜日に使えますか。",
+      "opts": [
+        "はい",
+        "いいえ",
+        "わかりません"
+      ],
+      "ans": 1,
+      "exp": "কুপনটি শুধুমাত্র মঙ্গলবার‑শুক্রবারে ব্যবহার করা যায়, তাই শনিবারে ব্যবহার করা যায় না।",
+      "cardImg": "images/coupon_cards/CPN_054.jpg",
+      "card": {
+        "type": "coupon",
+        "badge": "アプリ限定割引券",
+        "title": "ハンバーガーセット 300円 OFF",
+        "body": "ハンバーガーセット 300円 OFF\n有効期限：2024年12月20日〜2025年1月31日\n利用条件：アプリ限定、会員のみ、平日のみ（火〜金）にご利用ください\n対象外：セットメニュー以外の単品は対象外です\n注意事項：1人1回限り、他の割引と併用不可"
+      },
+      "geminiPrompt": "Create a realistic flat‑lay Japanese coupon card for a fast‑food restaurant. The card should display the exact Japanese text: title \"ハンバーガーセット 300円 OFF\" and body lines exactly as provided, with clear legible fonts, high contrast colors, and a smartphone app icon indicating \"アプリ限定割引券\". Render the coupon as a digital screen screenshot style, showing the whole coupon clearly."
+    },
+    {
+      "id": "c05_c06_q2",
+      "couponId": "CPN_054",
+      "storeName": "スマイルバーガー",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the coupon and answer.",
+      "jp": "会員が火曜日にハンバーガーセットを900円で購入した場合、支払う金額はいくらですか。",
+      "opts": [
+        "600円",
+        "700円",
+        "900円"
+      ],
+      "ans": 0,
+      "exp": "হ্যামবার্গার সেটে 300円割引 আছে, তাই 900円‑300円＝600円 হবে।",
+      "cardImg": "images/coupon_cards/CPN_054.jpg",
+      "card": {
+        "type": "coupon",
+        "badge": "アプリ限定割引券",
+        "title": "ハンバーガーセット 300円 OFF",
+        "body": "ハンバーガーセット 300円 OFF\n有効期限：2024年12月20日〜2025年1月31日\n利用条件：アプリ限定、会員のみ、平日のみ（火〜金）にご利用ください\n対象外：セットメニュー以外の単品は対象外です\n注意事項：1人1回限り、他の割引と併用不可"
+      },
+      "geminiPrompt": "Create a realistic flat‑lay Japanese coupon card for a fast‑food restaurant. The card should display the exact Japanese text: title \"ハンバーガーセット 300円 OFF\" and body lines exactly as provided, with clear legible fonts, high contrast colors, and a smartphone app icon indicating \"アプリ限定割引券\". Render the coupon as a digital screen screenshot style, showing the whole coupon clearly."
+    },
+    {
+      "id": "c05_c07_q1",
+      "couponId": "CPN_055",
+      "storeName": "モードシューズ",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the coupon and answer.",
+      "jp": "あなたは アプリに 登録していません。この クーポンは 使えますか。",
+      "opts": [
+        "はい、使えます",
+        "いいえ、使えません",
+        "わかりません"
+      ],
+      "ans": 1,
+      "exp": "কুপনটি অ্যাপ সদস্যদের জন্য, তাই আপনি সদস্য না হলে ব্যবহার করা যাবে না।",
+      "cardImg": "images/coupon_cards/CPN_055.jpg",
+      "card": {
+        "type": "coupon",
+        "badge": "アプリ限定",
+        "title": "全商品 30% OFF",
+        "body": "全商品 30% OFF\n有効期限: 2024年12月31日\n利用条件: アプリ会員限定、1回限り\n対象外: 既に割引されている商品\n注意事項: 他のクーポンとの併用不可"
+      },
+      "geminiPrompt": "Create a realistic flat‑lay Japanese retail coupon card for a shoe store named モードシューズ. The card should clearly display the badge \"アプリ限定\" at the top, the title \"全商品 30% OFF\", and the body text exactly as provided, with each line legible and high contrast. Use a clean UI style with a smartphone screen background, showing the coupon as it would appear in an app. No extra graphics, only the text and simple decorative borders."
+    },
+    {
+      "id": "c05_c07_q2",
+      "couponId": "CPN_055",
+      "storeName": "モードシューズ",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the coupon and answer.",
+      "jp": "今日は セールで 2000円 の 靴を 買いました。この クーポンは 使えますか。",
+      "opts": [
+        "はい、使える",
+        "いいえ、使えない",
+        "一部だけ使える"
+      ],
+      "ans": 1,
+      "exp": "সেল পণ্যগুলো কুপনের \"対象外\" এ আছে, তাই এই ক্রয়ে কুপন ব্যবহার করা যাবে না।",
+      "cardImg": "images/coupon_cards/CPN_055.jpg",
+      "card": {
+        "type": "coupon",
+        "badge": "アプリ限定",
+        "title": "全商品 30% OFF",
+        "body": "全商品 30% OFF\n有効期限: 2024年12月31日\n利用条件: アプリ会員限定、1回限り\n対象外: 既に割引されている商品\n注意事項: 他のクーポンとの併用不可"
+      },
+      "geminiPrompt": "Create a realistic flat‑lay Japanese retail coupon card for a shoe store named モードシューズ. The card should clearly display the badge \"アプリ限定\" at the top, the title \"全商品 30% OFF\", and the body text exactly as provided, with each line legible and high contrast. Use a clean UI style with a smartphone screen background, showing the coupon as it would appear in an app. No extra graphics, only the text and simple decorative borders."
+    },
+    {
+      "id": "c05_c08_q1",
+      "couponId": "CPN_056",
+      "storeName": "音楽の森カラオケ",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the coupon and answer.",
+      "jp": "土曜日に映画を見に行きます。このクーポンは使えますか。",
+      "opts": [
+        "はい、使えます",
+        "いいえ、使えません",
+        "わかりません"
+      ],
+      "ans": 1,
+      "exp": "কুপনে লেখা আছে \"利用条件: 会員限定、平日のみ\" তাই শনিবারে (週末) ব্যবহার করা যায় না।",
+      "cardImg": "images/coupon_cards/CPN_056.jpg",
+      "card": {
+        "type": "coupon",
+        "badge": "アプリ限定",
+        "title": "映画チケット 10% OFF",
+        "body": "全映画チケット 10% OFF\n有効期限: 2024年12月31日\n利用条件: 会員限定、平日のみ\n対象外: 3D映画、プレミアムシート\n注意事項: アプリで 1回限り使用"
+      },
+      "geminiPrompt": "Create a realistic flat‑lay Japanese coupon card for a movie theater app. The card should display the exact Japanese text: title \"映画チケット 10% OFF\" and body lines exactly as provided, with clear legible fonts, high contrast colors, and a small app icon indicating \"アプリ限定\". Show the coupon on a white background with subtle shadows, resembling a mobile screen screenshot."
+    },
+    {
+      "id": "c05_c08_q2",
+      "couponId": "CPN_056",
+      "storeName": "音楽の森カラオケ",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the coupon and answer.",
+      "jp": "3D映画を観る予定です。このクーポンは適用できますか。",
+      "opts": [
+        "はい、適用できる",
+        "いいえ、適用できない",
+        "一部だけ適用できる"
+      ],
+      "ans": 1,
+      "exp": "কুপনে \"対象外: 3D映画\" লেখা আছে, তাই 3D সিনেমায় এই ছাড় ব্যবহার করা যাবে না।",
+      "cardImg": "images/coupon_cards/CPN_056.jpg",
+      "card": {
+        "type": "coupon",
+        "badge": "アプリ限定",
+        "title": "映画チケット 10% OFF",
+        "body": "全映画チケット 10% OFF\n有効期限: 2024年12月31日\n利用条件: 会員限定、平日のみ\n対象外: 3D映画、プレミアムシート\n注意事項: アプリで 1回限り使用"
+      },
+      "geminiPrompt": "Create a realistic flat‑lay Japanese coupon card for a movie theater app. The card should display the exact Japanese text: title \"映画チケット 10% OFF\" and body lines exactly as provided, with clear legible fonts, high contrast colors, and a small app icon indicating \"アプリ限定\". Show the coupon on a white background with subtle shadows, resembling a mobile screen screenshot."
+    },
+    {
+      "id": "c05_c09_q1",
+      "couponId": "CPN_057",
+      "storeName": "ノートの森 100円ショップ",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the coupon and answer.",
+      "jp": "2027年4月1日に 文房具を 500円で 買います。この クーポンは 使えますか。",
+      "opts": [
+        "はい",
+        "いいえ",
+        "わかりません"
+      ],
+      "ans": 1,
+      "exp": "কুপনের有効期限は2027年3月31日までなので, 4月1日は期限外で使用できません।",
+      "cardImg": "images/coupon_cards/CPN_057.jpg",
+      "card": {
+        "type": "coupon",
+        "badge": "アプリ限定",
+        "title": "全商品 10% OFF",
+        "body": "全商品 10% OFF\n有効期限: 2027年3月31日\n利用条件: アプリ会員限定、1回限り、平日10:00〜18:00\n対象外: 食品・飲料\n注意事項: 他の割引と併用不可"
+      },
+      "geminiPrompt": "Create a realistic flat‑lay image of a Japanese retail coupon card for a 100‑yen shop. The card should display the exact Japanese text: title \"全商品 10% OFF\" and body lines \"全商品 10% OFF\", \"有効期限: 2027年3月31日\", \"利用条件: アプリ会員限定、1回限り、平日10:00〜18:00\", \"対象外: 食品・飲料\", \"注意事項: 他の割引と併用不可\". Use clean typography, high contrast, and a smartphone app screen background to emphasize the app‑only nature."
+    },
+    {
+      "id": "c05_c09_q2",
+      "couponId": "CPN_057",
+      "storeName": "ノートの森 100円ショップ",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the coupon and answer.",
+      "jp": "2027年3月15日 火曜日の 11:30に 100円商品を 3つ 買います。この クーポンは 何回 使えますか。",
+      "opts": [
+        "1回だけ",
+        "2回まで",
+        "何度でも"
+      ],
+      "ans": 0,
+      "exp": "利用条件に「1回限り」と書かれているので, このクーポンは1回だけ使用できます。",
+      "cardImg": "images/coupon_cards/CPN_057.jpg",
+      "card": {
+        "type": "coupon",
+        "badge": "アプリ限定",
+        "title": "全商品 10% OFF",
+        "body": "全商品 10% OFF\n有効期限: 2027年3月31日\n利用条件: アプリ会員限定、1回限り、平日10:00〜18:00\n対象外: 食品・飲料\n注意事項: 他の割引と併用不可"
+      },
+      "geminiPrompt": "Create a realistic flat‑lay image of a Japanese retail coupon card for a 100‑yen shop. The card should display the exact Japanese text: title \"全商品 10% OFF\" and body lines \"全商品 10% OFF\", \"有効期限: 2027年3月31日\", \"利用条件: アプリ会員限定、1回限り、平日10:00〜18:00\", \"対象外: 食品・飲料\", \"注意事項: 他の割引と併用不可\". Use clean typography, high contrast, and a smartphone app screen background to emphasize the app‑only nature."
+    },
+    {
+      "id": "c05_c10_q1",
+      "couponId": "CPN_058",
+      "storeName": "温泉の森",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the coupon and answer.",
+      "jp": "このクーポンは土曜日に使えますか。",
+      "opts": [
+        "はい、使えます",
+        "いいえ、使えません",
+        "わかりません"
+      ],
+      "ans": 1,
+      "exp": "কুপনে লেখা আছে \"利用時間: 平日のみ 10:00〜16:00\" তাই শনি-রবিবারে ব্যবহার করা যাবে না।",
+      "cardImg": "images/coupon_cards/CPN_058.jpg",
+      "card": {
+        "type": "coupon",
+        "badge": "アプリ限定",
+        "title": "入館料 30% OFF",
+        "body": "入館料が全品30% OFF\n有効期限: 2024年12月31日まで\n利用条件: アプリ会員限定、1回限り使用可\n利用時間: 平日のみ 10:00〜16:00\n対象外: 特別展示入場料\n注意事項: 他の割引との併用はできません"
+      },
+      "geminiPrompt": "Create a realistic flat‑lay image of a Japanese museum coupon card. The card should display the badge \"アプリ限定\" at the top left, the title \"入館料 30% OFF\" prominently, and the body text exactly as provided, each line clearly legible. Use clean white background, high contrast black text, and include a smartphone screen illustration showing the coupon being presented. No extra graphics, just the coupon details."
+    },
+    {
+      "id": "c05_c10_q2",
+      "couponId": "CPN_058",
+      "storeName": "温泉の森",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the coupon and answer.",
+      "jp": "このクーポンは同じ人が2回使うことができますか。",
+      "opts": [
+        "はい、2回使える",
+        "いいえ、1回だけ使える",
+        "はい、何回でも使える"
+      ],
+      "ans": 1,
+      "exp": "কুপনের শর্তে \"1回限り使用可\" লেখা আছে, তাই একবারের পর আবার ব্যবহার করা যাবে না।",
+      "cardImg": "images/coupon_cards/CPN_058.jpg",
+      "card": {
+        "type": "coupon",
+        "badge": "アプリ限定",
+        "title": "入館料 30% OFF",
+        "body": "入館料が全品30% OFF\n有効期限: 2024年12月31日まで\n利用条件: アプリ会員限定、1回限り使用可\n利用時間: 平日のみ 10:00〜16:00\n対象外: 特別展示入場料\n注意事項: 他の割引との併用はできません"
+      },
+      "geminiPrompt": "Create a realistic flat‑lay image of a Japanese museum coupon card. The card should display the badge \"アプリ限定\" at the top left, the title \"入館料 30% OFF\" prominently, and the body text exactly as provided, each line clearly legible. Use clean white background, high contrast black text, and include a smartphone screen illustration showing the coupon being presented. No extra graphics, just the coupon details."
+    },
+    {
+      "id": "c05_c11_q1",
+      "couponId": "CPN_059",
+      "storeName": "山の弁当屋",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the coupon and answer.",
+      "jp": "土曜日に お弁当 を 買います。この クーポンは 使えますか。",
+      "opts": [
+        "はい",
+        "いいえ",
+        "わかりません"
+      ],
+      "ans": 1,
+      "exp": "কুপনটি শুধুমাত্র সোমবার থেকে শুক্রবারে ব্যবহার করা যায়, তাই শনিবারে ব্যবহার করা যাবে না।",
+      "cardImg": "images/coupon_cards/CPN_059.jpg",
+      "card": {
+        "type": "coupon",
+        "badge": "アプリ限定",
+        "title": "全品 30% OFF",
+        "body": "全品 30% OFF\n有効期限：2024年12月31日まで\n利用条件：平日（月〜金）に限り、1回限り使用可\n対象外：弁当セットと季節限定メニュー\n注意事項：他の割引と併用できません。アプリ画面で提示してください。"
+      },
+      "geminiPrompt": "Create a clean, realistic flat‑lay image of a Japanese mobile app coupon card for a takeout bento shop. The card should display the badge \"アプリ限定\" at the top left, the title \"全品 30% OFF\" prominently, and the body text exactly as provided: \n\"全品 30% OFF\\n有効期限：2024年12月31日まで\\n利用条件：平日（月〜金）に限り、1回限り使用可\\n対象外：弁当セットと季節限定メニュー\\n注意事項：他の割引と併用できません。アプリ画面で提示してください。\" Ensure high contrast, legible Japanese characters, and a modern UI coupon style."
+    },
+    {
+      "id": "c05_c11_q2",
+      "couponId": "CPN_059",
+      "storeName": "山の弁当屋",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the coupon and answer.",
+      "jp": "同じ クーポンを 2回 使おう と しています。この場合、クーポンは 有効ですか。",
+      "opts": [
+        "はい",
+        "いいえ",
+        "場合によります"
+      ],
+      "ans": 1,
+      "exp": "কুপনটি একবারই ব্যবহার করা যায়; একই কুপন দুবার ব্যবহার করা সম্ভব নয়।",
+      "cardImg": "images/coupon_cards/CPN_059.jpg",
+      "card": {
+        "type": "coupon",
+        "badge": "アプリ限定",
+        "title": "全品 30% OFF",
+        "body": "全品 30% OFF\n有効期限：2024年12月31日まで\n利用条件：平日（月〜金）に限り、1回限り使用可\n対象外：弁当セットと季節限定メニュー\n注意事項：他の割引と併用できません。アプリ画面で提示してください。"
+      },
+      "geminiPrompt": "Create a clean, realistic flat‑lay image of a Japanese mobile app coupon card for a takeout bento shop. The card should display the badge \"アプリ限定\" at the top left, the title \"全品 30% OFF\" prominently, and the body text exactly as provided: \n\"全品 30% OFF\\n有効期限：2024年12月31日まで\\n利用条件：平日（月〜金）に限り、1回限り使用可\\n対象外：弁当セットと季節限定メニュー\\n注意事項：他の割引と併用できません。アプリ画面で提示してください。\" Ensure high contrast, legible Japanese characters, and a modern UI coupon style."
+    },
+    {
+      "id": "c05_c12_q1",
+      "couponId": "CPN_060",
+      "storeName": "リュクスヘアサロン",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the coupon and answer.",
+      "jp": "土曜日に カット を 受けます。この クーポンは 使えますか。",
+      "opts": [
+        "はい、使えます",
+        "いいえ、使えません",
+        "わかりません"
+      ],
+      "ans": 1,
+      "exp": "কুপনে বলা আছে \"平日のみ（月〜金）\" তাই শনিবারে ব্যবহার করা যাবে না।",
+      "cardImg": "images/coupon_cards/CPN_060.jpg",
+      "card": {
+        "type": "coupon",
+        "badge": "アプリ限定割引券",
+        "title": "全メニュー 30% OFF",
+        "body": "全メニュー 30% OFF\n有効期限 2024年12月31日まで\n利用条件 アプリ会員限定・平日のみ（月〜金）\n対象外 カラーリング・パーマ\n注意事項 1回限りの使用、他の割引と併用不可"
+      },
+      "geminiPrompt": "Create a realistic flat‑lay Japanese coupon card for a hair salon. The card should show the exact Japanese text: title \"全メニュー 30% OFF\" and body lines exactly as provided, with clear legible fonts. Include the badge \"アプリ限定割引券\" at the top. Use a clean white background, high contrast black text, and subtle pastel salon branding elements. Render as a digital screen view, no extra graphics."
+    },
+    {
+      "id": "c05_c12_q2",
+      "couponId": "CPN_060",
+      "storeName": "リュクスヘアサロン",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the coupon and answer.",
+      "jp": "カラーリング を 受けます。この クーポンは 使えますか。",
+      "opts": [
+        "はい、使えます",
+        "いいえ、使えません",
+        "条件が不明"
+      ],
+      "ans": 1,
+      "exp": "কুপনের \"対象外 カラーリング・パーマ\" অনুযায়ী রঙ করা সেবায় এটি প্রযোজ্য নয়।",
+      "cardImg": "images/coupon_cards/CPN_060.jpg",
+      "card": {
+        "type": "coupon",
+        "badge": "アプリ限定割引券",
+        "title": "全メニュー 30% OFF",
+        "body": "全メニュー 30% OFF\n有効期限 2024年12月31日まで\n利用条件 アプリ会員限定・平日のみ（月〜金）\n対象外 カラーリング・パーマ\n注意事項 1回限りの使用、他の割引と併用不可"
+      },
+      "geminiPrompt": "Create a realistic flat‑lay Japanese coupon card for a hair salon. The card should show the exact Japanese text: title \"全メニュー 30% OFF\" and body lines exactly as provided, with clear legible fonts. Include the badge \"アプリ限定割引券\" at the top. Use a clean white background, high contrast black text, and subtle pastel salon branding elements. Render as a digital screen view, no extra graphics."
+    }
+  ]
+}

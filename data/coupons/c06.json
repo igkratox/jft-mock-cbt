@@ -1,0 +1,1073 @@
+{
+  "id": "c06",
+  "title": "Coupon Mock #06 · Cinema, Museum & Leisure",
+  "tier": "medium",
+  "subtitle": "Movie theater, zoo, museum & karaoke coupons (student/senior/holiday rules)",
+  "timeMin": 20,
+  "sections": [
+    {
+      "name": "Coupon & Notice Reading",
+      "timeMin": 20,
+      "questions": [
+        {
+          "id": "c06_c01_q1",
+          "couponId": "CPN_061",
+          "storeName": "カフェ・モーニング",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the coupon and answer.",
+          "jp": "このクーポンは土曜日に使えますか。",
+          "opts": [
+            "はい",
+            "いいえ",
+            "わかりません"
+          ],
+          "ans": 1,
+          "exp": "কুপনটি শুধুমাত্র平日の জন্য, তাই শনিবারে ব্যবহার করা যাবে না।",
+          "cardImg": "images/coupon_cards/CPN_061.jpg",
+          "card": {
+            "type": "coupon",
+            "badge": "割引券",
+            "title": "全商品 10% OFF",
+            "body": "全商品 10% OFF\n有効期限: 2024年12月31日\n利用条件: 平日のみ、学生・シニア対象\n対象外: ドリンク以外のフード\n注意事項: 他の割引と併用できません"
+          },
+          "geminiPrompt": "Create a realistic flat‑lay image of a Japanese coffee shop coupon card. The card should display the title \"全商品 10% OFF\" and the body text exactly as follows, each line clearly legible: \"全商品 10% OFF\", \"有効期限: 2024年12月31日\", \"利用条件: 平日のみ、学生・シニア対象\", \"対象外: ドリンク以外のフード\", \"注意事項: 他の割引と併用できません\". Use high contrast colors, clean typography, and include a small badge that says \"割引券\" in the corner. No extra graphics or text."
+        },
+        {
+          "id": "c06_c01_q2",
+          "couponId": "CPN_061",
+          "storeName": "カフェ・モーニング",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the coupon and answer.",
+          "jp": "このクーポンはコーヒーを買うときに使えますか。",
+          "opts": [
+            "はい",
+            "いいえ",
+            "場合によります"
+          ],
+          "ans": 0,
+          "exp": "対象외에 \"ドリンク以外のフード\" বলা আছে, তাই ড্রিঙ্ক (কফি) ব্যবহার করা যায়।",
+          "cardImg": "images/coupon_cards/CPN_061.jpg",
+          "card": {
+            "type": "coupon",
+            "badge": "割引券",
+            "title": "全商品 10% OFF",
+            "body": "全商品 10% OFF\n有効期限: 2024年12月31日\n利用条件: 平日のみ、学生・シニア対象\n対象外: ドリンク以外のフード\n注意事項: 他の割引と併用できません"
+          },
+          "geminiPrompt": "Create a realistic flat‑lay image of a Japanese coffee shop coupon card. The card should display the title \"全商品 10% OFF\" and the body text exactly as follows, each line clearly legible: \"全商品 10% OFF\", \"有効期限: 2024年12月31日\", \"利用条件: 平日のみ、学生・シニア対象\", \"対象外: ドリンク以外のフード\", \"注意事項: 他の割引と併用できません\". Use high contrast colors, clean typography, and include a small badge that says \"割引券\" in the corner. No extra graphics or text."
+        },
+        {
+          "id": "c06_c02_q1",
+          "couponId": "CPN_062",
+          "storeName": "桜花ラーメン店",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the coupon and answer.",
+          "jp": "土曜日に ラーメン を 1杯 買うとき、この クーポンは 使えますか。",
+          "opts": [
+            "はい、使えます",
+            "いいえ、使えません",
+            "わかりません"
+          ],
+          "ans": 1,
+          "exp": "কুপনে বলা আছে যে শুধুমাত্র平日のみ ব্যবহার করা যায়, তাই শনিবারে ব্যবহার করা যাবে না।",
+          "cardImg": "images/coupon_cards/CPN_062.jpg",
+          "card": {
+            "type": "coupon",
+            "badge": "割引券",
+            "title": "全品 30% OFF",
+            "body": "全品 30% OFF\n有効期限：2024年12月31日まで\n利用条件：学生証提示で、平日のみ利用可\n対象外：セットメニュー、飲み物\n注意事項：1人1枚、他の割引と併用不可"
+          },
+          "geminiPrompt": "Create a realistic flat‑lay Japanese restaurant coupon card. The card should display the badge \"割引券\" at the top left, the title \"全品 30% OFF\" prominently, and the body text exactly as provided: \n\"全品 30% OFF\\n有効期限：2024年12月31日まで\\n利用条件：学生証提示で、平日のみ利用可\\n対象外：セットメニュー、飲み物\\n注意事項：1人1枚、他の割引と併用不可\". Use clean, high‑contrast typography, white background, and a subtle ramen illustration in the corner. Render the text clearly and legibly, suitable for a digital coupon UI."
+        },
+        {
+          "id": "c06_c02_q2",
+          "couponId": "CPN_062",
+          "storeName": "桜花ラーメン店",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the coupon and answer.",
+          "jp": "セットメニュー を 注文したら、この クーポンは 適用されますか。",
+          "opts": [
+            "はい、適用されます",
+            "いいえ、適用されません",
+            "場合によります"
+          ],
+          "ans": 1,
+          "exp": "কুপনে উল্লেখ আছে যে সেটメニュー対象外, তাই সেটメニューতে ডিসকাউন্ট প্রযোজ্য নয়।",
+          "cardImg": "images/coupon_cards/CPN_062.jpg",
+          "card": {
+            "type": "coupon",
+            "badge": "割引券",
+            "title": "全品 30% OFF",
+            "body": "全品 30% OFF\n有効期限：2024年12月31日まで\n利用条件：学生証提示で、平日のみ利用可\n対象外：セットメニュー、飲み物\n注意事項：1人1枚、他の割引と併用不可"
+          },
+          "geminiPrompt": "Create a realistic flat‑lay Japanese restaurant coupon card. The card should display the badge \"割引券\" at the top left, the title \"全品 30% OFF\" prominently, and the body text exactly as provided: \n\"全品 30% OFF\\n有効期限：2024年12月31日まで\\n利用条件：学生証提示で、平日のみ利用可\\n対象外：セットメニュー、飲み物\\n注意事項：1人1枚、他の割引と併用不可\". Use clean, high‑contrast typography, white background, and a subtle ramen illustration in the corner. Render the text clearly and legibly, suitable for a digital coupon UI."
+        },
+        {
+          "id": "c06_c03_q1",
+          "couponId": "CPN_063",
+          "storeName": "ひろしスーパーマーケット",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the coupon and answer.",
+          "jp": "今日は金曜日です。大学生のタロウさんが映画チケットを 1,200円で買います。このクーポンは使えますか。",
+          "opts": [
+            "はい、使える",
+            "いいえ、使えない",
+            "わかりません"
+          ],
+          "ans": 0,
+          "exp": "ক্লাসের ছাত্রের জন্য সপ্তাহের দিনেই কুপন ব্যবহার করা যায়, তাই ব্যবহার করা যাবে।",
+          "cardImg": "images/coupon_cards/CPN_063.jpg",
+          "card": {
+            "type": "coupon",
+            "badge": "割引券",
+            "title": "映画チケット 10% OFF",
+            "body": "全映画チケット 10% 割引\n有効期限：2024年12月31日まで\n利用条件：学生は平日のみ、シニア（65歳以上）は土曜日のみ\n対象外：3D映画、プレミアムシート\n他の割引と併用不可"
+          },
+          "geminiPrompt": "Create a clean, realistic flat‑lay image of a Japanese supermarket coupon card. The card should display the badge \"割引券\", the title \"映画チケット 10% OFF\", and the body text exactly as follows, each line clearly legible: \"全映画チケット 10% 割引\", \"有効期限：2024年12月31日まで\", \"利用条件：学生は平日のみ、シニア（65歳以上）は土曜日のみ\", \"対象外：3D映画、プレミアムシート\", \"他の割引と併用不可\". Use high contrast, white background, and a simple border, resembling a typical Japanese retail coupon."
+        },
+        {
+          "id": "c06_c03_q2",
+          "couponId": "CPN_063",
+          "storeName": "ひろしスーパーマーケット",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the coupon and answer.",
+          "jp": "土曜日に 65 歳のミツコさんが 3D映画のチケットを 1,800円で買います。このクーポンは使えますか。",
+          "opts": [
+            "はい、使える",
+            "いいえ、使えない",
+            "わかりません"
+          ],
+          "ans": 1,
+          "exp": "৩ডি সিনেমা কুপনের '対象外' এ আছে, তাই ব্যবহার করা যাবে না।",
+          "cardImg": "images/coupon_cards/CPN_063.jpg",
+          "card": {
+            "type": "coupon",
+            "badge": "割引券",
+            "title": "映画チケット 10% OFF",
+            "body": "全映画チケット 10% 割引\n有効期限：2024年12月31日まで\n利用条件：学生は平日のみ、シニア（65歳以上）は土曜日のみ\n対象外：3D映画、プレミアムシート\n他の割引と併用不可"
+          },
+          "geminiPrompt": "Create a clean, realistic flat‑lay image of a Japanese supermarket coupon card. The card should display the badge \"割引券\", the title \"映画チケット 10% OFF\", and the body text exactly as follows, each line clearly legible: \"全映画チケット 10% 割引\", \"有効期限：2024年12月31日まで\", \"利用条件：学生は平日のみ、シニア（65歳以上）は土曜日のみ\", \"対象外：3D映画、プレミアムシート\", \"他の割引と併用不可\". Use high contrast, white background, and a simple border, resembling a typical Japanese retail coupon."
+        },
+        {
+          "id": "c06_c04_q1",
+          "couponId": "CPN_064",
+          "storeName": "みどり薬局",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the coupon and answer.",
+          "jp": "2024年12月25日（火）は祝日です。この日に映画チケットを購入したいです。このクーポンは使えますか。",
+          "opts": [
+            "はい、使えます",
+            "いいえ、使えません",
+            "わかりません"
+          ],
+          "ans": 1,
+          "exp": "ক্লিপে বলা আছে যে ছুটির দিন (祝日) বাদে শুধুমাত্র平日-এ ব্যবহার করা যায়, তাই ২৫ ডিসেম্বর (祝日) এ ব্যবহার করা যাবে না।",
+          "cardImg": "images/coupon_cards/CPN_064.jpg",
+          "card": {
+            "type": "coupon",
+            "badge": "割引券",
+            "title": "映画チケット 10% OFF",
+            "body": "映画チケット 10% OFF（全作品対象）\n有効期限 2024年12月31日まで\n利用条件 学生証またはシニアカードを提示し、平日（月〜金）のみ\n対象外 3D映画、プレミアムシート、他の割引との併用不可\n注意事項 1人につき1枚まで、レシートの提示は不要"
+          },
+          "geminiPrompt": "Create a clean, realistic flat‑lay image of a Japanese pharmacy coupon card titled \"映画チケット 10% OFF\". The card should display the exact Japanese text from the title and body clearly and legibly in a high‑contrast layout, with a simple white background, realistic paper texture, and a small pharmacy logo (e.g., a green leaf). No extra graphics, just the coupon text."
+        },
+        {
+          "id": "c06_c04_q2",
+          "couponId": "CPN_064",
+          "storeName": "みどり薬局",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the coupon and answer.",
+          "jp": "70歳の祖父がシニアカードを持っています。平日の水曜日に映画を見ます。このクーポンは使えますか。",
+          "opts": [
+            "はい、使えます",
+            "いいえ、使えません",
+            "一部使えます"
+          ],
+          "ans": 0,
+          "exp": "ক্লিপে শর্ত আছে যে 学生証 বা シニアカード দেখাতে হবে, এবং এটি 平日-এ ব্যবহারযোগ্য। তাই ৭০ বছর বয়সী দাদা সিনিয়র কার্ড নিয়ে বুধবারে ব্যবহার করতে পারবেন।",
+          "cardImg": "images/coupon_cards/CPN_064.jpg",
+          "card": {
+            "type": "coupon",
+            "badge": "割引券",
+            "title": "映画チケット 10% OFF",
+            "body": "映画チケット 10% OFF（全作品対象）\n有効期限 2024年12月31日まで\n利用条件 学生証またはシニアカードを提示し、平日（月〜金）のみ\n対象外 3D映画、プレミアムシート、他の割引との併用不可\n注意事項 1人につき1枚まで、レシートの提示は不要"
+          },
+          "geminiPrompt": "Create a clean, realistic flat‑lay image of a Japanese pharmacy coupon card titled \"映画チケット 10% OFF\". The card should display the exact Japanese text from the title and body clearly and legibly in a high‑contrast layout, with a simple white background, realistic paper texture, and a small pharmacy logo (e.g., a green leaf). No extra graphics, just the coupon text."
+        },
+        {
+          "id": "c06_c05_q1",
+          "couponId": "CPN_065",
+          "storeName": "ミラクルコンビニ",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the coupon and answer.",
+          "jp": "2024年12月30日が土曜日です。この日に学生証を提示して映画を観ると、このクーポンは使えますか。",
+          "opts": [
+            "はい、使えます",
+            "いいえ、使えません",
+            "わかりません"
+          ],
+          "ans": 1,
+          "exp": "কুপনে বলা আছে শুধুমাত্র平日 (月〜金) এ ছাত্র পরিচয়পত্র দেখিয়ে ব্যবহার করা যায়, তাই শনিবারে ব্যবহার করা যাবে না।",
+          "cardImg": "images/coupon_cards/CPN_065.jpg",
+          "card": {
+            "type": "coupon",
+            "badge": "割引券",
+            "title": "映画チケット 20%割引",
+            "body": "全映画 20%割引\n有効期限：2024年12月31日まで\n利用条件：学生証提示で平日(月〜金)に限る\n対象外：土日祝・プレミアム上映\n注意事項：他の割引と併用不可"
+          },
+          "geminiPrompt": "Create a realistic flat‑lay image of a Japanese convenience store coupon card. The card should display the badge \"割引券\", the title \"映画チケット 20%割引\" and the body text exactly as provided, with clear legible Japanese characters. Use a clean white background, high contrast, and a simple border. Render the coupon as a physical paper card lying flat, photographed from above, with no additional graphics or gibberish."
+        },
+        {
+          "id": "c06_c05_q2",
+          "couponId": "CPN_065",
+          "storeName": "ミラクルコンビニ",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the coupon and answer.",
+          "jp": "このクーポンを使って映画を観るとき、他の割引クーポンと同時に使うことはできますか。",
+          "opts": [
+            "できません",
+            "できます",
+            "条件次第でできる"
+          ],
+          "ans": 0,
+          "exp": "কুপনের注意事項‑এ লেখা আছে \"他の割引と併用不可\", তাই অন্য কোনো ডিসকাউন্ট কুপনের সঙ্গে একসাথে ব্যবহার করা যাবে না।",
+          "cardImg": "images/coupon_cards/CPN_065.jpg",
+          "card": {
+            "type": "coupon",
+            "badge": "割引券",
+            "title": "映画チケット 20%割引",
+            "body": "全映画 20%割引\n有効期限：2024年12月31日まで\n利用条件：学生証提示で平日(月〜金)に限る\n対象外：土日祝・プレミアム上映\n注意事項：他の割引と併用不可"
+          },
+          "geminiPrompt": "Create a realistic flat‑lay image of a Japanese convenience store coupon card. The card should display the badge \"割引券\", the title \"映画チケット 20%割引\" and the body text exactly as provided, with clear legible Japanese characters. Use a clean white background, high contrast, and a simple border. Render the coupon as a physical paper card lying flat, photographed from above, with no additional graphics or gibberish."
+        },
+        {
+          "id": "c06_c06_q1",
+          "couponId": "CPN_066",
+          "storeName": "シネマサンライズ",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the coupon and answer.",
+          "jp": "土曜日の午後3時に映画を見ます。このクーポンは使えますか。",
+          "opts": [
+            "はい",
+            "いいえ",
+            "わかりません"
+          ],
+          "ans": 0,
+          "exp": "কুপনটি শুধুমাত্র সকাল 10:00‑12:00 সময়ে এবং অন্য ছাড়ের সাথে ব্যবহার করা যাবে না; শনিবার বিকেলে ব্যবহার করা যায়।",
+          "cardImg": "images/coupon_cards/CPN_066.jpg",
+          "card": {
+            "type": "coupon",
+            "badge": "割引券",
+            "title": "学生・シニア 20% OFF",
+            "body": "全映画 20% OFF\n有効期限 2024年12月31日まで\n利用条件 学生証 または シニアカード を提示\n対象外 平日 10:00〜12:00 の上映は対象外\n注意事項 1人1枚、他の割引と併用不可"
+          },
+          "geminiPrompt": "Create a realistic flat‑lay Japanese cinema coupon card. The card should have a bold red badge that reads \"割引券\" and a title line \"学生・シニア 20% OFF\". Below the title, display the body text exactly as: \"全映画 20% OFF\\n有効期限 2024年12月31日まで\\n利用条件 学生証 または シニアカード を提示\\n対象外 平日 10:00〜12:00 の上映は対象外\\n注意事項 1人1枚、他の割引と併用不可\". Use clean, high‑contrast typography, white background, and subtle shadows to make the Japanese characters clear and legible."
+        },
+        {
+          "id": "c06_c06_q2",
+          "couponId": "CPN_066",
+          "storeName": "シネマサンライズ",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the coupon and answer.",
+          "jp": "平日の 11時に映画を見ます。学生証を持っています。このクーポンは使えますか。",
+          "opts": [
+            "はい",
+            "いいえ",
+            "場合によります"
+          ],
+          "ans": 1,
+          "exp": "সকাল 10:00‑12:00 সময়ে সপ্তাহের দিনগুলোতে কুপন প্রযোজ্য নয়, তাই ব্যবহার করা যাবে না।",
+          "cardImg": "images/coupon_cards/CPN_066.jpg",
+          "card": {
+            "type": "coupon",
+            "badge": "割引券",
+            "title": "学生・シニア 20% OFF",
+            "body": "全映画 20% OFF\n有効期限 2024年12月31日まで\n利用条件 学生証 または シニアカード を提示\n対象外 平日 10:00〜12:00 の上映は対象外\n注意事項 1人1枚、他の割引と併用不可"
+          },
+          "geminiPrompt": "Create a realistic flat‑lay Japanese cinema coupon card. The card should have a bold red badge that reads \"割引券\" and a title line \"学生・シニア 20% OFF\". Below the title, display the body text exactly as: \"全映画 20% OFF\\n有効期限 2024年12月31日まで\\n利用条件 学生証 または シニアカード を提示\\n対象外 平日 10:00〜12:00 の上映は対象外\\n注意事項 1人1枚、他の割引と併用不可\". Use clean, high‑contrast typography, white background, and subtle shadows to make the Japanese characters clear and legible."
+        },
+        {
+          "id": "c06_c07_q1",
+          "couponId": "CPN_067",
+          "storeName": "シルバーシューズ店",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the coupon and answer.",
+          "jp": "2024年12月5日（木）に 学生証を提示して 靴 を買います。このクーポンは使えますか。",
+          "opts": [
+            "はい、使えます。",
+            "いいえ、使えません。",
+            "わかりません。"
+          ],
+          "ans": 0,
+          "exp": "কুপনটি ২০২৪ সালের ১ ডিসেম্বর থেকে ৩১ ডিসেম্বর পর্যন্ত, এবং শুধুমাত্র মঙ্গলবার‑শুক্রবারে, ছাত্র বা সিনিয়র আইডি দেখালে ব্যবহার করা যায়, তাই ৫ই ডিসেম্বর (বৃহস্পতি) ব্যবহার করা যাবে।",
+          "cardImg": "images/coupon_cards/CPN_067.jpg",
+          "card": {
+            "type": "coupon",
+            "badge": "割引券",
+            "title": "全商品 20% OFF",
+            "body": "全商品 20% OFF\n有効期限 2024年12月1日〜12月31日\n利用条件 学生証またはシニアカード提示、平日（火〜金）に限り使用可\n対象外 レザー製品\n注意事項 他の割引との併用不可"
+          },
+          "geminiPrompt": "Create a realistic flat‑lay Japanese retail coupon for a shoe store. The coupon should display the exact Japanese text: title \"全商品 20% OFF\" and body lines \"全商品 20% OFF\", \"有効期限 2024年12月1日〜12月31日\", \"利用条件 学生証またはシニアカード提示、平日（火〜金）に限り使用可\", \"対象外 レザー製品\", \"注意事項 他の割引との併用不可\". Use clean typography, high contrast, and a simple white background with a subtle shadow. The coupon should look like a printed promotional card, legible and centered."
+        },
+        {
+          "id": "c06_c07_q2",
+          "couponId": "CPN_067",
+          "storeName": "シルバーシューズ店",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the coupon and answer.",
+          "jp": "レザーのジャケットを購入した場合、このクーポンは適用されますか。",
+          "opts": [
+            "はい、適用されます。",
+            "いいえ、適用されません。",
+            "一部だけ適用されます。"
+          ],
+          "ans": 1,
+          "exp": "কুপনের শর্তে \"対象外 レザー製品\" বলা আছে, তাই চামড়ার জ্যাকেটের ওপর এই ছাড় প্রযোজ্য নয়।",
+          "cardImg": "images/coupon_cards/CPN_067.jpg",
+          "card": {
+            "type": "coupon",
+            "badge": "割引券",
+            "title": "全商品 20% OFF",
+            "body": "全商品 20% OFF\n有効期限 2024年12月1日〜12月31日\n利用条件 学生証またはシニアカード提示、平日（火〜金）に限り使用可\n対象外 レザー製品\n注意事項 他の割引との併用不可"
+          },
+          "geminiPrompt": "Create a realistic flat‑lay Japanese retail coupon for a shoe store. The coupon should display the exact Japanese text: title \"全商品 20% OFF\" and body lines \"全商品 20% OFF\", \"有効期限 2024年12月1日〜12月31日\", \"利用条件 学生証またはシニアカード提示、平日（火〜金）に限り使用可\", \"対象外 レザー製品\", \"注意事項 他の割引との併用不可\". Use clean typography, high contrast, and a simple white background with a subtle shadow. The coupon should look like a printed promotional card, legible and centered."
+        },
+        {
+          "id": "c06_c08_q1",
+          "couponId": "CPN_068",
+          "storeName": "シネマひまわり",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the coupon and answer.",
+          "jp": "シニアの方が土曜日に映画を観たいです。このクーポンは使えますか。",
+          "opts": [
+            "はい、使えます。",
+            "いいえ、使えません。",
+            "時間帯が合えば使えます。"
+          ],
+          "ans": 1,
+          "exp": "ক্লিপে বলা আছে ব্যবহার শর্তে শুধুমাত্র平日(月〜金)なので শনিবারে ব্যবহার করা যাবে না।",
+          "cardImg": "images/coupon_cards/CPN_068.jpg",
+          "card": {
+            "type": "coupon",
+            "badge": "割引券",
+            "title": "学生・シニア 30% OFF",
+            "body": "全映画 30% 割引（学生・シニア限定）\n有効期限：2024年12月31日まで\n利用条件：平日（月〜金）10:00〜18:00 に限る\n対象外：3D映画、プレミアムシート\n他の割引と併用不可"
+          },
+          "geminiPrompt": "Create a realistic flat‑lay Japanese cinema coupon card for \"シネマひまわり\". The card should display the badge \"割引券\", title \"学生・シニア 30% OFF\", and the body text exactly as provided, with clear legible Japanese characters. Use a clean white background, high contrast black text, and include subtle cinema graphics (e.g., film reel icon). Render the coupon as a rectangular UI card, front‑facing, with no extra decorations."
+        },
+        {
+          "id": "c06_c08_q2",
+          "couponId": "CPN_068",
+          "storeName": "シネマひまわり",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the coupon and answer.",
+          "jp": "学生が火曜日の15時に普通映画を1本 1,200円 で買います。このクーポンを使うと支払う金額はいくらですか。",
+          "opts": [
+            "840円",
+            "900円",
+            "1,200円"
+          ],
+          "ans": 0,
+          "exp": "30% ছাড় মানে 1,200円 × 0.7 = 840円。",
+          "cardImg": "images/coupon_cards/CPN_068.jpg",
+          "card": {
+            "type": "coupon",
+            "badge": "割引券",
+            "title": "学生・シニア 30% OFF",
+            "body": "全映画 30% 割引（学生・シニア限定）\n有効期限：2024年12月31日まで\n利用条件：平日（月〜金）10:00〜18:00 に限る\n対象外：3D映画、プレミアムシート\n他の割引と併用不可"
+          },
+          "geminiPrompt": "Create a realistic flat‑lay Japanese cinema coupon card for \"シネマひまわり\". The card should display the badge \"割引券\", title \"学生・シニア 30% OFF\", and the body text exactly as provided, with clear legible Japanese characters. Use a clean white background, high contrast black text, and include subtle cinema graphics (e.g., film reel icon). Render the coupon as a rectangular UI card, front‑facing, with no extra decorations."
+        },
+        {
+          "id": "c06_c09_q1",
+          "couponId": "CPN_069",
+          "storeName": "文具の森 100円ショップ",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the coupon and answer.",
+          "jp": "シニアの方が土曜日に映画館チケットを購入した場合、このクーポンは使えますか。",
+          "opts": [
+            "はい",
+            "いいえ",
+            "わかりません"
+          ],
+          "ans": 1,
+          "exp": "ক্লিপে বলা আছে শুধুমাত্র平日のみ, তাই শনিবারে ব্যবহার করা যায় না।",
+          "cardImg": "images/coupon_cards/CPN_069.jpg",
+          "card": {
+            "type": "coupon",
+            "badge": "割引券",
+            "title": "映画館チケット 20% OFF",
+            "body": "映画館チケット 20% OFF\n有効期限：2024年12月31日まで\n利用条件：学生証またはシニアカードを提示。平日のみ利用可。\n対象外：3D映画、プレミアムシート\n注意事項：他の割引と併用できません。"
+          },
+          "geminiPrompt": "Create a realistic flat‑lay Japanese coupon card for a 100‑yen shop named 文具の森 100円ショップ. The card should display the badge \"割引券\", the title \"映画館チケット 20% OFF\", and the body text exactly as provided, with clear legible Japanese characters. Use a clean white background, high contrast black text, and include a simple decorative border. No extra graphics, just the coupon layout."
+        },
+        {
+          "id": "c06_c09_q2",
+          "couponId": "CPN_069",
+          "storeName": "文具の森 100円ショップ",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the coupon and answer.",
+          "jp": "3D映画のチケットを購入したとき、このクーポンは割引が適用されますか。",
+          "opts": [
+            "はい",
+            "いいえ",
+            "場合によります"
+          ],
+          "ans": 1,
+          "exp": "対象外에 3D映画が含まれているので割引は適用されません।",
+          "cardImg": "images/coupon_cards/CPN_069.jpg",
+          "card": {
+            "type": "coupon",
+            "badge": "割引券",
+            "title": "映画館チケット 20% OFF",
+            "body": "映画館チケット 20% OFF\n有効期限：2024年12月31日まで\n利用条件：学生証またはシニアカードを提示。平日のみ利用可。\n対象外：3D映画、プレミアムシート\n注意事項：他の割引と併用できません。"
+          },
+          "geminiPrompt": "Create a realistic flat‑lay Japanese coupon card for a 100‑yen shop named 文具の森 100円ショップ. The card should display the badge \"割引券\", the title \"映画館チケット 20% OFF\", and the body text exactly as provided, with clear legible Japanese characters. Use a clean white background, high contrast black text, and include a simple decorative border. No extra graphics, just the coupon layout."
+        },
+        {
+          "id": "c06_c10_q1",
+          "couponId": "CPN_070",
+          "storeName": "海辺水族館",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the coupon and answer.",
+          "jp": "土曜日に 中学生の 友達と 水族館に 行きます。この クーポンは 使えますか。",
+          "opts": [
+            "はい、使えます。",
+            "いいえ、使えません。",
+            "はい、友達だけ 使えます。"
+          ],
+          "ans": 1,
+          "exp": "クーポンには「平日限定（土日祝日を除く）」と書いてあります。土曜日は平日ではないので、使えません。",
+          "cardImg": "images/coupon_cards/CPN_070.jpg",
+          "card": {
+            "type": "coupon",
+            "badge": "割引券",
+            "title": "入館料 500円 OFF",
+            "body": "条件：平日限定（土日祝日を除く）\n条件：小学生以上・中学生以下\n有効期限：2024年6月1日～2024年6月30日\n※他の割引券との併用はできません。\n※入館時に提示してください。"
+          },
+          "geminiPrompt": "A clean, flat-lay digital coupon card for a Japanese aquarium named '海辺水族館'. The background is a soft light blue with subtle water wave patterns. The top has a badge '割引券'. The main title in large bold black text is '入館料 500円 OFF'. Below, the body text lists conditions clearly: '条件：平日限定（土日祝日を除く）', '条件：小学生以上・中学生以下', '有効期限：2024年6月1日～2024年6月30日', '※他の割引券との併用はできません。', '※入館時に提示してください。'. The design is modern, high-contrast, and legible, suitable for a JFT-Basic exam question. No gibberish, perfect Japanese typography."
+        },
+        {
+          "id": "c06_c10_q2",
+          "couponId": "CPN_070",
+          "storeName": "海辺水族館",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the coupon and answer.",
+          "jp": "水曜日に 小学生の 弟と 水族館に 行きます。入館料は 1,500円です。この クーポンを 使ったら、いくら 払いますか。",
+          "opts": [
+            "1,000円",
+            "1,500円",
+            "500円"
+          ],
+          "ans": 0,
+          "exp": "水曜日は平日なので使えます。小学生は対象です。1,500円から500円引くと、1,000円になります。",
+          "cardImg": "images/coupon_cards/CPN_070.jpg",
+          "card": {
+            "type": "coupon",
+            "badge": "割引券",
+            "title": "入館料 500円 OFF",
+            "body": "条件：平日限定（土日祝日を除く）\n条件：小学生以上・中学生以下\n有効期限：2024年6月1日～2024年6月30日\n※他の割引券との併用はできません。\n※入館時に提示してください。"
+          },
+          "geminiPrompt": "A clean, flat-lay digital coupon card for a Japanese aquarium named '海辺水族館'. The background is a soft light blue with subtle water wave patterns. The top has a badge '割引券'. The main title in large bold black text is '入館料 500円 OFF'. Below, the body text lists conditions clearly: '条件：平日限定（土日祝日を除く）', '条件：小学生以上・中学生以下', '有効期限：2024年6月1日～2024年6月30日', '※他の割引券との併用はできません。', '※入館時に提示してください。'. The design is modern, high-contrast, and legible, suitable for a JFT-Basic exam question. No gibberish, perfect Japanese typography."
+        },
+        {
+          "id": "c06_c12_q1",
+          "couponId": "CPN_072",
+          "storeName": "コインランドリー 晴れ",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the coupon and answer.",
+          "jp": "水曜日の 14:00 に 乾燥機を 使います。この クーポンは 使えますか。",
+          "opts": [
+            "はい、使えます。",
+            "いいえ、使えません。",
+            "わかりません。"
+          ],
+          "ans": 0,
+          "exp": "クーポンの条件は「平日 10:00-16:00 のみ」です。水曜日は平日で、14:00はその時間内なので、クーポンを使うことができます。",
+          "cardImg": "images/coupon_cards/CPN_072.jpg",
+          "card": {
+            "type": "coupon",
+            "badge": "割引券",
+            "title": "洗濯 300円 OFF",
+            "body": "対象：乾燥機 1回\n条件：平日 10:00-16:00 のみ\n有効期限：2024年12月31日\n注意事項：他の割引と併用不可"
+          },
+          "geminiPrompt": "A clean, realistic Japanese retail coupon card for a coin laundry named 'コインランドリー 晴れ'. The card has a bright, clean design with blue and white colors. The text is clearly legible in Japanese. Top badge says '割引券'. Large title says '洗濯 300円 OFF'. Body text lists: '対象：乾燥機 1回', '条件：平日 10:00-16:00 のみ', '有効期限：2024年12月31日', '注意事項：他の割引と併用不可'. Flat-lay style, high contrast, no gibberish."
+        },
+        {
+          "id": "c06_c12_q2",
+          "couponId": "CPN_072",
+          "storeName": "コインランドリー 晴れ",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the coupon and answer.",
+          "jp": "土曜日の 11:00 に 乾燥機を 使います。この クーポンは 使えますか。",
+          "opts": [
+            "はい、使えます。",
+            "いいえ、使えません。",
+            "料金が 300円以上なら 使えます。"
+          ],
+          "ans": 1,
+          "exp": "クーポンの条件は「平日」のみです。土曜日は平日ではないため、このクーポンは使えません。",
+          "cardImg": "images/coupon_cards/CPN_072.jpg",
+          "card": {
+            "type": "coupon",
+            "badge": "割引券",
+            "title": "洗濯 300円 OFF",
+            "body": "対象：乾燥機 1回\n条件：平日 10:00-16:00 のみ\n有効期限：2024年12月31日\n注意事項：他の割引と併用不可"
+          },
+          "geminiPrompt": "A clean, realistic Japanese retail coupon card for a coin laundry named 'コインランドリー 晴れ'. The card has a bright, clean design with blue and white colors. The text is clearly legible in Japanese. Top badge says '割引券'. Large title says '洗濯 300円 OFF'. Body text lists: '対象：乾燥機 1回', '条件：平日 10:00-16:00 のみ', '有効期限：2024年12月31日', '注意事項：他の割引と併用不可'. Flat-lay style, high contrast, no gibberish."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "c06_c01_q1",
+      "couponId": "CPN_061",
+      "storeName": "カフェ・モーニング",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the coupon and answer.",
+      "jp": "このクーポンは土曜日に使えますか。",
+      "opts": [
+        "はい",
+        "いいえ",
+        "わかりません"
+      ],
+      "ans": 1,
+      "exp": "কুপনটি শুধুমাত্র平日の জন্য, তাই শনিবারে ব্যবহার করা যাবে না।",
+      "cardImg": "images/coupon_cards/CPN_061.jpg",
+      "card": {
+        "type": "coupon",
+        "badge": "割引券",
+        "title": "全商品 10% OFF",
+        "body": "全商品 10% OFF\n有効期限: 2024年12月31日\n利用条件: 平日のみ、学生・シニア対象\n対象外: ドリンク以外のフード\n注意事項: 他の割引と併用できません"
+      },
+      "geminiPrompt": "Create a realistic flat‑lay image of a Japanese coffee shop coupon card. The card should display the title \"全商品 10% OFF\" and the body text exactly as follows, each line clearly legible: \"全商品 10% OFF\", \"有効期限: 2024年12月31日\", \"利用条件: 平日のみ、学生・シニア対象\", \"対象外: ドリンク以外のフード\", \"注意事項: 他の割引と併用できません\". Use high contrast colors, clean typography, and include a small badge that says \"割引券\" in the corner. No extra graphics or text."
+    },
+    {
+      "id": "c06_c01_q2",
+      "couponId": "CPN_061",
+      "storeName": "カフェ・モーニング",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the coupon and answer.",
+      "jp": "このクーポンはコーヒーを買うときに使えますか。",
+      "opts": [
+        "はい",
+        "いいえ",
+        "場合によります"
+      ],
+      "ans": 0,
+      "exp": "対象외에 \"ドリンク以外のフード\" বলা আছে, তাই ড্রিঙ্ক (কফি) ব্যবহার করা যায়।",
+      "cardImg": "images/coupon_cards/CPN_061.jpg",
+      "card": {
+        "type": "coupon",
+        "badge": "割引券",
+        "title": "全商品 10% OFF",
+        "body": "全商品 10% OFF\n有効期限: 2024年12月31日\n利用条件: 平日のみ、学生・シニア対象\n対象外: ドリンク以外のフード\n注意事項: 他の割引と併用できません"
+      },
+      "geminiPrompt": "Create a realistic flat‑lay image of a Japanese coffee shop coupon card. The card should display the title \"全商品 10% OFF\" and the body text exactly as follows, each line clearly legible: \"全商品 10% OFF\", \"有効期限: 2024年12月31日\", \"利用条件: 平日のみ、学生・シニア対象\", \"対象外: ドリンク以外のフード\", \"注意事項: 他の割引と併用できません\". Use high contrast colors, clean typography, and include a small badge that says \"割引券\" in the corner. No extra graphics or text."
+    },
+    {
+      "id": "c06_c02_q1",
+      "couponId": "CPN_062",
+      "storeName": "桜花ラーメン店",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the coupon and answer.",
+      "jp": "土曜日に ラーメン を 1杯 買うとき、この クーポンは 使えますか。",
+      "opts": [
+        "はい、使えます",
+        "いいえ、使えません",
+        "わかりません"
+      ],
+      "ans": 1,
+      "exp": "কুপনে বলা আছে যে শুধুমাত্র平日のみ ব্যবহার করা যায়, তাই শনিবারে ব্যবহার করা যাবে না।",
+      "cardImg": "images/coupon_cards/CPN_062.jpg",
+      "card": {
+        "type": "coupon",
+        "badge": "割引券",
+        "title": "全品 30% OFF",
+        "body": "全品 30% OFF\n有効期限：2024年12月31日まで\n利用条件：学生証提示で、平日のみ利用可\n対象外：セットメニュー、飲み物\n注意事項：1人1枚、他の割引と併用不可"
+      },
+      "geminiPrompt": "Create a realistic flat‑lay Japanese restaurant coupon card. The card should display the badge \"割引券\" at the top left, the title \"全品 30% OFF\" prominently, and the body text exactly as provided: \n\"全品 30% OFF\\n有効期限：2024年12月31日まで\\n利用条件：学生証提示で、平日のみ利用可\\n対象外：セットメニュー、飲み物\\n注意事項：1人1枚、他の割引と併用不可\". Use clean, high‑contrast typography, white background, and a subtle ramen illustration in the corner. Render the text clearly and legibly, suitable for a digital coupon UI."
+    },
+    {
+      "id": "c06_c02_q2",
+      "couponId": "CPN_062",
+      "storeName": "桜花ラーメン店",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the coupon and answer.",
+      "jp": "セットメニュー を 注文したら、この クーポンは 適用されますか。",
+      "opts": [
+        "はい、適用されます",
+        "いいえ、適用されません",
+        "場合によります"
+      ],
+      "ans": 1,
+      "exp": "কুপনে উল্লেখ আছে যে সেটメニュー対象外, তাই সেটメニューতে ডিসকাউন্ট প্রযোজ্য নয়।",
+      "cardImg": "images/coupon_cards/CPN_062.jpg",
+      "card": {
+        "type": "coupon",
+        "badge": "割引券",
+        "title": "全品 30% OFF",
+        "body": "全品 30% OFF\n有効期限：2024年12月31日まで\n利用条件：学生証提示で、平日のみ利用可\n対象外：セットメニュー、飲み物\n注意事項：1人1枚、他の割引と併用不可"
+      },
+      "geminiPrompt": "Create a realistic flat‑lay Japanese restaurant coupon card. The card should display the badge \"割引券\" at the top left, the title \"全品 30% OFF\" prominently, and the body text exactly as provided: \n\"全品 30% OFF\\n有効期限：2024年12月31日まで\\n利用条件：学生証提示で、平日のみ利用可\\n対象外：セットメニュー、飲み物\\n注意事項：1人1枚、他の割引と併用不可\". Use clean, high‑contrast typography, white background, and a subtle ramen illustration in the corner. Render the text clearly and legibly, suitable for a digital coupon UI."
+    },
+    {
+      "id": "c06_c03_q1",
+      "couponId": "CPN_063",
+      "storeName": "ひろしスーパーマーケット",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the coupon and answer.",
+      "jp": "今日は金曜日です。大学生のタロウさんが映画チケットを 1,200円で買います。このクーポンは使えますか。",
+      "opts": [
+        "はい、使える",
+        "いいえ、使えない",
+        "わかりません"
+      ],
+      "ans": 0,
+      "exp": "ক্লাসের ছাত্রের জন্য সপ্তাহের দিনেই কুপন ব্যবহার করা যায়, তাই ব্যবহার করা যাবে।",
+      "cardImg": "images/coupon_cards/CPN_063.jpg",
+      "card": {
+        "type": "coupon",
+        "badge": "割引券",
+        "title": "映画チケット 10% OFF",
+        "body": "全映画チケット 10% 割引\n有効期限：2024年12月31日まで\n利用条件：学生は平日のみ、シニア（65歳以上）は土曜日のみ\n対象外：3D映画、プレミアムシート\n他の割引と併用不可"
+      },
+      "geminiPrompt": "Create a clean, realistic flat‑lay image of a Japanese supermarket coupon card. The card should display the badge \"割引券\", the title \"映画チケット 10% OFF\", and the body text exactly as follows, each line clearly legible: \"全映画チケット 10% 割引\", \"有効期限：2024年12月31日まで\", \"利用条件：学生は平日のみ、シニア（65歳以上）は土曜日のみ\", \"対象外：3D映画、プレミアムシート\", \"他の割引と併用不可\". Use high contrast, white background, and a simple border, resembling a typical Japanese retail coupon."
+    },
+    {
+      "id": "c06_c03_q2",
+      "couponId": "CPN_063",
+      "storeName": "ひろしスーパーマーケット",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the coupon and answer.",
+      "jp": "土曜日に 65 歳のミツコさんが 3D映画のチケットを 1,800円で買います。このクーポンは使えますか。",
+      "opts": [
+        "はい、使える",
+        "いいえ、使えない",
+        "わかりません"
+      ],
+      "ans": 1,
+      "exp": "৩ডি সিনেমা কুপনের '対象外' এ আছে, তাই ব্যবহার করা যাবে না।",
+      "cardImg": "images/coupon_cards/CPN_063.jpg",
+      "card": {
+        "type": "coupon",
+        "badge": "割引券",
+        "title": "映画チケット 10% OFF",
+        "body": "全映画チケット 10% 割引\n有効期限：2024年12月31日まで\n利用条件：学生は平日のみ、シニア（65歳以上）は土曜日のみ\n対象外：3D映画、プレミアムシート\n他の割引と併用不可"
+      },
+      "geminiPrompt": "Create a clean, realistic flat‑lay image of a Japanese supermarket coupon card. The card should display the badge \"割引券\", the title \"映画チケット 10% OFF\", and the body text exactly as follows, each line clearly legible: \"全映画チケット 10% 割引\", \"有効期限：2024年12月31日まで\", \"利用条件：学生は平日のみ、シニア（65歳以上）は土曜日のみ\", \"対象外：3D映画、プレミアムシート\", \"他の割引と併用不可\". Use high contrast, white background, and a simple border, resembling a typical Japanese retail coupon."
+    },
+    {
+      "id": "c06_c04_q1",
+      "couponId": "CPN_064",
+      "storeName": "みどり薬局",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the coupon and answer.",
+      "jp": "2024年12月25日（火）は祝日です。この日に映画チケットを購入したいです。このクーポンは使えますか。",
+      "opts": [
+        "はい、使えます",
+        "いいえ、使えません",
+        "わかりません"
+      ],
+      "ans": 1,
+      "exp": "ক্লিপে বলা আছে যে ছুটির দিন (祝日) বাদে শুধুমাত্র平日-এ ব্যবহার করা যায়, তাই ২৫ ডিসেম্বর (祝日) এ ব্যবহার করা যাবে না।",
+      "cardImg": "images/coupon_cards/CPN_064.jpg",
+      "card": {
+        "type": "coupon",
+        "badge": "割引券",
+        "title": "映画チケット 10% OFF",
+        "body": "映画チケット 10% OFF（全作品対象）\n有効期限 2024年12月31日まで\n利用条件 学生証またはシニアカードを提示し、平日（月〜金）のみ\n対象外 3D映画、プレミアムシート、他の割引との併用不可\n注意事項 1人につき1枚まで、レシートの提示は不要"
+      },
+      "geminiPrompt": "Create a clean, realistic flat‑lay image of a Japanese pharmacy coupon card titled \"映画チケット 10% OFF\". The card should display the exact Japanese text from the title and body clearly and legibly in a high‑contrast layout, with a simple white background, realistic paper texture, and a small pharmacy logo (e.g., a green leaf). No extra graphics, just the coupon text."
+    },
+    {
+      "id": "c06_c04_q2",
+      "couponId": "CPN_064",
+      "storeName": "みどり薬局",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the coupon and answer.",
+      "jp": "70歳の祖父がシニアカードを持っています。平日の水曜日に映画を見ます。このクーポンは使えますか。",
+      "opts": [
+        "はい、使えます",
+        "いいえ、使えません",
+        "一部使えます"
+      ],
+      "ans": 0,
+      "exp": "ক্লিপে শর্ত আছে যে 学生証 বা シニアカード দেখাতে হবে, এবং এটি 平日-এ ব্যবহারযোগ্য। তাই ৭০ বছর বয়সী দাদা সিনিয়র কার্ড নিয়ে বুধবারে ব্যবহার করতে পারবেন।",
+      "cardImg": "images/coupon_cards/CPN_064.jpg",
+      "card": {
+        "type": "coupon",
+        "badge": "割引券",
+        "title": "映画チケット 10% OFF",
+        "body": "映画チケット 10% OFF（全作品対象）\n有効期限 2024年12月31日まで\n利用条件 学生証またはシニアカードを提示し、平日（月〜金）のみ\n対象外 3D映画、プレミアムシート、他の割引との併用不可\n注意事項 1人につき1枚まで、レシートの提示は不要"
+      },
+      "geminiPrompt": "Create a clean, realistic flat‑lay image of a Japanese pharmacy coupon card titled \"映画チケット 10% OFF\". The card should display the exact Japanese text from the title and body clearly and legibly in a high‑contrast layout, with a simple white background, realistic paper texture, and a small pharmacy logo (e.g., a green leaf). No extra graphics, just the coupon text."
+    },
+    {
+      "id": "c06_c05_q1",
+      "couponId": "CPN_065",
+      "storeName": "ミラクルコンビニ",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the coupon and answer.",
+      "jp": "2024年12月30日が土曜日です。この日に学生証を提示して映画を観ると、このクーポンは使えますか。",
+      "opts": [
+        "はい、使えます",
+        "いいえ、使えません",
+        "わかりません"
+      ],
+      "ans": 1,
+      "exp": "কুপনে বলা আছে শুধুমাত্র平日 (月〜金) এ ছাত্র পরিচয়পত্র দেখিয়ে ব্যবহার করা যায়, তাই শনিবারে ব্যবহার করা যাবে না।",
+      "cardImg": "images/coupon_cards/CPN_065.jpg",
+      "card": {
+        "type": "coupon",
+        "badge": "割引券",
+        "title": "映画チケット 20%割引",
+        "body": "全映画 20%割引\n有効期限：2024年12月31日まで\n利用条件：学生証提示で平日(月〜金)に限る\n対象外：土日祝・プレミアム上映\n注意事項：他の割引と併用不可"
+      },
+      "geminiPrompt": "Create a realistic flat‑lay image of a Japanese convenience store coupon card. The card should display the badge \"割引券\", the title \"映画チケット 20%割引\" and the body text exactly as provided, with clear legible Japanese characters. Use a clean white background, high contrast, and a simple border. Render the coupon as a physical paper card lying flat, photographed from above, with no additional graphics or gibberish."
+    },
+    {
+      "id": "c06_c05_q2",
+      "couponId": "CPN_065",
+      "storeName": "ミラクルコンビニ",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the coupon and answer.",
+      "jp": "このクーポンを使って映画を観るとき、他の割引クーポンと同時に使うことはできますか。",
+      "opts": [
+        "できません",
+        "できます",
+        "条件次第でできる"
+      ],
+      "ans": 0,
+      "exp": "কুপনের注意事項‑এ লেখা আছে \"他の割引と併用不可\", তাই অন্য কোনো ডিসকাউন্ট কুপনের সঙ্গে একসাথে ব্যবহার করা যাবে না।",
+      "cardImg": "images/coupon_cards/CPN_065.jpg",
+      "card": {
+        "type": "coupon",
+        "badge": "割引券",
+        "title": "映画チケット 20%割引",
+        "body": "全映画 20%割引\n有効期限：2024年12月31日まで\n利用条件：学生証提示で平日(月〜金)に限る\n対象外：土日祝・プレミアム上映\n注意事項：他の割引と併用不可"
+      },
+      "geminiPrompt": "Create a realistic flat‑lay image of a Japanese convenience store coupon card. The card should display the badge \"割引券\", the title \"映画チケット 20%割引\" and the body text exactly as provided, with clear legible Japanese characters. Use a clean white background, high contrast, and a simple border. Render the coupon as a physical paper card lying flat, photographed from above, with no additional graphics or gibberish."
+    },
+    {
+      "id": "c06_c06_q1",
+      "couponId": "CPN_066",
+      "storeName": "シネマサンライズ",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the coupon and answer.",
+      "jp": "土曜日の午後3時に映画を見ます。このクーポンは使えますか。",
+      "opts": [
+        "はい",
+        "いいえ",
+        "わかりません"
+      ],
+      "ans": 0,
+      "exp": "কুপনটি শুধুমাত্র সকাল 10:00‑12:00 সময়ে এবং অন্য ছাড়ের সাথে ব্যবহার করা যাবে না; শনিবার বিকেলে ব্যবহার করা যায়।",
+      "cardImg": "images/coupon_cards/CPN_066.jpg",
+      "card": {
+        "type": "coupon",
+        "badge": "割引券",
+        "title": "学生・シニア 20% OFF",
+        "body": "全映画 20% OFF\n有効期限 2024年12月31日まで\n利用条件 学生証 または シニアカード を提示\n対象外 平日 10:00〜12:00 の上映は対象外\n注意事項 1人1枚、他の割引と併用不可"
+      },
+      "geminiPrompt": "Create a realistic flat‑lay Japanese cinema coupon card. The card should have a bold red badge that reads \"割引券\" and a title line \"学生・シニア 20% OFF\". Below the title, display the body text exactly as: \"全映画 20% OFF\\n有効期限 2024年12月31日まで\\n利用条件 学生証 または シニアカード を提示\\n対象外 平日 10:00〜12:00 の上映は対象外\\n注意事項 1人1枚、他の割引と併用不可\". Use clean, high‑contrast typography, white background, and subtle shadows to make the Japanese characters clear and legible."
+    },
+    {
+      "id": "c06_c06_q2",
+      "couponId": "CPN_066",
+      "storeName": "シネマサンライズ",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the coupon and answer.",
+      "jp": "平日の 11時に映画を見ます。学生証を持っています。このクーポンは使えますか。",
+      "opts": [
+        "はい",
+        "いいえ",
+        "場合によります"
+      ],
+      "ans": 1,
+      "exp": "সকাল 10:00‑12:00 সময়ে সপ্তাহের দিনগুলোতে কুপন প্রযোজ্য নয়, তাই ব্যবহার করা যাবে না।",
+      "cardImg": "images/coupon_cards/CPN_066.jpg",
+      "card": {
+        "type": "coupon",
+        "badge": "割引券",
+        "title": "学生・シニア 20% OFF",
+        "body": "全映画 20% OFF\n有効期限 2024年12月31日まで\n利用条件 学生証 または シニアカード を提示\n対象外 平日 10:00〜12:00 の上映は対象外\n注意事項 1人1枚、他の割引と併用不可"
+      },
+      "geminiPrompt": "Create a realistic flat‑lay Japanese cinema coupon card. The card should have a bold red badge that reads \"割引券\" and a title line \"学生・シニア 20% OFF\". Below the title, display the body text exactly as: \"全映画 20% OFF\\n有効期限 2024年12月31日まで\\n利用条件 学生証 または シニアカード を提示\\n対象外 平日 10:00〜12:00 の上映は対象外\\n注意事項 1人1枚、他の割引と併用不可\". Use clean, high‑contrast typography, white background, and subtle shadows to make the Japanese characters clear and legible."
+    },
+    {
+      "id": "c06_c07_q1",
+      "couponId": "CPN_067",
+      "storeName": "シルバーシューズ店",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the coupon and answer.",
+      "jp": "2024年12月5日（木）に 学生証を提示して 靴 を買います。このクーポンは使えますか。",
+      "opts": [
+        "はい、使えます。",
+        "いいえ、使えません。",
+        "わかりません。"
+      ],
+      "ans": 0,
+      "exp": "কুপনটি ২০২৪ সালের ১ ডিসেম্বর থেকে ৩১ ডিসেম্বর পর্যন্ত, এবং শুধুমাত্র মঙ্গলবার‑শুক্রবারে, ছাত্র বা সিনিয়র আইডি দেখালে ব্যবহার করা যায়, তাই ৫ই ডিসেম্বর (বৃহস্পতি) ব্যবহার করা যাবে।",
+      "cardImg": "images/coupon_cards/CPN_067.jpg",
+      "card": {
+        "type": "coupon",
+        "badge": "割引券",
+        "title": "全商品 20% OFF",
+        "body": "全商品 20% OFF\n有効期限 2024年12月1日〜12月31日\n利用条件 学生証またはシニアカード提示、平日（火〜金）に限り使用可\n対象外 レザー製品\n注意事項 他の割引との併用不可"
+      },
+      "geminiPrompt": "Create a realistic flat‑lay Japanese retail coupon for a shoe store. The coupon should display the exact Japanese text: title \"全商品 20% OFF\" and body lines \"全商品 20% OFF\", \"有効期限 2024年12月1日〜12月31日\", \"利用条件 学生証またはシニアカード提示、平日（火〜金）に限り使用可\", \"対象外 レザー製品\", \"注意事項 他の割引との併用不可\". Use clean typography, high contrast, and a simple white background with a subtle shadow. The coupon should look like a printed promotional card, legible and centered."
+    },
+    {
+      "id": "c06_c07_q2",
+      "couponId": "CPN_067",
+      "storeName": "シルバーシューズ店",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the coupon and answer.",
+      "jp": "レザーのジャケットを購入した場合、このクーポンは適用されますか。",
+      "opts": [
+        "はい、適用されます。",
+        "いいえ、適用されません。",
+        "一部だけ適用されます。"
+      ],
+      "ans": 1,
+      "exp": "কুপনের শর্তে \"対象外 レザー製品\" বলা আছে, তাই চামড়ার জ্যাকেটের ওপর এই ছাড় প্রযোজ্য নয়।",
+      "cardImg": "images/coupon_cards/CPN_067.jpg",
+      "card": {
+        "type": "coupon",
+        "badge": "割引券",
+        "title": "全商品 20% OFF",
+        "body": "全商品 20% OFF\n有効期限 2024年12月1日〜12月31日\n利用条件 学生証またはシニアカード提示、平日（火〜金）に限り使用可\n対象外 レザー製品\n注意事項 他の割引との併用不可"
+      },
+      "geminiPrompt": "Create a realistic flat‑lay Japanese retail coupon for a shoe store. The coupon should display the exact Japanese text: title \"全商品 20% OFF\" and body lines \"全商品 20% OFF\", \"有効期限 2024年12月1日〜12月31日\", \"利用条件 学生証またはシニアカード提示、平日（火〜金）に限り使用可\", \"対象外 レザー製品\", \"注意事項 他の割引との併用不可\". Use clean typography, high contrast, and a simple white background with a subtle shadow. The coupon should look like a printed promotional card, legible and centered."
+    },
+    {
+      "id": "c06_c08_q1",
+      "couponId": "CPN_068",
+      "storeName": "シネマひまわり",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the coupon and answer.",
+      "jp": "シニアの方が土曜日に映画を観たいです。このクーポンは使えますか。",
+      "opts": [
+        "はい、使えます。",
+        "いいえ、使えません。",
+        "時間帯が合えば使えます。"
+      ],
+      "ans": 1,
+      "exp": "ক্লিপে বলা আছে ব্যবহার শর্তে শুধুমাত্র平日(月〜金)なので শনিবারে ব্যবহার করা যাবে না।",
+      "cardImg": "images/coupon_cards/CPN_068.jpg",
+      "card": {
+        "type": "coupon",
+        "badge": "割引券",
+        "title": "学生・シニア 30% OFF",
+        "body": "全映画 30% 割引（学生・シニア限定）\n有効期限：2024年12月31日まで\n利用条件：平日（月〜金）10:00〜18:00 に限る\n対象外：3D映画、プレミアムシート\n他の割引と併用不可"
+      },
+      "geminiPrompt": "Create a realistic flat‑lay Japanese cinema coupon card for \"シネマひまわり\". The card should display the badge \"割引券\", title \"学生・シニア 30% OFF\", and the body text exactly as provided, with clear legible Japanese characters. Use a clean white background, high contrast black text, and include subtle cinema graphics (e.g., film reel icon). Render the coupon as a rectangular UI card, front‑facing, with no extra decorations."
+    },
+    {
+      "id": "c06_c08_q2",
+      "couponId": "CPN_068",
+      "storeName": "シネマひまわり",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the coupon and answer.",
+      "jp": "学生が火曜日の15時に普通映画を1本 1,200円 で買います。このクーポンを使うと支払う金額はいくらですか。",
+      "opts": [
+        "840円",
+        "900円",
+        "1,200円"
+      ],
+      "ans": 0,
+      "exp": "30% ছাড় মানে 1,200円 × 0.7 = 840円。",
+      "cardImg": "images/coupon_cards/CPN_068.jpg",
+      "card": {
+        "type": "coupon",
+        "badge": "割引券",
+        "title": "学生・シニア 30% OFF",
+        "body": "全映画 30% 割引（学生・シニア限定）\n有効期限：2024年12月31日まで\n利用条件：平日（月〜金）10:00〜18:00 に限る\n対象外：3D映画、プレミアムシート\n他の割引と併用不可"
+      },
+      "geminiPrompt": "Create a realistic flat‑lay Japanese cinema coupon card for \"シネマひまわり\". The card should display the badge \"割引券\", title \"学生・シニア 30% OFF\", and the body text exactly as provided, with clear legible Japanese characters. Use a clean white background, high contrast black text, and include subtle cinema graphics (e.g., film reel icon). Render the coupon as a rectangular UI card, front‑facing, with no extra decorations."
+    },
+    {
+      "id": "c06_c09_q1",
+      "couponId": "CPN_069",
+      "storeName": "文具の森 100円ショップ",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the coupon and answer.",
+      "jp": "シニアの方が土曜日に映画館チケットを購入した場合、このクーポンは使えますか。",
+      "opts": [
+        "はい",
+        "いいえ",
+        "わかりません"
+      ],
+      "ans": 1,
+      "exp": "ক্লিপে বলা আছে শুধুমাত্র平日のみ, তাই শনিবারে ব্যবহার করা যায় না।",
+      "cardImg": "images/coupon_cards/CPN_069.jpg",
+      "card": {
+        "type": "coupon",
+        "badge": "割引券",
+        "title": "映画館チケット 20% OFF",
+        "body": "映画館チケット 20% OFF\n有効期限：2024年12月31日まで\n利用条件：学生証またはシニアカードを提示。平日のみ利用可。\n対象外：3D映画、プレミアムシート\n注意事項：他の割引と併用できません。"
+      },
+      "geminiPrompt": "Create a realistic flat‑lay Japanese coupon card for a 100‑yen shop named 文具の森 100円ショップ. The card should display the badge \"割引券\", the title \"映画館チケット 20% OFF\", and the body text exactly as provided, with clear legible Japanese characters. Use a clean white background, high contrast black text, and include a simple decorative border. No extra graphics, just the coupon layout."
+    },
+    {
+      "id": "c06_c09_q2",
+      "couponId": "CPN_069",
+      "storeName": "文具の森 100円ショップ",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the coupon and answer.",
+      "jp": "3D映画のチケットを購入したとき、このクーポンは割引が適用されますか。",
+      "opts": [
+        "はい",
+        "いいえ",
+        "場合によります"
+      ],
+      "ans": 1,
+      "exp": "対象外에 3D映画が含まれているので割引は適用されません।",
+      "cardImg": "images/coupon_cards/CPN_069.jpg",
+      "card": {
+        "type": "coupon",
+        "badge": "割引券",
+        "title": "映画館チケット 20% OFF",
+        "body": "映画館チケット 20% OFF\n有効期限：2024年12月31日まで\n利用条件：学生証またはシニアカードを提示。平日のみ利用可。\n対象外：3D映画、プレミアムシート\n注意事項：他の割引と併用できません。"
+      },
+      "geminiPrompt": "Create a realistic flat‑lay Japanese coupon card for a 100‑yen shop named 文具の森 100円ショップ. The card should display the badge \"割引券\", the title \"映画館チケット 20% OFF\", and the body text exactly as provided, with clear legible Japanese characters. Use a clean white background, high contrast black text, and include a simple decorative border. No extra graphics, just the coupon layout."
+    },
+    {
+      "id": "c06_c10_q1",
+      "couponId": "CPN_070",
+      "storeName": "海辺水族館",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the coupon and answer.",
+      "jp": "土曜日に 中学生の 友達と 水族館に 行きます。この クーポンは 使えますか。",
+      "opts": [
+        "はい、使えます。",
+        "いいえ、使えません。",
+        "はい、友達だけ 使えます。"
+      ],
+      "ans": 1,
+      "exp": "クーポンには「平日限定（土日祝日を除く）」と書いてあります。土曜日は平日ではないので、使えません。",
+      "cardImg": "images/coupon_cards/CPN_070.jpg",
+      "card": {
+        "type": "coupon",
+        "badge": "割引券",
+        "title": "入館料 500円 OFF",
+        "body": "条件：平日限定（土日祝日を除く）\n条件：小学生以上・中学生以下\n有効期限：2024年6月1日～2024年6月30日\n※他の割引券との併用はできません。\n※入館時に提示してください。"
+      },
+      "geminiPrompt": "A clean, flat-lay digital coupon card for a Japanese aquarium named '海辺水族館'. The background is a soft light blue with subtle water wave patterns. The top has a badge '割引券'. The main title in large bold black text is '入館料 500円 OFF'. Below, the body text lists conditions clearly: '条件：平日限定（土日祝日を除く）', '条件：小学生以上・中学生以下', '有効期限：2024年6月1日～2024年6月30日', '※他の割引券との併用はできません。', '※入館時に提示してください。'. The design is modern, high-contrast, and legible, suitable for a JFT-Basic exam question. No gibberish, perfect Japanese typography."
+    },
+    {
+      "id": "c06_c10_q2",
+      "couponId": "CPN_070",
+      "storeName": "海辺水族館",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the coupon and answer.",
+      "jp": "水曜日に 小学生の 弟と 水族館に 行きます。入館料は 1,500円です。この クーポンを 使ったら、いくら 払いますか。",
+      "opts": [
+        "1,000円",
+        "1,500円",
+        "500円"
+      ],
+      "ans": 0,
+      "exp": "水曜日は平日なので使えます。小学生は対象です。1,500円から500円引くと、1,000円になります。",
+      "cardImg": "images/coupon_cards/CPN_070.jpg",
+      "card": {
+        "type": "coupon",
+        "badge": "割引券",
+        "title": "入館料 500円 OFF",
+        "body": "条件：平日限定（土日祝日を除く）\n条件：小学生以上・中学生以下\n有効期限：2024年6月1日～2024年6月30日\n※他の割引券との併用はできません。\n※入館時に提示してください。"
+      },
+      "geminiPrompt": "A clean, flat-lay digital coupon card for a Japanese aquarium named '海辺水族館'. The background is a soft light blue with subtle water wave patterns. The top has a badge '割引券'. The main title in large bold black text is '入館料 500円 OFF'. Below, the body text lists conditions clearly: '条件：平日限定（土日祝日を除く）', '条件：小学生以上・中学生以下', '有効期限：2024年6月1日～2024年6月30日', '※他の割引券との併用はできません。', '※入館時に提示してください。'. The design is modern, high-contrast, and legible, suitable for a JFT-Basic exam question. No gibberish, perfect Japanese typography."
+    },
+    {
+      "id": "c06_c12_q1",
+      "couponId": "CPN_072",
+      "storeName": "コインランドリー 晴れ",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the coupon and answer.",
+      "jp": "水曜日の 14:00 に 乾燥機を 使います。この クーポンは 使えますか。",
+      "opts": [
+        "はい、使えます。",
+        "いいえ、使えません。",
+        "わかりません。"
+      ],
+      "ans": 0,
+      "exp": "クーポンの条件は「平日 10:00-16:00 のみ」です。水曜日は平日で、14:00はその時間内なので、クーポンを使うことができます。",
+      "cardImg": "images/coupon_cards/CPN_072.jpg",
+      "card": {
+        "type": "coupon",
+        "badge": "割引券",
+        "title": "洗濯 300円 OFF",
+        "body": "対象：乾燥機 1回\n条件：平日 10:00-16:00 のみ\n有効期限：2024年12月31日\n注意事項：他の割引と併用不可"
+      },
+      "geminiPrompt": "A clean, realistic Japanese retail coupon card for a coin laundry named 'コインランドリー 晴れ'. The card has a bright, clean design with blue and white colors. The text is clearly legible in Japanese. Top badge says '割引券'. Large title says '洗濯 300円 OFF'. Body text lists: '対象：乾燥機 1回', '条件：平日 10:00-16:00 のみ', '有効期限：2024年12月31日', '注意事項：他の割引と併用不可'. Flat-lay style, high contrast, no gibberish."
+    },
+    {
+      "id": "c06_c12_q2",
+      "couponId": "CPN_072",
+      "storeName": "コインランドリー 晴れ",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the coupon and answer.",
+      "jp": "土曜日の 11:00 に 乾燥機を 使います。この クーポンは 使えますか。",
+      "opts": [
+        "はい、使えます。",
+        "いいえ、使えません。",
+        "料金が 300円以上なら 使えます。"
+      ],
+      "ans": 1,
+      "exp": "クーポンの条件は「平日」のみです。土曜日は平日ではないため、このクーポンは使えません。",
+      "cardImg": "images/coupon_cards/CPN_072.jpg",
+      "card": {
+        "type": "coupon",
+        "badge": "割引券",
+        "title": "洗濯 300円 OFF",
+        "body": "対象：乾燥機 1回\n条件：平日 10:00-16:00 のみ\n有効期限：2024年12月31日\n注意事項：他の割引と併用不可"
+      },
+      "geminiPrompt": "A clean, realistic Japanese retail coupon card for a coin laundry named 'コインランドリー 晴れ'. The card has a bright, clean design with blue and white colors. The text is clearly legible in Japanese. Top badge says '割引券'. Large title says '洗濯 300円 OFF'. Body text lists: '対象：乾燥機 1回', '条件：平日 10:00-16:00 のみ', '有効期限：2024年12月31日', '注意事項：他の割引と併用不可'. Flat-lay style, high contrast, no gibberish."
+    }
+  ]
+}

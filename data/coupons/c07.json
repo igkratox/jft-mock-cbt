@@ -1,0 +1,113 @@
+{
+  "id": "c07",
+  "title": "Coupon Mock #07 · Fashion & Shopping Mall",
+  "tier": "medium",
+  "subtitle": "Clothing, shoes & department store coupons (sale items excluded, point bonus)",
+  "timeMin": 20,
+  "sections": [
+    {
+      "name": "Coupon & Notice Reading",
+      "timeMin": 20,
+      "questions": [
+        {
+          "id": "c07_c01_q1",
+          "couponId": "CPN_073",
+          "storeName": "カフェ・レモン",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the coupon and answer.",
+          "jp": "土曜日に 800円の コーヒーと ケーキを 買います。この クーポンは 使えますか。",
+          "opts": [
+            "はい、10% 割引が 使えます。",
+            "いいえ、1000円以上でないと 使えません。",
+            "はい、ポイント還元が 使えます。"
+          ],
+          "ans": 1,
+          "exp": "クーポンには「1000円以上のお買い上げで利用できます」と書いてあります。800円では使えません。",
+          "cardImg": "images/coupon_cards/CPN_073.jpg",
+          "card": {
+            "type": "coupon",
+            "badge": "アプリ限定",
+            "title": "全品 10% OFF",
+            "body": "全品 10% 割引\n\n有効期限：2024年11月1日～11月30日\n\n利用条件：\n1. 1000円以上のお買い上げで利用できます。\n2. 10%のポイント還元があります。\n\n対象外：\n・セール品\n・ギフトカード\n\n注意事項：\n・他のクーポンと併用できません。"
+          },
+          "geminiPrompt": "A clean, realistic Japanese retail coupon card for a cafe named 'Cafe Lemon'. Flat-lay/UI style, high contrast. The card clearly displays the Japanese text: '全品 10% OFF' as the title. The body text includes '有効期限：2024年11月1日～11月30日', '利用条件：1. 1000円以上のお買い上げで利用できます。 2. 10%のポイント還元があります。', '対象外：・セール品 ・ギフトカード', and '注意事項：・他のクーポンと併用できません。'. The design is bright, using lemon yellow and white colors, with clear, legible Japanese typography."
+        },
+        {
+          "id": "c07_c01_q2",
+          "couponId": "CPN_073",
+          "storeName": "カフェ・レモン",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the coupon and answer.",
+          "jp": "セール中の シャツを 買います。この クーポンは 使えますか。",
+          "opts": [
+            "はい、全品 10% OFF です。",
+            "いいえ、セール品は 対象外です。",
+            "はい、ポイント還元が 使えます。"
+          ],
+          "ans": 1,
+          "exp": "クーポンには「対象外：セール品」と書いてあります。セール中のものは割引が適用されません。",
+          "cardImg": "images/coupon_cards/CPN_073.jpg",
+          "card": {
+            "type": "coupon",
+            "badge": "アプリ限定",
+            "title": "全品 10% OFF",
+            "body": "全品 10% 割引\n\n有効期限：2024年11月1日～11月30日\n\n利用条件：\n1. 1000円以上のお買い上げで利用できます。\n2. 10%のポイント還元があります。\n\n対象外：\n・セール品\n・ギフトカード\n\n注意事項：\n・他のクーポンと併用できません。"
+          },
+          "geminiPrompt": "A clean, realistic Japanese retail coupon card for a cafe named 'Cafe Lemon'. Flat-lay/UI style, high contrast. The card clearly displays the Japanese text: '全品 10% OFF' as the title. The body text includes '有効期限：2024年11月1日～11月30日', '利用条件：1. 1000円以上のお買い上げで利用できます。 2. 10%のポイント還元があります。', '対象外：・セール品 ・ギフトカード', and '注意事項：・他のクーポンと併用できません。'. The design is bright, using lemon yellow and white colors, with clear, legible Japanese typography."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "c07_c01_q1",
+      "couponId": "CPN_073",
+      "storeName": "カフェ・レモン",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the coupon and answer.",
+      "jp": "土曜日に 800円の コーヒーと ケーキを 買います。この クーポンは 使えますか。",
+      "opts": [
+        "はい、10% 割引が 使えます。",
+        "いいえ、1000円以上でないと 使えません。",
+        "はい、ポイント還元が 使えます。"
+      ],
+      "ans": 1,
+      "exp": "クーポンには「1000円以上のお買い上げで利用できます」と書いてあります。800円では使えません。",
+      "cardImg": "images/coupon_cards/CPN_073.jpg",
+      "card": {
+        "type": "coupon",
+        "badge": "アプリ限定",
+        "title": "全品 10% OFF",
+        "body": "全品 10% 割引\n\n有効期限：2024年11月1日～11月30日\n\n利用条件：\n1. 1000円以上のお買い上げで利用できます。\n2. 10%のポイント還元があります。\n\n対象外：\n・セール品\n・ギフトカード\n\n注意事項：\n・他のクーポンと併用できません。"
+      },
+      "geminiPrompt": "A clean, realistic Japanese retail coupon card for a cafe named 'Cafe Lemon'. Flat-lay/UI style, high contrast. The card clearly displays the Japanese text: '全品 10% OFF' as the title. The body text includes '有効期限：2024年11月1日～11月30日', '利用条件：1. 1000円以上のお買い上げで利用できます。 2. 10%のポイント還元があります。', '対象外：・セール品 ・ギフトカード', and '注意事項：・他のクーポンと併用できません。'. The design is bright, using lemon yellow and white colors, with clear, legible Japanese typography."
+    },
+    {
+      "id": "c07_c01_q2",
+      "couponId": "CPN_073",
+      "storeName": "カフェ・レモン",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the coupon and answer.",
+      "jp": "セール中の シャツを 買います。この クーポンは 使えますか。",
+      "opts": [
+        "はい、全品 10% OFF です。",
+        "いいえ、セール品は 対象外です。",
+        "はい、ポイント還元が 使えます。"
+      ],
+      "ans": 1,
+      "exp": "クーポンには「対象外：セール品」と書いてあります。セール中のものは割引が適用されません。",
+      "cardImg": "images/coupon_cards/CPN_073.jpg",
+      "card": {
+        "type": "coupon",
+        "badge": "アプリ限定",
+        "title": "全品 10% OFF",
+        "body": "全品 10% 割引\n\n有効期限：2024年11月1日～11月30日\n\n利用条件：\n1. 1000円以上のお買い上げで利用できます。\n2. 10%のポイント還元があります。\n\n対象外：\n・セール品\n・ギフトカード\n\n注意事項：\n・他のクーポンと併用できません。"
+      },
+      "geminiPrompt": "A clean, realistic Japanese retail coupon card for a cafe named 'Cafe Lemon'. Flat-lay/UI style, high contrast. The card clearly displays the Japanese text: '全品 10% OFF' as the title. The body text includes '有効期限：2024年11月1日～11月30日', '利用条件：1. 1000円以上のお買い上げで利用できます。 2. 10%のポイント還元があります。', '対象外：・セール品 ・ギフトカード', and '注意事項：・他のクーポンと併用できません。'. The design is bright, using lemon yellow and white colors, with clear, legible Japanese typography."
+    }
+  ]
+}

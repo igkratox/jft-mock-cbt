@@ -2,3 +2,17 @@ _extract/
 __pycache__/
 *.pyc
 .env.local
+audio_explain/pilot*/
+data/*_pilot.json
+data/exp/*_pilot.json
+generate_pilot_audio.py
+pilot-review.html
+final-comparison.html
+test_all_tts_providers.py
+modal_bangla_tts.py
+modal_kokoro_test.py
+modal_new_bangla_tts_test.py
+modal_parler_test.py
+modal_tts.py
+modal_tts_pilot*.py
+modal_voicevox_test.py

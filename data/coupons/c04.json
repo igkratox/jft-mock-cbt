@@ -1,0 +1,1169 @@
+{
+  "id": "c04",
+  "title": "Coupon Mock #04 · Supermarket & Drugstore",
+  "tier": "medium",
+  "subtitle": "Grocery & drugstore coupons (excluded items 対象外 + min spend)",
+  "timeMin": 20,
+  "sections": [
+    {
+      "name": "Coupon & Notice Reading",
+      "timeMin": 20,
+      "questions": [
+        {
+          "id": "c04_c01_q1",
+          "couponId": "CPN_037",
+          "storeName": "森のカフェ",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the coupon and answer.",
+          "jp": "土曜日に 500円の ケーキ と 300円の お菓子 を買いました。この クーポンは お菓子 に 使えますか。",
+          "opts": [
+            "はい",
+            "いいえ",
+            "場合によります"
+          ],
+          "ans": 1,
+          "exp": "কুপনটি \"対象外：お菓子...\" বলে, তাই মিষ্টিতে ডিসকাউন্ট দেওয়া যায় না। তাই উত্তর \"না\".",
+          "cardImg": "images/coupon_cards/CPN_037.jpg",
+          "card": {
+            "type": "coupon",
+            "badge": "割引券",
+            "title": "全品 10% OFF",
+            "body": "全品 10% OFF (税込)\n有効期限：2024年12月31日まで\n利用条件：お会計が1,000円以上の時にご利用ください\n対象外：お菓子、アイスクリーム、アルコール飲料\n※他の割引と併用できません"
+          },
+          "geminiPrompt": "Create a clean, realistic flat‑lay image of a Japanese retail coupon card for \"森のカフェ\". The card should display the exact Japanese text: title \"全品 10% OFF\" and body lines \"全品 10% OFF (税込)\", \"有効期限：2024年12月31日まで\", \"利用条件：お会計が1,000円以上の時にご利用ください\", \"対象外：お菓子、アイスクリーム、アルコール飲料\", \"※他の割引と併用できません\". Use high contrast, legible fonts, and a simple background that resembles a paper coupon."
+        },
+        {
+          "id": "c04_c01_q2",
+          "couponId": "CPN_037",
+          "storeName": "森のカフェ",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the coupon and answer.",
+          "jp": "月曜日に 900円の サンドイッチ と 200円の コーヒー を買いました。この クーポンは 使えますか。",
+          "opts": [
+            "はい",
+            "いいえ",
+            "わかりません"
+          ],
+          "ans": 0,
+          "exp": "মোট 1,100円, যা 1,000円ের ঊর্ধ্বে, এবং কোনো বাদ দেওয়া আইটেম নেই, তাই কুপন ব্যবহার করা যায়।",
+          "cardImg": "images/coupon_cards/CPN_037.jpg",
+          "card": {
+            "type": "coupon",
+            "badge": "割引券",
+            "title": "全品 10% OFF",
+            "body": "全品 10% OFF (税込)\n有効期限：2024年12月31日まで\n利用条件：お会計が1,000円以上の時にご利用ください\n対象外：お菓子、アイスクリーム、アルコール飲料\n※他の割引と併用できません"
+          },
+          "geminiPrompt": "Create a clean, realistic flat‑lay image of a Japanese retail coupon card for \"森のカフェ\". The card should display the exact Japanese text: title \"全品 10% OFF\" and body lines \"全品 10% OFF (税込)\", \"有効期限：2024年12月31日まで\", \"利用条件：お会計が1,000円以上の時にご利用ください\", \"対象外：お菓子、アイスクリーム、アルコール飲料\", \"※他の割引と併用できません\". Use high contrast, legible fonts, and a simple background that resembles a paper coupon."
+        },
+        {
+          "id": "c04_c02_q1",
+          "couponId": "CPN_038",
+          "storeName": "山陽ラーメン店",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the coupon and answer.",
+          "jp": "今日は 4,500円 の ラーメンと 飲み物 を 買いました。この クーポンは 使えますか。",
+          "opts": [
+            "はい、使えます",
+            "いいえ、使えません",
+            "条件が不明です"
+          ],
+          "ans": 1,
+          "exp": "কুপনটি ৫,০০০円以上ের অর্ডারের জন্য, তাই ৪,৫০০円 হলে ব্যবহার করা যাবে না।",
+          "cardImg": "images/coupon_cards/CPN_038.jpg",
+          "card": {
+            "type": "coupon",
+            "badge": "割引券",
+            "title": "全品 10% OFF",
+            "body": "全品 10% OFF\n有効期限 2024年12月31日まで\nご利用条件 5,000円以上のお会計\n対象外 ラーメンセット、チャーハン\n※他の割引と併用できません"
+          },
+          "geminiPrompt": "Create a clean, realistic flat‑lay image of a Japanese restaurant coupon card for 山陽ラーメン店. The card should display the badge \"割引券\", the title \"全品 10% OFF\", and the body text exactly as provided, with each line clearly legible: discount offer, expiration date, minimum spend condition, excluded items, and a note about non‑stackable discounts. Use high contrast colors, a simple white background, and include subtle Japanese design elements (e.g., red stamp, subtle pattern) but keep the text the focal point."
+        },
+        {
+          "id": "c04_c02_q2",
+          "couponId": "CPN_038",
+          "storeName": "山陽ラーメン店",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the coupon and answer.",
+          "jp": "牛丼と ラーメンセット を 合計 6,000円 で注文しました。この クーポンは ラーメンセット に 適用されますか。",
+          "opts": [
+            "はい、適用される",
+            "いいえ、対象外です",
+            "一部だけ適用される"
+          ],
+          "ans": 1,
+          "exp": "ラーメンセット は対象外なので割引は受けられません。",
+          "cardImg": "images/coupon_cards/CPN_038.jpg",
+          "card": {
+            "type": "coupon",
+            "badge": "割引券",
+            "title": "全品 10% OFF",
+            "body": "全品 10% OFF\n有効期限 2024年12月31日まで\nご利用条件 5,000円以上のお会計\n対象外 ラーメンセット、チャーハン\n※他の割引と併用できません"
+          },
+          "geminiPrompt": "Create a clean, realistic flat‑lay image of a Japanese restaurant coupon card for 山陽ラーメン店. The card should display the badge \"割引券\", the title \"全品 10% OFF\", and the body text exactly as provided, with each line clearly legible: discount offer, expiration date, minimum spend condition, excluded items, and a note about non‑stackable discounts. Use high contrast colors, a simple white background, and include subtle Japanese design elements (e.g., red stamp, subtle pattern) but keep the text the focal point."
+        },
+        {
+          "id": "c04_c03_q1",
+          "couponId": "CPN_039",
+          "storeName": "みずほスーパーマーケット",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the coupon and answer.",
+          "jp": "あなたはスーパーで食料品を合計1,800円購入しました。このクーポンは使えますか。",
+          "opts": [
+            "はい、使えます。",
+            "いいえ、使えません。",
+            "一部だけ使えます。"
+          ],
+          "ans": 1,
+          "exp": "কুপনটি শুধুমাত্র 2,000円以上ের ক্রয়ে ব্যবহার করা যায়, তাই 1,800円 হলে ব্যবহার করা যায় না।",
+          "cardImg": "images/coupon_cards/CPN_039.jpg",
+          "card": {
+            "type": "coupon",
+            "badge": "割引券",
+            "title": "全品 10% OFF",
+            "body": "全品 10% OFF\n2,000円以上のお買い上げで利用可能\n対象外: 生鮮食品、アルコール飲料\n有効期限: 2024年12月31日まで\n※他の割引との併用はできません"
+          },
+          "geminiPrompt": "Create a realistic flat‑lay image of a Japanese supermarket coupon card. The card should display the exact Japanese text: title \"全品 10% OFF\" and body lines \"全品 10% OFF\", \"2,000円以上のお買い上げで利用可能\", \"対象外: 生鮮食品、アルコール飲料\", \"有効期限: 2024年12月31日まで\", \"※他の割引との併用はできません\". Use clean typography, high contrast, and a simple white background with a subtle shadow to make the text legible."
+        },
+        {
+          "id": "c04_c03_q2",
+          "couponId": "CPN_039",
+          "storeName": "みずほスーパーマーケット",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the coupon and answer.",
+          "jp": "食料品2,000円と生鮮食品300円を購入しました。このクーポンは割引対象になりますか。",
+          "opts": [
+            "はい、割引対象になります。",
+            "いいえ、割引対象になりません。",
+            "一部だけ割引されます。"
+          ],
+          "ans": 0,
+          "exp": "মোট 2,000円ের যোগ্য পণ্য আছে, তাই ন্যূনতম শর্ত পূরণ হয়; বাদ দেওয়া পণ্যগুলো ছাড়ের বাইরে, তবে কুপন ব্যবহার করা যায়।",
+          "cardImg": "images/coupon_cards/CPN_039.jpg",
+          "card": {
+            "type": "coupon",
+            "badge": "割引券",
+            "title": "全品 10% OFF",
+            "body": "全品 10% OFF\n2,000円以上のお買い上げで利用可能\n対象外: 生鮮食品、アルコール飲料\n有効期限: 2024年12月31日まで\n※他の割引との併用はできません"
+          },
+          "geminiPrompt": "Create a realistic flat‑lay image of a Japanese supermarket coupon card. The card should display the exact Japanese text: title \"全品 10% OFF\" and body lines \"全品 10% OFF\", \"2,000円以上のお買い上げで利用可能\", \"対象外: 生鮮食品、アルコール飲料\", \"有効期限: 2024年12月31日まで\", \"※他の割引との併用はできません\". Use clean typography, high contrast, and a simple white background with a subtle shadow to make the text legible."
+        },
+        {
+          "id": "c04_c04_q1",
+          "couponId": "CPN_040",
+          "storeName": "やすらぎドラッグストア",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the coupon and answer.",
+          "jp": "合計金額が 1,200円 の お買い物 です。この クーポンは 使えますか。",
+          "opts": [
+            "はい",
+            "いいえ",
+            "場合による"
+          ],
+          "ans": 0,
+          "exp": "কুপনের শর্তে মোট ১,০০০円 এর বেশি হলে ব্যবহার করা যায়, তাই ১,২০০円 হলে হ্যাঁ।",
+          "cardImg": "images/coupon_cards/CPN_040.jpg",
+          "card": {
+            "type": "coupon",
+            "badge": "割引券",
+            "title": "全商品 10% OFF",
+            "body": "全商品 10% OFF\n有効期限: 2024年12月31日まで\n利用条件: お会計が 1,000円以上の時に使用可\n対象外: 医薬品・サプリメント・ベビー用品\n※他の割引と併用できません"
+          },
+          "geminiPrompt": "Create a realistic flat‑lay image of a Japanese pharmacy coupon card. The card should display the title \"全商品 10% OFF\" and the body text exactly as shown: \"全商品 10% OFF\\n有効期限: 2024年12月31日まで\\n利用条件: お会計が 1,000円以上の時に使用可\\n対象外: 医薬品・サプリメント・ベビー用品\\n※他の割引と併用できません\". Use clean, high‑contrast typography, a white background with subtle pastel accents, and include a small logo of a pill bottle. The text must be legible and centered, resembling a typical Japanese drugstore coupon."
+        },
+        {
+          "id": "c04_c04_q2",
+          "couponId": "CPN_040",
+          "storeName": "やすらぎドラッグストア",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the coupon and answer.",
+          "jp": "ベビー用品 の 500円 の おむつ を 買いました。この クーポンは 使えますか。",
+          "opts": [
+            "はい",
+            "いいえ",
+            "場合による"
+          ],
+          "ans": 1,
+          "exp": "কুপনে \"ベビー用品\" লক্ষ্যবস্তু নয়, তাই ব্যবহার করা যায় না।",
+          "cardImg": "images/coupon_cards/CPN_040.jpg",
+          "card": {
+            "type": "coupon",
+            "badge": "割引券",
+            "title": "全商品 10% OFF",
+            "body": "全商品 10% OFF\n有効期限: 2024年12月31日まで\n利用条件: お会計が 1,000円以上の時に使用可\n対象外: 医薬品・サプリメント・ベビー用品\n※他の割引と併用できません"
+          },
+          "geminiPrompt": "Create a realistic flat‑lay image of a Japanese pharmacy coupon card. The card should display the title \"全商品 10% OFF\" and the body text exactly as shown: \"全商品 10% OFF\\n有効期限: 2024年12月31日まで\\n利用条件: お会計が 1,000円以上の時に使用可\\n対象外: 医薬品・サプリメント・ベビー用品\\n※他の割引と併用できません\". Use clean, high‑contrast typography, a white background with subtle pastel accents, and include a small logo of a pill bottle. The text must be legible and centered, resembling a typical Japanese drugstore coupon."
+        },
+        {
+          "id": "c04_c05_q1",
+          "couponId": "CPN_041",
+          "storeName": "みずのコンビニ",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the coupon and answer.",
+          "jp": "土曜日に 600円の おにぎり を 買います。この クーポンは 使えますか。",
+          "opts": [
+            "はい",
+            "いいえ、対象外です",
+            "いいえ、金額が足りません"
+          ],
+          "ans": 1,
+          "exp": "কুপনে \"対象外：おにぎり、カップ麺\" লেখা আছে, তাই おにぎり ব্যবহার করা যাবে না।",
+          "cardImg": "images/coupon_cards/CPN_041.jpg",
+          "card": {
+            "type": "coupon",
+            "badge": "割引券",
+            "title": "全品 10% OFF",
+            "body": "全品 10% OFF\n有効期限：2024年12月31日\n利用条件：500円以上のお買い上げで\n対象外：おにぎり、カップ麺\n注意事項：他の割引と併用できません"
+          },
+          "geminiPrompt": "Create a realistic flat‑lay image of a Japanese convenience store coupon card. The card should display the exact Japanese text: title \"全品 10% OFF\" and body lines \"全品 10% OFF\", \"有効期限：2024年12月31日\", \"利用条件：500円以上のお買い上げで\", \"対象外：おにぎり、カップ麺\", \"注意事項：他の割引と併用できません\". Use clean typography, high contrast, and a simple white background so the text is legible. Include a small logo of a convenience store and a QR code placeholder at the bottom."
+        },
+        {
+          "id": "c04_c05_q2",
+          "couponId": "CPN_041",
+          "storeName": "みずのコンビニ",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the coupon and answer.",
+          "jp": "日曜日に 450円の お菓子 と 200円の 飲み物 を 合計で 買います。この クーポンは 使えますか。",
+          "opts": [
+            "はい",
+            "いいえ、金額が足りません",
+            "いいえ、対象外です"
+          ],
+          "ans": 0,
+          "exp": "合計金額は 650円で 500円以上なので 条件を満たし、対象外商品でもないので 使用できます।",
+          "cardImg": "images/coupon_cards/CPN_041.jpg",
+          "card": {
+            "type": "coupon",
+            "badge": "割引券",
+            "title": "全品 10% OFF",
+            "body": "全品 10% OFF\n有効期限：2024年12月31日\n利用条件：500円以上のお買い上げで\n対象外：おにぎり、カップ麺\n注意事項：他の割引と併用できません"
+          },
+          "geminiPrompt": "Create a realistic flat‑lay image of a Japanese convenience store coupon card. The card should display the exact Japanese text: title \"全品 10% OFF\" and body lines \"全品 10% OFF\", \"有効期限：2024年12月31日\", \"利用条件：500円以上のお買い上げで\", \"対象外：おにぎり、カップ麺\", \"注意事項：他の割引と併用できません\". Use clean typography, high contrast, and a simple white background so the text is legible. Include a small logo of a convenience store and a QR code placeholder at the bottom."
+        },
+        {
+          "id": "c04_c06_q1",
+          "couponId": "CPN_042",
+          "storeName": "ピザの森スーパーマーケット",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the coupon and answer.",
+          "jp": "あなたは 2,500円 の 生鮮食品 と 500円 の アルコール類 を買いました。この クーポンは 使えますか。",
+          "opts": [
+            "はい、使えます",
+            "いいえ、使えません",
+            "わかりません"
+          ],
+          "ans": 1,
+          "exp": "ক্লিপে উল্লেখ আছে যে 生鮮食品 ও アルコール類対象外, তাই এই ক্রয়ে কোন আইটেমই ছাড় পাবে না, ফলে কুপন ব্যবহার করা যায় না।",
+          "cardImg": "images/coupon_cards/CPN_042.jpg",
+          "card": {
+            "type": "coupon",
+            "badge": "割引券",
+            "title": "全商品 10% OFF",
+            "body": "全商品 10% OFF\n有効期限：2024年12月31日まで\n利用条件：お会計合計が3,000円以上の時に使用可\n対象外：生鮮食品、アルコール類\n注意事項：他の割引との併用はできません"
+          },
+          "geminiPrompt": "Create a realistic flat‑lay Japanese retail coupon card for ピザの森スーパーマーケット. The card should display the badge \"割引券\", the title \"全商品 10% OFF\", and the body text exactly as: \"全商品 10% OFF\\n有効期限：2024年12月31日まで\\n利用条件：お会計合計が3,000円以上の時に使用可\\n対象外：生鮮食品、アルコール類\\n注意事項：他の割引との併用はできません\". Use high contrast colors, clear legible fonts, and a clean UI style suitable for a coupon app."
+        },
+        {
+          "id": "c04_c06_q2",
+          "couponId": "CPN_042",
+          "storeName": "ピザの森スーパーマーケット",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the coupon and answer.",
+          "jp": "あなたは 1,500円 の 缶詰 と 1,800円 の パスタ を買いました。この クーポンは 使えますか。",
+          "opts": [
+            "はい、使えます",
+            "いいえ、使えません",
+            "場合によります"
+          ],
+          "ans": 0,
+          "exp": "মোট 3,300円 যা 3,000円 এর বেশি, এবং কোন対象外 আইটেম নেই, তাই কুপন ব্যবহার করা যায়।",
+          "cardImg": "images/coupon_cards/CPN_042.jpg",
+          "card": {
+            "type": "coupon",
+            "badge": "割引券",
+            "title": "全商品 10% OFF",
+            "body": "全商品 10% OFF\n有効期限：2024年12月31日まで\n利用条件：お会計合計が3,000円以上の時に使用可\n対象外：生鮮食品、アルコール類\n注意事項：他の割引との併用はできません"
+          },
+          "geminiPrompt": "Create a realistic flat‑lay Japanese retail coupon card for ピザの森スーパーマーケット. The card should display the badge \"割引券\", the title \"全商品 10% OFF\", and the body text exactly as: \"全商品 10% OFF\\n有効期限：2024年12月31日まで\\n利用条件：お会計合計が3,000円以上の時に使用可\\n対象外：生鮮食品、アルコール類\\n注意事項：他の割引との併用はできません\". Use high contrast colors, clear legible fonts, and a clean UI style suitable for a coupon app."
+        },
+        {
+          "id": "c04_c07_q1",
+          "couponId": "CPN_043",
+          "storeName": "レトロシューズ店",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the coupon and answer.",
+          "jp": "靴を 5,000円 で 購入します。この クーポン は 使えますか。",
+          "opts": [
+            "はい",
+            "いいえ",
+            "わかりません"
+          ],
+          "ans": 0,
+          "exp": "কুপনটি 3000円以上ের কেনাকাটায় 10% ছাড় দেয়, তাই 5000円ের কেনাকাটায় ব্যবহার করা যায়।",
+          "cardImg": "images/coupon_cards/CPN_043.jpg",
+          "card": {
+            "type": "coupon",
+            "badge": "割引券",
+            "title": "合計 3000円以上で 10% OFF",
+            "body": "合計金額が 3000円 以上 の お買い上げで 10% 割引\n有効期限：2024年12月31日まで\n利用条件：レジで 本クーポン を提示してください\n対象外：化粧品、ビタミン剤、医薬品\n他の割引との併用はできません"
+          },
+          "geminiPrompt": "Create a realistic flat‑lay Japanese coupon card for a shoe store. The card should show the badge \"割引券\", the title \"合計 3000円以上で 10% OFF\", and the body text exactly as provided, with clear legible Japanese characters. Use a clean white background, high contrast black text, and include a simple decorative border. Render it as a digital UI coupon, realistic lighting, no extra graphics."
+        },
+        {
+          "id": "c04_c07_q2",
+          "couponId": "CPN_043",
+          "storeName": "レトロシューズ店",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the coupon and answer.",
+          "jp": "化粧品 を 2,000円 で 買います。この クーポン は 使えますか。",
+          "opts": [
+            "はい",
+            "いいえ",
+            "わかりません"
+          ],
+          "ans": 1,
+          "exp": "化粧品 কুপনের \"対象外\" তালিকায় আছে, তাই ব্যবহার করা যাবে না।",
+          "cardImg": "images/coupon_cards/CPN_043.jpg",
+          "card": {
+            "type": "coupon",
+            "badge": "割引券",
+            "title": "合計 3000円以上で 10% OFF",
+            "body": "合計金額が 3000円 以上 の お買い上げで 10% 割引\n有効期限：2024年12月31日まで\n利用条件：レジで 本クーポン を提示してください\n対象外：化粧品、ビタミン剤、医薬品\n他の割引との併用はできません"
+          },
+          "geminiPrompt": "Create a realistic flat‑lay Japanese coupon card for a shoe store. The card should show the badge \"割引券\", the title \"合計 3000円以上で 10% OFF\", and the body text exactly as provided, with clear legible Japanese characters. Use a clean white background, high contrast black text, and include a simple decorative border. Render it as a digital UI coupon, realistic lighting, no extra graphics."
+        },
+        {
+          "id": "c04_c08_q1",
+          "couponId": "CPN_044",
+          "storeName": "さくらドラッグモール",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the coupon and answer.",
+          "jp": "今日は 食料品を 6,000円、医薬品を 2,000円 買います。このクーポンは 使えますか。",
+          "opts": [
+            "はい、食料品にだけ 10% OFF が適用される",
+            "いいえ、医薬品が含まれているので使えない",
+            "はい、全ての品目に割引が適用される"
+          ],
+          "ans": 0,
+          "exp": "কুপনের শর্তে 5,000円以上 কিনলে 10% ছাড়, তবে 医薬品・化粧品対象外। তাই খাবারের উপরই ছাড় প্রযোজ্য।",
+          "cardImg": "images/coupon_cards/CPN_044.jpg",
+          "card": {
+            "type": "coupon",
+            "badge": "割引券",
+            "title": "全品 10% OFF",
+            "body": "全商品 10% OFF\n5,000円以上の購入でご利用ください\n医薬品・化粧品は対象外です\n有効期限：2024年12月31日\n1人1回限り、他の割引と併用不可"
+          },
+          "geminiPrompt": "Create a realistic flat‑lay Japanese retail coupon card for \"さくらドラッグモール\". The card should display the badge \"割引券\", the title \"全品 10% OFF\", and the body text exactly as provided, with each line clearly legible: \"全商品 10% OFF\", \"5,000円以上の購入でご利用ください\", \"医薬品・化粧品は対象外です\", \"有効期限：2024年12月31日\", \"1人1回限り、他の割引と併用不可\". Use clean typography, high contrast colors, and a simple white background to mimic a real coupon."
+        },
+        {
+          "id": "c04_c08_q2",
+          "couponId": "CPN_044",
+          "storeName": "さくらドラッグモール",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the coupon and answer.",
+          "jp": "このクーポンを 2025年1月5日に使おうとしています。使えますか。",
+          "opts": [
+            "はい、まだ有効です",
+            "いいえ、期限が過ぎています",
+            "はい、期限は2024年12月31日までです"
+          ],
+          "ans": 1,
+          "exp": "কুপনের মেয়াদ শেষ হয়েছে; 有効期限は2024年12月31日まで। তাই 2025년 1월 5일ে ব্যবহার করা যাবে না।",
+          "cardImg": "images/coupon_cards/CPN_044.jpg",
+          "card": {
+            "type": "coupon",
+            "badge": "割引券",
+            "title": "全品 10% OFF",
+            "body": "全商品 10% OFF\n5,000円以上の購入でご利用ください\n医薬品・化粧品は対象外です\n有効期限：2024年12月31日\n1人1回限り、他の割引と併用不可"
+          },
+          "geminiPrompt": "Create a realistic flat‑lay Japanese retail coupon card for \"さくらドラッグモール\". The card should display the badge \"割引券\", the title \"全品 10% OFF\", and the body text exactly as provided, with each line clearly legible: \"全商品 10% OFF\", \"5,000円以上の購入でご利用ください\", \"医薬品・化粧品は対象外です\", \"有効期限：2024年12月31日\", \"1人1回限り、他の割引と併用不可\". Use clean typography, high contrast colors, and a simple white background to mimic a real coupon."
+        },
+        {
+          "id": "c04_c09_q1",
+          "couponId": "CPN_045",
+          "storeName": "もみじ文具店",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the coupon and answer.",
+          "jp": "土曜日にペン300円とノートパッド800円を買いました。このクーポンは使えますか。",
+          "opts": [
+            "はい、使えます",
+            "いいえ、使えません",
+            "使えるが割引は適用されません"
+          ],
+          "ans": 0,
+          "exp": "মোট ক্রয় 1,100円 (≥1,000円) হওয়ায় শর্ত পূরণ হয়েছে; নোটপ্যাড বাদ হলেও পেনের ওপর 10% ছাড় প্রযোজ্য।",
+          "cardImg": "images/coupon_cards/CPN_045.jpg",
+          "card": {
+            "type": "coupon",
+            "badge": "COUPON",
+            "title": "全品 10% OFF",
+            "body": "対象: すべての商品（文房具セット・ノートパッドは対象外）\n利用条件: 合計金額が1,000円以上のご購入に限り使用可\n有効期限: 2024年12月31日\n1回のご利用につき1枚\n他の割引との併用は不可"
+          },
+          "geminiPrompt": "Create a realistic flat‑lay Japanese coupon card for \"もみじ文具店\". The card should display the badge \"COUPON\", the title \"全品 10% OFF\", and the body text exactly as provided, with clear legible Japanese characters. Use a clean white background, high contrast black text, and include a subtle decorative border. Render it as a UI coupon image, showing all lines separated by line breaks, no extra graphics, realistic paper texture."
+        },
+        {
+          "id": "c04_c09_q2",
+          "couponId": "CPN_045",
+          "storeName": "もみじ文具店",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the coupon and answer.",
+          "jp": "ノートパッド800円とペン150円を買いました。このクーポンは使えますか。",
+          "opts": [
+            "はい、使えます",
+            "いいえ、使えません",
+            "使えるが割引は適用されません"
+          ],
+          "ans": 1,
+          "exp": "মোট ক্রয় 950円 (<1,000円) হওয়ায় ব্যবহার শর্ত পূরণ হয় না, তাই কুপন ব্যবহার করা যাবে না।",
+          "cardImg": "images/coupon_cards/CPN_045.jpg",
+          "card": {
+            "type": "coupon",
+            "badge": "COUPON",
+            "title": "全品 10% OFF",
+            "body": "対象: すべての商品（文房具セット・ノートパッドは対象外）\n利用条件: 合計金額が1,000円以上のご購入に限り使用可\n有効期限: 2024年12月31日\n1回のご利用につき1枚\n他の割引との併用は不可"
+          },
+          "geminiPrompt": "Create a realistic flat‑lay Japanese coupon card for \"もみじ文具店\". The card should display the badge \"COUPON\", the title \"全品 10% OFF\", and the body text exactly as provided, with clear legible Japanese characters. Use a clean white background, high contrast black text, and include a subtle decorative border. Render it as a UI coupon image, showing all lines separated by line breaks, no extra graphics, realistic paper texture."
+        },
+        {
+          "id": "c04_c10_q1",
+          "couponId": "CPN_046",
+          "storeName": "ミュージアムドラッグストア",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the coupon and answer.",
+          "jp": "このクーポンでベビー用ミルクを 500円で買うことはできますか。",
+          "opts": [
+            "はい",
+            "いいえ",
+            "わかりません"
+          ],
+          "ans": 1,
+          "exp": "কুপনে \"対象外: ベビー用ミルク\" লেখা আছে, তাই ব্যবহার করা যাবে না।",
+          "cardImg": "images/coupon_cards/CPN_046.jpg",
+          "card": {
+            "type": "coupon",
+            "badge": "割引券",
+            "title": "全品 10% OFF",
+            "body": "全商品 10% OFF\n2024年12月31日まで\n1,000円以上のお買い上げで利用可\n対象外: 医薬品、ベビー用ミルク\n他の割引と併用不可です"
+          },
+          "geminiPrompt": "Create a realistic flat‑lay Japanese coupon card for a drugstore named ミュージアムドラッグストア. The card should display the badge \"割引券\", the title \"全品 10% OFF\", and the body text exactly as follows, each line clearly legible:\n全商品 10% OFF\n2024年12月31日まで\n1,000円以上のお買い上げで利用可\n対象外: 医薬品、ベビー用ミルク\n他の割引と併用不可です\nUse high contrast colors, clean typography, and a simple white background to mimic a real store coupon."
+        },
+        {
+          "id": "c04_c10_q2",
+          "couponId": "CPN_046",
+          "storeName": "ミュージアムドラッグストア",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the coupon and answer.",
+          "jp": "合計金額が 1,200円 の場合、このクーポンは使えますか。",
+          "opts": [
+            "利用できます",
+            "利用できません",
+            "条件が不明です"
+          ],
+          "ans": 0,
+          "exp": "কুপনে \"1,000円以上のお買い上げで利用可\" আছে, তাই 1,200円 হলে ব্যবহার করা যাবে।",
+          "cardImg": "images/coupon_cards/CPN_046.jpg",
+          "card": {
+            "type": "coupon",
+            "badge": "割引券",
+            "title": "全品 10% OFF",
+            "body": "全商品 10% OFF\n2024年12月31日まで\n1,000円以上のお買い上げで利用可\n対象外: 医薬品、ベビー用ミルク\n他の割引と併用不可です"
+          },
+          "geminiPrompt": "Create a realistic flat‑lay Japanese coupon card for a drugstore named ミュージアムドラッグストア. The card should display the badge \"割引券\", the title \"全品 10% OFF\", and the body text exactly as follows, each line clearly legible:\n全商品 10% OFF\n2024年12月31日まで\n1,000円以上のお買い上げで利用可\n対象外: 医薬品、ベビー用ミルク\n他の割引と併用不可です\nUse high contrast colors, clean typography, and a simple white background to mimic a real store coupon."
+        },
+        {
+          "id": "c04_c11_q1",
+          "couponId": "CPN_047",
+          "storeName": "はなみず弁当屋",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the coupon and answer.",
+          "jp": "火曜日に 600円の おにぎり と 300円の お茶 を 買います。この クーポンは 使えますか。",
+          "opts": [
+            "はい",
+            "いいえ",
+            "わかりません"
+          ],
+          "ans": 1,
+          "exp": "কুপনটি শুধুমাত্র ১,০০০円以上ের অর্ডারে ব্যবহার করা যায়, তাই ৯০০円 হলে ব্যবহার করা যায় না।",
+          "cardImg": "images/coupon_cards/CPN_047.jpg",
+          "card": {
+            "type": "coupon",
+            "badge": "割引券",
+            "title": "全品 10% OFF",
+            "body": "全品 10% OFF（税抜）\nご利用は 1,000円以上のお会計から\n対象外：弁当セット、冷凍食品、アルコール類\n有効期限：2024年12月31日まで\n他のクーポンとの併用はできません"
+          },
+          "geminiPrompt": "Create a clean, realistic flat‑lay image of a Japanese retail coupon card for はなみず弁当屋. The card should display the badge \"割引券\", the title \"全品 10% OFF\", and the body text exactly as provided, with clear, legible Japanese characters. Use high contrast colors, a white background, and a simple UI style so the text is easy to read."
+        },
+        {
+          "id": "c04_c11_q2",
+          "couponId": "CPN_047",
+          "storeName": "はなみず弁当屋",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the coupon and answer.",
+          "jp": "土曜日に 弁当セット（3,500円）を 1 個だけ 買います。この クーポンは 使えますか。",
+          "opts": [
+            "はい",
+            "いいえ",
+            "わかりません"
+          ],
+          "ans": 1,
+          "exp": "弁当セットは対象外に記載されているので কুপনটি ব্যবহার করা যাবে না।",
+          "cardImg": "images/coupon_cards/CPN_047.jpg",
+          "card": {
+            "type": "coupon",
+            "badge": "割引券",
+            "title": "全品 10% OFF",
+            "body": "全品 10% OFF（税抜）\nご利用は 1,000円以上のお会計から\n対象外：弁当セット、冷凍食品、アルコール類\n有効期限：2024年12月31日まで\n他のクーポンとの併用はできません"
+          },
+          "geminiPrompt": "Create a clean, realistic flat‑lay image of a Japanese retail coupon card for はなみず弁当屋. The card should display the badge \"割引券\", the title \"全品 10% OFF\", and the body text exactly as provided, with clear, legible Japanese characters. Use high contrast colors, a white background, and a simple UI style so the text is easy to read."
+        },
+        {
+          "id": "c04_c12_q1",
+          "couponId": "CPN_048",
+          "storeName": "ひまわりドラッグストア",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the coupon and answer.",
+          "jp": "今日は 1,500円のシャンプーだけを買いました。このクーポンは使えますか。",
+          "opts": [
+            "はい、使えます",
+            "いいえ、使えません",
+            "条件が分かりません"
+          ],
+          "ans": 1,
+          "exp": "কুপনে বলা আছে যে 2,000円以上の購入でしか ব্যবহার করা যায়, তাই 1,500円では ব্যবহার করা যাবে না।",
+          "cardImg": "images/coupon_cards/CPN_048.jpg",
+          "card": {
+            "type": "coupon",
+            "badge": "割引券",
+            "title": "全品 10% OFF",
+            "body": "全品 10% OFF\n有効期限: 2024年12月31日まで\n利用条件: お会計が2,000円以上の時にご利用ください\n対象外: 医薬品・化粧品・サプリメントは割引対象外です\n注意事項: 他のクーポンとの併用はできません"
+          },
+          "geminiPrompt": "Create a realistic flat‑lay Japanese retail coupon card for a drugstore. The card should display the exact Japanese text: title \"全品 10% OFF\" and body lines exactly as provided, with clear legible fonts, high contrast colors, and a clean layout. Include a small badge that says \"割引券\". Render the coupon as a single rectangular card, front‑facing, with no background clutter."
+        },
+        {
+          "id": "c04_c12_q2",
+          "couponId": "CPN_048",
+          "storeName": "ひまわりドラッグストア",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the coupon and answer.",
+          "jp": "今日は ビタミンCサプリメントと 2,500円の洗剤を買いました。このクーポンはサプリメントに割引が適用されますか。",
+          "opts": [
+            "適用される",
+            "適用されない",
+            "一部だけ適用される"
+          ],
+          "ans": 1,
+          "exp": "কুপনে \"医薬品・化粧品・サプリメントは割引対象外です\" লেখা আছে, তাই সাপ্লিমেন্টে কোনো ছাড় নেই।",
+          "cardImg": "images/coupon_cards/CPN_048.jpg",
+          "card": {
+            "type": "coupon",
+            "badge": "割引券",
+            "title": "全品 10% OFF",
+            "body": "全品 10% OFF\n有効期限: 2024年12月31日まで\n利用条件: お会計が2,000円以上の時にご利用ください\n対象外: 医薬品・化粧品・サプリメントは割引対象外です\n注意事項: 他のクーポンとの併用はできません"
+          },
+          "geminiPrompt": "Create a realistic flat‑lay Japanese retail coupon card for a drugstore. The card should display the exact Japanese text: title \"全品 10% OFF\" and body lines exactly as provided, with clear legible fonts, high contrast colors, and a clean layout. Include a small badge that says \"割引券\". Render the coupon as a single rectangular card, front‑facing, with no background clutter."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "c04_c01_q1",
+      "couponId": "CPN_037",
+      "storeName": "森のカフェ",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the coupon and answer.",
+      "jp": "土曜日に 500円の ケーキ と 300円の お菓子 を買いました。この クーポンは お菓子 に 使えますか。",
+      "opts": [
+        "はい",
+        "いいえ",
+        "場合によります"
+      ],
+      "ans": 1,
+      "exp": "কুপনটি \"対象外：お菓子...\" বলে, তাই মিষ্টিতে ডিসকাউন্ট দেওয়া যায় না। তাই উত্তর \"না\".",
+      "cardImg": "images/coupon_cards/CPN_037.jpg",
+      "card": {
+        "type": "coupon",
+        "badge": "割引券",
+        "title": "全品 10% OFF",
+        "body": "全品 10% OFF (税込)\n有効期限：2024年12月31日まで\n利用条件：お会計が1,000円以上の時にご利用ください\n対象外：お菓子、アイスクリーム、アルコール飲料\n※他の割引と併用できません"
+      },
+      "geminiPrompt": "Create a clean, realistic flat‑lay image of a Japanese retail coupon card for \"森のカフェ\". The card should display the exact Japanese text: title \"全品 10% OFF\" and body lines \"全品 10% OFF (税込)\", \"有効期限：2024年12月31日まで\", \"利用条件：お会計が1,000円以上の時にご利用ください\", \"対象外：お菓子、アイスクリーム、アルコール飲料\", \"※他の割引と併用できません\". Use high contrast, legible fonts, and a simple background that resembles a paper coupon."
+    },
+    {
+      "id": "c04_c01_q2",
+      "couponId": "CPN_037",
+      "storeName": "森のカフェ",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the coupon and answer.",
+      "jp": "月曜日に 900円の サンドイッチ と 200円の コーヒー を買いました。この クーポンは 使えますか。",
+      "opts": [
+        "はい",
+        "いいえ",
+        "わかりません"
+      ],
+      "ans": 0,
+      "exp": "মোট 1,100円, যা 1,000円ের ঊর্ধ্বে, এবং কোনো বাদ দেওয়া আইটেম নেই, তাই কুপন ব্যবহার করা যায়।",
+      "cardImg": "images/coupon_cards/CPN_037.jpg",
+      "card": {
+        "type": "coupon",
+        "badge": "割引券",
+        "title": "全品 10% OFF",
+        "body": "全品 10% OFF (税込)\n有効期限：2024年12月31日まで\n利用条件：お会計が1,000円以上の時にご利用ください\n対象外：お菓子、アイスクリーム、アルコール飲料\n※他の割引と併用できません"
+      },
+      "geminiPrompt": "Create a clean, realistic flat‑lay image of a Japanese retail coupon card for \"森のカフェ\". The card should display the exact Japanese text: title \"全品 10% OFF\" and body lines \"全品 10% OFF (税込)\", \"有効期限：2024年12月31日まで\", \"利用条件：お会計が1,000円以上の時にご利用ください\", \"対象外：お菓子、アイスクリーム、アルコール飲料\", \"※他の割引と併用できません\". Use high contrast, legible fonts, and a simple background that resembles a paper coupon."
+    },
+    {
+      "id": "c04_c02_q1",
+      "couponId": "CPN_038",
+      "storeName": "山陽ラーメン店",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the coupon and answer.",
+      "jp": "今日は 4,500円 の ラーメンと 飲み物 を 買いました。この クーポンは 使えますか。",
+      "opts": [
+        "はい、使えます",
+        "いいえ、使えません",
+        "条件が不明です"
+      ],
+      "ans": 1,
+      "exp": "কুপনটি ৫,০০০円以上ের অর্ডারের জন্য, তাই ৪,৫০০円 হলে ব্যবহার করা যাবে না।",
+      "cardImg": "images/coupon_cards/CPN_038.jpg",
+      "card": {
+        "type": "coupon",
+        "badge": "割引券",
+        "title": "全品 10% OFF",
+        "body": "全品 10% OFF\n有効期限 2024年12月31日まで\nご利用条件 5,000円以上のお会計\n対象外 ラーメンセット、チャーハン\n※他の割引と併用できません"
+      },
+      "geminiPrompt": "Create a clean, realistic flat‑lay image of a Japanese restaurant coupon card for 山陽ラーメン店. The card should display the badge \"割引券\", the title \"全品 10% OFF\", and the body text exactly as provided, with each line clearly legible: discount offer, expiration date, minimum spend condition, excluded items, and a note about non‑stackable discounts. Use high contrast colors, a simple white background, and include subtle Japanese design elements (e.g., red stamp, subtle pattern) but keep the text the focal point."
+    },
+    {
+      "id": "c04_c02_q2",
+      "couponId": "CPN_038",
+      "storeName": "山陽ラーメン店",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the coupon and answer.",
+      "jp": "牛丼と ラーメンセット を 合計 6,000円 で注文しました。この クーポンは ラーメンセット に 適用されますか。",
+      "opts": [
+        "はい、適用される",
+        "いいえ、対象外です",
+        "一部だけ適用される"
+      ],
+      "ans": 1,
+      "exp": "ラーメンセット は対象外なので割引は受けられません。",
+      "cardImg": "images/coupon_cards/CPN_038.jpg",
+      "card": {
+        "type": "coupon",
+        "badge": "割引券",
+        "title": "全品 10% OFF",
+        "body": "全品 10% OFF\n有効期限 2024年12月31日まで\nご利用条件 5,000円以上のお会計\n対象外 ラーメンセット、チャーハン\n※他の割引と併用できません"
+      },
+      "geminiPrompt": "Create a clean, realistic flat‑lay image of a Japanese restaurant coupon card for 山陽ラーメン店. The card should display the badge \"割引券\", the title \"全品 10% OFF\", and the body text exactly as provided, with each line clearly legible: discount offer, expiration date, minimum spend condition, excluded items, and a note about non‑stackable discounts. Use high contrast colors, a simple white background, and include subtle Japanese design elements (e.g., red stamp, subtle pattern) but keep the text the focal point."
+    },
+    {
+      "id": "c04_c03_q1",
+      "couponId": "CPN_039",
+      "storeName": "みずほスーパーマーケット",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the coupon and answer.",
+      "jp": "あなたはスーパーで食料品を合計1,800円購入しました。このクーポンは使えますか。",
+      "opts": [
+        "はい、使えます。",
+        "いいえ、使えません。",
+        "一部だけ使えます。"
+      ],
+      "ans": 1,
+      "exp": "কুপনটি শুধুমাত্র 2,000円以上ের ক্রয়ে ব্যবহার করা যায়, তাই 1,800円 হলে ব্যবহার করা যায় না।",
+      "cardImg": "images/coupon_cards/CPN_039.jpg",
+      "card": {
+        "type": "coupon",
+        "badge": "割引券",
+        "title": "全品 10% OFF",
+        "body": "全品 10% OFF\n2,000円以上のお買い上げで利用可能\n対象外: 生鮮食品、アルコール飲料\n有効期限: 2024年12月31日まで\n※他の割引との併用はできません"
+      },
+      "geminiPrompt": "Create a realistic flat‑lay image of a Japanese supermarket coupon card. The card should display the exact Japanese text: title \"全品 10% OFF\" and body lines \"全品 10% OFF\", \"2,000円以上のお買い上げで利用可能\", \"対象外: 生鮮食品、アルコール飲料\", \"有効期限: 2024年12月31日まで\", \"※他の割引との併用はできません\". Use clean typography, high contrast, and a simple white background with a subtle shadow to make the text legible."
+    },
+    {
+      "id": "c04_c03_q2",
+      "couponId": "CPN_039",
+      "storeName": "みずほスーパーマーケット",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the coupon and answer.",
+      "jp": "食料品2,000円と生鮮食品300円を購入しました。このクーポンは割引対象になりますか。",
+      "opts": [
+        "はい、割引対象になります。",
+        "いいえ、割引対象になりません。",
+        "一部だけ割引されます。"
+      ],
+      "ans": 0,
+      "exp": "মোট 2,000円ের যোগ্য পণ্য আছে, তাই ন্যূনতম শর্ত পূরণ হয়; বাদ দেওয়া পণ্যগুলো ছাড়ের বাইরে, তবে কুপন ব্যবহার করা যায়।",
+      "cardImg": "images/coupon_cards/CPN_039.jpg",
+      "card": {
+        "type": "coupon",
+        "badge": "割引券",
+        "title": "全品 10% OFF",
+        "body": "全品 10% OFF\n2,000円以上のお買い上げで利用可能\n対象外: 生鮮食品、アルコール飲料\n有効期限: 2024年12月31日まで\n※他の割引との併用はできません"
+      },
+      "geminiPrompt": "Create a realistic flat‑lay image of a Japanese supermarket coupon card. The card should display the exact Japanese text: title \"全品 10% OFF\" and body lines \"全品 10% OFF\", \"2,000円以上のお買い上げで利用可能\", \"対象外: 生鮮食品、アルコール飲料\", \"有効期限: 2024年12月31日まで\", \"※他の割引との併用はできません\". Use clean typography, high contrast, and a simple white background with a subtle shadow to make the text legible."
+    },
+    {
+      "id": "c04_c04_q1",
+      "couponId": "CPN_040",
+      "storeName": "やすらぎドラッグストア",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the coupon and answer.",
+      "jp": "合計金額が 1,200円 の お買い物 です。この クーポンは 使えますか。",
+      "opts": [
+        "はい",
+        "いいえ",
+        "場合による"
+      ],
+      "ans": 0,
+      "exp": "কুপনের শর্তে মোট ১,০০০円 এর বেশি হলে ব্যবহার করা যায়, তাই ১,২০০円 হলে হ্যাঁ।",
+      "cardImg": "images/coupon_cards/CPN_040.jpg",
+      "card": {
+        "type": "coupon",
+        "badge": "割引券",
+        "title": "全商品 10% OFF",
+        "body": "全商品 10% OFF\n有効期限: 2024年12月31日まで\n利用条件: お会計が 1,000円以上の時に使用可\n対象外: 医薬品・サプリメント・ベビー用品\n※他の割引と併用できません"
+      },
+      "geminiPrompt": "Create a realistic flat‑lay image of a Japanese pharmacy coupon card. The card should display the title \"全商品 10% OFF\" and the body text exactly as shown: \"全商品 10% OFF\\n有効期限: 2024年12月31日まで\\n利用条件: お会計が 1,000円以上の時に使用可\\n対象外: 医薬品・サプリメント・ベビー用品\\n※他の割引と併用できません\". Use clean, high‑contrast typography, a white background with subtle pastel accents, and include a small logo of a pill bottle. The text must be legible and centered, resembling a typical Japanese drugstore coupon."
+    },
+    {
+      "id": "c04_c04_q2",
+      "couponId": "CPN_040",
+      "storeName": "やすらぎドラッグストア",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the coupon and answer.",
+      "jp": "ベビー用品 の 500円 の おむつ を 買いました。この クーポンは 使えますか。",
+      "opts": [
+        "はい",
+        "いいえ",
+        "場合による"
+      ],
+      "ans": 1,
+      "exp": "কুপনে \"ベビー用品\" লক্ষ্যবস্তু নয়, তাই ব্যবহার করা যায় না।",
+      "cardImg": "images/coupon_cards/CPN_040.jpg",
+      "card": {
+        "type": "coupon",
+        "badge": "割引券",
+        "title": "全商品 10% OFF",
+        "body": "全商品 10% OFF\n有効期限: 2024年12月31日まで\n利用条件: お会計が 1,000円以上の時に使用可\n対象外: 医薬品・サプリメント・ベビー用品\n※他の割引と併用できません"
+      },
+      "geminiPrompt": "Create a realistic flat‑lay image of a Japanese pharmacy coupon card. The card should display the title \"全商品 10% OFF\" and the body text exactly as shown: \"全商品 10% OFF\\n有効期限: 2024年12月31日まで\\n利用条件: お会計が 1,000円以上の時に使用可\\n対象外: 医薬品・サプリメント・ベビー用品\\n※他の割引と併用できません\". Use clean, high‑contrast typography, a white background with subtle pastel accents, and include a small logo of a pill bottle. The text must be legible and centered, resembling a typical Japanese drugstore coupon."
+    },
+    {
+      "id": "c04_c05_q1",
+      "couponId": "CPN_041",
+      "storeName": "みずのコンビニ",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the coupon and answer.",
+      "jp": "土曜日に 600円の おにぎり を 買います。この クーポンは 使えますか。",
+      "opts": [
+        "はい",
+        "いいえ、対象外です",
+        "いいえ、金額が足りません"
+      ],
+      "ans": 1,
+      "exp": "কুপনে \"対象外：おにぎり、カップ麺\" লেখা আছে, তাই おにぎり ব্যবহার করা যাবে না।",
+      "cardImg": "images/coupon_cards/CPN_041.jpg",
+      "card": {
+        "type": "coupon",
+        "badge": "割引券",
+        "title": "全品 10% OFF",
+        "body": "全品 10% OFF\n有効期限：2024年12月31日\n利用条件：500円以上のお買い上げで\n対象外：おにぎり、カップ麺\n注意事項：他の割引と併用できません"
+      },
+      "geminiPrompt": "Create a realistic flat‑lay image of a Japanese convenience store coupon card. The card should display the exact Japanese text: title \"全品 10% OFF\" and body lines \"全品 10% OFF\", \"有効期限：2024年12月31日\", \"利用条件：500円以上のお買い上げで\", \"対象外：おにぎり、カップ麺\", \"注意事項：他の割引と併用できません\". Use clean typography, high contrast, and a simple white background so the text is legible. Include a small logo of a convenience store and a QR code placeholder at the bottom."
+    },
+    {
+      "id": "c04_c05_q2",
+      "couponId": "CPN_041",
+      "storeName": "みずのコンビニ",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the coupon and answer.",
+      "jp": "日曜日に 450円の お菓子 と 200円の 飲み物 を 合計で 買います。この クーポンは 使えますか。",
+      "opts": [
+        "はい",
+        "いいえ、金額が足りません",
+        "いいえ、対象外です"
+      ],
+      "ans": 0,
+      "exp": "合計金額は 650円で 500円以上なので 条件を満たし、対象外商品でもないので 使用できます।",
+      "cardImg": "images/coupon_cards/CPN_041.jpg",
+      "card": {
+        "type": "coupon",
+        "badge": "割引券",
+        "title": "全品 10% OFF",
+        "body": "全品 10% OFF\n有効期限：2024年12月31日\n利用条件：500円以上のお買い上げで\n対象外：おにぎり、カップ麺\n注意事項：他の割引と併用できません"
+      },
+      "geminiPrompt": "Create a realistic flat‑lay image of a Japanese convenience store coupon card. The card should display the exact Japanese text: title \"全品 10% OFF\" and body lines \"全品 10% OFF\", \"有効期限：2024年12月31日\", \"利用条件：500円以上のお買い上げで\", \"対象外：おにぎり、カップ麺\", \"注意事項：他の割引と併用できません\". Use clean typography, high contrast, and a simple white background so the text is legible. Include a small logo of a convenience store and a QR code placeholder at the bottom."
+    },
+    {
+      "id": "c04_c06_q1",
+      "couponId": "CPN_042",
+      "storeName": "ピザの森スーパーマーケット",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the coupon and answer.",
+      "jp": "あなたは 2,500円 の 生鮮食品 と 500円 の アルコール類 を買いました。この クーポンは 使えますか。",
+      "opts": [
+        "はい、使えます",
+        "いいえ、使えません",
+        "わかりません"
+      ],
+      "ans": 1,
+      "exp": "ক্লিপে উল্লেখ আছে যে 生鮮食品 ও アルコール類対象外, তাই এই ক্রয়ে কোন আইটেমই ছাড় পাবে না, ফলে কুপন ব্যবহার করা যায় না।",
+      "cardImg": "images/coupon_cards/CPN_042.jpg",
+      "card": {
+        "type": "coupon",
+        "badge": "割引券",
+        "title": "全商品 10% OFF",
+        "body": "全商品 10% OFF\n有効期限：2024年12月31日まで\n利用条件：お会計合計が3,000円以上の時に使用可\n対象外：生鮮食品、アルコール類\n注意事項：他の割引との併用はできません"
+      },
+      "geminiPrompt": "Create a realistic flat‑lay Japanese retail coupon card for ピザの森スーパーマーケット. The card should display the badge \"割引券\", the title \"全商品 10% OFF\", and the body text exactly as: \"全商品 10% OFF\\n有効期限：2024年12月31日まで\\n利用条件：お会計合計が3,000円以上の時に使用可\\n対象外：生鮮食品、アルコール類\\n注意事項：他の割引との併用はできません\". Use high contrast colors, clear legible fonts, and a clean UI style suitable for a coupon app."
+    },
+    {
+      "id": "c04_c06_q2",
+      "couponId": "CPN_042",
+      "storeName": "ピザの森スーパーマーケット",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the coupon and answer.",
+      "jp": "あなたは 1,500円 の 缶詰 と 1,800円 の パスタ を買いました。この クーポンは 使えますか。",
+      "opts": [
+        "はい、使えます",
+        "いいえ、使えません",
+        "場合によります"
+      ],
+      "ans": 0,
+      "exp": "মোট 3,300円 যা 3,000円 এর বেশি, এবং কোন対象外 আইটেম নেই, তাই কুপন ব্যবহার করা যায়।",
+      "cardImg": "images/coupon_cards/CPN_042.jpg",
+      "card": {
+        "type": "coupon",
+        "badge": "割引券",
+        "title": "全商品 10% OFF",
+        "body": "全商品 10% OFF\n有効期限：2024年12月31日まで\n利用条件：お会計合計が3,000円以上の時に使用可\n対象外：生鮮食品、アルコール類\n注意事項：他の割引との併用はできません"
+      },
+      "geminiPrompt": "Create a realistic flat‑lay Japanese retail coupon card for ピザの森スーパーマーケット. The card should display the badge \"割引券\", the title \"全商品 10% OFF\", and the body text exactly as: \"全商品 10% OFF\\n有効期限：2024年12月31日まで\\n利用条件：お会計合計が3,000円以上の時に使用可\\n対象外：生鮮食品、アルコール類\\n注意事項：他の割引との併用はできません\". Use high contrast colors, clear legible fonts, and a clean UI style suitable for a coupon app."
+    },
+    {
+      "id": "c04_c07_q1",
+      "couponId": "CPN_043",
+      "storeName": "レトロシューズ店",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the coupon and answer.",
+      "jp": "靴を 5,000円 で 購入します。この クーポン は 使えますか。",
+      "opts": [
+        "はい",
+        "いいえ",
+        "わかりません"
+      ],
+      "ans": 0,
+      "exp": "কুপনটি 3000円以上ের কেনাকাটায় 10% ছাড় দেয়, তাই 5000円ের কেনাকাটায় ব্যবহার করা যায়।",
+      "cardImg": "images/coupon_cards/CPN_043.jpg",
+      "card": {
+        "type": "coupon",
+        "badge": "割引券",
+        "title": "合計 3000円以上で 10% OFF",
+        "body": "合計金額が 3000円 以上 の お買い上げで 10% 割引\n有効期限：2024年12月31日まで\n利用条件：レジで 本クーポン を提示してください\n対象外：化粧品、ビタミン剤、医薬品\n他の割引との併用はできません"
+      },
+      "geminiPrompt": "Create a realistic flat‑lay Japanese coupon card for a shoe store. The card should show the badge \"割引券\", the title \"合計 3000円以上で 10% OFF\", and the body text exactly as provided, with clear legible Japanese characters. Use a clean white background, high contrast black text, and include a simple decorative border. Render it as a digital UI coupon, realistic lighting, no extra graphics."
+    },
+    {
+      "id": "c04_c07_q2",
+      "couponId": "CPN_043",
+      "storeName": "レトロシューズ店",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the coupon and answer.",
+      "jp": "化粧品 を 2,000円 で 買います。この クーポン は 使えますか。",
+      "opts": [
+        "はい",
+        "いいえ",
+        "わかりません"
+      ],
+      "ans": 1,
+      "exp": "化粧品 কুপনের \"対象外\" তালিকায় আছে, তাই ব্যবহার করা যাবে না।",
+      "cardImg": "images/coupon_cards/CPN_043.jpg",
+      "card": {
+        "type": "coupon",
+        "badge": "割引券",
+        "title": "合計 3000円以上で 10% OFF",
+        "body": "合計金額が 3000円 以上 の お買い上げで 10% 割引\n有効期限：2024年12月31日まで\n利用条件：レジで 本クーポン を提示してください\n対象外：化粧品、ビタミン剤、医薬品\n他の割引との併用はできません"
+      },
+      "geminiPrompt": "Create a realistic flat‑lay Japanese coupon card for a shoe store. The card should show the badge \"割引券\", the title \"合計 3000円以上で 10% OFF\", and the body text exactly as provided, with clear legible Japanese characters. Use a clean white background, high contrast black text, and include a simple decorative border. Render it as a digital UI coupon, realistic lighting, no extra graphics."
+    },
+    {
+      "id": "c04_c08_q1",
+      "couponId": "CPN_044",
+      "storeName": "さくらドラッグモール",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the coupon and answer.",
+      "jp": "今日は 食料品を 6,000円、医薬品を 2,000円 買います。このクーポンは 使えますか。",
+      "opts": [
+        "はい、食料品にだけ 10% OFF が適用される",
+        "いいえ、医薬品が含まれているので使えない",
+        "はい、全ての品目に割引が適用される"
+      ],
+      "ans": 0,
+      "exp": "কুপনের শর্তে 5,000円以上 কিনলে 10% ছাড়, তবে 医薬品・化粧品対象外। তাই খাবারের উপরই ছাড় প্রযোজ্য।",
+      "cardImg": "images/coupon_cards/CPN_044.jpg",
+      "card": {
+        "type": "coupon",
+        "badge": "割引券",
+        "title": "全品 10% OFF",
+        "body": "全商品 10% OFF\n5,000円以上の購入でご利用ください\n医薬品・化粧品は対象外です\n有効期限：2024年12月31日\n1人1回限り、他の割引と併用不可"
+      },
+      "geminiPrompt": "Create a realistic flat‑lay Japanese retail coupon card for \"さくらドラッグモール\". The card should display the badge \"割引券\", the title \"全品 10% OFF\", and the body text exactly as provided, with each line clearly legible: \"全商品 10% OFF\", \"5,000円以上の購入でご利用ください\", \"医薬品・化粧品は対象外です\", \"有効期限：2024年12月31日\", \"1人1回限り、他の割引と併用不可\". Use clean typography, high contrast colors, and a simple white background to mimic a real coupon."
+    },
+    {
+      "id": "c04_c08_q2",
+      "couponId": "CPN_044",
+      "storeName": "さくらドラッグモール",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the coupon and answer.",
+      "jp": "このクーポンを 2025年1月5日に使おうとしています。使えますか。",
+      "opts": [
+        "はい、まだ有効です",
+        "いいえ、期限が過ぎています",
+        "はい、期限は2024年12月31日までです"
+      ],
+      "ans": 1,
+      "exp": "কুপনের মেয়াদ শেষ হয়েছে; 有効期限は2024年12月31日まで। তাই 2025년 1월 5일ে ব্যবহার করা যাবে না।",
+      "cardImg": "images/coupon_cards/CPN_044.jpg",
+      "card": {
+        "type": "coupon",
+        "badge": "割引券",
+        "title": "全品 10% OFF",
+        "body": "全商品 10% OFF\n5,000円以上の購入でご利用ください\n医薬品・化粧品は対象外です\n有効期限：2024年12月31日\n1人1回限り、他の割引と併用不可"
+      },
+      "geminiPrompt": "Create a realistic flat‑lay Japanese retail coupon card for \"さくらドラッグモール\". The card should display the badge \"割引券\", the title \"全品 10% OFF\", and the body text exactly as provided, with each line clearly legible: \"全商品 10% OFF\", \"5,000円以上の購入でご利用ください\", \"医薬品・化粧品は対象外です\", \"有効期限：2024年12月31日\", \"1人1回限り、他の割引と併用不可\". Use clean typography, high contrast colors, and a simple white background to mimic a real coupon."
+    },
+    {
+      "id": "c04_c09_q1",
+      "couponId": "CPN_045",
+      "storeName": "もみじ文具店",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the coupon and answer.",
+      "jp": "土曜日にペン300円とノートパッド800円を買いました。このクーポンは使えますか。",
+      "opts": [
+        "はい、使えます",
+        "いいえ、使えません",
+        "使えるが割引は適用されません"
+      ],
+      "ans": 0,
+      "exp": "মোট ক্রয় 1,100円 (≥1,000円) হওয়ায় শর্ত পূরণ হয়েছে; নোটপ্যাড বাদ হলেও পেনের ওপর 10% ছাড় প্রযোজ্য।",
+      "cardImg": "images/coupon_cards/CPN_045.jpg",
+      "card": {
+        "type": "coupon",
+        "badge": "COUPON",
+        "title": "全品 10% OFF",
+        "body": "対象: すべての商品（文房具セット・ノートパッドは対象外）\n利用条件: 合計金額が1,000円以上のご購入に限り使用可\n有効期限: 2024年12月31日\n1回のご利用につき1枚\n他の割引との併用は不可"
+      },
+      "geminiPrompt": "Create a realistic flat‑lay Japanese coupon card for \"もみじ文具店\". The card should display the badge \"COUPON\", the title \"全品 10% OFF\", and the body text exactly as provided, with clear legible Japanese characters. Use a clean white background, high contrast black text, and include a subtle decorative border. Render it as a UI coupon image, showing all lines separated by line breaks, no extra graphics, realistic paper texture."
+    },
+    {
+      "id": "c04_c09_q2",
+      "couponId": "CPN_045",
+      "storeName": "もみじ文具店",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the coupon and answer.",
+      "jp": "ノートパッド800円とペン150円を買いました。このクーポンは使えますか。",
+      "opts": [
+        "はい、使えます",
+        "いいえ、使えません",
+        "使えるが割引は適用されません"
+      ],
+      "ans": 1,
+      "exp": "মোট ক্রয় 950円 (<1,000円) হওয়ায় ব্যবহার শর্ত পূরণ হয় না, তাই কুপন ব্যবহার করা যাবে না।",
+      "cardImg": "images/coupon_cards/CPN_045.jpg",
+      "card": {
+        "type": "coupon",
+        "badge": "COUPON",
+        "title": "全品 10% OFF",
+        "body": "対象: すべての商品（文房具セット・ノートパッドは対象外）\n利用条件: 合計金額が1,000円以上のご購入に限り使用可\n有効期限: 2024年12月31日\n1回のご利用につき1枚\n他の割引との併用は不可"
+      },
+      "geminiPrompt": "Create a realistic flat‑lay Japanese coupon card for \"もみじ文具店\". The card should display the badge \"COUPON\", the title \"全品 10% OFF\", and the body text exactly as provided, with clear legible Japanese characters. Use a clean white background, high contrast black text, and include a subtle decorative border. Render it as a UI coupon image, showing all lines separated by line breaks, no extra graphics, realistic paper texture."
+    },
+    {
+      "id": "c04_c10_q1",
+      "couponId": "CPN_046",
+      "storeName": "ミュージアムドラッグストア",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the coupon and answer.",
+      "jp": "このクーポンでベビー用ミルクを 500円で買うことはできますか。",
+      "opts": [
+        "はい",
+        "いいえ",
+        "わかりません"
+      ],
+      "ans": 1,
+      "exp": "কুপনে \"対象外: ベビー用ミルク\" লেখা আছে, তাই ব্যবহার করা যাবে না।",
+      "cardImg": "images/coupon_cards/CPN_046.jpg",
+      "card": {
+        "type": "coupon",
+        "badge": "割引券",
+        "title": "全品 10% OFF",
+        "body": "全商品 10% OFF\n2024年12月31日まで\n1,000円以上のお買い上げで利用可\n対象外: 医薬品、ベビー用ミルク\n他の割引と併用不可です"
+      },
+      "geminiPrompt": "Create a realistic flat‑lay Japanese coupon card for a drugstore named ミュージアムドラッグストア. The card should display the badge \"割引券\", the title \"全品 10% OFF\", and the body text exactly as follows, each line clearly legible:\n全商品 10% OFF\n2024年12月31日まで\n1,000円以上のお買い上げで利用可\n対象外: 医薬品、ベビー用ミルク\n他の割引と併用不可です\nUse high contrast colors, clean typography, and a simple white background to mimic a real store coupon."
+    },
+    {
+      "id": "c04_c10_q2",
+      "couponId": "CPN_046",
+      "storeName": "ミュージアムドラッグストア",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the coupon and answer.",
+      "jp": "合計金額が 1,200円 の場合、このクーポンは使えますか。",
+      "opts": [
+        "利用できます",
+        "利用できません",
+        "条件が不明です"
+      ],
+      "ans": 0,
+      "exp": "কুপনে \"1,000円以上のお買い上げで利用可\" আছে, তাই 1,200円 হলে ব্যবহার করা যাবে।",
+      "cardImg": "images/coupon_cards/CPN_046.jpg",
+      "card": {
+        "type": "coupon",
+        "badge": "割引券",
+        "title": "全品 10% OFF",
+        "body": "全商品 10% OFF\n2024年12月31日まで\n1,000円以上のお買い上げで利用可\n対象外: 医薬品、ベビー用ミルク\n他の割引と併用不可です"
+      },
+      "geminiPrompt": "Create a realistic flat‑lay Japanese coupon card for a drugstore named ミュージアムドラッグストア. The card should display the badge \"割引券\", the title \"全品 10% OFF\", and the body text exactly as follows, each line clearly legible:\n全商品 10% OFF\n2024年12月31日まで\n1,000円以上のお買い上げで利用可\n対象外: 医薬品、ベビー用ミルク\n他の割引と併用不可です\nUse high contrast colors, clean typography, and a simple white background to mimic a real store coupon."
+    },
+    {
+      "id": "c04_c11_q1",
+      "couponId": "CPN_047",
+      "storeName": "はなみず弁当屋",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the coupon and answer.",
+      "jp": "火曜日に 600円の おにぎり と 300円の お茶 を 買います。この クーポンは 使えますか。",
+      "opts": [
+        "はい",
+        "いいえ",
+        "わかりません"
+      ],
+      "ans": 1,
+      "exp": "কুপনটি শুধুমাত্র ১,০০০円以上ের অর্ডারে ব্যবহার করা যায়, তাই ৯০০円 হলে ব্যবহার করা যায় না।",
+      "cardImg": "images/coupon_cards/CPN_047.jpg",
+      "card": {
+        "type": "coupon",
+        "badge": "割引券",
+        "title": "全品 10% OFF",
+        "body": "全品 10% OFF（税抜）\nご利用は 1,000円以上のお会計から\n対象外：弁当セット、冷凍食品、アルコール類\n有効期限：2024年12月31日まで\n他のクーポンとの併用はできません"
+      },
+      "geminiPrompt": "Create a clean, realistic flat‑lay image of a Japanese retail coupon card for はなみず弁当屋. The card should display the badge \"割引券\", the title \"全品 10% OFF\", and the body text exactly as provided, with clear, legible Japanese characters. Use high contrast colors, a white background, and a simple UI style so the text is easy to read."
+    },
+    {
+      "id": "c04_c11_q2",
+      "couponId": "CPN_047",
+      "storeName": "はなみず弁当屋",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the coupon and answer.",
+      "jp": "土曜日に 弁当セット（3,500円）を 1 個だけ 買います。この クーポンは 使えますか。",
+      "opts": [
+        "はい",
+        "いいえ",
+        "わかりません"
+      ],
+      "ans": 1,
+      "exp": "弁当セットは対象外に記載されているので কুপনটি ব্যবহার করা যাবে না।",
+      "cardImg": "images/coupon_cards/CPN_047.jpg",
+      "card": {
+        "type": "coupon",
+        "badge": "割引券",
+        "title": "全品 10% OFF",
+        "body": "全品 10% OFF（税抜）\nご利用は 1,000円以上のお会計から\n対象外：弁当セット、冷凍食品、アルコール類\n有効期限：2024年12月31日まで\n他のクーポンとの併用はできません"
+      },
+      "geminiPrompt": "Create a clean, realistic flat‑lay image of a Japanese retail coupon card for はなみず弁当屋. The card should display the badge \"割引券\", the title \"全品 10% OFF\", and the body text exactly as provided, with clear, legible Japanese characters. Use high contrast colors, a white background, and a simple UI style so the text is easy to read."
+    },
+    {
+      "id": "c04_c12_q1",
+      "couponId": "CPN_048",
+      "storeName": "ひまわりドラッグストア",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the coupon and answer.",
+      "jp": "今日は 1,500円のシャンプーだけを買いました。このクーポンは使えますか。",
+      "opts": [
+        "はい、使えます",
+        "いいえ、使えません",
+        "条件が分かりません"
+      ],
+      "ans": 1,
+      "exp": "কুপনে বলা আছে যে 2,000円以上の購入でしか ব্যবহার করা যায়, তাই 1,500円では ব্যবহার করা যাবে না।",
+      "cardImg": "images/coupon_cards/CPN_048.jpg",
+      "card": {
+        "type": "coupon",
+        "badge": "割引券",
+        "title": "全品 10% OFF",
+        "body": "全品 10% OFF\n有効期限: 2024年12月31日まで\n利用条件: お会計が2,000円以上の時にご利用ください\n対象外: 医薬品・化粧品・サプリメントは割引対象外です\n注意事項: 他のクーポンとの併用はできません"
+      },
+      "geminiPrompt": "Create a realistic flat‑lay Japanese retail coupon card for a drugstore. The card should display the exact Japanese text: title \"全品 10% OFF\" and body lines exactly as provided, with clear legible fonts, high contrast colors, and a clean layout. Include a small badge that says \"割引券\". Render the coupon as a single rectangular card, front‑facing, with no background clutter."
+    },
+    {
+      "id": "c04_c12_q2",
+      "couponId": "CPN_048",
+      "storeName": "ひまわりドラッグストア",
+      "cat": "Reading",
+      "diff": "medium",
+      "prompt": "Read the coupon and answer.",
+      "jp": "今日は ビタミンCサプリメントと 2,500円の洗剤を買いました。このクーポンはサプリメントに割引が適用されますか。",
+      "opts": [
+        "適用される",
+        "適用されない",
+        "一部だけ適用される"
+      ],
+      "ans": 1,
+      "exp": "কুপনে \"医薬品・化粧品・サプリメントは割引対象外です\" লেখা আছে, তাই সাপ্লিমেন্টে কোনো ছাড় নেই।",
+      "cardImg": "images/coupon_cards/CPN_048.jpg",
+      "card": {
+        "type": "coupon",
+        "badge": "割引券",
+        "title": "全品 10% OFF",
+        "body": "全品 10% OFF\n有効期限: 2024年12月31日まで\n利用条件: お会計が2,000円以上の時にご利用ください\n対象外: 医薬品・化粧品・サプリメントは割引対象外です\n注意事項: 他のクーポンとの併用はできません"
+      },
+      "geminiPrompt": "Create a realistic flat‑lay Japanese retail coupon card for a drugstore. The card should display the exact Japanese text: title \"全品 10% OFF\" and body lines exactly as provided, with clear legible fonts, high contrast colors, and a clean layout. Include a small badge that says \"割引券\". Render the coupon as a single rectangular card, front‑facing, with no background clutter."
+    }
+  ]
+}
