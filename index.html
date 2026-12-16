@@ -493,6 +493,7 @@ $('themeBtn').onclick=()=>{
   applyTheme(cur==='auto'?'dark':cur==='dark'?'light':'auto');
 };
 
+const FREE_MOCKS=new Set(['m05','m07','m18','m23','m32','m40']);
 let mockIndex=[],curFilter='all',curTier='all',curMock=null,secIdx=0,qIdx=0,answers={},flags={},audioPlays={},examTimer=null,examRem=0,activeAudio=null,lastResult=null,isPaused=false;
 
 function saveActiveExam(){
@@ -558,11 +559,12 @@ function renderHome(){
   }
   $('mockList').innerHTML=list.map(m=>{
     const r=resMap[m.id];
+    const isLocked=!FREE_MOCKS.has(m.id);
     const t=m.tier||'medium';
     const tCls=t==='hard'?'fail':(t==='easy'?'pass':'warn');
     const tLabel=t.charAt(0).toUpperCase()+t.slice(1);
-    const badge=r?(Number(r.score)>=200?`<span class="pill pass">PASS · ${Number(r.score)||0}/250 (${esc(r.band||'')})</span>`:`<span class="pill fail">FAIL · ${Number(r.score)||0}/250 (${esc(r.band||'')})</span>`):`<span class="pill info">Not Attempted</span>`;
-    return `<div class="mock-card${r?' done':''}">
+    const badge=isLocked?`<span class="pill fail">🔒 Locked</span>`:(r?(Number(r.score)>=200?`<span class="pill pass">PASS · ${Number(r.score)||0}/250 (${esc(r.band||'')})</span>`:`<span class="pill fail">FAIL · ${Number(r.score)||0}/250 (${esc(r.band||'')})</span>`):`<span class="pill info">Free</span>`);
+    return `<div class="mock-card${r?' done':''}"${isLocked?' style="opacity:.68"':''}>
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
         <strong style="font-size:16px">${esc(m.title)}</strong>
         <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">
@@ -577,9 +579,11 @@ function renderHome(){
         <span>🎧 ${m.listenQ||12} Audio Qs</span>
       </div>
       <div style="margin-top:auto;padding-top:6px;display:flex;gap:6px;flex-wrap:wrap">
-        ${r?`<button type="button" class="btn sec view-hist-btn" data-id="${esc(m.id)}">Review</button>`:''}
+        ${isLocked
+          ? `<button type="button" class="btn sec" disabled style="flex:1;opacity:.7;cursor:not-allowed">🔒 Locked</button>`
+          : `${r?`<button type="button" class="btn sec view-hist-btn" data-id="${esc(m.id)}">Review</button>`:''}
         <button type="button" class="btn sec prac-mock-btn" data-id="${esc(m.id)}" style="flex:1">Practice</button>
-        <button type="button" class="btn start-mock-btn" data-id="${esc(m.id)}" style="flex:1">${r?'Retake':'Start Mock'}</button>
+        <button type="button" class="btn start-mock-btn" data-id="${esc(m.id)}" style="flex:1">${r?'Retake':'Start Mock'}</button>`}
       </div>
     </div>`;
   }).join('');
@@ -602,7 +606,8 @@ document.querySelectorAll('#tierFilterRow .tab-btn').forEach(b=>b.onclick=()=>{
 $('searchMockIn').oninput=renderHome;
 $('randomMockBtn').onclick=()=>{
   const st=loadState(),resMap=st.results||{};
-  const base=curTier==='all'?mockIndex:mockIndex.filter(m=>(m.tier||'medium')===curTier);
+  const unlocked=mockIndex.filter(m=>FREE_MOCKS.has(m.id));
+  const base=curTier==='all'?unlocked:unlocked.filter(m=>(m.tier||'medium')===curTier);
   const todo=base.filter(m=>!resMap[m.id]);
   const pool=todo.length?todo:base;
   if(!pool.length)return;
@@ -621,6 +626,7 @@ async function loadExpMap(id){
 }
 
 async function launchMock(id,isPractice){
+  if(!FREE_MOCKS.has(id)){toast('🔒 Ei mock ta locked ache! Shudhu Mock #01–#06 free.');return}
   try{
     const [res,expMap]=await Promise.all([
       fetch(`data/${id}.json?v=${Date.now()}`),
