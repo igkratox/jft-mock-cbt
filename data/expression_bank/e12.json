@@ -1,0 +1,295 @@
+{
+  "id": "e12",
+  "title": "Expression Bank #12 · Hospital, Pharmacy & Feeling Sick",
+  "tier": "hard",
+  "subtitle": "Situational & Polite Expressions · 20 Questions · Hard Tier",
+  "timeMin": 12,
+  "sections": [
+    {
+      "name": "Conversation and Expression",
+      "timeMin": 12,
+      "questions": [
+        {
+          "id": "e12_q01",
+          "cat": "Expression",
+          "diff": "hard",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "A: 「この薬はどうですか？」 B: 「（　　）。」",
+          "opts": [
+            "それにします",
+            "これにします",
+            "あれにします"
+          ],
+          "ans": 0,
+          "exp": "এখানে 'それにします' মানে 'আমি সেটাই নেব'।"
+        },
+        {
+          "id": "e12_q02",
+          "cat": "Expression",
+          "diff": "hard",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "店員: 「（　　）？」 客: 「はい、お願いします。」",
+          "opts": [
+            "ご注文はどうなさいますか？",
+            "ご注文は何ですか？",
+            "ご注文はどうですか？"
+          ],
+          "ans": 0,
+          "exp": "'ご注文はどうなさいますか？' মানে 'আপনার অর্ডার কীভাবে করবেন?'।"
+        },
+        {
+          "id": "e12_q03",
+          "cat": "Expression",
+          "diff": "hard",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "患者: 「（　　）」。",
+          "opts": [
+            "べつべつでおねがいします",
+            "まとめでお願いします",
+            "一緒でお願いします"
+          ],
+          "ans": 0,
+          "exp": "'べつべつでおねがいします' মানে 'প্রত্যেকটি আলাদা করে দয়া করে'।"
+        },
+        {
+          "id": "e12_q04",
+          "cat": "Expression",
+          "diff": "hard",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "医師: 「（　　）？」",
+          "opts": [
+            "こちらでよろしいですか？",
+            "こちらでいいですか？",
+            "こちらでお願いしますか？"
+          ],
+          "ans": 0,
+          "exp": "'こちらでよろしいですか？' মানে 'এটি ঠিক আছে কি?'।"
+        },
+        {
+          "id": "e12_q05",
+          "cat": "Expression",
+          "diff": "hard",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "患者: 「（　　）」。",
+          "opts": [
+            "しりませんでした",
+            "知っていました",
+            "知っていません"
+          ],
+          "ans": 0,
+          "exp": "'しりませんでした' মানে 'আমি জানতাম না'।"
+        },
+        {
+          "id": "e12_q06",
+          "cat": "Expression",
+          "diff": "hard",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "看護師: 「現在治療を（　　）。」",
+          "opts": [
+            "しております",
+            "しています",
+            "いたします"
+          ],
+          "ans": 0,
+          "exp": "'しております' হল 'しています' এর ভদ্র রূপ।"
+        },
+        {
+          "id": "e12_q07",
+          "cat": "Expression",
+          "diff": "hard",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "医師: 「（　　）？」 患者: 「頭が痛いです。」",
+          "opts": [
+            "なんていってましたか？",
+            "何と言いましたか？",
+            "何て言いましたか？"
+          ],
+          "ans": 0,
+          "exp": "'なんていってましたか？' মানে 'আপনি কী বলেছিলেন?' (অনুগ্রহ করে পুনরায়)।"
+        },
+        {
+          "id": "e12_q08",
+          "cat": "Expression",
+          "diff": "hard",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "患者: 「（　　）！」",
+          "opts": [
+            "よかった",
+            "よくなった",
+            "よくない"
+          ],
+          "ans": 0,
+          "exp": "'よかった' মানে 'ভালো হয়েছে' (সুখের প্রকাশ)।"
+        },
+        {
+          "id": "e12_q09",
+          "cat": "Expression",
+          "diff": "hard",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "案内: 「（　　）。」",
+          "opts": [
+            "お誘い合わせのうえ、お出かけください",
+            "お誘い合わせの上、来てください",
+            "お誘い合わせのうえ、来てください"
+          ],
+          "ans": 0,
+          "exp": "'お誘い合わせのうえ、お出かけください' মানে 'অনুগ্রহ করে আমন্ত্রণ সমন্বয় করে বের হন'।"
+        },
+        {
+          "id": "e12_q10",
+          "cat": "Expression",
+          "diff": "hard",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "アナウンス: 「（　　）ご来院ください。」",
+          "opts": [
+            "み な さま",
+            "皆さん",
+            "みなさん"
+          ],
+          "ans": 0,
+          "exp": "'み な さま' (皆様) মানে 'সমস্ত মহোদয়/মহোদয়ারা'।"
+        },
+        {
+          "id": "e12_q11",
+          "cat": "Expression",
+          "diff": "hard",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "A: 「来週、旅行に行きます。」 B: 「（　　）。」",
+          "opts": [
+            "楽しんでください",
+            "お大事に",
+            "頑張ってください"
+          ],
+          "ans": 0,
+          "exp": "BがAの旅行を祝うときに使う表現です。"
+        },
+        {
+          "id": "e12_q12",
+          "cat": "Expression",
+          "diff": "hard",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "イベントの案内文です。『（　　）』と書かれています。",
+          "opts": [
+            "皆様のご来場をお待ちしています",
+            "ご来店ありがとうございます",
+            "ご利用ください"
+          ],
+          "ans": 0,
+          "exp": "ইভেন্টে সবাইকে আসার জন্য অপেক্ষা করা প্রকাশ করা।"
+        },
+        {
+          "id": "e12_q13",
+          "cat": "Expression",
+          "diff": "hard",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "受付で『（　　）』と聞かれました。",
+          "opts": [
+            "本日",
+            "昨日",
+            "明日"
+          ],
+          "ans": 0,
+          "exp": "আজকের দিনকে জিজ্ঞাসা করা।"
+        },
+        {
+          "id": "e12_q14",
+          "cat": "Expression",
+          "diff": "hard",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "会場で司会者が言いました。『（　　）』",
+          "opts": [
+            "本日お呼びしたゲストの方がお見えです",
+            "本日お呼びしたゲストの方が欠席です",
+            "本日お呼びしたゲストの方は遅れです"
+          ],
+          "ans": 0,
+          "exp": "আজকে আমন্ত্রিত অতিথি উপস্থিত।"
+        },
+        {
+          "id": "e12_q15",
+          "cat": "Expression",
+          "diff": "hard",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "アンケートの依頼文です。『（　　）』と書かれています。",
+          "opts": [
+            "ご協力よろしくお願いいたします",
+            "ご協力ありがとうございます",
+            "ご協力お願いします"
+          ],
+          "ans": 0,
+          "exp": "সহযোগিতা অনুরোধের শিষ্টাচারপূর্ণ প্রকাশ।"
+        },
+        {
+          "id": "e12_q16",
+          "cat": "Expression",
+          "diff": "hard",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "友達に手伝いを頼んだら、相手は『（　　）』と言いました。",
+          "opts": [
+            "むりですか？",
+            "できますか？",
+            "やめましょうか？"
+          ],
+          "ans": 0,
+          "exp": "অনুরোধে সম্ভব না কি জিজ্ঞাসা।"
+        },
+        {
+          "id": "e12_q17",
+          "cat": "Expression",
+          "diff": "hard",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "年賀状の冒頭に『（　　）』と書くのが一般的です。",
+          "opts": [
+            "金が新年",
+            "今年もよろしく",
+            "明けましておめでとう"
+          ],
+          "ans": 0,
+          "exp": "নতুন বছরের শুভেচ্ছা হিসেবে '金が新年' ব্যবহার।"
+        },
+        {
+          "id": "e12_q18",
+          "cat": "Expression",
+          "diff": "hard",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "年始の挨拶で『（　　）』と言います。",
+          "opts": [
+            "今年もよろしくお願いします",
+            "今年もよろしくおねがいします",
+            "今年もよろしく"
+          ],
+          "ans": 1,
+          "exp": "নতুন বছরেও দয়া করবেন।"
+        },
+        {
+          "id": "e12_q19",
+          "cat": "Expression",
+          "diff": "hard",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "年賀状の締めくくりに『（　　）』と書きます。",
+          "opts": [
+            "ことしもよろしく",
+            "ことよろ",
+            "よろしく"
+          ],
+          "ans": 0,
+          "exp": "সম্পূর্ণভাবে '今年もよろしく' লিখে শেষ করা।"
+        },
+        {
+          "id": "e12_q20",
+          "cat": "Expression",
+          "diff": "hard",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "年賀状の締めくくりに『（　　）』と書きます。",
+          "opts": [
+            "ことよろ",
+            "よろしく",
+            "おめでとう"
+          ],
+          "ans": 0,
+          "exp": "সংক্ষেপে শুভেচ্ছা।"
+        }
+      ]
+    }
+  ]
+}

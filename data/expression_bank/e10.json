@@ -1,0 +1,295 @@
+{
+  "id": "e10",
+  "title": "Expression Bank #10 · Phone Calls & Appointments",
+  "tier": "medium",
+  "subtitle": "Situational & Polite Expressions · 20 Questions · Medium Tier",
+  "timeMin": 12,
+  "sections": [
+    {
+      "name": "Conversation and Expression",
+      "timeMin": 12,
+      "questions": [
+        {
+          "id": "e10_q01",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "A: 「すみません、遅れました。」 B: 「（　　）。」",
+          "opts": [
+            "かまいません",
+            "大丈夫です",
+            "問題ありません"
+          ],
+          "ans": 0,
+          "exp": "「かまいません」 মানে 'কোনো সমস্যা নেই', তাই দেরি করার জন্য দুঃখ প্রকাশের পর উপযুক্ত।"
+        },
+        {
+          "id": "e10_q02",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "A: この分野の（　　）に相談したいです。",
+          "opts": [
+            "専門家",
+            "先生",
+            "友達"
+          ],
+          "ans": 0,
+          "exp": "「専門家」 মানে 'বিশেষজ্ঞ', তাই পরামর্শ চাইতে উপযুক্ত।"
+        },
+        {
+          "id": "e10_q03",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "A: このイベントには多くの専門家が（　　）。",
+          "opts": [
+            "参加されております",
+            "参加しています",
+            "参加予定です"
+          ],
+          "ans": 0,
+          "exp": "「参加されております」 বিনয়ীভাবে 'অংশগ্রহণ করা' বোঝায়, আনুষ্ঠানিক ঘোষণায় ব্যবহার হয়।"
+        },
+        {
+          "id": "e10_q04",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "A: 今、（　　）？ B: はい、どうぞ。",
+          "opts": [
+            "ちょっといいですか？",
+            "ちょっと待ってください",
+            "すみません、今いいですか"
+          ],
+          "ans": 0,
+          "exp": "「ちょっといいですか？」 মানে 'একটু সময় নিতে পারি?'।"
+        },
+        {
+          "id": "e10_q05",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "A: この書類、もう必要ですか？ B: （　　）。",
+          "opts": [
+            "ひつようありません",
+            "必要です",
+            "必要ですか"
+          ],
+          "ans": 0,
+          "exp": "「ひつようありません」 মানে 'প্রয়োজন নেই'।"
+        },
+        {
+          "id": "e10_q06",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "A: 予約した部屋、（　　）？ B: はい、まだ空いています。",
+          "opts": [
+            "まだ開いていますか？",
+            "もう閉まっていますか？",
+            "今開いていますか？"
+          ],
+          "ans": 0,
+          "exp": "「まだ開いていますか？」 মানে 'এখনও খোলা আছে কি?'"
+        },
+        {
+          "id": "e10_q07",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "A: このクラス、（　　）？ B: すみません、もういっぱいです。",
+          "opts": [
+            "もういっぱいです",
+            "まだ空いています",
+            "少しだけです"
+          ],
+          "ans": 0,
+          "exp": "「もういっぱいです」 মানে 'ভরে গেছে'।"
+        },
+        {
+          "id": "e10_q08",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "A: 服装は自由ですか？ B: （　　）。",
+          "opts": [
+            "べつにかまいません",
+            "構いません",
+            "大丈夫です"
+          ],
+          "ans": 0,
+          "exp": "「べつにかまいません」 মানে 'যে কোনভাবে ঠিক আছে'।"
+        },
+        {
+          "id": "e10_q09",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "A: 遅れてすみません。（　　）",
+          "opts": [
+            "もうしわけありません",
+            "すみません",
+            "ごめんなさい"
+          ],
+          "ans": 0,
+          "exp": "「もうしわけありません」 মানে 'খুব দুঃখিত'।"
+        },
+        {
+          "id": "e10_q10",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "A: 今、少し質問があります。（　　）",
+          "opts": [
+            "ちょっと、いいでしょうか？",
+            "ちょっと、どうですか？",
+            "ちょっと、お願いします"
+          ],
+          "ans": 0,
+          "exp": "「ちょっと、いいでしょうか？」 মানে 'একটু জিজ্ঞাসা করতে পারি?'।"
+        },
+        {
+          "id": "e10_q11",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Choose the appropriate phrase to say to a friend who is ill when ending a phone call.",
+          "jp": "A: 「もうすぐ回復しますか？」 B: 「（　　）。」",
+          "opts": [
+            "おだいじに",
+            "おやすみなさい",
+            "ごめんなさい"
+          ],
+          "ans": 0,
+          "exp": "বিকলকে শীঘ্রই সুস্থ হওয়ার শুভেচ্ছা জানাতে 'おだいじに' ব্যবহার করা হয়।"
+        },
+        {
+          "id": "e10_q12",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Select the polite way to ask someone if they have a particular item.",
+          "jp": "A: 「ペンを借りてもいいですか？」 B: 「（　　）。」",
+          "opts": [
+            "お持ちですか",
+            "ありますか",
+            "いかがですか"
+          ],
+          "ans": 0,
+          "exp": "শ্রদ্ধাশীলভাবে জিনিসের উপস্থিতি জিজ্ঞাসা করতে 'お持ちですか' ব্যবহার করা হয়।"
+        },
+        {
+          "id": "e10_q13",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Choose the polite phrase to ask 'What’s wrong?' when someone looks upset.",
+          "jp": "A: 「顔色が悪いですね。」 B: 「（　　）。」",
+          "opts": [
+            "どうされましたか",
+            "どういたしまして",
+            "どうぞ"
+          ],
+          "ans": 0,
+          "exp": "'どうされましたか' হল শিষ্টাচারপূর্ণভাবে 'কি হয়েছে?' জিজ্ঞাসা করার উপায়।"
+        },
+        {
+          "id": "e10_q14",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Select the appropriate phrase a receptionist uses when a caller asks for help.",
+          "jp": "受付: 「はい、どうしましたか？」",
+          "opts": [
+            "どうしましたか？",
+            "どういたしまして",
+            "どうぞ"
+          ],
+          "ans": 0,
+          "exp": "'どうしましたか？' হল শিষ্টাচারপূর্ণভাবে 'কি হয়েছে?' জিজ্ঞাসা।"
+        },
+        {
+          "id": "e10_q15",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Choose the phrase to express sympathy when hearing about a missed appointment.",
+          "jp": "A: 「予約を忘れてしまいました。」 B: 「（　　）。」",
+          "opts": [
+            "それはいけませんね",
+            "それはいいですね",
+            "それは大丈夫です"
+          ],
+          "ans": 0,
+          "exp": "'それはいけませんね' ব্যবহার করা হয় যখন কোনো খারাপ খবর শোনার পর সমবেদনা প্রকাশ করা হয়।"
+        },
+        {
+          "id": "e10_q16",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Select the polite way to ask a friend how they have been after a long time.",
+          "jp": "A: 「久しぶりですね。」 B: 「（　　）。」",
+          "opts": [
+            "どうしていますか？",
+            "どういたしまして",
+            "どうすれば"
+          ],
+          "ans": 0,
+          "exp": "'どうしていますか？' ব্যবহার করা হয় দীর্ঘ সময়ের পর কারো অবস্থা জিজ্ঞাসা করতে।"
+        },
+        {
+          "id": "e10_q17",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Choose the expression that shows understanding after someone explains a schedule.",
+          "jp": "A: 「会議は午後３時に始まります。」 B: 「（　　）。」",
+          "opts": [
+            "なるほど",
+            "すみません",
+            "ありがとう"
+          ],
+          "ans": 0,
+          "exp": "'なるほど' ব্যবহার করা হয় ব্যাখ্যা শোনার পর 'আমি বুঝেছি' প্রকাশ করতে।"
+        },
+        {
+          "id": "e10_q18",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Select the phrase to confirm an appointment time politely.",
+          "jp": "A: 「来週の月曜日、午後２時でよろしいですか？」 B: 「（　　）。」",
+          "opts": [
+            "いいでしょう？",
+            "だめですか？",
+            "どうですか？"
+          ],
+          "ans": 0,
+          "exp": "'いいでしょう？' ব্যবহার করা হয় সম্মতিপূর্ণভাবে সময় নিশ্চিত করতে।"
+        },
+        {
+          "id": "e10_q19",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Choose the welcoming phrase a receptionist says when a visitor arrives.",
+          "jp": "受付: 「（　　）！どうぞお入りください。」",
+          "opts": [
+            "いらっしゃい",
+            "さようなら",
+            "お疲れ様です"
+          ],
+          "ans": 0,
+          "exp": "'いらっしゃい' ব্যবহার করা হয় অতিথিকে স্বাগত জানাতে।"
+        },
+        {
+          "id": "e10_q20",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Select the phrase said after leaving someone's house to show politeness.",
+          "jp": "A: 「お邪魔しました。」 B: 「（　　）。」",
+          "opts": [
+            "おじゃましました",
+            "お疲れ様です",
+            "ごめんなさい"
+          ],
+          "ans": 0,
+          "exp": "'おじゃましました' ব্যবহার করা হয় বাড়ি ছাড়ার সময় ধন্যবাদ জানাতে।"
+        }
+      ]
+    }
+  ]
+}

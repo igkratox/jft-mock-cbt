@@ -203,6 +203,8 @@ def main():
         mock_path = ROOT / "data" / f"{mid}.json"
         if not mock_path.exists():
             mock_path = ROOT / "data" / "reading_bank" / f"{mid}.json"
+        if not mock_path.exists():
+            mock_path = ROOT / "data" / "expression_bank" / f"{mid}.json"
         mock_data = json.loads(mock_path.read_text(encoding="utf-8"))
         exp_path = ROOT / "data" / "exp" / f"{mid}.json"
         if not exp_path.exists():

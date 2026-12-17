@@ -1,0 +1,295 @@
+{
+  "id": "e03",
+  "title": "Expression Bank #03 · Shopping & Convenience Store",
+  "tier": "easy",
+  "subtitle": "Situational & Polite Expressions · 20 Questions · Easy Tier",
+  "timeMin": 12,
+  "sections": [
+    {
+      "name": "Conversation and Expression",
+      "timeMin": 12,
+      "questions": [
+        {
+          "id": "e03_q01",
+          "cat": "Expression",
+          "diff": "easy",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "店員: 「いつでも（　　）。」",
+          "opts": [
+            "おきがるにおこしください",
+            "おきまりですか？",
+            "おことわりしています"
+          ],
+          "ans": 0,
+          "exp": "এই অভিব্যক্তি হল 'অনুগ্রহ করে স্বাচ্ছন্দ্যে আসুন'।"
+        },
+        {
+          "id": "e03_q02",
+          "cat": "Expression",
+          "diff": "easy",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "店員: 「お飲み物は（　　）？」",
+          "opts": [
+            "おきがるにおこしください",
+            "おきまりですか？",
+            "おことわりしています"
+          ],
+          "ans": 1,
+          "exp": "এই অভিব্যক্তি হল 'আপনি সিদ্ধান্ত নিয়েছেন কি?'।"
+        },
+        {
+          "id": "e03_q03",
+          "cat": "Expression",
+          "diff": "easy",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "案内係: 「次はレジへ（　　）。」",
+          "opts": [
+            "おこしください",
+            "おしらせいたします",
+            "おつかいください"
+          ],
+          "ans": 0,
+          "exp": "এই অভিব্যক্তি হল 'অনুগ্রহ করে আসুন'।"
+        },
+        {
+          "id": "e03_q04",
+          "cat": "Expression",
+          "diff": "easy",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "店長: 「現在、予約は（　　）。」",
+          "opts": [
+            "おことわりしています",
+            "おきがるにおこしください",
+            "おしらべいたします"
+          ],
+          "ans": 0,
+          "exp": "এই অভিব্যক্তি হল 'আমরা অস্বীকার করছি'।"
+        },
+        {
+          "id": "e03_q05",
+          "cat": "Expression",
+          "diff": "easy",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "店内では新商品キャンペーンを（　　）。",
+          "opts": [
+            "おこなっております",
+            "おしらせいたします",
+            "おつかいください"
+          ],
+          "ans": 0,
+          "exp": "এই অভিব্যক্তি হল 'অনুষ্ঠান করছি'।"
+        },
+        {
+          "id": "e03_q06",
+          "cat": "Expression",
+          "diff": "easy",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "レジでポイント交換を（　　）。",
+          "opts": [
+            "おことわりしています",
+            "おこなっております",
+            "おきまりですか？"
+          ],
+          "ans": 1,
+          "exp": "এই অভিব্যক্তি হল 'অনুষ্ঠান করছি'।"
+        },
+        {
+          "id": "e03_q07",
+          "cat": "Expression",
+          "diff": "easy",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "店長: 「ご家族でのご来店、（　　）。」",
+          "opts": [
+            "おさそいあわせのうえ、おでかけください",
+            "おきがるにおこしください",
+            "おしらべいたします"
+          ],
+          "ans": 0,
+          "exp": "এই অভিব্যক্তি হল 'অনুগ্রহ করে পরিবার নিয়ে আসুন'।"
+        },
+        {
+          "id": "e03_q08",
+          "cat": "Expression",
+          "diff": "easy",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "店員: 「本日の特売品について（　　）。」",
+          "opts": [
+            "おしらせいたします",
+            "おことわりしています",
+            "おきがるにおこしください"
+          ],
+          "ans": 0,
+          "exp": "এই অভিব্যক্তি হল 'ঘোষণা করছি'।"
+        },
+        {
+          "id": "e03_q09",
+          "cat": "Expression",
+          "diff": "easy",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "お客: 「在庫はありますか？」 店員: 「（　　）。」",
+          "opts": [
+            "おしらべいたします",
+            "おこしください",
+            "おきまりですか？"
+          ],
+          "ans": 0,
+          "exp": "এই অভিব্যক্তি হল 'আমি পরীক্ষা করব'।"
+        },
+        {
+          "id": "e03_q10",
+          "cat": "Expression",
+          "diff": "easy",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "店員: 「こちらのカードをご利用の際は、レジで（　　）。」",
+          "opts": [
+            "おつかいください",
+            "おしらせいたします",
+            "おことわりしています"
+          ],
+          "ans": 0,
+          "exp": "এই অভিব্যক্তি হল 'অনুগ্রহ করে ব্যবহার করুন'।"
+        },
+        {
+          "id": "e03_q11",
+          "cat": "Expression",
+          "diff": "easy",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "A: 「本日のセールについて、（　　）。」",
+          "opts": [
+            "おつたえしたいことがございます",
+            "お知らせしたいことがございます",
+            "ご案内したいことがございます"
+          ],
+          "ans": 0,
+          "exp": "বক্তা গ্রাহককে তথ্য জানাতে চাইছে, তাই ‘おつたえしたいことがございます’ ব্যবহার করা হয়।"
+        },
+        {
+          "id": "e03_q12",
+          "cat": "Expression",
+          "diff": "easy",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "レジで店員が言う: 「レシートを（　　）。」",
+          "opts": [
+            "おとりください",
+            "おもちください",
+            "おうけとりください"
+          ],
+          "ans": 0,
+          "exp": "গ্রাহককে রসিদ নিতে অনুরোধ করা হচ্ছে, তাই ‘おとりください’ সঠিক।"
+        },
+        {
+          "id": "e03_q13",
+          "cat": "Expression",
+          "diff": "easy",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "店内に入る前に店員が言う: 「こちらに（　　）。」",
+          "opts": [
+            "おならびください",
+            "おまちください",
+            "おすわりください"
+          ],
+          "ans": 0,
+          "exp": "গ্রাহককে লাইন করতে বলার জন্য ‘おならびください’ ব্যবহার করা হয়।"
+        },
+        {
+          "id": "e03_q14",
+          "cat": "Expression",
+          "diff": "easy",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "店内での携帯電話の使用は（　　）。",
+          "opts": [
+            "おひかえください",
+            "おしようください",
+            "おきんしください"
+          ],
+          "ans": 0,
+          "exp": "দোকানে ফোন ব্যবহার না করতে বলার জন্য ‘おひかえください’ ব্যবহার করা হয়।"
+        },
+        {
+          "id": "e03_q15",
+          "cat": "Expression",
+          "diff": "easy",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "店員が商品を取りに行って戻ってきて: 「（　　）。」",
+          "opts": [
+            "おまたせしました",
+            "おまちしました",
+            "ごめいわくをおかけしました"
+          ],
+          "ans": 0,
+          "exp": "গ্রাহককে অপেক্ষা করানোর জন্য ‘おまたせしました’ ব্যবহার করা হয়।"
+        },
+        {
+          "id": "e03_q16",
+          "cat": "Expression",
+          "diff": "easy",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "店員が確認: 「ご注文はチキンカツですか？（　　）。」",
+          "opts": [
+            "おまちがいないでしょうか？",
+            "おまちがいでしょうか？",
+            "ごかくにんください"
+          ],
+          "ans": 0,
+          "exp": "অর্ডার নিশ্চিত করার ভদ্র উপায় ‘おまちがいないでしょうか？’ ব্যবহার করা হয়।"
+        },
+        {
+          "id": "e03_q17",
+          "cat": "Expression",
+          "diff": "easy",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "マネージャーが: 「（　　）。」",
+          "opts": [
+            "おまちしておりました",
+            "おまちしております",
+            "おまちしました"
+          ],
+          "ans": 0,
+          "exp": "অতিথি আগমনের জন্য ‘おまちしておりました’ ব্যবহার করা হয়।"
+        },
+        {
+          "id": "e03_q18",
+          "cat": "Expression",
+          "diff": "easy",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "店員が: 「本日、特価商品が（　　）。」",
+          "opts": [
+            "おみえです",
+            "おあります",
+            "ございます"
+          ],
+          "ans": 0,
+          "exp": "পণ্য উপস্থিত আছে বলতে ‘おみえです’ ব্যবহার করা হয়।"
+        },
+        {
+          "id": "e03_q19",
+          "cat": "Expression",
+          "diff": "easy",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "店員が: 「身分証明書を（　　）。」",
+          "opts": [
+            "おみせください",
+            "おしめしください",
+            "ごていじください"
+          ],
+          "ans": 0,
+          "exp": "আইডি দেখাতে ‘おみせください’ ব্যবহার করা হয়।"
+        },
+        {
+          "id": "e03_q20",
+          "cat": "Expression",
+          "diff": "easy",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "店員が: 「タクシーの（　　）。」",
+          "opts": [
+            "およびだしをもうしあげます",
+            "およびだしをいたします",
+            "およびだしをお願いします"
+          ],
+          "ans": 0,
+          "exp": "ট্যাক্সি ডাকার ভদ্র উপায় ‘およびだしをもうしあげます’ ব্যবহার করা হয়।"
+        }
+      ]
+    }
+  ]
+}

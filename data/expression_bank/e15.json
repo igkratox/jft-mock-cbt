@@ -1,0 +1,295 @@
+{
+  "id": "e15",
+  "title": "Expression Bank #15 · Mixed JFT A2 Mastery: Polite & Situational",
+  "tier": "hard",
+  "subtitle": "Situational & Polite Expressions · 20 Questions · Hard Tier",
+  "timeMin": 12,
+  "sections": [
+    {
+      "name": "Conversation and Expression",
+      "timeMin": 12,
+      "questions": [
+        {
+          "id": "e15_q01",
+          "cat": "Expression",
+          "diff": "hard",
+          "prompt": "Choose the polite way to call the next customer.",
+          "jp": "（　　）さん、どうぞ。",
+          "opts": [
+            "おつぎのかた",
+            "おまえのかた",
+            "おさきのかた"
+          ],
+          "ans": 0,
+          "exp": "‘おつぎのかた’ মানে ‘পরবর্তী ব্যক্তি’, যা সেবার ক্রমে ব্যবহার হয়।"
+        },
+        {
+          "id": "e15_q02",
+          "cat": "Expression",
+          "diff": "hard",
+          "prompt": "Select the polite phrase to ask if you should add something.",
+          "jp": "ソースを（　　）か？",
+          "opts": [
+            "おつけしますか？",
+            "おかけしますか？",
+            "おつかいますか？"
+          ],
+          "ans": 0,
+          "exp": "‘おつけしますか？’ মানে ‘শুধু যোগ করব কি?’ যা অতিরিক্ত কিছু যোগ করার প্রস্তাবে ব্যবহার হয়।"
+        },
+        {
+          "id": "e15_q03",
+          "cat": "Expression",
+          "diff": "hard",
+          "prompt": "Pick the polite request for customers to inquire further.",
+          "jp": "ご不明な点がございましたら、（　　）",
+          "opts": [
+            "おといあわせください",
+            "ご連絡ください",
+            "ご相談ください"
+          ],
+          "ans": 0,
+          "exp": "‘おといあわせください’ মানে ‘অনুগ্রহ করে জিজ্ঞাসা করুন’, যা গ্রাহককে প্রশ্ন করতে উৎসাহিত করে।"
+        },
+        {
+          "id": "e15_q04",
+          "cat": "Expression",
+          "diff": "hard",
+          "prompt": "Identify the polite confirmation for a take‑out order.",
+          "jp": "（　　）ですね。",
+          "opts": [
+            "おもちかえりですね",
+            "おもちですか",
+            "おもちいただきますか"
+          ],
+          "ans": 0,
+          "exp": "‘おもちかえりですね’ মানে ‘আপনি টেক‑আউট চান, ঠিক আছে?’ যা টেক‑আউট নিশ্চিত করতে ব্যবহার হয়।"
+        },
+        {
+          "id": "e15_q05",
+          "cat": "Expression",
+          "diff": "hard",
+          "prompt": "Choose the polite phrase a staff member says when offering to bring a drink.",
+          "jp": "お飲み物は（　　）",
+          "opts": [
+            "おもちします",
+            "おもちください",
+            "おもちしますか"
+          ],
+          "ans": 0,
+          "exp": "‘おもちします’ মানে ‘আমি আপনাকে নিয়ে আসব’, যা স্টাফের প্রস্তাবে ব্যবহার হয়।"
+        },
+        {
+          "id": "e15_q06",
+          "cat": "Expression",
+          "diff": "hard",
+          "prompt": "Select the polite reminder to not forget belongings at check‑in.",
+          "jp": "搭乗手続きの際は、（　　）",
+          "opts": [
+            "おわすれもののないよう、おおりください",
+            "お忘れ物のないよう、確認してください",
+            "忘れ物がないよう、お願いします"
+          ],
+          "ans": 0,
+          "exp": "‘おわすれもののないよう、おおりください’ মানে ‘অনুগ্রহ করে ভুলে না যান, নিশ্চিত করুন’।"
+        },
+        {
+          "id": "e15_q07",
+          "cat": "Expression",
+          "diff": "hard",
+          "prompt": "Pick the formal acknowledgement after a reservation request.",
+          "jp": "ご予約ですね。（　　）",
+          "opts": [
+            "かしこまりました",
+            "了解しました",
+            "承知しました"
+          ],
+          "ans": 0,
+          "exp": "‘かしこまりました’ মানে ‘নিশ্চিতভাবে গ্রহণ করা হল’, যা ব্যবসায়িক শিষ্টাচারে ব্যবহৃত হয়।"
+        },
+        {
+          "id": "e15_q08",
+          "cat": "Expression",
+          "diff": "hard",
+          "prompt": "Select the polite phrase a hotel clerk uses to guide a guest.",
+          "jp": "こちらへ（　　）",
+          "opts": [
+            "ごあんないいたします",
+            "ご案内します",
+            "ご案内いたします"
+          ],
+          "ans": 0,
+          "exp": "‘ごあんないいたします’ মানে ‘আমি আপনাকে গাইড করব’, যা অত্যন্ত শিষ্টাচারপূর্ণ।"
+        },
+        {
+          "id": "e15_q09",
+          "cat": "Expression",
+          "diff": "hard",
+          "prompt": "Choose the polite way to ask if a guest wants to dine in.",
+          "jp": "ご注文は（　　）か？",
+          "opts": [
+            "こちらでおめしあがりですか？",
+            "こちらでお召し上がりですか",
+            "こちらでお召し上がりになりますか"
+          ],
+          "ans": 0,
+          "exp": "‘こちらでおめしあがりですか？’ মানে ‘আপনি এখানে খাবেন কি?’ যা রেস্টুরেন্টে সাধারণ।"
+        },
+        {
+          "id": "e15_q10",
+          "cat": "Expression",
+          "diff": "hard",
+          "prompt": "Select the polite copula used in self‑introduction.",
+          "jp": "私は田中と（　　）。",
+          "opts": [
+            "～でございます",
+            "です",
+            "であります"
+          ],
+          "ans": 0,
+          "exp": "‘～でございます’ মানে ‘হল’, যা অত্যন্ত শিষ্টাচারপূর্ণ আত্মপরিচয়ে ব্যবহৃত হয়।"
+        },
+        {
+          "id": "e15_q11",
+          "cat": "Expression",
+          "diff": "hard",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "A: 「私は学生（　　）。」",
+          "opts": [
+            "です",
+            "だ",
+            "である"
+          ],
+          "ans": 0,
+          "exp": "এখানে শিষ্টাচারপূর্ণভাবে ‘আমি ছাত্র’ বলতে ‘です’ ব্যবহার করা হয়।"
+        },
+        {
+          "id": "e15_q12",
+          "cat": "Expression",
+          "diff": "hard",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "店員: 「いらっしゃいませ。（　　）」",
+          "opts": [
+            "なにになさいますか？",
+            "いくらですか？",
+            "どこですか？"
+          ],
+          "ans": 0,
+          "exp": "গ্রাহকের অর্ডার জানতে শিষ্টাচারপূর্ণভাবে ‘নানি নিনাসাইমাসু?’ ব্যবহার করা হয়।"
+        },
+        {
+          "id": "e15_q13",
+          "cat": "Expression",
+          "diff": "hard",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "来年、大学院（　　）。",
+          "opts": [
+            "になります",
+            "です",
+            "になるでしょう"
+          ],
+          "ans": 0,
+          "exp": "‘～になります’ ব্যবহার করে ‘বছর পরে বিশ্ববিদ্যালয়‑স্নাতক হবে’ শিষ্টাচারপূর্ণভাবে প্রকাশ করা হয়।"
+        },
+        {
+          "id": "e15_q14",
+          "cat": "Expression",
+          "diff": "hard",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "明日の会議に（　　）。",
+          "opts": [
+            "いらしてください",
+            "ご参加ください",
+            "ご来訪ください"
+          ],
+          "ans": 0,
+          "exp": "‘いらしてください’ ব্যবহার করে ‘অনুগ্রহ করে আসবেন’ শিষ্টাচারপূর্ণভাবে বলা হয়।"
+        },
+        {
+          "id": "e15_q15",
+          "cat": "Expression",
+          "diff": "hard",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "アンケートに（　　）。",
+          "opts": [
+            "おこたえください",
+            "ご回答ください",
+            "答えてください"
+          ],
+          "ans": 0,
+          "exp": "‘おこたえください’ ব্যবহার করে ‘অনুগ্রহ করে উত্তর দিন’ শিষ্টাচারপূর্ণভাবে বলা হয়।"
+        },
+        {
+          "id": "e15_q16",
+          "cat": "Expression",
+          "diff": "hard",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "新しいスケジュール（　　）。",
+          "opts": [
+            "おしらせします",
+            "ご案内します",
+            "お知らせいたします"
+          ],
+          "ans": 0,
+          "exp": "‘おしらせします’ ব্যবহার করে ‘আমি আপনাকে জানাবো’ শিষ্টাচারপূর্ণভাবে বলা হয়।"
+        },
+        {
+          "id": "e15_q17",
+          "cat": "Expression",
+          "diff": "hard",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "外出時はマスクを（　　）。",
+          "opts": [
+            "おでかけください",
+            "着用してください",
+            "持参してください"
+          ],
+          "ans": 1,
+          "exp": "‘着用してください’ ব্যবহার করে ‘অনুগ্রহ করে পরুন’ শিষ্টাচারপূর্ণভাবে বলা হয়।"
+        },
+        {
+          "id": "e15_q18",
+          "cat": "Expression",
+          "diff": "hard",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "お客様のご来店を（　　）。",
+          "opts": [
+            "おまちしております",
+            "お待ちしています",
+            "お待ちしております"
+          ],
+          "ans": 0,
+          "exp": "‘おまちしております’ ব্যবহার করে ‘আমরা আপনার অপেক্ষায় আছি’ শিষ্টাচারপূর্ণভাবে বলা হয়।"
+        },
+        {
+          "id": "e15_q19",
+          "cat": "Expression",
+          "diff": "hard",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "会議の資料は各自で（　　）。",
+          "opts": [
+            "おもちください",
+            "持ってきてください",
+            "ご持参ください"
+          ],
+          "ans": 0,
+          "exp": "‘おもちください’ ব্যবহার করে ‘অনুগ্রহ করে নিজে নিয়ে আসুন’ শিষ্টাচারপূর্ণভাবে বলা হয়।"
+        },
+        {
+          "id": "e15_q20",
+          "cat": "Expression",
+          "diff": "hard",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "店員: 「このバッグ、（　　）」",
+          "opts": [
+            "おもちですか？",
+            "ありますか？",
+            "欲しいですか？"
+          ],
+          "ans": 0,
+          "exp": "‘おもちですか？’ ব্যবহার করে ‘আপনার কি আছে?’ শিষ্টাচারপূর্ণভাবে জিজ্ঞাসা করা হয়।"
+        }
+      ]
+    }
+  ]
+}

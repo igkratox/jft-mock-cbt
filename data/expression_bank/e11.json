@@ -1,0 +1,281 @@
+{
+  "id": "e11",
+  "title": "Expression Bank #11 · Train, Bus & Asking Directions",
+  "tier": "medium",
+  "subtitle": "Situational & Polite Expressions · 19 Questions · Medium Tier",
+  "timeMin": 12,
+  "sections": [
+    {
+      "name": "Conversation and Expression",
+      "timeMin": 12,
+      "questions": [
+        {
+          "id": "e11_q01",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Choose the best expression for entering a friend's home after meeting at the train station.",
+          "jp": "A: 「（　　）」\nB: 「どうぞ」",
+          "opts": [
+            "おじゃまします",
+            "失礼します",
+            "こんにちは"
+          ],
+          "ans": 0,
+          "exp": "বাড়িতে প্রবেশের সময় 'おじゃまします' ব্যবহার করা হয়, যা 'আমি দখল করছি' অর্থে।"
+        },
+        {
+          "id": "e11_q02",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Select the appropriate phrase to thank a bus driver who helped you find the correct stop.",
+          "jp": "運転手: 「どういたしまして」\n乗客: 「（　　）」",
+          "opts": [
+            "お世話になっています",
+            "すみません",
+            "ありがとう"
+          ],
+          "ans": 0,
+          "exp": "'お世話になっています' ব্যবহার করা হয় যখন কাউকে ধারাবাহিকভাবে সাহায্য করার জন্য ধন্যবাদ জানাই।"
+        },
+        {
+          "id": "e11_q03",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Pick the correct reply after someone says 'こちらこそ' when you thank them for giving directions.",
+          "jp": "A: 「道案内ありがとうございました」\nB: 「（　　）」\nC: 「どういたしまして」",
+          "opts": [
+            "こちらこそ",
+            "すみません",
+            "はい"
+          ],
+          "ans": 0,
+          "exp": "'こちらこそ' ব্যবহার করা হয় যখন আপনি একইভাবে কৃতজ্ঞতা প্রকাশ করতে চান।"
+        },
+        {
+          "id": "e11_q04",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Choose the right welcome phrase when a tourist arrives at a train station.",
+          "jp": "駅員: 「（　　）！お荷物はお持ちですか？」",
+          "opts": [
+            "ようこそ",
+            "いらっしゃいませ",
+            "こんにちは"
+          ],
+          "ans": 0,
+          "exp": "'ようこそ' ব্যবহার করা হয় যখন কাউকে স্বাগত জানাতে চাই।"
+        },
+        {
+          "id": "e11_q05",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Select the appropriate farewell phrase after a long train journey together.",
+          "jp": "A: 「また会いましょう」\nB: 「（　　）」",
+          "opts": [
+            "お元気で",
+            "すみません",
+            "はい"
+          ],
+          "ans": 0,
+          "exp": "'お元気で' ব্যবহার করা হয় যখন দূরে যাওয়ার সময় শুভেচ্ছা জানাতে চাই।"
+        },
+        {
+          "id": "e11_q06",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Choose the phrase that wishes happiness to a friend who is moving to a new city by train.",
+          "jp": "A: 「新しい街、楽しんでね」\nB: 「（　　）」",
+          "opts": [
+            "お幸せに",
+            "すみません",
+            "ありがとう"
+          ],
+          "ans": 0,
+          "exp": "'お幸せに' ব্যবহার করা হয় যখন কাউকে সুখের ভবিষ্যৎ কামনা করা হয়।"
+        },
+        {
+          "id": "e11_q07",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Select the correct phrase to express gratitude after receiving help with bus routes.",
+          "jp": "A: 「バスの乗り換え、助かりました」\nB: 「（　　）」",
+          "opts": [
+            "お世話になりました",
+            "すみません",
+            "はい"
+          ],
+          "ans": 0,
+          "exp": "'お世話になりました' ব্যবহার করা হয় যখন অতীতের সাহায্যের জন্য ধন্যবাদ জানাতে চাই।"
+        },
+        {
+          "id": "e11_q08",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Pick the appropriate congratulatory phrase after a friend gets a train ticket discount.",
+          "jp": "A: 「割引チケットが取れました」\nB: 「（　　）」",
+          "opts": [
+            "おめでとうございます",
+            "すみません",
+            "はい"
+          ],
+          "ans": 0,
+          "exp": "'おめでとうございます' ব্যবহার করা হয় যখন কাউকে অভিনন্দন জানাতে চাই।"
+        },
+        {
+          "id": "e11_q09",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Choose the correct toast phrase when friends gather after a long bus ride.",
+          "jp": "皆: 「乾杯！」\nA: 「（　　）」",
+          "opts": [
+            "乾杯",
+            "すみません",
+            "ありがとう"
+          ],
+          "ans": 0,
+          "exp": "'乾杯' ব্যবহার করা হয় যখন পানীয়ের জন্য টোস্ট করা হয়।"
+        },
+        {
+          "id": "e11_q10",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Select the encouraging phrase to say to a friend who is nervous about catching the next train.",
+          "jp": "A: 「次の電車に間に合うかな…」\nB: 「（　　）」",
+          "opts": [
+            "がんばってください",
+            "すみません",
+            "はい"
+          ],
+          "ans": 0,
+          "exp": "'がんばってください' ব্যবহার করা হয় যখন কাউকে উৎসাহিত করতে চাই।"
+        },
+        {
+          "id": "e11_q11",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Choose the appropriate wish expression.",
+          "jp": "A: 「試験に合格（　　）！」",
+          "opts": [
+            "しますように",
+            "したいです",
+            "しますね"
+          ],
+          "ans": 0,
+          "exp": "শুধু 'しますように' ব্যবহার করা হয় কোনো কিছু ঘটুক এমন ইচ্ছা প্রকাশে।"
+        },
+        {
+          "id": "e11_q12",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Select the word that means ‘illness’ in the sentence.",
+          "jp": "今日は（　　）で休みます。",
+          "opts": [
+            "びょうき",
+            "仕事",
+            "遅刻"
+          ],
+          "ans": 0,
+          "exp": "‘びょうき’ মানে ‘রোগ’, তাই ‘রোগের কারণে’ বলতে ব্যবহার হয়।"
+        },
+        {
+          "id": "e11_q13",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Choose the phrase that wishes a quick recovery.",
+          "jp": "お母さんの（　　）",
+          "opts": [
+            "病気が早く治りますように",
+            "元気になります",
+            "早く帰ります"
+          ],
+          "ans": 0,
+          "exp": "‘病気が早く治りますように’ হল রোগ দ্রুত সেরে উঠুক এমন প্রার্থনা।"
+        },
+        {
+          "id": "e11_q14",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Select the expression meaning ‘I’ll do my best’.",
+          "jp": "明日の試験、（　　）",
+          "opts": [
+            "がんばります",
+            "寝ます",
+            "食べます"
+          ],
+          "ans": 0,
+          "exp": "‘がんばります’ মানে ‘আমি সর্বোচ্চ চেষ্টা করব’।"
+        },
+        {
+          "id": "e11_q15",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Choose the phrase that means ‘That’s not correct’.",
+          "jp": "いいえ、（　　）",
+          "opts": [
+            "ちがいます",
+            "そうです",
+            "わかります"
+          ],
+          "ans": 0,
+          "exp": "‘ちがいます’ মানে ‘ভিন্ন, সঠিক নয়’।"
+        },
+        {
+          "id": "e11_q16",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Select the polite way to offer tea.",
+          "jp": "どうぞ、（　　）",
+          "opts": [
+            "お茶はいかがですか？",
+            "コーヒーは？",
+            "水をください"
+          ],
+          "ans": 0,
+          "exp": "‘お茶はいかがですか？’ হল চা অফার করার ভদ্র উপায়।"
+        },
+        {
+          "id": "e11_q17",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Choose the polite request for the bill.",
+          "jp": "すみません、（　　）",
+          "opts": [
+            "おかいけい、おねがいします",
+            "メニューください",
+            "トイレはどこですか"
+          ],
+          "ans": 0,
+          "exp": "‘お会計、お願いします’ হল বিল চাইতে ভদ্র অনুরোধ।"
+        },
+        {
+          "id": "e11_q18",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Select the phrase used to apologize for a rude act.",
+          "jp": "（　　）",
+          "opts": [
+            "しつれいしました",
+            "ありがとう",
+            "すみません"
+          ],
+          "ans": 0,
+          "exp": "‘しつれいしました’ হল ‘দুঃখিত, আমি রূঢ়তা করেছি’।"
+        },
+        {
+          "id": "e11_q19",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Choose the casual way to say ‘I see’.",
+          "jp": "へえ、（　　）",
+          "opts": [
+            "そうか",
+            "そうですか",
+            "なるほど"
+          ],
+          "ans": 0,
+          "exp": "‘そうか’ হল ‘আহা, বুঝলাম’ এর অনানুষ্ঠানিক প্রকাশ।"
+        }
+      ]
+    }
+  ]
+}

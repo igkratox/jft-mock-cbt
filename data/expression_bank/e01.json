@@ -1,0 +1,295 @@
+{
+  "id": "e01",
+  "title": "Expression Bank #01 · Greetings & Daily Polite Phrases",
+  "tier": "easy",
+  "subtitle": "Situational & Polite Expressions · 20 Questions · Easy Tier",
+  "timeMin": 12,
+  "sections": [
+    {
+      "name": "Conversation and Expression",
+      "timeMin": 12,
+      "questions": [
+        {
+          "id": "e01_q01",
+          "cat": "Expression",
+          "diff": "easy",
+          "prompt": "Choose the polite phrase a waiter uses to ask for the customer's order.",
+          "jp": "店員: 「すみません、（　　）。」",
+          "opts": [
+            "おうかがいします",
+            "おねがいします",
+            "いただきます"
+          ],
+          "ans": 0,
+          "exp": "ওউকাগাইশিমাসু মানে 'আপনার অর্ডার নিতে পারি?' এবং রেস্টুরেন্টে ব্যবহার হয়।"
+        },
+        {
+          "id": "e01_q02",
+          "cat": "Expression",
+          "diff": "easy",
+          "prompt": "Choose the phrase a cashier uses to tell the total amount.",
+          "jp": "レジ: 「（　　）5,000円です。」",
+          "opts": [
+            "おかいけい、～になります",
+            "おかげで、～です",
+            "おかげ、～です"
+          ],
+          "ans": 0,
+          "exp": "ওকাইকেই, ～ নিনারিমাসু মানে 'মোট টাকা ～' এবং বিল জানাতে ব্যবহার হয়।"
+        },
+        {
+          "id": "e01_q03",
+          "cat": "Expression",
+          "diff": "easy",
+          "prompt": "Choose the polite phrase used when meeting someone for the first time.",
+          "jp": "A: 「はじめまして、（　　）。」",
+          "opts": [
+            "おせわになります",
+            "おせんせいです",
+            "おせんたくです"
+          ],
+          "ans": 0,
+          "exp": "ওসেইয়া নিনারিমাসু মানে 'আপনার সাহায্য নেব' এবং প্রথম সাক্ষাতে ব্যবহার হয়।"
+        },
+        {
+          "id": "e01_q04",
+          "cat": "Expression",
+          "diff": "easy",
+          "prompt": "Choose the phrase used to call the next customer.",
+          "jp": "店員: 「（　　）どうぞ。」",
+          "opts": [
+            "おつぎのかた",
+            "おつぎのひと",
+            "おつぎの方"
+          ],
+          "ans": 0,
+          "exp": "ওৎসুগি নো কাতা মানে 'পরবর্তী ব্যক্তি' এবং সেবায় ব্যবহার হয়।"
+        },
+        {
+          "id": "e01_q05",
+          "cat": "Expression",
+          "diff": "easy",
+          "prompt": "Choose the polite question a server asks when offering to add something.",
+          "jp": "店員: 「ドリンクは（　　）？」",
+          "opts": [
+            "おつけしますか？",
+            "おつけますか？",
+            "おつけてください"
+          ],
+          "ans": 0,
+          "exp": "ওৎসুকে শিমাসু কা? মানে 'আপনি কি যোগ করতে চান?' এবং অফার করার সময় ব্যবহার হয়।"
+        },
+        {
+          "id": "e01_q06",
+          "cat": "Expression",
+          "diff": "easy",
+          "prompt": "Choose the polite phrase used to ask someone to inquire further.",
+          "jp": "A: 「詳しい情報は（　　）。」",
+          "opts": [
+            "おといあわせください",
+            "お問い合わせください",
+            "ご連絡ください"
+          ],
+          "ans": 0,
+          "exp": "ওতোইআওসে কুদাসাই মানে 'অনুগ্রহ করে জিজ্ঞাসা করুন' এবং তথ্য চাওয়ার সময় ব্যবহার হয়।"
+        },
+        {
+          "id": "e01_q07",
+          "cat": "Expression",
+          "diff": "easy",
+          "prompt": "Choose the phrase confirming a take‑out order.",
+          "jp": "店員: 「（　　）？」",
+          "opts": [
+            "おもちかえりですね",
+            "おもちかえりですか",
+            "おもちかえりでしょう"
+          ],
+          "ans": 0,
+          "exp": "ওমোচি কায়রি দেসু নে? মানে 'এটা টেক‑আউট, তাই না?' এবং নিশ্চিতকরণে ব্যবহার হয়।"
+        },
+        {
+          "id": "e01_q08",
+          "cat": "Expression",
+          "diff": "easy",
+          "prompt": "Choose the polite phrase a staff member says when handling luggage.",
+          "jp": "店員: 「お荷物は（　　）。」",
+          "opts": [
+            "おもちします",
+            "お持ちします",
+            "お持ちいたします"
+          ],
+          "ans": 0,
+          "exp": "ওমোচি শিমাসু মানে 'আমি আপনার লাগেজ বহন করব' এবং সেবায় ব্যবহার হয়।"
+        },
+        {
+          "id": "e01_q09",
+          "cat": "Expression",
+          "diff": "easy",
+          "prompt": "Choose the polite reminder to ensure nothing is left behind.",
+          "jp": "店員: 「（　　）ご確認ください。」",
+          "opts": [
+            "おわすれもののないよう、おおりください",
+            "お忘れもののないよう、ご確認ください",
+            "お忘れものがないよう、お願いします"
+          ],
+          "ans": 0,
+          "exp": "ওওয়াসুরে মোনো নো নাইয়ো, ওওরি কুদাসাই মানে 'অনুগ্রহ করে নিশ্চিত করুন যে কিছুই ভুলে না যান' এবং সতর্কতায় ব্যবহার হয়।"
+        },
+        {
+          "id": "e01_q10",
+          "cat": "Expression",
+          "diff": "easy",
+          "prompt": "Choose the formal way to say 'Certainly' after a request.",
+          "jp": "店員: 「予約をお願いします。」\n店員: 「（　　）。」",
+          "opts": [
+            "かしこまりました",
+            "了解しました",
+            "承知しました"
+          ],
+          "ans": 0,
+          "exp": "কাশিকোমারিমাশিতা মানে 'নিশ্চয়ই' এবং ব্যবসায়িক ক্ষেত্রে ব্যবহার হয়।"
+        },
+        {
+          "id": "e01_q11",
+          "cat": "Expression",
+          "diff": "easy",
+          "prompt": "Choose the polite way to say “I will guide you” in a shop.",
+          "jp": "店員: 「ご案内（　　）か？」",
+          "opts": [
+            "いたします",
+            "します",
+            "しません"
+          ],
+          "ans": 0,
+          "exp": "「ご案内いたします」は敬語で『案内します』の丁寧形です。"
+        },
+        {
+          "id": "e01_q12",
+          "cat": "Expression",
+          "diff": "easy",
+          "prompt": "Select the polite phrase asking if the customer wants to eat inside.",
+          "jp": "ウエイター: （　　）",
+          "opts": [
+            "こちらでおめしあがりですか？",
+            "外でお召し上がりですか？",
+            "テイクアウトですか？"
+          ],
+          "ans": 0,
+          "exp": "「こちらでおめしあがりですか？」は店内で食べるか尋ねる敬語です。"
+        },
+        {
+          "id": "e01_q13",
+          "cat": "Expression",
+          "diff": "easy",
+          "prompt": "Fill in the polite ending for a formal statement.",
+          "jp": "本日は晴天（　　）。",
+          "opts": [
+            "でございます",
+            "です",
+            "だ"
+          ],
+          "ans": 0,
+          "exp": "「でございます」は丁寧語で「です」の上位表現です。"
+        },
+        {
+          "id": "e01_q14",
+          "cat": "Expression",
+          "diff": "easy",
+          "prompt": "Choose the polite equivalent of “です”.",
+          "jp": "こちらは新商品（　　）。",
+          "opts": [
+            "でございます",
+            "です",
+            "だ"
+          ],
+          "ans": 0,
+          "exp": "「でございます」は「です」の敬語形です。"
+        },
+        {
+          "id": "e01_q15",
+          "cat": "Expression",
+          "diff": "easy",
+          "prompt": "Select the polite way to ask “What would you like?” at a restaurant.",
+          "jp": "店員: 「（　　）」",
+          "opts": [
+            "なにになさいますか？",
+            "なにがほしいですか？",
+            "なにをくださいか？"
+          ],
+          "ans": 0,
+          "exp": "「なにになさいますか？」は店員が客に丁寧に注文を尋ねる表現です。"
+        },
+        {
+          "id": "e01_q16",
+          "cat": "Expression",
+          "diff": "easy",
+          "prompt": "Choose the correct polite form for “becomes”.",
+          "jp": "この料理は辛く（　　）。",
+          "opts": [
+            "になります",
+            "です",
+            "なる"
+          ],
+          "ans": 0,
+          "exp": "「になります」は丁寧語で「なる」の敬語形です。"
+        },
+        {
+          "id": "e01_q17",
+          "cat": "Expression",
+          "diff": "easy",
+          "prompt": "Select the polite invitation “please come”.",
+          "jp": "ぜひ、（　　）。",
+          "opts": [
+            "いらしてください",
+            "来てください",
+            "お越しください"
+          ],
+          "ans": 0,
+          "exp": "「いらしてください」は敬語で「来てください」の丁寧形です。"
+        },
+        {
+          "id": "e01_q18",
+          "cat": "Expression",
+          "diff": "easy",
+          "prompt": "Choose the polite request “please answer”.",
+          "jp": "質問がありましたら、（　　）。",
+          "opts": [
+            "おこたえください",
+            "答えてください",
+            "ご回答ください"
+          ],
+          "ans": 0,
+          "exp": "「おこたえください」は敬語で「答えてください」の丁寧形です。"
+        },
+        {
+          "id": "e01_q19",
+          "cat": "Expression",
+          "diff": "easy",
+          "prompt": "Select the polite phrase meaning “I will inform you”.",
+          "jp": "新しい営業時間を（　　）。",
+          "opts": [
+            "おしらせします",
+            "知らせます",
+            "お知らせいたします"
+          ],
+          "ans": 0,
+          "exp": "「おしらせします」は敬語で「知らせます」の丁寧形です。"
+        },
+        {
+          "id": "e01_q20",
+          "cat": "Expression",
+          "diff": "easy",
+          "prompt": "Choose the polite request “please go out”.",
+          "jp": "外出の際は、必ずマスクを（　　）。",
+          "opts": [
+            "おでかけください",
+            "出てください",
+            "外出してください"
+          ],
+          "ans": 0,
+          "exp": "「おでかけください」は敬語で「外出してください」の丁寧形です。"
+        }
+      ]
+    }
+  ]
+}

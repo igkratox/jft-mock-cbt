@@ -1,0 +1,295 @@
+{
+  "id": "e09",
+  "title": "Expression Bank #09 · Visiting Someone & Hospitality",
+  "tier": "medium",
+  "subtitle": "Situational & Polite Expressions · 20 Questions · Medium Tier",
+  "timeMin": 12,
+  "sections": [
+    {
+      "name": "Conversation and Expression",
+      "timeMin": 12,
+      "questions": [
+        {
+          "id": "e09_q01",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "カードを（　　）",
+          "opts": [
+            "タッチしてください",
+            "スキャンしてください",
+            "挿入してください"
+          ],
+          "ans": 0,
+          "exp": "এখানে 'ট্যাপ করুন' অর্থে টাচ করা দরকার।"
+        },
+        {
+          "id": "e09_q02",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "コーヒー（　　）",
+          "opts": [
+            "でお願いします",
+            "をください",
+            "が欲しいです"
+          ],
+          "ans": 0,
+          "exp": "'でお願いします' ব্যবহার করা হয় অর্ডার করার সময়।"
+        },
+        {
+          "id": "e09_q03",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "（　　）",
+          "opts": [
+            "コーヒーでお願いします",
+            "コーヒーをください",
+            "コーヒーが欲しいです"
+          ],
+          "ans": 0,
+          "exp": "'কফি দিয়ে দিন' সবচেয়ে শিষ্টাচারপূর্ণ।"
+        },
+        {
+          "id": "e09_q04",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "荷物は、（　　）？",
+          "opts": [
+            "どうしますか",
+            "持ちますか",
+            "置きますか"
+          ],
+          "ans": 0,
+          "exp": "'どうしますか' ব্যবহার করা হয় পরামর্শ চাওয়ার জন্য।"
+        },
+        {
+          "id": "e09_q05",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "チケットは、（　　）？",
+          "opts": [
+            "どうしますか",
+            "買いますか",
+            "予約しますか"
+          ],
+          "ans": 0,
+          "exp": "'どうしますか' ব্যবহার করা হয় বিকল্প জানার জন্য।"
+        },
+        {
+          "id": "e09_q06",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "今日は散歩して、（　　）",
+          "opts": [
+            "きもちよかったです",
+            "楽しかったです",
+            "疲れました"
+          ],
+          "ans": 0,
+          "exp": "'きもちよかったです' মানে সতেজ লাগা।"
+        },
+        {
+          "id": "e09_q07",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "ただいま、（　　）",
+          "opts": [
+            "つきました",
+            "帰ります",
+            "出ました"
+          ],
+          "ans": 0,
+          "exp": "'つきました' মানে বাড়িতে পৌঁছেছি।"
+        },
+        {
+          "id": "e09_q08",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "おつりのお取り忘れに！（　　）",
+          "opts": [
+            "つり銭のお取り忘れに！",
+            "お金が足りません！",
+            "レシートをください！"
+          ],
+          "ans": 0,
+          "exp": "'つり銭のお取り忘れに！' মানে পরিবর্তে টাকা নিতে ভুলে গেছেন।"
+        },
+        {
+          "id": "e09_q09",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "ご飯、美味しかった（　　）",
+          "opts": [
+            "よかったです",
+            "高かったです",
+            "まずかったです"
+          ],
+          "ans": 0,
+          "exp": "'よかったです' মানে খাবারটি ভালো ছিল।"
+        },
+        {
+          "id": "e09_q10",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "（　　）",
+          "opts": [
+            "それは、よかったですね",
+            "それは、残念ですね",
+            "それは、すごいです"
+          ],
+          "ans": 0,
+          "exp": "'それは、よかったですね' ব্যবহার করা হয় শুভেচ্ছা জানাতে।"
+        },
+        {
+          "id": "e09_q11",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "A: 「お元気ですか？」 B: 「（　　）。」",
+          "opts": [
+            "おかげさまで",
+            "すみません",
+            "どういたしまして"
+          ],
+          "ans": 0,
+          "exp": "‘おかげさまで’ মানে ‘আপনার সাহায্যে আমি ভালো আছি’।"
+        },
+        {
+          "id": "e09_q12",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "A: 「今日は寒いですね。」 B: 「（　　）。」",
+          "opts": [
+            "そうなんですか",
+            "そうですか",
+            "そうです"
+          ],
+          "ans": 0,
+          "exp": "‘そうなんですか’ মানে ‘এটা সত্যি?’, অবাক হয়ে জিজ্ঞাসা।"
+        },
+        {
+          "id": "e09_q13",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "A: 「どこへ行きたいですか？」 B: 「（　　）。」",
+          "opts": [
+            "そうだなあ",
+            "そうですか",
+            "そうです"
+          ],
+          "ans": 0,
+          "exp": "‘そうだなあ’ মানে ‘হুম, ভাবছি…’ চিন্তা করার সময়।"
+        },
+        {
+          "id": "e09_q14",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "A: 「この料理、どう思いますか？」 B: 「（　　）。」",
+          "opts": [
+            "そうね……",
+            "そうですか",
+            "そうです"
+          ],
+          "ans": 0,
+          "exp": "‘そうね……’ মানে ‘হুম…’ চিন্তা করে উত্তর।"
+        },
+        {
+          "id": "e09_q15",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "A: 「コートはどこに置きますか？」 B: 「（　　）。」",
+          "opts": [
+            "ここでいいです",
+            "そこです",
+            "あちらです"
+          ],
+          "ans": 0,
+          "exp": "‘ここでいいです’ মানে ‘এখানেই ঠিক আছে’।"
+        },
+        {
+          "id": "e09_q16",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "A: 「駅はどこですか？」 B: 「（　　）。」",
+          "opts": [
+            "どのへん？",
+            "どこですか？",
+            "いつですか？"
+          ],
+          "ans": 0,
+          "exp": "‘どのへん？’ মানে ‘কোথায় ঠিক‑কোথায়?’ পুনরায় জিজ্ঞাসা।"
+        },
+        {
+          "id": "e09_q17",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "A: 「それ、なんですか？」 B: 「（　　）。」",
+          "opts": [
+            "それ、なんですか？",
+            "それ、どこですか？",
+            "それ、いくらですか？"
+          ],
+          "ans": 0,
+          "exp": "‘それ、なんですか？’ মানে ‘এটা কী?’ জিজ্ঞাসা।"
+        },
+        {
+          "id": "e09_q18",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "A: 「プレゼンテーションをしますか？」 B: 「（　　）。」",
+          "opts": [
+            "じしんがありません",
+            "がんばります",
+            "できません"
+          ],
+          "ans": 0,
+          "exp": "‘じしんがありません’ মানে ‘আমি আত্মবিশ্বাসী নই’।"
+        },
+        {
+          "id": "e09_q19",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "A: 「上手ですね。」 B: 「（　　）。」",
+          "opts": [
+            "そんなことないです",
+            "ありがとう",
+            "すごいです"
+          ],
+          "ans": 0,
+          "exp": "‘そんなことないです’ মানে ‘এটা সত্য নয়’, বিনয়ী প্রত্যাখ্যান।"
+        },
+        {
+          "id": "e09_q20",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "A: 「すごいですね。」 B: 「（　　）。」",
+          "opts": [
+            "まだまだです",
+            "上手です",
+            "完璧です"
+          ],
+          "ans": 0,
+          "exp": "‘まだまだです’ মানে ‘এখনো অনেক দূর বাকি আছে’।"
+        }
+      ]
+    }
+  ]
+}

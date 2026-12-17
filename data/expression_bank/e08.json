@@ -1,0 +1,295 @@
+{
+  "id": "e08",
+  "title": "Expression Bank #08 · Workplace & Arubaito Expressions",
+  "tier": "medium",
+  "subtitle": "Situational & Polite Expressions · 20 Questions · Medium Tier",
+  "timeMin": 12,
+  "sections": [
+    {
+      "name": "Conversation and Expression",
+      "timeMin": 12,
+      "questions": [
+        {
+          "id": "e08_q01",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Choose the correct reply about tomorrow's schedule.",
+          "jp": "A: 今週の予定は？ B: （　　）",
+          "opts": [
+            "明日パーティーです。",
+            "明日会議があります。",
+            "明日は休みです。"
+          ],
+          "ans": 0,
+          "exp": "এখানে বলা হচ্ছে আগামীকাল পার্টি আছে।"
+        },
+        {
+          "id": "e08_q02",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Select the appropriate response showing anticipation.",
+          "jp": "A: 明日のパーティー、楽しみですか？ B: （　　）",
+          "opts": [
+            "たのしみですね。",
+            "たのしみですか？",
+            "たのしんでください。"
+          ],
+          "ans": 0,
+          "exp": "এখানে উত্তরে আনন্দের প্রত্যাশা প্রকাশ করা হচ্ছে।"
+        },
+        {
+          "id": "e08_q03",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Choose the phrase to cheer up the group before starting the party.",
+          "jp": "A: さあ、みんな集合です。 B: （　　）",
+          "opts": [
+            "たのしもう！",
+            "たのしんでください！",
+            "たのしみましょう！"
+          ],
+          "ans": 0,
+          "exp": "এখানে উৎসাহিত করে পার্টি উপভোগ করার আহ্বান করা হচ্ছে।"
+        },
+        {
+          "id": "e08_q04",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Select the phrase to politely decline and suggest another time.",
+          "jp": "A: 今度の飲み会、来られますか？ B: （　　）",
+          "opts": [
+            "またこんど",
+            "今度は無理です",
+            "ぜひ行きたいです"
+          ],
+          "ans": 0,
+          "exp": "এখানে আবার অন্য সময়ে দেখা হবে বলে ইঙ্গিত করা হচ্ছে।"
+        },
+        {
+          "id": "e08_q05",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Choose the phrase to express uncertainty about the deadline.",
+          "jp": "A: 納期はいつですか？ B: （　　）",
+          "opts": [
+            "まだわかりません",
+            "すぐに決まります",
+            "来週です"
+          ],
+          "ans": 0,
+          "exp": "এখানে এখনও জানি না বলে প্রকাশ করা হচ্ছে।"
+        },
+        {
+          "id": "e08_q06",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Select the concise acknowledgement after receiving instructions.",
+          "jp": "A: 書類をコピーしてください。 B: （　　）",
+          "opts": [
+            "りょうかい",
+            "了解です",
+            "わかりました"
+          ],
+          "ans": 0,
+          "exp": "এখানে সংক্ষেপে 'বোঝা গেছি' বলা হচ্ছে।"
+        },
+        {
+          "id": "e08_q07",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Choose the proper announcement for passengers before alighting.",
+          "jp": "アナウンス: 駅に着きました。 （　　）",
+          "opts": [
+            "おわすれ物のないよう、お降りください",
+            "お忘れ物がないかご確認ください。",
+            "お降りの際はご注意ください。"
+          ],
+          "ans": 0,
+          "exp": "এখানে যাত্রীদের জিনিস না ভুলে গিয়ে নামতে বলছে।"
+        },
+        {
+          "id": "e08_q08",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Select the empathetic response to someone's busy week.",
+          "jp": "A: 今週は仕事が山積みです。 B: （　　）",
+          "opts": [
+            "たいへんですね",
+            "大変ですか",
+            "頑張ってください"
+          ],
+          "ans": 0,
+          "exp": "এখানে সহানুভূতি প্রকাশ করা হচ্ছে।"
+        },
+        {
+          "id": "e08_q09",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Choose the casual apology after bumping into someone.",
+          "jp": "A: すみません、道を譲ります。 B: （　　）",
+          "opts": [
+            "すいません",
+            "ありがとう",
+            "すみませんでした"
+          ],
+          "ans": 0,
+          "exp": "এখানে সংক্ষিপ্তভাবে দুঃখ প্রকাশ করা হচ্ছে।"
+        },
+        {
+          "id": "e08_q10",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Select the informal way to say \"Sorry\" in Japanese.",
+          "jp": "A: 昨日遅くまで起きてたんだね。 B: （　　）",
+          "opts": [
+            "ごめん",
+            "すみません",
+            "失礼しました"
+          ],
+          "ans": 0,
+          "exp": "এখানে অনানুষ্ঠানিকভাবে দুঃখ প্রকাশ করা হচ্ছে।"
+        },
+        {
+          "id": "e08_q11",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "A: 「今日、早めにミーティングを始めようか？」 B: 「（　　）。」",
+          "opts": [
+            "そうだね",
+            "そうですか",
+            "そうしたら"
+          ],
+          "ans": 0,
+          "exp": "এই বাক্যটি সম্মতি প্রকাশ করে।"
+        },
+        {
+          "id": "e08_q12",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "上司: 「この企画、どう思いますか？」 部下: 「（　　）。」",
+          "opts": [
+            "そうですね",
+            "そうだね",
+            "そうですか"
+          ],
+          "ans": 0,
+          "exp": "সম্মতি ও ভাবনা প্রকাশ করে।"
+        },
+        {
+          "id": "e08_q13",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "同僚: 「このボタンの機能は何ですか？」 私: 「（　　）。」",
+          "opts": [
+            "ちょっと、わからないですね",
+            "ちょっと、知っています",
+            "すぐ、わかります"
+          ],
+          "ans": 0,
+          "exp": "অল্প সময়ের জন্য না জানার প্রকাশ।"
+        },
+        {
+          "id": "e08_q14",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "電話で: 「担当者に確認しますので、（　　）。」",
+          "opts": [
+            "まっててください",
+            "すぐに行きます",
+            "ごめんなさい"
+          ],
+          "ans": 0,
+          "exp": "অনুরোধ করে অপেক্ষা করতে বলছে।"
+        },
+        {
+          "id": "e08_q15",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "上司: 「書類を今日中にまとめてください。」 部下: 「（　　）。」",
+          "opts": [
+            "わかった",
+            "わかります",
+            "わかりません"
+          ],
+          "ans": 0,
+          "exp": "বুঝে নেওয়ার স্বীকারোক্তি।"
+        },
+        {
+          "id": "e08_q16",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "同僚: 「明日の会議は10時からです。」 私: 「（　　）。」",
+          "opts": [
+            "わかりました",
+            "了解です",
+            "了解しました"
+          ],
+          "ans": 0,
+          "exp": "কাজের তথ্য বুঝে নেওয়া।"
+        },
+        {
+          "id": "e08_q17",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "A: 「私は田中です。」 B: 「（　　）。」",
+          "opts": [
+            "です",
+            "だ",
+            "でございます"
+          ],
+          "ans": 0,
+          "exp": "শিষ্টাচারপূর্ণ পরিচয়।"
+        },
+        {
+          "id": "e08_q18",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "同僚: 「資料をコピーしました。」 私: 「（　　）。」",
+          "opts": [
+            "いいです",
+            "ありがとうございます",
+            "すみません"
+          ],
+          "ans": 0,
+          "exp": "ধন্যবাদ বা গ্রহণের স্বীকারোক্তি।"
+        },
+        {
+          "id": "e08_q19",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "上司: 「コーヒーはいかがですか？」 部下: 「（　　）。」",
+          "opts": [
+            "けっこうです",
+            "はい、お願いします",
+            "いいです"
+          ],
+          "ans": 0,
+          "exp": "শিষ্টাচারপূর্ণ প্রত্যাখ্যান।"
+        },
+        {
+          "id": "e08_q20",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "店員: 「（　　）。」 お客: 「はい、お願いします。」",
+          "opts": [
+            "お会計、1,000 円になります。",
+            "お会計、1,200 円です。",
+            "お会計、無料です。"
+          ],
+          "ans": 0,
+          "exp": "মোট টাকা জানানো।"
+        }
+      ]
+    }
+  ]
+}

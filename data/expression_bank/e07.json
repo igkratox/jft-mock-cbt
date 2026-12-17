@@ -1,0 +1,295 @@
+{
+  "id": "e07",
+  "title": "Expression Bank #07 · Apologies, Thanks & Excuses",
+  "tier": "medium",
+  "subtitle": "Situational & Polite Expressions · 20 Questions · Medium Tier",
+  "timeMin": 12,
+  "sections": [
+    {
+      "name": "Conversation and Expression",
+      "timeMin": 12,
+      "questions": [
+        {
+          "id": "e07_q01",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "A: 「このペン、どうぞ。」 B: 「（　　）。」",
+          "opts": [
+            "つかってください",
+            "使ってもいいですか",
+            "使ってくださいね"
+          ],
+          "ans": 0,
+          "exp": "‘つかってください’ মানে ‘দয়া করে ব্যবহার করুন’।"
+        },
+        {
+          "id": "e07_q02",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "A: 「このスープ、（　　）？」 B: 「とてもおいしいです。」",
+          "opts": [
+            "どう？",
+            "どうですか？",
+            "どうやって？"
+          ],
+          "ans": 0,
+          "exp": "‘どう？’ মানে ‘কেমন?’ অনানুষ্ঠানিকভাবে ব্যবহার হয়।"
+        },
+        {
+          "id": "e07_q03",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "A: 「靴を（　　）。」 B: 「はい、すぐに。」",
+          "opts": [
+            "ぬいでください",
+            "はいてください",
+            "脱いでください"
+          ],
+          "ans": 0,
+          "exp": "‘ぬいでください’ মানে ‘দয়া করে খুলে ফেলুন (শু)’।"
+        },
+        {
+          "id": "e07_q04",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "A: 「青いシャツはありますか？」 B: 「（　　）。」",
+          "opts": [
+            "ありました",
+            "あります",
+            "ありませんでした"
+          ],
+          "ans": 0,
+          "exp": "‘ありました’ মানে ‘ছিল/পেয়েছি’।"
+        },
+        {
+          "id": "e07_q05",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "A: 「鍵がないんです。探してくれますか？」 B: 「（　　）。」",
+          "opts": [
+            "さがしてみます",
+            "さがします",
+            "さがしてあげます"
+          ],
+          "ans": 0,
+          "exp": "‘さがしてみます’ মানে ‘আমি খুঁজে দেখব’।"
+        },
+        {
+          "id": "e07_q06",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "A: 「遅くなってすみません。」 B: 「（　　）。」",
+          "opts": [
+            "おそいですね",
+            "はやいですね",
+            "おそいです"
+          ],
+          "ans": 0,
+          "exp": "‘おそいですね’ মানে ‘দেরি হয়েছে, তাই না’।"
+        },
+        {
+          "id": "e07_q07",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "A: 「コーヒーを飲みませんか？」 B: 「（　　）。」",
+          "opts": [
+            "コーヒーにしましょう",
+            "コーヒーを飲みましょう",
+            "コーヒーがいいです"
+          ],
+          "ans": 0,
+          "exp": "‘～にしましょう’ মানে ‘... নিই’ প্রস্তাবের পর সম্মতি।"
+        },
+        {
+          "id": "e07_q08",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "A: 「今日は早く来ました。」 B: 「（　　）。」",
+          "opts": [
+            "はやいですね",
+            "おそいですね",
+            "はやいです"
+          ],
+          "ans": 0,
+          "exp": "‘はやいですね’ মানে ‘শিগগিরই, তাই না’।"
+        },
+        {
+          "id": "e07_q09",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "A: 「ペンはありますか？」 B: 「（　　）。」",
+          "opts": [
+            "ありますよ",
+            "ありませんよ",
+            "ありますね"
+          ],
+          "ans": 0,
+          "exp": "‘ありますよ’ মানে ‘আছে, জানি’।"
+        },
+        {
+          "id": "e07_q10",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "A: 「手伝いましょうか？」 B: 「（　　）。」",
+          "opts": [
+            "いいよ",
+            "大丈夫です",
+            "やめて"
+          ],
+          "ans": 0,
+          "exp": "‘いいよ’ মানে ‘ঠিক আছে, করো’।"
+        },
+        {
+          "id": "e07_q11",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "A: 「ごめん、遅くなっちゃって。」 B: 「（　　）。」",
+          "opts": [
+            "でんわがありました",
+            "ちょっと用事がありました",
+            "体調が悪くなりました"
+          ],
+          "ans": 0,
+          "exp": "বিলম্বের কারণ ফোন কল পাওয়া।"
+        },
+        {
+          "id": "e07_q12",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "A: クライアントに（　　）お願いします。",
+          "opts": [
+            "でんわしてください",
+            "メールしてください",
+            "訪問してください"
+          ],
+          "ans": 0,
+          "exp": "ক্লায়েন্টকে ফোন করতে অনুরোধ।"
+        },
+        {
+          "id": "e07_q13",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "A: テストで満点だったね。 B: （　　）。",
+          "opts": [
+            "えらいですね",
+            "すごいですね",
+            "頑張ってね"
+          ],
+          "ans": 0,
+          "exp": "ভালো কাজের প্রশংসা।"
+        },
+        {
+          "id": "e07_q14",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "A: 毎日勉強して（　　）。",
+          "opts": [
+            "えらいですね",
+            "すごいです",
+            "大変ですね"
+          ],
+          "ans": 0,
+          "exp": "দৈনিক অধ্যয়নের প্রশংসা।"
+        },
+        {
+          "id": "e07_q15",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "A: 席はこの位置で（　　）。",
+          "opts": [
+            "これでいいかなあ",
+            "これで大丈夫ですか",
+            "これで問題ないですか"
+          ],
+          "ans": 0,
+          "exp": "বিবেচনা করে অনুমোদন চাওয়া।"
+        },
+        {
+          "id": "e07_q16",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "A: ラーメン食べに行かない？ B: （　　）。",
+          "opts": [
+            "そうですねえ",
+            "いいですね",
+            "そうしよう"
+          ],
+          "ans": 0,
+          "exp": "সামান্য সময় নিয়ে সম্মতি।"
+        },
+        {
+          "id": "e07_q17",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "A: 試合に負けたんだ。 B: （　　）。",
+          "opts": [
+            "ざんねん",
+            "残念です",
+            "残念だ"
+          ],
+          "ans": 0,
+          "exp": "দুঃখ প্রকাশ।"
+        },
+        {
+          "id": "e07_q18",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "A: 宿題が遅れたんだね。 B: （　　）。",
+          "opts": [
+            "ざんねんです",
+            "残念です",
+            "残念だ"
+          ],
+          "ans": 0,
+          "exp": "শ্রদ্ধাসহ দুঃখ প্রকাশ।"
+        },
+        {
+          "id": "e07_q19",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "A: 明日映画に行こうか。 B: （　　）。",
+          "opts": [
+            "そうですね",
+            "いいですね",
+            "そうしよう"
+          ],
+          "ans": 0,
+          "exp": "সম্মতি ও স্বীকৃতি।"
+        },
+        {
+          "id": "e07_q20",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "A: 旅行が楽しみだね。 B: （　　）。",
+          "opts": [
+            "たのしみですね",
+            "楽しみです",
+            "楽しみだね"
+          ],
+          "ans": 0,
+          "exp": "উদ্দীপনা প্রকাশ।"
+        }
+      ]
+    }
+  ]
+}

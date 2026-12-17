@@ -1,0 +1,295 @@
+{
+  "id": "e06",
+  "title": "Expression Bank #06 · Requests, Permission & Asking Help",
+  "tier": "medium",
+  "subtitle": "Situational & Polite Expressions · 20 Questions · Medium Tier",
+  "timeMin": 12,
+  "sections": [
+    {
+      "name": "Conversation and Expression",
+      "timeMin": 12,
+      "questions": [
+        {
+          "id": "e06_q01",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Choose the best response confirming what the other person said.",
+          "jp": "A: 「今日は雨が降っているね。」 B: 「（　　）。」",
+          "opts": [
+            "そうそう",
+            "そうですか",
+            "そうだね"
+          ],
+          "ans": 0,
+          "exp": "「そうそう」 মানে 'হ্যাঁ, ঠিক তাই' এবং নিশ্চিতকরণে ব্যবহার হয়।"
+        },
+        {
+          "id": "e06_q02",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Ask politely if someone can do something.",
+          "jp": "日本語が（　　）",
+          "opts": [
+            "話せますか",
+            "できますか",
+            "聞こえますか"
+          ],
+          "ans": 1,
+          "exp": "「できますか」 মানে 'আপনি কি করতে পারেন?' এবং বিনয়ীভাবে জিজ্ঞাসা করতে ব্যবহার হয়।"
+        },
+        {
+          "id": "e06_q03",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Ask what something is when you hear a sound.",
+          "jp": "それは（　　）",
+          "opts": [
+            "なんですか",
+            "どこですか",
+            "いつですか"
+          ],
+          "ans": 0,
+          "exp": "「なんですか」 মানে 'এটা কী?' এবং অজানা বস্তু বা শব্দের ক্ষেত্রে ব্যবহার হয়।"
+        },
+        {
+          "id": "e06_q04",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Ask the name of an object politely.",
+          "jp": "これは何と（　　）",
+          "opts": [
+            "言いますか",
+            "いいますか",
+            "なんといいますか"
+          ],
+          "ans": 2,
+          "exp": "「なんといいますか」 মানে 'এটি কী নামে ডাকা হয়?' এবং ভদ্রভাবে জিজ্ঞাসা করা হয়।"
+        },
+        {
+          "id": "e06_q05",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Request to see an item in a store.",
+          "jp": "このシャツを（　　）",
+          "opts": [
+            "見せてください",
+            "みせてください",
+            "見せて"
+          ],
+          "ans": 1,
+          "exp": "「みせてください」 মানে 'দেখান দয়া করে' এবং অনুরোধে ব্যবহার হয়।"
+        },
+        {
+          "id": "e06_q06",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Ask the reason for being late.",
+          "jp": "遅刻した（　　）",
+          "opts": [
+            "からですか",
+            "のですか",
+            "ですか"
+          ],
+          "ans": 0,
+          "exp": "「～からですか」 মানে 'এটা ... থেকে?' এবং কারণ জিজ্ঞাসায় ব্যবহার হয়।"
+        },
+        {
+          "id": "e06_q07",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Finish a self-introduction politely.",
+          "jp": "はじめまして、（　　）",
+          "opts": [
+            "どうぞよろしくお願いします",
+            "よろしくお願いします",
+            "はじめまして"
+          ],
+          "ans": 0,
+          "exp": "「どうぞよろしくお願いします」 মানে 'দয়া করে ভালোভাবে সহযোগিতা করুন' এবং প্রথম পরিচয়ে ব্যবহার হয়।"
+        },
+        {
+          "id": "e06_q08",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Ask where someone comes from.",
+          "jp": "日本へようこそ、（　　）",
+          "opts": [
+            "どちらからですか",
+            "どこから来ましたか",
+            "どちらですか"
+          ],
+          "ans": 0,
+          "exp": "「どちらからですか」 মানে 'আপনি কোথা থেকে এসেছেন?' এবং ভদ্রভাবে জিজ্ঞাসা করা হয়।"
+        },
+        {
+          "id": "e06_q09",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Introduce someone politely.",
+          "jp": "次に、私が（　　）",
+          "opts": [
+            "紹介します",
+            "しょうがいします",
+            "ご紹介します"
+          ],
+          "ans": 0,
+          "exp": "「紹介します」 মানে 'আমি পরিচয় করিয়ে দেব' এবং আনুষ্ঠানিকভাবে ব্যবহার হয়।"
+        },
+        {
+          "id": "e06_q10",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Respond casually to an explanation.",
+          "jp": "（　　）",
+          "opts": [
+            "そうか",
+            "そうですか",
+            "なるほど"
+          ],
+          "ans": 0,
+          "exp": "「そうか」 মানে 'আহা, বুঝলাম' এবং অনানুষ্ঠানিকভাবে ব্যবহার হয়।"
+        },
+        {
+          "id": "e06_q11",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Choose the appropriate reply when meeting someone for the first time.",
+          "jp": "A: 「はじめまして、やまだです。」 B: 「（　　）。」",
+          "opts": [
+            "どうぞよろしくお願いします",
+            "すみません",
+            "お疲れ様です"
+          ],
+          "ans": 0,
+          "exp": "প্রথম পরিচয়ে 'どうぞよろしくお願いします' ব্যবহার করা হয়।"
+        },
+        {
+          "id": "e06_q12",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Choose the polite way to decline an offer.",
+          "jp": "店員: 「お茶、もう一杯いかがですか？」 客: 「（　　）。」",
+          "opts": [
+            "いえ、けっこうです",
+            "はい、お願いします",
+            "すみません、もういります"
+          ],
+          "ans": 0,
+          "exp": "'いえ、けっこうです' ব্যবহার করা হয় যখন আপনি বিনয়পূর্ণভাবে না বলতে চান।"
+        },
+        {
+          "id": "e06_q13",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Select the phrase that expresses liking something.",
+          "jp": "友達: 「この寿司、好きですか？」 私: 「（　　）。」",
+          "opts": [
+            "すきです",
+            "嫌いです",
+            "まあまあです"
+          ],
+          "ans": 0,
+          "exp": "'すきです' মানে \"আমি পছন্দ করি\"।"
+        },
+        {
+          "id": "e06_q14",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Choose the phrase to politely say you’re not really into something.",
+          "jp": "店員: 「コーヒーはいかがですか？」 私: 「コーヒーは（　　）。」",
+          "opts": [
+            "はちょっと…",
+            "好きです",
+            "大丈夫です"
+          ],
+          "ans": 0,
+          "exp": "'はちょっと…' ব্যবহার করা হয় যখন আপনি কিছুটা অনিচ্ছুক।"
+        },
+        {
+          "id": "e06_q15",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Select the greeting used by shop staff when a customer enters.",
+          "jp": "店員: 「（　　）」",
+          "opts": [
+            "いらっしゃいませ",
+            "こんにちは",
+            "おはようございます"
+          ],
+          "ans": 0,
+          "exp": "'いらっしゃいませ' হল দোকানে গ্রাহককে স্বাগত জানাতে ব্যবহৃত অভিব্যক্তি।"
+        },
+        {
+          "id": "e06_q16",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Choose the polite request form to ask for something.",
+          "jp": "ウェイター: 「お水を（　　）？」",
+          "opts": [
+            "ください",
+            "もらって",
+            "いただき"
+          ],
+          "ans": 0,
+          "exp": "'ください' ব্যবহার করা হয় যখন আপনি ভদ্রভাবে কিছু চাচ্ছেন।"
+        },
+        {
+          "id": "e06_q17",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Choose the appropriate response to the question \"ここ、いいですか？\"",
+          "jp": "A: 「ここ、いいですか？」 B: 「（　　）」",
+          "opts": [
+            "はい、いいです",
+            "すみません、だめです",
+            "はい、どうぞ"
+          ],
+          "ans": 0,
+          "exp": "'はい、いいです' হল স্বীকৃতি দিয়ে অনুমতি দেওয়ার সঠিক উত্তর।"
+        },
+        {
+          "id": "e06_q18",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Select the phrase used when ordering takeout.",
+          "jp": "客: 「（　　）お願いします」",
+          "opts": [
+            "テイクアウトで",
+            "イートインで",
+            "デリバリーで"
+          ],
+          "ans": 0,
+          "exp": "'テイクアウトで' মানে \"টেকআউটের জন্য\"।"
+        },
+        {
+          "id": "e06_q19",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Choose the phrase to ask \"How is it?\" about something.",
+          "jp": "友達: 「映画、（　　）？」",
+          "opts": [
+            "どうですか？",
+            "好きですか？",
+            "見ましたか？"
+          ],
+          "ans": 0,
+          "exp": "'どうですか？' ব্যবহার করা হয় কোনো জিনিসের অবস্থার সম্পর্কে জিজ্ঞেস করতে।"
+        },
+        {
+          "id": "e06_q20",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Select the phrase to state \"I'll have ～\" when ordering.",
+          "jp": "店員: 「何にしますか？」 私: 「（　　）」。",
+          "opts": [
+            "コーヒーにします",
+            "コーヒーをください",
+            "コーヒーが欲しいです"
+          ],
+          "ans": 0,
+          "exp": "'コーヒーにします' অর্থ \"আমি কফি নেব।\""
+        }
+      ]
+    }
+  ]
+}

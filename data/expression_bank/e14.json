@@ -1,0 +1,295 @@
+{
+  "id": "e14",
+  "title": "Expression Bank #14 · Weather, Seasons & Small Talk",
+  "tier": "hard",
+  "subtitle": "Situational & Polite Expressions · 20 Questions · Hard Tier",
+  "timeMin": 12,
+  "sections": [
+    {
+      "name": "Conversation and Expression",
+      "timeMin": 12,
+      "questions": [
+        {
+          "id": "e14_q01",
+          "cat": "Expression",
+          "diff": "hard",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "A: 「この展示室では（　　）。」",
+          "opts": [
+            "写真撮影はご遠慮ください",
+            "写真撮影はご自由にどうぞ",
+            "写真撮影はご案内します"
+          ],
+          "ans": 0,
+          "exp": "ফটো তোলা নিষিদ্ধ, তাই অনুরোধ করা হয় ‘ご遠慮ください’।"
+        },
+        {
+          "id": "e14_q02",
+          "cat": "Expression",
+          "diff": "hard",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "B: 「お茶は要りますか？」 A: 「（　　）。」",
+          "opts": [
+            "えんりょ",
+            "どうぞ",
+            "すみません"
+          ],
+          "ans": 0,
+          "exp": "‘遠慮’ মানে ‘না, ধন্যবাদ’।"
+        },
+        {
+          "id": "e14_q03",
+          "cat": "Expression",
+          "diff": "hard",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "エレベーターが故障しています。皆さん、（　　）をご利用ください。",
+          "opts": [
+            "かいだん",
+            "エレベーター",
+            "エスカレーター"
+          ],
+          "ans": 0,
+          "exp": "‘階段’ মানে ‘সিঁড়ি’।"
+        },
+        {
+          "id": "e14_q04",
+          "cat": "Expression",
+          "diff": "hard",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "エレベーター工事のため、本日は階段をご（　　）。",
+          "opts": [
+            "利用ください",
+            "遠慮ください",
+            "案内ください"
+          ],
+          "ans": 0,
+          "exp": "‘ご利用ください’ মানে ‘অনুগ্রহ করে ব্যবহার করুন’।"
+        },
+        {
+          "id": "e14_q05",
+          "cat": "Expression",
+          "diff": "hard",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "上司からの指示を受けて、（　　）と返事した。",
+          "opts": [
+            "了解",
+            "了解です",
+            "了解しました"
+          ],
+          "ans": 0,
+          "exp": "‘了解’ মানে ‘বুঝেছি’।"
+        },
+        {
+          "id": "e14_q06",
+          "cat": "Expression",
+          "diff": "hard",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "このサービスは（　　）をご利用ください。",
+          "opts": [
+            "ご利用ください",
+            "ご遠慮ください",
+            "ご案内ください"
+          ],
+          "ans": 0,
+          "exp": "‘ご利用ください’ মানে ‘অনুগ্রহ করে ব্যবহার করুন’।"
+        },
+        {
+          "id": "e14_q07",
+          "cat": "Expression",
+          "diff": "hard",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "チケットは（　　）からお預かりします。",
+          "opts": [
+            "1000 円から",
+            "1000 円まで",
+            "1000 円を"
+          ],
+          "ans": 0,
+          "exp": "‘1000円から’ মানে ‘১,০০০ ইয়েন থেকে’।"
+        },
+        {
+          "id": "e14_q08",
+          "cat": "Expression",
+          "diff": "hard",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "荷物は（　　）します。",
+          "opts": [
+            "お預かり",
+            "ご案内",
+            "お持ち"
+          ],
+          "ans": 0,
+          "exp": "‘お預かりします’ মানে ‘আপনার জিনিস সংরক্ষণ করব’।"
+        },
+        {
+          "id": "e14_q09",
+          "cat": "Expression",
+          "diff": "hard",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "このコーナーの品は（　　）お取りください。",
+          "opts": [
+            "自由に",
+            "自由の",
+            "自由が"
+          ],
+          "ans": 0,
+          "exp": "‘自由に’ মানে ‘স্বাধীনভাবে’।"
+        },
+        {
+          "id": "e14_q10",
+          "cat": "Expression",
+          "diff": "hard",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "このレストランは和食（　　）があります。",
+          "opts": [
+            "りょうり",
+            "りょうりん",
+            "りょうれ"
+          ],
+          "ans": 0,
+          "exp": "‘料理’ মানে ‘রান্না/ডিশ’।"
+        },
+        {
+          "id": "e14_q11",
+          "cat": "Expression",
+          "diff": "hard",
+          "prompt": "Choose the best expression to thank the host for the meal.",
+          "jp": "A: 「ごちそうさまでした。」 B: 「（　　）。」",
+          "opts": [
+            "ご料理ありがとうございました",
+            "ごちそうありがとうございました",
+            "ご飯ありがとうございました"
+          ],
+          "ans": 0,
+          "exp": "বাতিলের খাবারের জন্য কৃতজ্ঞতা প্রকাশের সর্বোচ্চ শিষ্টাচার।"
+        },
+        {
+          "id": "e14_q12",
+          "cat": "Expression",
+          "diff": "hard",
+          "prompt": "Select the phrase a shop clerk uses when handing over an item.",
+          "jp": "店員: 「（　　）。」",
+          "opts": [
+            "どれどれ",
+            "どうぞ",
+            "それでは"
+          ],
+          "ans": 0,
+          "exp": "হাতের দিকে ইশারা করে \"দেখো\" অর্থে ব্যবহার হয়।"
+        },
+        {
+          "id": "e14_q13",
+          "cat": "Expression",
+          "diff": "hard",
+          "prompt": "Choose the polite way to ask the departure time.",
+          "jp": "旅行代理店: 「（　　）？」",
+          "opts": [
+            "いつご出発なさいますか？",
+            "いつご出発ですか？",
+            "いつ出発ですか？"
+          ],
+          "ans": 0,
+          "exp": "সর্বোচ্চ শিষ্টাচারপূর্ণ প্রশ্ন।"
+        },
+        {
+          "id": "e14_q14",
+          "cat": "Expression",
+          "diff": "hard",
+          "prompt": "Select the polite way to ask \"Will you do it?\"",
+          "jp": "店員: 「（　　）？」",
+          "opts": [
+            "しますか",
+            "しませんか",
+            "したいですか"
+          ],
+          "ans": 0,
+          "exp": "সরাসরি কিন্তু শিষ্টাচারপূর্ণ প্রশ্ন।"
+        },
+        {
+          "id": "e14_q15",
+          "cat": "Expression",
+          "diff": "hard",
+          "prompt": "Choose the formal request for understanding and cooperation.",
+          "jp": "メールの締めくくり: 「（　　）。」",
+          "opts": [
+            "ご理解とご協力 のほど、よろしくお願いします",
+            "ご協力とご理解、お願いします",
+            "ご協力お願いします"
+          ],
+          "ans": 0,
+          "exp": "সর্বোচ্চ শিষ্টাচারপূর্ণ সমাপনী বাক্য।"
+        },
+        {
+          "id": "e14_q16",
+          "cat": "Expression",
+          "diff": "hard",
+          "prompt": "Select the phrase meaning \"without forgetting\".",
+          "jp": "友人への注意: 「（　　）持って行ってね。」",
+          "opts": [
+            "忘れずに",
+            "忘れないで",
+            "忘れたら"
+          ],
+          "ans": 0,
+          "exp": "নির্দেশনা দেওয়ার সময় ব্যবহার হয়।"
+        },
+        {
+          "id": "e14_q17",
+          "cat": "Expression",
+          "diff": "hard",
+          "prompt": "Choose the polite reminder to bring a passport.",
+          "jp": "航空会社からの案内: 「（　　）。」",
+          "opts": [
+            "パスポートを忘れずに持ってきてください",
+            "パスポートを持って来てください",
+            "パスポートを忘れないでください"
+          ],
+          "ans": 0,
+          "exp": "সর্বোচ্চ শিষ্টাচারপূর্ণ স্মরণ করিয়ে দেয়া।"
+        },
+        {
+          "id": "e14_q18",
+          "cat": "Expression",
+          "diff": "hard",
+          "prompt": "Select the polite way to ask for an order.",
+          "jp": "ウェイター: 「（　　）？」",
+          "opts": [
+            "おうかがいします",
+            "お聞きします",
+            "お尋ねします"
+          ],
+          "ans": 0,
+          "exp": "সেবার সময় সর্বোচ্চ শিষ্টাচারপূর্ণ জিজ্ঞাসা।"
+        },
+        {
+          "id": "e14_q19",
+          "cat": "Expression",
+          "diff": "hard",
+          "prompt": "Choose the polite way to state the total amount.",
+          "jp": "レジで: 「（　　）。」",
+          "opts": [
+            "おかいけい、～になります",
+            "お支払い、～です",
+            "合計、～です"
+          ],
+          "ans": 0,
+          "exp": "শিষ্টাচারপূর্ণ মোট অর্থ প্রকাশ।"
+        },
+        {
+          "id": "e14_q20",
+          "cat": "Expression",
+          "diff": "hard",
+          "prompt": "Select the polite phrase used when starting a new job.",
+          "jp": "新人の挨拶: 「（　　）。」",
+          "opts": [
+            "お世話になります",
+            "お世話ください",
+            "よろしくお願いします"
+          ],
+          "ans": 0,
+          "exp": "নতুন কর্মী হিসেবে শিষ্টাচারপূর্ণ স্বীকৃতি।"
+        }
+      ]
+    }
+  ]
+}

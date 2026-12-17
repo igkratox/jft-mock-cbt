@@ -1,0 +1,295 @@
+{
+  "id": "e04",
+  "title": "Expression Bank #04 · Restaurant & Ordering Food",
+  "tier": "easy",
+  "subtitle": "Situational & Polite Expressions · 20 Questions · Easy Tier",
+  "timeMin": 12,
+  "sections": [
+    {
+      "name": "Conversation and Expression",
+      "timeMin": 12,
+      "questions": [
+        {
+          "id": "e04_q01",
+          "cat": "Expression",
+          "diff": "easy",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "A: このメニューの注意書きを（　　）。",
+          "opts": [
+            "およみください",
+            "ご覧ください",
+            "お待ちください"
+          ],
+          "ans": 0,
+          "exp": "「およみください」は「দয়া করে পড়ুন」 অর্থে ব্যবহার হয়।"
+        },
+        {
+          "id": "e04_q02",
+          "cat": "Expression",
+          "diff": "easy",
+          "prompt": "Choose the appropriate expression.",
+          "jp": "本日のおすすめ料理が（　　）。",
+          "opts": [
+            "ございます",
+            "あります",
+            "です"
+          ],
+          "ans": 0,
+          "exp": "「ございます」は আরও ভদ্রভাবে \"আছে\" অর্থে ব্যবহার হয়।"
+        },
+        {
+          "id": "e04_q03",
+          "cat": "Expression",
+          "diff": "easy",
+          "prompt": "Select the correct polite inquiry.",
+          "jp": "お料理でかゆいところは（　　）か？",
+          "opts": [
+            "ございませんか",
+            "ありませんか",
+            "ですか"
+          ],
+          "ans": 0,
+          "exp": "「ございませんか」 সর্বোচ্চ ভদ্রতা দিয়ে \"কোনো সমস্যা নেই কি?\" অর্থে।"
+        },
+        {
+          "id": "e04_q04",
+          "cat": "Expression",
+          "diff": "easy",
+          "prompt": "Pick the correct announcement phrase.",
+          "jp": "本日午後3時から（　　）します。",
+          "opts": [
+            "おしらせ",
+            "ご案内",
+            "ご予約"
+          ],
+          "ans": 0,
+          "exp": "「おしらせ」 মানে \"ঘোষণা\" এবং এখানে উপযুক্ত।"
+        },
+        {
+          "id": "e04_q05",
+          "cat": "Expression",
+          "diff": "easy",
+          "prompt": "Choose the correct phrase for an announcement.",
+          "jp": "本日の特別メニューは（　　）です。",
+          "opts": [
+            "～からのおしらせです",
+            "～からのご案内です",
+            "～からのご予約です"
+          ],
+          "ans": 0,
+          "exp": "「～からのおしらせです」 সবচেয়ে স্বাভাবিক ঘোষণার রূপ।"
+        },
+        {
+          "id": "e04_q06",
+          "cat": "Expression",
+          "diff": "easy",
+          "prompt": "Select the polite phrase for repeated guidance.",
+          "jp": "ご注文の手順を（　　）。",
+          "opts": [
+            "くりかえしごあんないいたします",
+            "ご案内いたします",
+            "ご予約いたします"
+          ],
+          "ans": 0,
+          "exp": "「くりかえしごあんないいたします」 মানে \"আবার গাইড করব\" এবং পুনরাবৃত্তির জন্য।"
+        },
+        {
+          "id": "e04_q07",
+          "cat": "Expression",
+          "diff": "easy",
+          "prompt": "Choose the polite phrase for offering guidance.",
+          "jp": "テーブルまで（　　）。",
+          "opts": [
+            "ごあんないいたします",
+            "ご案内いたします",
+            "ご予約いたします"
+          ],
+          "ans": 0,
+          "exp": "「ごあんないいたします」 মানে \"আমি আপনাকে গাইড করব\"।"
+        },
+        {
+          "id": "e04_q08",
+          "cat": "Expression",
+          "diff": "easy",
+          "prompt": "Select the correct polite announcement.",
+          "jp": "本日の営業は（　　）です。",
+          "opts": [
+            "ごあんないをいたします",
+            "ご案内いたします",
+            "ご予約いたします"
+          ],
+          "ans": 0,
+          "exp": "「ごあんないをいたします」 এখানে \"ঘোষণা\" হিসেবে ব্যবহার হয়।"
+        },
+        {
+          "id": "e04_q09",
+          "cat": "Expression",
+          "diff": "easy",
+          "prompt": "Choose the polite request to refrain.",
+          "jp": "店内での喫煙は（　　）ください。",
+          "opts": [
+            "ごえんりょ",
+            "ご利用",
+            "ご予約"
+          ],
+          "ans": 0,
+          "exp": "「ごえんりょ」 মানে \"দয়া করে বিরত থাকুন\"।"
+        },
+        {
+          "id": "e04_q10",
+          "cat": "Expression",
+          "diff": "easy",
+          "prompt": "Select the correct polite request with emphasis.",
+          "jp": "店内での携帯電話の使用は（　　）ください（ませ）。",
+          "opts": [
+            "ごえんりょ",
+            "ご利用",
+            "ご予約"
+          ],
+          "ans": 0,
+          "exp": "「ごえんりょ」 এখানে \"দয়া করে ব্যবহার না করুন\" অর্থে ব্যবহৃত হয়।"
+        },
+        {
+          "id": "e04_q11",
+          "cat": "Expression",
+          "diff": "easy",
+          "prompt": "Choose the appropriate expression for the situation.",
+          "jp": "店長: 新しいPOSシステムの導入にあたり、皆さんに（　　）お願いします。",
+          "opts": [
+            "ごきょうりょくおねがいいたします",
+            "ご協力ください",
+            "ご協力お願いします"
+          ],
+          "ans": 0,
+          "exp": "এটি বিনয়ীভাবে সহযোগিতা অনুরোধের বাক্য।"
+        },
+        {
+          "id": "e04_q12",
+          "cat": "Expression",
+          "diff": "easy",
+          "prompt": "Choose the appropriate expression for the situation.",
+          "jp": "店長: 新しい席の配置にご協力いただくにあたり、（　　）お願いします。",
+          "opts": [
+            "ごきょうりょくよろしくおねがいいたします",
+            "ご協力よろしくお願いします",
+            "ご協力お願いします"
+          ],
+          "ans": 0,
+          "exp": "বিনয়ীভাবে সহযোগিতা ও শুভেচ্ছা একসাথে অনুরোধ।"
+        },
+        {
+          "id": "e04_q13",
+          "cat": "Expression",
+          "diff": "easy",
+          "prompt": "Choose the appropriate expression for the situation.",
+          "jp": "ウエイター: 予約の確認のために、（　　）お願いします。",
+          "opts": [
+            "ごていじください",
+            "ご提示ください",
+            "ご紹介ください"
+          ],
+          "ans": 0,
+          "exp": "‘দয়া করে উপস্থাপন করুন’ এর বিনয়ী প্রকাশ।"
+        },
+        {
+          "id": "e04_q14",
+          "cat": "Expression",
+          "diff": "easy",
+          "prompt": "Choose the appropriate expression for the situation.",
+          "jp": "店長: 料理の提供が遅くなり、（　　）申し訳ございません。",
+          "opts": [
+            "ごめいわくをおかけします",
+            "ご迷惑をおかけします",
+            "ご不便をおかけします"
+          ],
+          "ans": 0,
+          "exp": "‘বাধা সৃষ্টি করার জন্য দুঃখিত’ এর বিনয়ী প্রকাশ।"
+        },
+        {
+          "id": "e04_q15",
+          "cat": "Expression",
+          "diff": "easy",
+          "prompt": "Choose the appropriate expression for the situation.",
+          "jp": "店員: メニューをご覧の上、（　　）どうぞ。",
+          "opts": [
+            "ごゆっくりごらんください",
+            "ごゆっくりご覧ください",
+            "ごゆっくりご覧くださいませ"
+          ],
+          "ans": 0,
+          "exp": "‘অনুগ্রহ করে ধীরে ধীরে দেখুন’ এর বিনয়ী প্রকাশ।"
+        },
+        {
+          "id": "e04_q16",
+          "cat": "Expression",
+          "diff": "easy",
+          "prompt": "Choose the appropriate expression for the situation.",
+          "jp": "レストランの入口に掲示: （　　）",
+          "opts": [
+            "ごらいじょうをこころからおまちしております",
+            "ご来場をこころからお待ちしております",
+            "ご来店を心よりお待ちしております"
+          ],
+          "ans": 0,
+          "exp": "‘আপনার আগমন আন্তরিকভাবে অপেক্ষা করছি’ এর বিনয়ী প্রকাশ।"
+        },
+        {
+          "id": "e04_q17",
+          "cat": "Expression",
+          "diff": "easy",
+          "prompt": "Choose the appropriate expression for the situation.",
+          "jp": "チームの（　　）が必要です。",
+          "opts": [
+            "きょうりょく",
+            "きょうかん",
+            "きょういく"
+          ],
+          "ans": 0,
+          "exp": "‘সহযোগিতা’ অর্থের শব্দ।"
+        },
+        {
+          "id": "e04_q18",
+          "cat": "Expression",
+          "diff": "easy",
+          "prompt": "Choose the appropriate expression for the situation.",
+          "jp": "店長: マスクの着用については、ご理解とご協力のほど、（　　）",
+          "opts": [
+            "ご理解とご協力のほど、よろしくお願いします",
+            "ご協力とご理解のほど、よろしくお願いします",
+            "ご理解とご協力をお願いします"
+          ],
+          "ans": 0,
+          "exp": "‘আপনার বোঝা ও সহযোগিতা অনুরোধ করছি’ এর বিনয়ী প্রকাশ।"
+        },
+        {
+          "id": "e04_q19",
+          "cat": "Expression",
+          "diff": "easy",
+          "prompt": "Choose the appropriate expression for the situation.",
+          "jp": "レジで: （　　）",
+          "opts": [
+            "ご利用ありがとうございました",
+            "ご利用ありがとうございましたです",
+            "ご利用ありがとうございましたね"
+          ],
+          "ans": 0,
+          "exp": "‘আপনার ব্যবহার জন্য ধন্যবাদ’ এর বিনয়ী প্রকাশ।"
+        },
+        {
+          "id": "e04_q20",
+          "cat": "Expression",
+          "diff": "easy",
+          "prompt": "Choose the appropriate expression for the situation.",
+          "jp": "店内の案内: （　　）",
+          "opts": [
+            "ご利用ください",
+            "ご使用ください",
+            "ご利用お願いします"
+          ],
+          "ans": 0,
+          "exp": "‘অনুগ্রহ করে ব্যবহার করুন’ এর বিনয়ী প্রকাশ।"
+        }
+      ]
+    }
+  ]
+}

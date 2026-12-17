@@ -229,6 +229,7 @@ input:focus,select:focus{outline:2px solid var(--ac);border-color:var(--ac)}
   <div class="filter-row" id="arenaSwitchRow" style="margin-bottom:8px">
     <button type="button" class="tab-btn sel" data-arena="main">📝 Full CBT Mocks (48)</button>
     <button type="button" class="tab-btn" data-arena="reading">📖 Reading Bank Arena (15 Mocks · 360 Qs)</button>
+    <button type="button" class="tab-btn" data-arena="expression">💬 Expression Bank Arena (15 Mocks · 300 Qs)</button>
   </div>
 
   <div class="filter-row" id="statusFilterRow">
@@ -513,7 +514,8 @@ $('themeBtn').onclick=()=>{
 
 const FREE_MOCKS=new Set(['m05','m07','m18','m23','m32','m40']);
 const FREE_READING_MOCKS=new Set(['r01','r05','r15']);
-let mockIndex=[],readingIndex=[],curArena='main',curFilter='all',curTier='all',curMock=null,secIdx=0,qIdx=0,answers={},flags={},audioPlays={},examTimer=null,examRem=0,activeAudio=null,lastResult=null,isPaused=false;
+const FREE_EXPRESSION_MOCKS=new Set(['e01','e05','e15']);
+let mockIndex=[],readingIndex=[],expressionIndex=[],curArena='main',curFilter='all',curTier='all',curMock=null,secIdx=0,qIdx=0,answers={},flags={},audioPlays={},examTimer=null,examRem=0,activeAudio=null,lastResult=null,isPaused=false;
 
 function saveActiveExam(){
   if(!curMock||$('examView').classList.contains('hide'))return;
@@ -563,8 +565,8 @@ function renderHome(){
   $('mistakeBankBtn').classList.toggle('hide',mCnt===0);
 
   const qStr=($('searchMockIn').value||'').trim().toLowerCase();
-  const activeIndex=curArena==='reading'?readingIndex:mockIndex;
-  const activeFree=curArena==='reading'?FREE_READING_MOCKS:FREE_MOCKS;
+  const activeIndex=curArena==='reading'?readingIndex:(curArena==='expression'?expressionIndex:mockIndex);
+  const activeFree=curArena==='reading'?FREE_READING_MOCKS:(curArena==='expression'?FREE_EXPRESSION_MOCKS:FREE_MOCKS);
   const list=activeIndex.filter(m=>{
     const r=resMap[m.id];
     if(curFilter==='todo'&&r)return false;
@@ -587,7 +589,9 @@ function renderHome(){
     const badge=isLocked?`<span class="pill fail">🔒 Locked</span>`:(r?(Number(r.score)>=200?`<span class="pill pass">PASS · ${Number(r.score)||0}/250 (${esc(r.band||'')})</span>`:`<span class="pill fail">FAIL · ${Number(r.score)||0}/250 (${esc(r.band||'')})</span>`):`<span class="pill info">Free</span>`);
     const metaHtml=curArena==='reading'
       ? `<span>📖 ${m.cardCount||12} Cards</span><span>📝 ${m.totalQ} Qs</span><span>⏱ ${m.timeMin||20} min</span>`
-      : `<span>📝 ${m.totalQ} Qs</span><span>⏱ ${m.timeMin||60} min</span><span>🎧 ${m.listenQ||12} Audio Qs</span>`;
+      : (curArena==='expression'
+        ? `<span>💬 Situational</span><span>📝 ${m.totalQ} Qs</span><span>⏱ ${m.timeMin||12} min</span>`
+        : `<span>📝 ${m.totalQ} Qs</span><span>⏱ ${m.timeMin||60} min</span><span>🎧 ${m.listenQ||12} Audio Qs</span>`);
     return `<div class="mock-card${r?' done':''}"${isLocked?' style="opacity:.68"':''}>
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
         <strong style="font-size:16px">${esc(m.title)}</strong>
@@ -632,8 +636,8 @@ document.querySelectorAll('#tierFilterRow .tab-btn').forEach(b=>b.onclick=()=>{
 $('searchMockIn').oninput=renderHome;
 $('randomMockBtn').onclick=()=>{
   const st=loadState(),resMap=st.results||{};
-  const activeIndex=curArena==='reading'?readingIndex:mockIndex;
-  const activeFree=curArena==='reading'?FREE_READING_MOCKS:FREE_MOCKS;
+  const activeIndex=curArena==='reading'?readingIndex:(curArena==='expression'?expressionIndex:mockIndex);
+  const activeFree=curArena==='reading'?FREE_READING_MOCKS:(curArena==='expression'?FREE_EXPRESSION_MOCKS:FREE_MOCKS);
   const unlocked=activeIndex.filter(m=>activeFree.has(m.id));
   const base=curTier==='all'?unlocked:unlocked.filter(m=>(m.tier||'medium')===curTier);
   const todo=base.filter(m=>!resMap[m.id]);
@@ -663,13 +667,16 @@ async function loadExpMap(id){
 }
 
 function mockJsonUrl(id){
-  return id.startsWith('r')?`data/reading_bank/${id}.json?v=${Date.now()}`:`data/${id}.json?v=${Date.now()}`;
+  if(id.startsWith('r'))return `data/reading_bank/${id}.json?v=${Date.now()}`;
+  if(id.startsWith('e'))return `data/expression_bank/${id}.json?v=${Date.now()}`;
+  return `data/${id}.json?v=${Date.now()}`;
 }
 
 async function launchMock(id,isPractice){
   const isReading=id.startsWith('r');
-  const allowed=isReading?FREE_READING_MOCKS.has(id):FREE_MOCKS.has(id);
-  if(!allowed){toast(isReading?'🔒 Ei Reading Bank mock ta locked ache! Shudhu 3ta best mock (r01, r05, r15) free.':'🔒 Ei mock ta locked ache! Shudhu Mock #01–#06 free.');return}
+  const isExpr=id.startsWith('e');
+  const allowed=isReading?FREE_READING_MOCKS.has(id):(isExpr?FREE_EXPRESSION_MOCKS.has(id):FREE_MOCKS.has(id));
+  if(!allowed){toast(isReading?'🔒 Ei Reading Bank mock ta locked ache! Shudhu 3ta best mock (r01, r05, r15) free.':(isExpr?'🔒 Ei Expression Bank mock ta locked ache! Shudhu 3ta mock (e01, e05, e15) free.':'🔒 Ei mock ta locked ache! Shudhu Mock #01–#06 free.'));return}
   try{
     const [res,expMap]=await Promise.all([
       fetch(mockJsonUrl(id)),
@@ -1365,13 +1372,15 @@ window.addEventListener('keydown',e=>{
 (async()=>{
   applyTheme(localStorage.getItem(THEME_KEY)||'auto');
   try{
-    const [r1,r2]=await Promise.all([
+    const [r1,r2,r3]=await Promise.all([
       fetch('data/index.json?v='+Date.now()),
-      fetch('data/reading_bank/index.json?v='+Date.now())
+      fetch('data/reading_bank/index.json?v='+Date.now()),
+      fetch('data/expression_bank/index.json?v='+Date.now())
     ]);
     if(r1.ok)mockIndex=await r1.json();
     if(r2.ok)readingIndex=await r2.json();
-  }catch(e){mockIndex=[];readingIndex=[]}
+    if(r3.ok)expressionIndex=await r3.json();
+  }catch(e){mockIndex=[];readingIndex=[];expressionIndex=[]}
   renderHome();
   try{
     const raw=localStorage.getItem(ACTIVE_EXAM_KEY);

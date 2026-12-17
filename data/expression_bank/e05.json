@@ -1,0 +1,295 @@
+{
+  "id": "e05",
+  "title": "Expression Bank #05 · Polite Keigo: Customer & Shop Staff",
+  "tier": "medium",
+  "subtitle": "Situational & Polite Expressions · 20 Questions · Medium Tier",
+  "timeMin": 12,
+  "sections": [
+    {
+      "name": "Conversation and Expression",
+      "timeMin": 12,
+      "questions": [
+        {
+          "id": "e05_q01",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Choose the appropriate polite request phrase.",
+          "jp": "A: 「本日のセールは10%オフです。」 B: 「（　　）。」",
+          "opts": [
+            "ご利用ください",
+            "ご案内します",
+            "ご確認ください"
+          ],
+          "ans": 0,
+          "exp": "ご利用ください মানে দয়া করে ব্যবহার করুন/মনে রাখুন, এটি গ্রাহককে সেল ব্যবহার করতে অনুরোধের জন্য ব্যবহৃত হয়।"
+        },
+        {
+          "id": "e05_q02",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Select the correct polite way to say the item cannot be used.",
+          "jp": "A: 「このカードは使えますか？」 B: 「（　　）。」",
+          "opts": [
+            "ご利用できません",
+            "ご利用できます",
+            "ご利用ください"
+          ],
+          "ans": 0,
+          "exp": "ご利用できません মানে আপনি ব্যবহার করতে পারবেন না, গ্রাহককে পরিষ্কারভাবে জানাতে ব্যবহৃত হয়।"
+        },
+        {
+          "id": "e05_q03",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Choose the polite question asking if the customer will use a service.",
+          "jp": "A: 「新しいレジはカード決済です。」 B: 「（　　）。」",
+          "opts": [
+            "ご利用になりますか？",
+            "ご利用ください",
+            "ご利用できますか？"
+          ],
+          "ans": 0,
+          "exp": "ご利用になりますか？ মানে আপনি কি ব্যবহার করবেন?, পরিষ্কারভাবে ব্যবহার ইচ্ছা জিজ্ঞাসা করা হয়।"
+        },
+        {
+          "id": "e05_q04",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Select the polite way to ask for the customer's opinion.",
+          "jp": "A: 「この商品は人気があります。」 B: 「いかがですか？（　　）」",
+          "opts": [
+            "どうでしょうか？",
+            "どうですか？",
+            "どういたしましょうか？"
+          ],
+          "ans": 0,
+          "exp": "どうでしょうか？ মানে আপনি কী ভাবছেন?, শিষ্টাচারপূর্ণভাবে মতামত চাওয়া হয়।"
+        },
+        {
+          "id": "e05_q05",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Choose the polite phrase to ask what happened to a customer who looks upset.",
+          "jp": "A: （　　）",
+          "opts": [
+            "どうなさいましたか？",
+            "どうしましたか？",
+            "どういたしましょうか？"
+          ],
+          "ans": 0,
+          "exp": "どうなさいましたか？ মানে কী ঘটেছে?, শিষ্টাচারপূর্ণভাবে জিজ্ঞাসা করা হয়।"
+        },
+        {
+          "id": "e05_q06",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Select the polite phrase asking what the customer will do next.",
+          "jp": "A: 「お会計はレジでお願いします。」 B: 「（　　）」",
+          "opts": [
+            "どうなさいますか？",
+            "どういたしますか？",
+            "どうしますか？"
+          ],
+          "ans": 0,
+          "exp": "どうなさいますか？ মানে আপনি কী করবেন?, শিষ্টাচারপূর্ণভাবে পরবর্তী কাজ জিজ্ঞাসা করা হয়।"
+        },
+        {
+          "id": "e05_q07",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Choose the polite way to ask where the customer lives.",
+          "jp": "A: 「はじめまして。お名前は？」 B: 「（　　）」",
+          "opts": [
+            "どちらにおすまいですか？",
+            "どこに住んでいますか？",
+            "ご住所はどちらですか？"
+          ],
+          "ans": 0,
+          "exp": "どちらにおすまいですか？ মানে আপনি কোথায় থাকেন?, শিষ্টাচারপূর্ণভাবে বাসস্থান জিজ্ঞাসা করা হয়।"
+        },
+        {
+          "id": "e05_q08",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Select the polite phrase offering a drink.",
+          "jp": "A: 「お飲み物はいかがですか？」 B: 「（　　）」",
+          "opts": [
+            "なさいますか？",
+            "いかがですか？",
+            "いらっしゃいますか？"
+          ],
+          "ans": 0,
+          "exp": "なさいますか？ মানে আপনি কি চান?, শিষ্টাচারপূর্ণভাবে অফার করা হয়।"
+        },
+        {
+          "id": "e05_q09",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Choose the correct formal announcement phrase.",
+          "jp": "A: （　　）",
+          "opts": [
+            "新しい営業時間についておしらせします",
+            "新しい営業時間をご案内します",
+            "新しい営業時間をご報告します"
+          ],
+          "ans": 0,
+          "exp": "～についておしらせします মানে আমরা আনন্দের সঙ্গে জানাচ্ছি, আনুষ্ঠানিক ঘোষণার জন্য ব্যবহৃত হয়।"
+        },
+        {
+          "id": "e05_q10",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Select the polite phrase requesting cooperation from everyone.",
+          "jp": "A: （　　）ご協力をお願いします。",
+          "opts": [
+            "みなさまにおねがいいたします",
+            "みなさまにご案内します",
+            "みなさまにご注意ください"
+          ],
+          "ans": 0,
+          "exp": "みなさまにおねがいいたします মানে সকলকে অনুরোধ করছি, শিষ্টাচারপূর্ণভাবে অনুরোধের জন্য ব্যবহৃত হয়।"
+        },
+        {
+          "id": "e05_q11",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Choose the polite phrase a shop staff uses to welcome customers.",
+          "jp": "店員: 「（　　）」",
+          "opts": [
+            "みなさまのご来場をお待ちしています",
+            "みなさまのご来店をお待ちしております",
+            "みなさまのご来店をお待ちください"
+          ],
+          "ans": 0,
+          "exp": "এই বাক্যটি গ্রাহকদের স্বাগত জানাতে ব্যবহৃত হয়।"
+        },
+        {
+          "id": "e05_q12",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Select the polite way to ask for confirmation.",
+          "jp": "店員: 「（　　）？」",
+          "opts": [
+            "よろしいですか",
+            "いいですか",
+            "どうですか"
+          ],
+          "ans": 0,
+          "exp": "এটি সম্মানের সঙ্গে অনুমতি চাওয়ার অভিব্যক্তি।"
+        },
+        {
+          "id": "e05_q13",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Choose the polite way to excuse yourself before leaving.",
+          "jp": "店員: 「（　　）」",
+          "opts": [
+            "しつれいします",
+            "すみません",
+            "ごめんなさい"
+          ],
+          "ans": 0,
+          "exp": "এটি কাজের সময় বের হওয়ার সময় ব্যবহৃত হয়।"
+        },
+        {
+          "id": "e05_q14",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Select the polite phrase to excuse yourself first when leaving together.",
+          "jp": "店員: 「（　　）」",
+          "opts": [
+            "おさきにしつれいします",
+            "いってきます",
+            "おつかれさまでした"
+          ],
+          "ans": 0,
+          "exp": "এটি আগে বের হওয়ার সময় ব্যবহার হয়।"
+        },
+        {
+          "id": "e05_q15",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Choose the polite phrase to thank a coworker after work.",
+          "jp": "店員: 「（　　）」",
+          "opts": [
+            "おつかれさまでした",
+            "おはようございます",
+            "こんにちは"
+          ],
+          "ans": 0,
+          "exp": "কাজ শেষে ধন্যবাদ জানাতে ব্যবহৃত হয়।"
+        },
+        {
+          "id": "e05_q16",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Select the polite way to say thank you.",
+          "jp": "店員: 「（　　）」",
+          "opts": [
+            "（どうも）ありがとう",
+            "すみません",
+            "ごめんなさい"
+          ],
+          "ans": 0,
+          "exp": "ধন্যবাদ প্রকাশের সর্বোচ্চ সম্মানজনক রূপ।"
+        },
+        {
+          "id": "e05_q17",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Choose the polite phrase to tell a customer they dropped something.",
+          "jp": "店員: 「（　　）」",
+          "opts": [
+            "おとしましたよ",
+            "どうぞ",
+            "すみません"
+          ],
+          "ans": 0,
+          "exp": "গ্রাহকের জিনিস পড়ে যাওয়া জানাতে ব্যবহার হয়।"
+        },
+        {
+          "id": "e05_q18",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Select the polite way to congratulate a customer.",
+          "jp": "店員: 「（　　）」",
+          "opts": [
+            "おめでとうございます",
+            "すみません",
+            "ありがとう"
+          ],
+          "ans": 0,
+          "exp": "উদযাপন বা সাফল্যের জন্য ব্যবহার হয়।"
+        },
+        {
+          "id": "e05_q19",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Choose the polite request to ask someone to say something.",
+          "jp": "店員: 「（　　）」",
+          "opts": [
+            "いってください",
+            "みてください",
+            "きいてください"
+          ],
+          "ans": 0,
+          "exp": "কথা বলার জন্য অনুরোধ।"
+        },
+        {
+          "id": "e05_q20",
+          "cat": "Expression",
+          "diff": "medium",
+          "prompt": "Select the polite request to ask someone to write something.",
+          "jp": "店員: 「（　　）」",
+          "opts": [
+            "かいてください",
+            "よんでください",
+            "たべてください"
+          ],
+          "ans": 0,
+          "exp": "লেখার জন্য অনুরোধ।"
+        }
+      ]
+    }
+  ]
+}

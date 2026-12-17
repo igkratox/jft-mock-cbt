@@ -1,0 +1,295 @@
+{
+  "id": "e13",
+  "title": "Expression Bank #13 · Invitations, Accepting & Refusing Politely",
+  "tier": "hard",
+  "subtitle": "Situational & Polite Expressions · 20 Questions · Hard Tier",
+  "timeMin": 12,
+  "sections": [
+    {
+      "name": "Conversation and Expression",
+      "timeMin": 12,
+      "questions": [
+        {
+          "id": "e13_q01",
+          "cat": "Expression",
+          "diff": "hard",
+          "prompt": "Choose the appropriate phrase to indicate 'last year' in the response.",
+          "jp": "A: 今年の予定は？ B: （　　）",
+          "opts": [
+            "去年は",
+            "来年は",
+            "今年は"
+          ],
+          "ans": 0,
+          "exp": "「去年は」は去年のことを指す表現です。"
+        },
+        {
+          "id": "e13_q02",
+          "cat": "Expression",
+          "diff": "hard",
+          "prompt": "Select the polite expression to thank someone for their help last year.",
+          "jp": "A: 来年もよろしくお願いします。 B: （　　）",
+          "opts": [
+            "去年はいろいろお世話になりました",
+            "今年も頑張ります",
+            "来年も頑張ります"
+          ],
+          "ans": 0,
+          "exp": "「去年はいろいろお世話になりました」は感謝の意味です。"
+        },
+        {
+          "id": "e13_q03",
+          "cat": "Expression",
+          "diff": "hard",
+          "prompt": "Choose the phrase that means \"Let's play again\".",
+          "jp": "A: 今日楽しかったね。 B: （　　）",
+          "opts": [
+            "またあそぼうね",
+            "また会いましょう",
+            "また電話しましょう"
+          ],
+          "ans": 0,
+          "exp": "「またあそぼうね」は再度遊ぶ約束です。"
+        },
+        {
+          "id": "e13_q04",
+          "cat": "Expression",
+          "diff": "hard",
+          "prompt": "Select the confirming question that matches the situation.",
+          "jp": "A: 明日、雨が降るらしいよ。 B: （　　）",
+          "opts": [
+            "そうなの？",
+            "本当ですか？",
+            "そうですか"
+          ],
+          "ans": 0,
+          "exp": "「そうなの？」は相手の情報を確認する質問です。"
+        },
+        {
+          "id": "e13_q05",
+          "cat": "Expression",
+          "diff": "hard",
+          "prompt": "Choose the phrase that expresses strong agreement.",
+          "jp": "A: この映画、すごく感動したね。 B: （　　）",
+          "opts": [
+            "たしかにねえ",
+            "そうだね",
+            "でもね"
+          ],
+          "ans": 0,
+          "exp": "「たしかにねえ」は強い同意を示す表現です。"
+        },
+        {
+          "id": "e13_q06",
+          "cat": "Expression",
+          "diff": "hard",
+          "prompt": "Select the phrase that asks \"What's wrong?\"",
+          "jp": "A: (友達が泣いている) B: （　　）",
+          "opts": [
+            "どうしたの？",
+            "何があったの？",
+            "元気ですか？"
+          ],
+          "ans": 0,
+          "exp": "「どうしたの？」は相手の様子を尋ねる質問です。"
+        },
+        {
+          "id": "e13_q07",
+          "cat": "Expression",
+          "diff": "hard",
+          "prompt": "Choose the phrase that expresses doubt about the statement.",
+          "jp": "A: この料理、美味しいね。 B: （　　）",
+          "opts": [
+            "そうかなあ",
+            "本当に美味しいね",
+            "そうだね"
+          ],
+          "ans": 0,
+          "exp": "「そうかなあ」は疑問や不確かさを示す表現です。"
+        },
+        {
+          "id": "e13_q08",
+          "cat": "Expression",
+          "diff": "hard",
+          "prompt": "Select the phrase that expresses wonder \"I wonder why?\"",
+          "jp": "A: 最近、眠れないんだ。 B: （　　）",
+          "opts": [
+            "どうしてかなあ",
+            "どうしたんですか？",
+            "何が原因ですか？"
+          ],
+          "ans": 0,
+          "exp": "「どうしてかなあ」は理由を不思議に思う表現です。"
+        },
+        {
+          "id": "e13_q09",
+          "cat": "Expression",
+          "diff": "hard",
+          "prompt": "Choose the phrase that asks \"What should I do?\"",
+          "jp": "A: パスワードを忘れたんです。 B: （　　）",
+          "opts": [
+            "どうすればいいですか？",
+            "どうやってリセットしますか？",
+            "誰に聞けばいいですか？"
+          ],
+          "ans": 0,
+          "exp": "「どうすればいいですか？」は助言を求める表現です。"
+        },
+        {
+          "id": "e13_q10",
+          "cat": "Expression",
+          "diff": "hard",
+          "prompt": "Select the phrase that indicates the reception desk.",
+          "jp": "A: すみません、鈴木さんはいらっしゃいますか？ B: （　　）",
+          "opts": [
+            "受付です",
+            "会議室です",
+            "ロビーです"
+          ],
+          "ans": 0,
+          "exp": "「受付です」は場所を案内する表現です。"
+        },
+        {
+          "id": "e13_q11",
+          "cat": "Expression",
+          "diff": "hard",
+          "prompt": "Choose the appropriate phrase to tell a visitor where to go.",
+          "jp": "A: 「ご予約ありがとうございます。」 B: 「（　　）。」",
+          "opts": [
+            "受付までお越しください",
+            "ロビーへお進みください",
+            "会場へお越しください"
+          ],
+          "ans": 0,
+          "exp": "受付までお越しくださいは、相手に受付へ行くよう指示する丁寧な表現です。"
+        },
+        {
+          "id": "e13_q12",
+          "cat": "Expression",
+          "diff": "hard",
+          "prompt": "Select the polite way to announce a call for a Bangladeshi guest.",
+          "jp": "A: 「会議の開始です。」 B: 「（　　）。」",
+          "opts": [
+            "お呼び出しを申し上げます。 バングラデシ",
+            "ご案内いたします。 バングラデシ",
+            "お待ちしております。 バングラデシ"
+          ],
+          "ans": 0,
+          "exp": "お呼び出しを申し上げます。は、相手を呼び出す際の最上級敬語です。"
+        },
+        {
+          "id": "e13_q13",
+          "cat": "Expression",
+          "diff": "hard",
+          "prompt": "Pick the correct word for “guidance” in a polite request.",
+          "jp": "A: 「観光の（　　）が必要ですか？」 B: 「はい、お願いします。」",
+          "opts": [
+            "あんない",
+            "ご案内",
+            "ご説明"
+          ],
+          "ans": 0,
+          "exp": "あんないは「案内」の口語形で、カジュアルでも丁寧でも使える。"
+        },
+        {
+          "id": "e13_q14",
+          "cat": "Expression",
+          "diff": "hard",
+          "prompt": "Choose the polite phrase to welcome Mr. Raman who arrived from abroad.",
+          "jp": "A: 「（　　）様、ようこそ。」 B: 「ありがとうございます。」",
+          "opts": [
+            "ュからお越しの ラーマン様、お近くの案内",
+            "ご来場の ラーマン様、こちらへどうぞ",
+            "ご予約の ラーマン様、こちらへお進みください"
+          ],
+          "ans": 0,
+          "exp": "この表現は、遠方から来たお客様への敬意を込めた案内です。"
+        },
+        {
+          "id": "e13_q15",
+          "cat": "Expression",
+          "diff": "hard",
+          "prompt": "Select the correct phrase to ask a guest to go to the information counter.",
+          "jp": "A: 「ご質問がありますか？」 B: 「（　　）。」",
+          "opts": [
+            "カウンターまでお越しください",
+            "受付までお越しください",
+            "ロビーへお進みください"
+          ],
+          "ans": 0,
+          "exp": "カウンターまでお越しくださいは、情報カウンターへ行くよう指示する表現です。"
+        },
+        {
+          "id": "e13_q16",
+          "cat": "Expression",
+          "diff": "hard",
+          "prompt": "Choose the polite phrase expressing heartfelt anticipation for a visitor’s arrival.",
+          "jp": "A: 「（　　）を心ろからお待ちしております。」",
+          "opts": [
+            "ご来場",
+            "ご予約",
+            "ご案内"
+          ],
+          "ans": 0,
+          "exp": "ご来場を心からお待ちしておりますは、来場者への心からの歓迎を表す表現です。"
+        },
+        {
+          "id": "e13_q17",
+          "cat": "Expression",
+          "diff": "hard",
+          "prompt": "Select the polite question asking if something can be made cheaper.",
+          "jp": "A: 「この商品は（　　）か？」 B: 「はい、可能です。」",
+          "opts": [
+            "やすくなりますか？",
+            "安くできますか？",
+            "値下げできますか？"
+          ],
+          "ans": 0,
+          "exp": "やすくなりますか？は、価格が下がるかどうかを丁寧に尋ねる表現です。"
+        },
+        {
+          "id": "e13_q18",
+          "cat": "Expression",
+          "diff": "hard",
+          "prompt": "Choose the correct polite phrase for “we will receive (something)”.",
+          "jp": "A: 「（　　）を受けていただきます。」 B: 「承知しました。」",
+          "opts": [
+            "うけていただきます ব্োকযঠট দকব্ে তখনই ব্যব্হৃত",
+            "ご利用いただきます",
+            "ご確認いただきます"
+          ],
+          "ans": 0,
+          "exp": "この表現は、相手に何かを受けてもらうことを丁寧に依頼する際に使います。"
+        },
+        {
+          "id": "e13_q19",
+          "cat": "Expression",
+          "diff": "hard",
+          "prompt": "Select the polite sentence informing a patient about tomorrow’s X‑ray exam.",
+          "jp": "A: 「（　　）明日、レントゲン検査を受けていただきます。」 B: 「了解です。」",
+          "opts": [
+            "明日、レントゲン検査を受けていただきます",
+            "明日、血液検査を受けていただきます",
+            "明日、MRI検査を受けていただきます"
+          ],
+          "ans": 0,
+          "exp": "この文は、患者に翌日のレントゲン検査を丁寧に伝える表現です。"
+        },
+        {
+          "id": "e13_q20",
+          "cat": "Expression",
+          "diff": "hard",
+          "prompt": "Pick the correct term for “photography” in a formal context.",
+          "jp": "A: 「（　　）をお願いします。」 B: 「承知しました。」",
+          "opts": [
+            "しゃしんさつえい",
+            "ビデオ撮影",
+            "音声録音"
+          ],
+          "ans": 0,
+          "exp": "しゃしんさつえいは、写真撮影を丁寧に依頼するときに使う表現です。"
+        }
+      ]
+    }
+  ]
+}

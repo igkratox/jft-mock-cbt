@@ -1,0 +1,295 @@
+{
+  "id": "e02",
+  "title": "Expression Bank #02 · Classroom & Self-Introduction",
+  "tier": "easy",
+  "subtitle": "Situational & Polite Expressions · 20 Questions · Easy Tier",
+  "timeMin": 12,
+  "sections": [
+    {
+      "name": "Conversation and Expression",
+      "timeMin": 12,
+      "questions": [
+        {
+          "id": "e02_q01",
+          "cat": "Expression",
+          "diff": "easy",
+          "prompt": "Choose the best expression for the situation.",
+          "jp": "A: 「明日の発表、頑張ってください。」 B: 「（　　）。」",
+          "opts": [
+            "お待ちください",
+            "お待ちしております",
+            "お待ちしています"
+          ],
+          "ans": 1,
+          "exp": "বক্তা শীঘ্রই দেখা হবে বলে অপেক্ষা করছে।"
+        },
+        {
+          "id": "e02_q02",
+          "cat": "Expression",
+          "diff": "easy",
+          "prompt": "Choose the correct polite request.",
+          "jp": "A: 「こちらの資料、どうぞ。」 B: 「（　　）。」",
+          "opts": [
+            "お持ちください",
+            "おもちください",
+            "どうぞ"
+          ],
+          "ans": 1,
+          "exp": "বক্তা বিনীতভাবে কিছু নিতে বলছে।"
+        },
+        {
+          "id": "e02_q03",
+          "cat": "Expression",
+          "diff": "easy",
+          "prompt": "Select the appropriate polite question.",
+          "jp": "先生: 「教科書、（　　）？」",
+          "opts": [
+            "おもちですか？",
+            "ありますか？",
+            "持っていますか？"
+          ],
+          "ans": 0,
+          "exp": "বক্তা শিষ্টাচারপূর্ণভাবে জিজ্ঞাসা করছে।"
+        },
+        {
+          "id": "e02_q04",
+          "cat": "Expression",
+          "diff": "easy",
+          "prompt": "Choose the polite way to ask \"Do you have...?\"",
+          "jp": "A: 「ペン、（　　）？」",
+          "opts": [
+            "お持ちですか？",
+            "持っていますか？",
+            "ありますか？"
+          ],
+          "ans": 0,
+          "exp": "বক্তা শিষ্টাচারপূর্ণভাবে জিজ্ঞাসা করছে।"
+        },
+        {
+          "id": "e02_q05",
+          "cat": "Expression",
+          "diff": "easy",
+          "prompt": "Select the polite warning expression.",
+          "jp": "先生: 「実験中は（　　）ように。」",
+          "opts": [
+            "ごちゅういください",
+            "ご注意ください",
+            "ご遠慮ください"
+          ],
+          "ans": 0,
+          "exp": "বক্তা সতর্কতা দিচ্ছে।"
+        },
+        {
+          "id": "e02_q06",
+          "cat": "Expression",
+          "diff": "easy",
+          "prompt": "Choose the correct polite request for contact.",
+          "jp": "A: 「質問があれば（　　）ください。」",
+          "opts": [
+            "ご連絡ください",
+            "ご連絡お願いします",
+            "ご相談ください"
+          ],
+          "ans": 0,
+          "exp": "বক্তা যোগাযোগের অনুরোধ করছে।"
+        },
+        {
+          "id": "e02_q07",
+          "cat": "Expression",
+          "diff": "easy",
+          "prompt": "Select the polite form indicating participation.",
+          "jp": "クラスの遠足に（　　）学生がいます。",
+          "opts": [
+            "さんかされています",
+            "参加しています",
+            "参加している"
+          ],
+          "ans": 0,
+          "exp": "বক্তা শিষ্টাচারপূর্ণভাবে অংশগ্রহণ জানাচ্ছে।"
+        },
+        {
+          "id": "e02_q08",
+          "cat": "Expression",
+          "diff": "easy",
+          "prompt": "Choose the polite request to wait a moment.",
+          "jp": "A: 「ちょっと（　　）ね。」",
+          "opts": [
+            "しょうしょうおまちください",
+            "少し待ってください",
+            "すぐ戻ります"
+          ],
+          "ans": 0,
+          "exp": "বক্তা বিনীতভাবে অপেক্ষা করতে বলছে।"
+        },
+        {
+          "id": "e02_q09",
+          "cat": "Expression",
+          "diff": "easy",
+          "prompt": "Select the polite way to ask \"What's wrong?\"",
+          "jp": "医者: 「（　　）？」",
+          "opts": [
+            "どうされましたか？",
+            "どうしましたか？",
+            "何が起きましたか？"
+          ],
+          "ans": 0,
+          "exp": "বক্তা শিষ্টাচারপূর্ণভাবে সমস্যার কারণ জিজ্ঞাসা করছে।"
+        },
+        {
+          "id": "e02_q10",
+          "cat": "Expression",
+          "diff": "easy",
+          "prompt": "Choose the polite expression for \"What's wrong?\"",
+          "jp": "店員: 「お客様、（　　）？」",
+          "opts": [
+            "どうされましたか？",
+            "どうしましたか？",
+            "何かお困りですか？"
+          ],
+          "ans": 0,
+          "exp": "বক্তা শিষ্টাচারপূর্ণভাবে সমস্যার কারণ জিজ্ঞেস করছে।"
+        },
+        {
+          "id": "e02_q11",
+          "cat": "Expression",
+          "diff": "easy",
+          "prompt": "Choose the best expression to ask someone's opinion politely.",
+          "jp": "A: 新しい教科書はどうですか？ B: （　　）",
+          "opts": [
+            "いかがですか？",
+            "どうですか？",
+            "何ですか？"
+          ],
+          "ans": 0,
+          "exp": "‘いかがですか？’ মানে ‘কেমন আছে?’ এবং শিষ্টাচারপূর্ণভাবে মতামত চায়।"
+        },
+        {
+          "id": "e02_q12",
+          "cat": "Expression",
+          "diff": "easy",
+          "prompt": "Select the appropriate reply confirming the schedule.",
+          "jp": "A: 今日の授業は10時から12時までです。いじょうでよろしいですか？ B: （　　）",
+          "opts": [
+            "はい、よろしいです。",
+            "いじょうでよろしいですか？",
+            "それは違います。"
+          ],
+          "ans": 0,
+          "exp": "‘はい、よろしいです。’ মানে ‘হ্যাঁ, ঠিক আছে।’ নিশ্চিতকরণে ব্যবহার হয়।"
+        },
+        {
+          "id": "e02_q13",
+          "cat": "Expression",
+          "diff": "easy",
+          "prompt": "Choose the polite way to say ‘we will receive it’.",
+          "jp": "A: お荷物をお預かりします。 B: （　　）",
+          "opts": [
+            "うけていただきます",
+            "お受けします",
+            "お預かりします"
+          ],
+          "ans": 0,
+          "exp": "‘うけていただきます’ শিষ্টাচারপূর্ণভাবে ‘আমরা গ্রহণ করব’ অর্থে ব্যবহার হয়।"
+        },
+        {
+          "id": "e02_q14",
+          "cat": "Expression",
+          "diff": "easy",
+          "prompt": "Select the correct phrase indicating the price from which you accept the item.",
+          "jp": "A: こちらの商品は5000円からおあずかりします。 B: （　　）",
+          "opts": [
+            "5000円からおあずかりします",
+            "5000円でお売りします",
+            "5000円からお受けします"
+          ],
+          "ans": 0,
+          "exp": "‘5000円からおあずかりします’ শিষ্টাচারপূর্ণভাবে ‘৫০০০円 থেকে গ্রহণ করব’ অর্থে ব্যবহার হয়।"
+        },
+        {
+          "id": "e02_q15",
+          "cat": "Expression",
+          "diff": "easy",
+          "prompt": "Choose the polite expression for ‘we will accept your package’.",
+          "jp": "A: お荷物をおあずかりします。 B: （　　）",
+          "opts": [
+            "ありがとうございます",
+            "承知しました",
+            "おあずかりします"
+          ],
+          "ans": 2,
+          "exp": "‘おあずかりします’ শিষ্টাচারপূর্ণভাবে ‘আমরা আপনার প্যাকেজ গ্রহণ করব’ অর্থে ব্যবহার হয়।"
+        },
+        {
+          "id": "e02_q16",
+          "cat": "Expression",
+          "diff": "easy",
+          "prompt": "Select the polite request to ask someone to postpone something.",
+          "jp": "A: 今すぐ提出してください。 B: （　　）",
+          "opts": [
+            "すぐに提出します",
+            "あとで提出します",
+            "おあずけください"
+          ],
+          "ans": 2,
+          "exp": "‘おあずけください’ মানে ‘অনুগ্রহ করে দেরি করুন’ শিষ্টাচারপূর্ণ অনুরোধ।"
+        },
+        {
+          "id": "e02_q17",
+          "cat": "Expression",
+          "diff": "easy",
+          "prompt": "Choose the polite way to ask about the customer's budget.",
+          "jp": "A: このバッグはどのくらいの価格ですか？ B: （　　）",
+          "opts": [
+            "おいくらぐらいでおさがしですか？",
+            "いくらですか？",
+            "いくらですかね？"
+          ],
+          "ans": 0,
+          "exp": "‘おいくらぐらいでおさがしですか？’ শিষ্টাচারপূর্ণভাবে ‘আপনার বাজেট কত?’ অর্থে ব্যবহার হয়।"
+        },
+        {
+          "id": "e02_q18",
+          "cat": "Expression",
+          "diff": "easy",
+          "prompt": "Select the polite invitation for someone to come.",
+          "jp": "A: 部活の練習に来てください。 B: （　　）",
+          "opts": [
+            "はい、行きます",
+            "おいでください",
+            "来てください"
+          ],
+          "ans": 1,
+          "exp": "‘おいでください’ শিষ্টাচারপূর্ণভাবে ‘অনুগ্রহ করে আসুন’ অর্থে ব্যবহার হয়।"
+        },
+        {
+          "id": "e02_q19",
+          "cat": "Expression",
+          "diff": "easy",
+          "prompt": "Choose the polite thank‑you phrase for someone’s visit.",
+          "jp": "A: 今日は来てくれてありがとう。 B: （　　）",
+          "opts": [
+            "おいでくださって、ありがとうございます",
+            "来てくれてありがとう",
+            "お疲れ様です"
+          ],
+          "ans": 0,
+          "exp": "‘おいでくださって、ありがとうございます’ মানে ‘আপনার আসার জন্য ধন্যবাদ’ শিষ্টাচারপূর্ণ।"
+        },
+        {
+          "id": "e02_q20",
+          "cat": "Expression",
+          "diff": "easy",
+          "prompt": "Select the polite request to ask someone to write something.",
+          "jp": "A: 宿題を書いてください。 B: （　　）",
+          "opts": [
+            "おかきください",
+            "書いてください",
+            "書きます"
+          ],
+          "ans": 0,
+          "exp": "‘おかきください’ শিষ্টাচারপূর্ণভাবে ‘অনুগ্রহ করে লিখুন’ অর্থে ব্যবহার হয়।"
+        }
+      ]
+    }
+  ]
+}

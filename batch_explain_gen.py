@@ -48,6 +48,8 @@ Given a JFT mock question JSON, return ONLY valid JSON with these keys:
   3. NO quotes (" ' ‘ ’), NO markdown (* #), NO em-dash/en-dash (— – ‑). Use commas and Bangla dari (।) for natural pauses.
   4. 250 to 650 characters long, crystal-clear so a Bangladeshi student understands immediately on first listen.
 - "visual_cues": object with optional "formula" (short string), "trap_chips" (list of short natural Bangla/Japanese strings), and "wrong_reasons" (list of natural Bangla reasons matching opts length, null at the exact "ans" index — NEVER write full English sentences).
+- "q_bn": (null if cat is "Kanji Reading" or "Kanji Usage") Natural, everyday Bangladeshi Bangla translation of "jp" (keep （　　） blanks intact; if "jp" is empty, translate "prompt").
+- "opts_bn": (null if cat is "Kanji Reading" or "Kanji Usage") List of natural Bangladeshi Bangla translations matching "opts" length.
 """
 
 JP_RE = re.compile(r"[\u3040-\u30ff\u4e00-\u9fff]")
