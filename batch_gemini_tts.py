@@ -116,7 +116,7 @@ def split_batched_wav(wav_path: Path, expected_count: int) -> list[tuple[float, 
     )
     total_dur = float(dur_res.stdout.strip())
     sd_res = subprocess.run(
-        ["ffmpeg", "-i", str(wav_path), "-af", "silencedetect=noise=-35dB:d=1.0", "-f", "null", "-"],
+        ["ffmpeg", "-i", str(wav_path), "-af", "silencedetect=noise=-35dB:d=1.5", "-f", "null", "-"],
         capture_output=True, text=True,
     )
     silences = []
@@ -182,7 +182,7 @@ def main():
     ap.add_argument("--all-non-kp", action="store_true", help="Include Easy non-Kanji/Photo too (default: Med+Hard only)")
     ap.add_argument("--dry-run", action="store_true", help="Validate and count only, no API calls")
     ap.add_argument("--workers", type=int, default=5, help="Parallel workers")
-    ap.add_argument("--batch-size", type=int, default=1, help="Clips per TTS call (auto-falls back to 1 if split mismatches)")
+    ap.add_argument("--batch-size", type=int, default=3, help="Clips per TTS call (auto-falls back to 1 if split mismatches)")
     args = ap.parse_args()
 
     keys = load_gemini_keys()
@@ -283,7 +283,7 @@ def main():
         if len(batch_items) == 1:
             return process_one((0, batch_items[0]))
         voice = "Aoede"
-        combined_text = "\n\n... ... ... ... ...\n\n".join(it[2] for it in batch_items)
+        combined_text = "\n\n... ... ... ... ... ... ... ...\n\n".join(it[2] for it in batch_items)
         tmp_wav = batch_items[0][3].with_suffix(".batch.wav")
         try:
             for _ in range(3):
