@@ -512,6 +512,7 @@ $('themeBtn').onclick=()=>{
   applyTheme(cur==='auto'?'dark':cur==='dark'?'light':'auto');
 };
 
+const UNLOCK_ALL=false;
 const FREE_MOCKS=new Set(['m05','m07','m18','m23','m32','m40']);
 const FREE_READING_MOCKS=new Set(['r01','r05','r15']);
 const FREE_EXPRESSION_MOCKS=new Set(['e01','e05','e15']);
@@ -582,7 +583,7 @@ function renderHome(){
   }
   $('mockList').innerHTML=list.map(m=>{
     const r=resMap[m.id];
-    const isLocked=!activeFree.has(m.id);
+    const isLocked=!UNLOCK_ALL&&!activeFree.has(m.id);
     const t=m.tier||'medium';
     const tCls=t==='hard'?'fail':(t==='easy'?'pass':'warn');
     const tLabel=t.charAt(0).toUpperCase()+t.slice(1);
@@ -638,7 +639,7 @@ $('randomMockBtn').onclick=()=>{
   const st=loadState(),resMap=st.results||{};
   const activeIndex=curArena==='reading'?readingIndex:(curArena==='expression'?expressionIndex:mockIndex);
   const activeFree=curArena==='reading'?FREE_READING_MOCKS:(curArena==='expression'?FREE_EXPRESSION_MOCKS:FREE_MOCKS);
-  const unlocked=activeIndex.filter(m=>activeFree.has(m.id));
+  const unlocked=UNLOCK_ALL?activeIndex:activeIndex.filter(m=>activeFree.has(m.id));
   const base=curTier==='all'?unlocked:unlocked.filter(m=>(m.tier||'medium')===curTier);
   const todo=base.filter(m=>!resMap[m.id]);
   const pool=todo.length?todo:base;
@@ -675,7 +676,7 @@ function mockJsonUrl(id){
 async function launchMock(id,isPractice){
   const isReading=id.startsWith('r');
   const isExpr=id.startsWith('e');
-  const allowed=isReading?FREE_READING_MOCKS.has(id):(isExpr?FREE_EXPRESSION_MOCKS.has(id):FREE_MOCKS.has(id));
+  const allowed=UNLOCK_ALL||(isReading?FREE_READING_MOCKS.has(id):(isExpr?FREE_EXPRESSION_MOCKS.has(id):FREE_MOCKS.has(id)));
   if(!allowed){toast(isReading?'🔒 Ei Reading Bank mock ta locked ache! Shudhu 3ta best mock (r01, r05, r15) free.':(isExpr?'🔒 Ei Expression Bank mock ta locked ache! Shudhu 3ta mock (e01, e05, e15) free.':'🔒 Ei mock ta locked ache! Shudhu Mock #01–#06 free.'));return}
   try{
     const [res,expMap]=await Promise.all([

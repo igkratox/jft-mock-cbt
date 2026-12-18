@@ -285,6 +285,7 @@ def main():
         voice = "Aoede"
         combined_text = "\n\n... ... ... ... ... ... ... ...\n\n".join(it[2] for it in batch_items)
         tmp_wav = batch_items[0][3].with_suffix(".batch.wav")
+        tmp_wav.parent.mkdir(parents=True, exist_ok=True)
         try:
             for _ in range(3):
                 slot = next_slot()
