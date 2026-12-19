@@ -557,13 +557,16 @@ function toast(m){
   document.body.appendChild(d);setTimeout(()=>d.remove(),3500);
 }
 
+function isMainMockId(id){return /^m\d+/.test(String(id||''));}
+
 function renderHome(){
   const st=loadState(),resMap=st.results||{},mistakes=st.mistakes||{};
   if(st.name)$('stuNameIn').value=st.name;
   const doneVals=Object.values(resMap);
-  const passCnt=doneVals.filter(x=>x.score>=200).length;
-  const avg=doneVals.length?Math.round(doneVals.reduce((s,x)=>s+x.score,0)/doneVals.length):null;
-  const best=doneVals.length?Math.max(...doneVals.map(x=>x.score)):null;
+  const mainVals=Object.entries(resMap).filter(([id])=>isMainMockId(id)).map(([,v])=>v);
+  const passCnt=mainVals.filter(x=>x.score>=200).length;
+  const avg=mainVals.length?Math.round(mainVals.reduce((s,x)=>s+x.score,0)/mainVals.length):null;
+  const best=mainVals.length?Math.max(...mainVals.map(x=>x.score)):null;
   $('stDone').textContent=doneVals.length;
   $('stPass').textContent=passCnt;
   $('stAvg').textContent=avg!==null?avg:'—';
@@ -601,7 +604,9 @@ function renderHome(){
     const t=m.tier||'medium';
     const tCls=t==='hard'?'fail':(t==='easy'?'pass':'warn');
     const tLabel=t.charAt(0).toUpperCase()+t.slice(1);
-    const badge=isLocked?`<span class="pill fail">🔒 Locked</span>`:(r?(Number(r.score)>=200?`<span class="pill pass">PASS · ${Number(r.score)||0}/250 (${esc(r.band||'')})</span>`:`<span class="pill fail">FAIL · ${Number(r.score)||0}/250 (${esc(r.band||'')})</span>`):`<span class="pill info">Free</span>`);
+    const isMain=isMainMockId(m.id);
+    const pct=r&&r.totQ?Math.round((Number(r.totOk)||0)*100/Number(r.totQ)):0;
+    const badge=isLocked?`<span class="pill fail">🔒 Locked</span>`:(r?(isMain?(Number(r.score)>=200?`<span class="pill pass">PASS · ${Number(r.score)||0}/250 (${esc(r.band||'')})</span>`:`<span class="pill fail">FAIL · ${Number(r.score)||0}/250 (${esc(r.band||'')})</span>`):`<span class="pill ${pct>=80?'pass':'fail'}">${Number(r.totOk)||0}/${Number(r.totQ)||0} (${pct}%)</span>`):`<span class="pill info">Free</span>`);
     const metaHtml=curArena==='reading'
       ? `<span>📖 ${m.cardCount||12} Cards</span><span>📝 ${m.totalQ} Qs</span><span>⏱ ${m.timeMin||20} min</span>`
       : (curArena==='expression'
@@ -1178,7 +1183,7 @@ function renderAttemptHistory(mockId,activeIdx){
       <b>Attempt #${attempts.length-idx}</b> · <span class="mu">${esc(a.date||'')}${a.time?' '+esc(a.time):''}</span>
     </div>
     <div style="display:flex;align-items:center;gap:8px">
-      <span class="pill ${a.pass?'pass':'fail'}">${Number(a.score)||0}/250 (${esc(a.band||'')}) · ${Number(a.totOk)||0}/${Number(a.totQ)||0}</span>
+      <span class="pill ${isMainMockId(mockId)?(a.pass?'pass':'fail'):((a.totQ&&a.totOk*100/a.totQ>=80)?'pass':'fail')}">${isMainMockId(mockId)?`${Number(a.score)||0}/250 (${esc(a.band||'')}) · `:''}${Number(a.totOk)||0}/${Number(a.totQ)||0}${!isMainMockId(mockId)&&a.totQ?` (${Math.round((Number(a.totOk)||0)*100/Number(a.totQ))}%)`:''}</span>
       ${a.answers?`<button type="button" class="btn sec view-att-btn" data-idx="${idx}" style="padding:5px 10px;font-size:12px">${idx===activeIdx?'Viewing':'View'}</button>`:'<span class="mu" style="font-size:11px">Old record</span>'}
     </div>
   </div>`).join('')}</div>`;
@@ -1232,17 +1237,20 @@ async function viewMockHistory(id,attemptIdx){
 
 function renderResult(wrongOnly){
   const r=lastResult;
+  const isMain=isMainMockId(r.mockId);
+  const pct=r.totQ?Math.round((Number(r.totOk)||0)*100/Number(r.totQ)):0;
+  const passed=isMain?r.bandInfo.pass:(pct>=80);
   $('certContainer').innerHTML=`<div class="cert-card">
-    <div class="mu" style="letter-spacing:1.5px;font-weight:700;text-transform:uppercase;font-size:11px">JFT-Basic (A2) CBT Score Report</div>
+    <div class="mu" style="letter-spacing:1.5px;font-weight:700;text-transform:uppercase;font-size:11px">${isMain?'JFT-Basic (A2) CBT Score Report':'Practice & Bank Score Report'}</div>
     <h2 style="margin:6px 0 2px;font-size:20px">${esc(r.title)}</h2>
     <div style="font-weight:700;font-size:16px">${esc(r.stuName)}</div>
     <div class="mu">${esc(r.dateStr)}</div>
-    <div class="cert-circle ${r.bandInfo.pass?'':'fail'}">
-      <div style="font-size:13px;font-weight:800;color:${r.bandInfo.pass?'var(--ok)':'var(--bad)'}">${esc(r.bandInfo.band)}</div>
-      <div style="font-size:32px;font-weight:800;line-height:1.1">${Number(r.score)||0}<span style="font-size:15px;color:var(--mu)">/250</span></div>
-      <div style="font-size:12px;color:var(--mu)">${Number(r.totOk)||0}/${Number(r.totQ)||0} Correct</div>
+    <div class="cert-circle ${passed?'':'fail'}">
+      <div style="font-size:13px;font-weight:800;color:${passed?'var(--ok)':'var(--bad)'}">${isMain?esc(r.bandInfo.band):`${pct}%`}</div>
+      <div style="font-size:32px;font-weight:800;line-height:1.1">${isMain?`${Number(r.score)||0}<span style="font-size:15px;color:var(--mu)">/250</span>`:`${Number(r.totOk)||0}<span style="font-size:15px;color:var(--mu)">/${Number(r.totQ)||0}</span>`}</div>
+      <div style="font-size:12px;color:var(--mu)">${isMain?`${Number(r.totOk)||0}/${Number(r.totQ)||0} Correct`:'Correct'}</div>
     </div>
-    <div style="margin-bottom:10px"><span class="pill ${r.bandInfo.pass?'pass':'fail'}" style="font-size:14px;padding:5px 14px">${esc(r.bandInfo.label)} · Pass: 200</span></div>
+    <div style="margin-bottom:10px"><span class="pill ${passed?'pass':'fail'}" style="font-size:14px;padding:5px 14px">${isMain?`${esc(r.bandInfo.label)} · Pass: 200`:`${passed?'PASS':'SCORE'} · ${Number(r.totOk)||0}/${Number(r.totQ)||0} (${pct}%)`}</span></div>
     <div class="sec-res-grid">
       ${r.secRes.map(s=>`<div class="sec-res-item"><div class="mu" style="font-size:12px">${esc(s.name)}</div><div style="font-size:16px;font-weight:800;margin-top:2px">${Number(s.pct)||0}% <span class="mu" style="font-weight:500">(${Number(s.ok)||0}/${Number(s.q)||0})</span></div></div>`).join('')}
     </div>
