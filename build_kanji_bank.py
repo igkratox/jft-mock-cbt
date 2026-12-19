@@ -90,41 +90,33 @@ def norm_digits(s: str) -> str:
     return s.translate(str.maketrans("０１２３４５６７８９", "0123456789"))
 
 
-def load_irodori_book(all_fn: str, kj_fn: str) -> dict[int, list[str]]:
-    txt_dir = ROOT / "_extract" / "texts"
-    ntxt = norm_digits((txt_dir / all_fn).read_text(errors="ignore"))
-    secs = []
-    for m in re.finditer(r"漢字のことば", ntxt):
-        prev = ntxt[max(0, m.start() - 15000) : m.start()]
-        ls = re.findall(r"第\s*(\d{1,2})\s*課", prev)
-        if ls:
-            secs.append((int(ls[-1]), ntxt[m.start() : m.start() + 1800]))
-
-    ktxt = (txt_dir / kj_fn).read_text(errors="ignore")
-    raw_words = [w.strip() for w in re.split(r"\s+", ktxt) if KCHAR_RE.search(w)]
-    seen = set()
-    by_lesson: dict[int, list[str]] = {}
-    for w in raw_words:
-        w = re.sub(r"[（(].*?[)）]", "", w).strip("～・")
-        # Remove inline furigana artifacts like 野や球 -> 野球
-        w_clean = re.sub(r"(?<=[\u4e00-\u9fff])[\u3040-\u309f]+(?=[\u4e00-\u9fff])", "", w)
-        if not w_clean or w_clean in seen or not KCHAR_RE.search(w_clean):
-            continue
-        seen.add(w_clean)
-        stem = KANJI_RE.findall(w_clean)[0]
-        found_l = 1
-        for lnum, chunk in secs:
-            if w_clean in chunk or stem in chunk:
-                found_l = lnum
-                break
-        by_lesson.setdefault(found_l, []).append(w_clean)
-    return by_lesson
+def load_irodori_exact() -> tuple[dict[str, dict[int, list[str]]], dict[str, list[tuple[str, str]]]]:
+    """Load exact PDF-verified Irodori lesson words and Part-2 sentences."""
+    exact_path = ROOT / "_extract" / "irodori_exact.json"
+    data = json.loads(exact_path.read_text())
+    books_map: dict[str, dict[int, list[str]]] = {}
+    p2_by_word: dict[str, list[tuple[str, str]]] = {}
+    for bid, lessons in data.items():
+        bmap: dict[int, list[str]] = {}
+        for lnum_s, obj in lessons.items():
+            lnum = int(lnum_s)
+            words = obj.get("words", [])
+            bmap[lnum] = words
+            sents = obj.get("sentences_bn", [])
+            for w in words:
+                wb_re = re.compile(rf"(?<![\u4e00-\u9fff々]){re.escape(w)}(?![\u4e00-\u9fff々])")
+                for jp, bn in sents:
+                    if wb_re.search(jp):
+                        p2_by_word.setdefault(w, []).append((jp, bn))
+        books_map[bid] = bmap
+    return books_map, p2_by_word
 
 
-def load_sentence_pool(kd: dict) -> dict[str, list[tuple[str, str]]]:
-    """Index clean Japanese sentences + Bangla translations from existing mocks."""
-    by_word: dict[str, list[tuple[str, str]]] = {}
-    a2_set = {k for k, v in kd.items() if v.get("a2") == 1}
+def load_sentence_pool(kd: dict, p2_by_word: dict[str, list[tuple[str, str]]], extra_words: set[str]) -> dict[str, list[tuple[str, str]]]:
+    """Index clean Japanese sentences + Bangla translations from Irodori Part-2 and existing mocks."""
+    by_word: dict[str, list[tuple[str, str]]] = {k: list(v) for k, v in p2_by_word.items()}
+    a2_set = {k for k, v in kd.items() if v.get("a2") == 1} | extra_words
+    oku_words = [w for w in a2_set if not KANJI_RE.fullmatch(w)]
     seen_s = set()
     for p in sorted(glob.glob(str(ROOT / "data/m*.json"))):
         m = json.loads(Path(p).read_text())
@@ -142,6 +134,11 @@ def load_sentence_pool(kd: dict) -> dict[str, list[tuple[str, str]]]:
                 for tok in set(KANJI_RE.findall(jp)):
                     if tok in a2_set:
                         lst = by_word.setdefault(tok, [])
+                        if len(lst) < 6:
+                            lst.append((jp, qbn))
+                for ow in oku_words:
+                    if re.search(rf"(?<![\u4e00-\u9fff々]){re.escape(ow)}(?![\u4e00-\u9fff々])", jp):
+                        lst = by_word.setdefault(ow, [])
                         if len(lst) < 6:
                             lst.append((jp, qbn))
     return by_word
@@ -283,6 +280,8 @@ def build_question(
         base_jp, base_bn = templates[variant_idx % len(templates)]
 
     wb_re = re.compile(rf"(?<![\u4e00-\u9fff々]){re.escape(word)}(?![\u4e00-\u9fff々])")
+    if not wb_re.search(base_jp):
+        base_jp, base_bn = f"毎日 {word} を つかいます。", f"প্রতিদিন {meaning} ব্যবহার করি।"
     if qtype == "reading":
         jp = wb_re.sub(f"【{word}】", base_jp, count=1)
         traps = make_reading_distractors(word, reading, kd, rng)
@@ -335,25 +334,24 @@ def build_question(
 def main():
     rng = random.Random(20261219)
     kd = json.loads((ROOT / "data" / "kanji_dict.json").read_text())
-    sent_pool = load_sentence_pool(kd)
+    books_map, p2_by_word = load_irodori_exact()
+    all_irodori_words = {w for bmap in books_map.values() for ws in bmap.values() for w in ws}
+    sent_pool = load_sentence_pool(kd, p2_by_word, all_irodori_words)
 
-    b1 = load_irodori_book("X_all.txt", "X_kanji_93.txt")
-    b2 = load_irodori_book("Y_all.txt", "Y_kanji_183.txt")
-    b3 = load_irodori_book("Z_all.txt", "Z_kanji_178.txt")
+    b1 = books_map["starter_a1"]
+    b2 = books_map["elem1_a2"]
+    b3 = books_map["elem2_a2"]
 
-    # Collect book words that exist in kanji_dict (or match kanji stem in kanji_dict)
+    # Use exact word in kanji_dict (never strip okurigana to bare stem)
     def resolve_entry(w: str):
         if w in kd and kd[w].get("r"):
             return w, kd[w]
-        stem = KANJI_RE.findall(w)[0]
-        if stem in kd and kd[stem].get("r"):
-            return stem, kd[stem]
         return None, None
 
     irodori_words = set()
     books_meta = []
     for bid, title, sub, bmap in [
-        ("starter_a1", "Irodori Starter (A1)", "入門 · Lessons 2–18", b1),
+        ("starter_a1", "Irodori Starter (A1)", "入門 · Lessons 3–18", b1),
         ("elem1_a2", "Irodori Elementary 1 (A2.1)", "初級1 · Lessons 1–18", b2),
         ("elem2_a2", "Irodori Elementary 2 (A2.2)", "初級2 · Lessons 1–18", b3),
     ]:
