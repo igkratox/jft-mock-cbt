@@ -189,6 +189,9 @@ input:focus,select:focus{outline:2px solid var(--ac);border-color:var(--ac)}
 .kj-pop-read{font-size:13px;font-weight:700;color:var(--ac)}
 .kj-pop-pron{font-size:12px;color:var(--mu);margin-bottom:3px}
 .kj-pop-mean{font-size:14px;font-weight:700;color:var(--tx)}
+.kj-pop-badge{display:inline-flex;align-items:center;gap:5px;margin-top:8px;padding:4px 9px;border-radius:7px;font-size:11.5px;font-weight:700;line-height:1.3}
+.kj-pop-badge.need{background:rgba(22,163,74,.14);color:var(--ok);border:1px solid rgba(22,163,74,.38)}
+.kj-pop-badge.skip{background:rgba(234,179,8,.16);color:var(--warn);border:1px solid rgba(234,179,8,.42)}
 .bn-trans-panel{margin-top:8px;padding:10px 12px;border-radius:10px;background:var(--bg);border:1px solid var(--bd);font-size:13px;line-height:1.6;text-wrap:pretty}
 .bn-opt-row{margin-top:4px;padding:4px 8px;border-radius:6px;background:var(--card);border:1px solid var(--bd)}
 @media print{.noprint{display:none!important}body{background:#fff;color:#000}}
@@ -908,7 +911,8 @@ function renderQuestion(){
   $('qContainer').querySelectorAll('[data-zoom]').forEach(el=>el.onclick=(e)=>{
     e.stopPropagation();openZoom(el.dataset.zoom);
   });
-  $('qContainer').querySelectorAll('.opt-btn,.opt-svg-btn').forEach(b=>b.onclick=()=>{
+  $('qContainer').querySelectorAll('.opt-btn,.opt-svg-btn').forEach(b=>b.onclick=e=>{
+    if(e.target.closest('.kj-chip'))return;
     answers[key]=+b.dataset.o;
     renderQuestion();
     saveActiveExam();
@@ -1087,10 +1091,10 @@ function buildDetailedExp(q,u,isOk){
     if(!isOk&&usrTxt)parts.push(`<div class="mu">Apni <b>${esc(usrTxt)}</b> diyechilen, kintu <b>${esc(hl)}</b> lekhar sothik kanji holo <b>${esc(ansTxt)}</b>.</div>`);
   }else if(cat.includes('reading')){
     const focus=findFocusLine(q.card&&q.card.body,q);
-    if(focus)parts.push(`<div class="exp-focus"><b>🎯 Focus Line (Jekhane Answer Ache):</b><br>${esc(focus)}</div>`);
+    if(focus)parts.push(`<div class="exp-focus"><b>🎯 Focus Line (Jekhane Answer Ache):</b><br>${formatJp(focus,true)}</div>`);
   }else if(cat.includes('listening')){
     const focus=findFocusLine(q.transcript,q);
-    if(focus)parts.push(`<div class="exp-focus"><b>🎯 Audio-r Key Line:</b><br>${esc(focus)}</div>`);
+    if(focus)parts.push(`<div class="exp-focus"><b>🎯 Audio-r Key Line:</b><br>${formatJp(focus,true)}</div>`);
   }
 
   const e2=curExpMap&&curExpMap[q.id];
@@ -1109,7 +1113,7 @@ function buildDetailedExp(q,u,isOk){
     const hasBnTrans=!!(qBn||optsBn.length);
     parts.push(`<div style="margin-top:${parts.length?6:0}px">
       ${qBn?`<div style="margin-bottom:5px"><b>🇧🇩 প্রশ্ন (বাংলা):</b> ${esc(qBn)}</div>`:''}
-      <div><b>💡 Normal Explain:</b> ${esc(e2.normal||q.exp||'')}</div>
+      <div><b>💡 Normal Explain:</b> ${formatJp(e2.normal||q.exp||'',true)}</div>
       ${(hasFull||hasBnTrans)?`<div class="exp-tier-tabs">
         ${hasFull?`<button type="button" class="exp-tier-btn" onclick="const w=this.parentElement.parentElement;const p=w.querySelector('.exp-full-panel');const show=p.classList.toggle('hide');this.classList.toggle('active',!show);this.textContent=show?'🎧 Explain Full (Bangla Voice)':'🔽 Hide Explain Full'">🎧 Explain Full (Bangla Voice)</button>`:''}
         ${hasBnTrans?`<button type="button" class="exp-tier-btn" onclick="const w=this.parentElement.parentElement;const p=w.querySelector('.bn-trans-panel');const show=p.classList.toggle('hide');this.classList.toggle('active',!show);this.textContent=show?'🇧🇩 বাংলা অনুবাদ দেখো':'🔽 Hide বাংলা অনুবাদ'">🇧🇩 বাংলা অনুবাদ দেখো</button>`:''}
@@ -1122,12 +1126,12 @@ function buildDetailedExp(q,u,isOk){
         ${canAudio?`<div class="exp-audio-wrap"><audio controls preload="none" src="audio_explain/${esc(mid)}/${esc(q.id)}.mp3" onerror="this.parentElement.style.display='none'"></audio></div>`:''}
         ${vc.formula?`<div class="exp-formula">📌 ${esc(vc.formula)}</div>`:''}
         ${(vc.trap_chips&&vc.trap_chips.length)?`<div>${vc.trap_chips.map(c=>`<span class="exp-chip">⚠️ ${esc(c)}</span>`).join('')}</div>`:''}
-        ${e2.full_script?`<div style="margin-top:4px;line-height:1.65">${esc(e2.full_script)}</div>`:''}
+        ${e2.full_script?`<div style="margin-top:4px;line-height:1.65">${formatJp(e2.full_script,true)}</div>`:''}
         ${wrongHtml?`<div style="margin-top:6px;border-top:1px dashed var(--bd);padding-top:6px">${wrongHtml}</div>`:''}
       </div>`:''}
     </div>`);
   }else if(q.exp){
-    parts.push(`<div style="margin-top:${parts.length?6:0}px"><b>💡 ${cat.includes('kanji')?'Ortho & Note':'Kemne Bujhben (Explanation)'}:</b> ${esc(q.exp)}</div>`);
+    parts.push(`<div style="margin-top:${parts.length?6:0}px"><b>💡 ${cat.includes('kanji')?'Ortho & Note':'Kemne Bujhben (Explanation)'}:</b> ${formatJp(q.exp,true)}</div>`);
   }
   if(!parts.length)return'';
   return `<div class="exp-box">${parts.join('')}</div>`;
@@ -1340,11 +1344,17 @@ async function showKjPop(el){
     }
   }
   const pop=$('kjPop');
+  const badgeHtml=entry
+    ?(entry.a2===1
+      ?'<div class="kj-pop-badge need">✅ Need to Learn · JFT A2 (200+ Pass)</div>'
+      :'<div class="kj-pop-badge skip">⚠️ Not Necessary to Learn (JFT A2)</div>')
+    :'';
   pop.innerHTML=`<div class="kj-pop-hd"><span class="kj-pop-kanji">${esc(kj)}</span><span class="kj-pop-read">${esc(entry?entry.r:'—')}</span></div>`
     +(entry&&entry.p?`<div class="kj-pop-pron">🗣️ উচ্চারণ: <b>${esc(entry.p)}</b></div>`:'')
-    +`<div class="kj-pop-mean">${entry?esc(entry.m):'অর্থ লোড হচ্ছে / পাওয়া যায়নি'}</div>`;
+    +`<div class="kj-pop-mean">${entry?esc(entry.m):'অর্থ লোড হচ্ছে / পাওয়া যায়নি'}</div>`
+    +badgeHtml;
   pop.classList.remove('hide');
-  const rect=el.getBoundingClientRect(),pw=pop.offsetWidth||240,ph=pop.offsetHeight||90;
+  const rect=el.getBoundingClientRect(),pw=pop.offsetWidth||240,ph=pop.offsetHeight||110;
   let left=Math.max(10,Math.min(window.innerWidth-pw-10,rect.left));
   let top=rect.bottom+8;
   if(top+ph>window.innerHeight-10)top=Math.max(10,rect.top-ph-8);
@@ -1355,7 +1365,7 @@ document.addEventListener('click',e=>{
   const chip=e.target.closest('.kj-chip');
   if(chip){e.stopPropagation();e.preventDefault();showKjPop(chip);return;}
   if(!$('kjPop').classList.contains('hide')&&!e.target.closest('#kjPop'))hideKjPop();
-});
+},true);
 document.addEventListener('keydown',e=>{
   if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('kj-chip')){
     e.preventDefault();showKjPop(e.target);
