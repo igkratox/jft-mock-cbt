@@ -1,0 +1,437 @@
+{
+  "mockId": "l10",
+  "questions": {
+    "l10_q01": {
+      "type": "listening",
+      "normal": "দকানদারের কাছে কালো রং না থাকায় এবং পুরুষটি ম্যানেজার বা ম্যানকিনের পরা বাদামী রংটি পছন্দ করায় সে অবশেষে বাদামী এম সাইজটি বেছে নেয়।",
+      "full_script": "অডিওতে পুরুষটি এম সাইজের কালো রঙের সোয়েটার বদলাতে চায়। কিন্তু দোকানদার জানায় কালো রঙের স্টক শেষ এবং সাদা রং আছে। তখন পুরুষটি ম্যানকিনের পরা বাদামী রঙের কথা বলে এবং দোকানদার চেক করে বলে যে বাদামী রঙের এম সাইজ আছে। তাই সে বাদামী এম সাইজ বেছে নেয়।",
+      "tts_text": "পুরুষটি প্রথমে কালো সোয়েটার বদলাতে চাইলে কালো রঙের স্টক না থাকায় এবং সাদা পছন্দ না হওয়ায় সে ম্যানকিনের পরা বাদামী রঙের এম সাইজ বেছে নেয়। তাই সঠিক উত্তর অপশন তিন।",
+      "visual_cues": {
+        "formula": "শুরুতে ব্ল্যাক চাইলেও স্টকে না থাকায় ও হোয়াইট বাদ দিয়ে ব্রাউন সিলেক্ট করা",
+        "trap_chips": [
+          "কালো রঙের এম সাইজ",
+          "সাদা রঙের এম সাইজ"
+        ],
+        "wrong_reasons": [
+          "কালো রঙের স্টক শেষ থাকায় এই অপশনটি ভুল",
+          "সাদা রঙে সে রাজি হয়নি তাই এটি ভুল",
+          null
+        ]
+      },
+      "q_bn": "পুরুষটি কোন সোয়েটারে পরিবর্তন করবে?",
+      "opts_bn": [
+        "কালো রঙের এম সাইজ",
+        "সাদা রঙের এম সাইজ",
+        "বাদামী রঙের এম সাইজ"
+      ]
+    },
+    "l10_q02": {
+      "type": "listening",
+      "normal": "মহলটি ভিডিও দেখার জন্য ১০ গিগার প্ল্যান নিতে চেয়েছেন এবং সেটিতেই সম্মত হয়েছেন।",
+      "full_script": "মহিলাটি বর্তমানে তিন গিগার প্ল্যান ব্যবহার করেন। সম্প্রতি তিনি ভিডিও বেশি দেখায় বড় প্ল্যান চান। দোকানদার তাকে দশ গিগার প্ল্যান সাজেস্ট করেন এবং দাম মাত্র এক হাজার ইয়েন বেশি বলে জানান। মহিলাটি এই প্রস্তাবে রাজি হয়ে যান।",
+      "tts_text": "মহিলাটি বর্তমান তিন গিগা প্ল্যান থেকে ভিডিও দেখার সুবিধার্থে দশ গিগা প্ল্যানে পরিবর্তন করতে চান। দোকানদারের প্রস্তাবিত দশ গিগা প্ল্যানে তিনি রাজি হন। তাই সঠিক উত্তর অপশন দুই।",
+      "visual_cues": {
+        "formula": "ভিডিও দেখার জন্য বর্তমান ৩ গিগা থেকে বাড়িয়ে ১০ গিগা সিলেক্ট করা",
+        "trap_chips": [
+          "৩ গিগার প্ল্যান",
+          "তার চেয়েও বড় প্ল্যান"
+        ],
+        "wrong_reasons": [
+          "এটি তার বর্তমান প্ল্যান তাই ভুল",
+          "১০ গিগার কথাই বলা হয়েছে এর বেশি নয়",
+          null
+        ]
+      },
+      "q_bn": "মহিলাটি কোন প্ল্যানে পরিবর্তন করবেন?",
+      "opts_bn": [
+        "তিন গিগার প্ল্যান",
+        "দশ গিগার প্ল্যান",
+        "তার চেয়েও বড় প্ল্যান"
+      ]
+    },
+    "l10_q03": {
+      "type": "listening",
+      "normal": "মহিলাটি শুধু শনি ও রবিবারে আসতে চান, তাই তিনি ছয় হাজার ইয়েনের উইকেন্ড প্ল্যানটি বেছে নেন।",
+      "full_script": "জিমে ভর্তির বিষয়ে মহিলাটি খোঁজ নেন। প্রতিদিনের জন্য আট হাজার ইয়েন এবং শুধু দিনের বেলা পাঁচ হাজার ইয়েন। কিন্তু তিনি শুধু শনি ও রবিবারে আসতে পারায় দোকানদার তাকে উইকেন্ড প্ল্যান ছয় হাজার ইয়েনের কথা বলেন। তিনি সেই প্ল্যানেই রাজি হন।",
+      "tts_text": "মহিলাটি শুধু শনি ও রবিবার জিম করতে পারায় তাকে উইকেন্ড প্ল্যান নেওয়ার পরামর্শ দেওয়া হয় এবং তিনি সেটিতেই সম্মতি জানান। তাই সঠিক উত্তর অপশন দুই।",
+      "visual_cues": {
+        "formula": "শনি ও রবিবার আসার কথা বলায় উইকেন্ড প্ল্যান বেছে নেওয়া",
+        "trap_chips": [
+          "デイタイム",
+          "レギュラー"
+        ],
+        "wrong_reasons": [
+          "এটি শুধু দিনের বেলার জন্য তাই ভুল",
+          "এটি প্রতিদিনের জন্য তাই ভুল",
+          null
+        ]
+      },
+      "q_bn": "মহিলাটি কোন প্ল্যানে আবেদন করবেন?",
+      "opts_bn": [
+        "ডে টাইম",
+        "উইকেন্ড",
+        "রেগুলার"
+      ]
+    },
+    "l10_q04": {
+      "type": "listening",
+      "normal": "লাইব্রেরি কার্ড বানানোর জন্য পরিচয়পত্র বা সার্টিফিকেটের পাশাপাশি আবেদনপত্রে নাম ও ফোন নম্বর লিখতে বলা হয়েছে।",
+      "full_script": "লাইব্রেরি কার্ড বানানোর নিয়ম সম্পর্কে পুরুষটি জানতে চায়। তাকে আবেদনপত্রে নাম ও ফোন নম্বর লিখতে বলা হয় এবং পরিচয়পত্র দেখাতে বলা হয়। সে ইন্সুরেন্স কার্ড দেখায়। এছাড়া তাকে অতিরিক্ত আবেদনপত্র পূরণ করতে হয়।",
+      "tts_text": "লাইব্রেরি কার্ড তৈরির জন্য পরিচয়পত্র দেখানোর পাশাপাশি আবেদনপত্র পূরণ করে নাম ও ফোন নম্বর লিখতে হয়। তাই অতিরিক্ত হিসেবে আবেদনপত্র লিখতে হবে। সঠিক উত্তর অপশন এক।",
+      "visual_cues": {
+        "formula": "পরিচয়পত্র দেখানোর পাশাপাশি আবেদনপত্রে নাম ও ফোন নম্বর লেখা",
+        "trap_chips": [
+          "নোট",
+          "ডায়েরি"
+        ],
+        "wrong_reasons": [
+          null,
+          "নোটের কথা বলা হয়নি তাই ভুল",
+          "ডায়েরির কথা বলা হয়নি তাই ভুল"
+        ]
+      },
+      "q_bn": "পুরুষটিকে পরিচয়পত্র ছাড়া আর কি লিখতে হবে?",
+      "opts_bn": [
+        "আবেদনপত্র",
+        "নোট",
+        "ডায়েরি"
+      ]
+    },
+    "l10_q05": {
+      "type": "listening",
+      "normal": "পুরুষটির শনিবার সকালের খণ্ডকালীন কাজ দুপুর ২টায় শেষ হবে, তাই তারা শনিবার দুপুর আড়াইটায় স্টেশনের ঘড়িঘরের সামনে দেখা করার সিদ্ধান্ত নেয়।",
+      "full_script": "শনিবার ডেপার্টমেন্টে যাওয়ার কথা ওঠে। পুরুষটির সকালের কাজ দুপুর দুইটায় শেষ হওয়ায় তারা দুপুর আড়াইটায় স্টেশনের ঘড়িঘরের সামনে দেখা করার চূড়ান্ত সিদ্ধান্ত নেয় যাতে ভিড় এড়ানো যায়।",
+      "tts_text": "পুরুষটির সকালের কাজ দুপুর দুইটায় শেষ হওয়ায় তারা দুপুর আড়াইটায় স্টেশনের ঘড়িঘরের সামনে দেখা করার সিদ্ধান্ত নেয়। তাই অপশন দুই সঠিক উত্তর কারণ অন্য অপশনগুলোতে সময় এবং স্থান ভুল দেওয়া আছে।",
+      "visual_cues": {
+        "formula": "শনিবার কাজ শেষ হওয়ার পর দুপুর আড়াইটায় স্টেশনের ঘড়িঘরের সামনে",
+        "trap_chips": [
+          "সকালের সময়",
+          "রবিবারের সময়"
+        ],
+        "wrong_reasons": [
+          "তখন খণ্ডকালীন কাজ থাকে তাই ভুল",
+          "শনিবারের কথা বলা হয়েছে রবিবার নয়",
+          null
+        ]
+      },
+      "q_bn": "দুজন কখন এবং কোথায় দেখা করবে?",
+      "opts_bn": [
+        "শনিবারের সকাল, ডেপার্টমেন্টের সামনে",
+        "শনিবার দুপুর আড়াইটা, স্টেশনের ঘড়িঘরের সামনে",
+        "রবিবার দুপুর আড়াইটা, স্টেশনের সামনে"
+      ]
+    },
+    "l10_q06": {
+      "type": "listening",
+      "normal": "সেফটি বা রিফান্ডের নিয়মের কারণে ক্যাশ টাকা ফেরত পাওয়া না গেলেও, সেল আইটেম হওয়া সত্ত্বেও অন্য রঙে পরিবর্তন করার অনুমতি থাকায় পুরুষটি অন্য রঙে বদলে নিতে রাজি হয়।",
+      "full_script": "পুরুষটি গতকাল কেনা শার্টের রঙ পছন্দ না হওয়ায় টাকা ফেরত চায়। কিন্তু সেল আইটেম হওয়ায় নগদ টাকা ফেরত দেওয়া সম্ভব নয় বলে দোকানদার জানায়। তবে একই শার্ট অন্য রঙে পরিবর্তন করা যাবে শুনে সে অন্য রঙের শার্ট দেখতে যায়।",
+      "tts_text": "নগদ টাকা ফেরত দেওয়া না গেলেও সেল আইটেম অন্য রঙে বদলানোর নিয়ম থাকায় পুরুষটি একই শার্টের অন্য রঙে পরিবর্তন করার সিদ্ধান্ত নেয়। তাই সঠিক উত্তর অপশন দুই।",
+      "visual_cues": {
+        "formula": "টাকা ফেরত না পেয়ে অন্য রঙের একই শার্টে পরিবর্তন করা",
+        "trap_chips": [
+          "টাকা ফেরত নেওয়া",
+          "নতুন রিসিট নেওয়া"
+        ],
+        "wrong_reasons": [
+          "সেল আইটেম হওয়ায় টাকা ফেরত দেওয়া যায় না তাই ভুল",
+          "নতুন রিসিটের কথা অডিওতে নেই তাই ভুল",
+          null
+        ]
+      },
+      "q_bn": "পুরুষটি এরপর কী করবে?",
+      "opts_bn": [
+        "টাকা ফেরত নেবে",
+        "একই শার্টের অন্য রঙে পরিবর্তন করবে",
+        "অন্য পণ্যের নতুন রিসিট নেবে"
+      ]
+    },
+    "l10_q07": {
+      "type": "listening",
+      "normal": "বিনামূল্যে ব্যবহারের সময় শেষ হওয়ার আগে ক্যানসেল করার ব্যাপারটি মনে রাখতে হবে।",
+      "full_script": "অডিওতে বলা হয়েছে যে প্রথম তিন মাস ফ্রি পাওয়া গেলেও চতুর্থ মাস থেকে টাকা কাটা শুরু হবে এবং নিজে থেকে বন্ধ না হলে চার্জ প্রযোজ्य হবে। তাই ব্যবহারকারীকে তিন মাস শেষ হওয়ার আগেই ক্যানসেল বা解約 করার অনুরোধ জানানো হয়েছে।",
+      "tts_text": "সঠিক উত্তর অপশন তিন। বিনামূল্যে ব্যবহারের সময় শেষ হওয়ার আগেই চুক্তি বাতিল করার প্রক্রিয়া সম্পন্ন করতে হবে। অন্য অপশনগুলোতে ভুল তথ্য দেওয়া হয়েছে।",
+      "visual_cues": {
+        "formula": "শর্ত বা সতর্কতা শুনুন",
+        "trap_chips": [
+          "৩ মাস ফ্রি",
+          "টাকা দেওয়া"
+        ],
+        "wrong_reasons": [
+          "৩ মাসের মধ্যে টাকা দিতে হবে বলা হয়নি",
+          "নতুন ফোন কেনার কথা বলা হয়নি",
+          null
+        ]
+      },
+      "q_bn": "পুরুষটির কোন বিষয়টি খেয়াল রাখতে হবে?",
+      "opts_bn": [
+        "৩ মাসের মধ্যে টাকা পরিশোধ করা",
+        "৪র্থ মাসে নতুন স্মার্টফোন কেনা",
+        "ফ্রি মেয়াদ শেষ হওয়ার আগেই চুক্তি বাতিল করা"
+      ]
+    },
+    "l10_q08": {
+      "type": "listening",
+      "normal": "রবিবারে পার্কিংয়ে অনেক ভিড় হতে পারে বলে তারা ট্রেন দিয়ে যাওয়ার সিদ্ধান্ত নেয়।",
+      "full_script": "কথোপকথনে রবিবারে নতুন শপিং মলে যাওয়ার পরিকল্পনা করা হয়। গাড়ি দিয়ে গেলে পার্কিংয়ে লাইন ধরতে হবে এবং অনেক ভিড় হবে ভেবে তারা ট্রেন দিয়ে যাওয়ার সিদ্ধান্ত নেয় কারণ ট্রেন দ্রুত পৌঁছে দেয়।",
+      "tts_text": "সঠিক উত্তর অপশন দুই। রবিবারে গাড়ির পার্কিংয়ে ভিড় ও লাইন ধরার ঝামেলা এড়াতে তারা ট্রেন দিয়ে যাওয়ার সিদ্ধান্ত নেয়। অপশন এক এবং তিন ভুল।",
+      "visual_cues": {
+        "formula": "পরিবহন মাধ্যম নির্বাচন",
+        "trap_chips": [
+          "গাড়ি পার্কিং",
+          "বাস"
+        ],
+        "wrong_reasons": [
+          "রবিবারে গাড়ির পার্কিংয়ে অনেক ভিড় হবে বলে গাড়ি বাদ দেওয়া হয়েছে",
+          null,
+          "বাসের কথা অডিওতে বলা হয়নি"
+        ]
+      },
+      "q_bn": "দুজন কী দিয়ে যাবে?",
+      "opts_bn": [
+        "গাড়ি",
+        "ট্রেন",
+        "বাস"
+      ]
+    },
+    "l10_q09": {
+      "type": "listening",
+      "normal": "তারা রবিবার সকাল ১১টায় শপিং মলের প্রবেশদ্বারে দেখা করবে।",
+      "full_script": "কথোপকথনের এক পর্যায়ে তারা রবিবার দুপুর বা সকাল ১১টার দিকে যাওয়ার কথা বলে এবং শেষের দিকে নিশ্চিত করে যে রবিবার সকাল ১১টায় শপিং মলের প্রবেশদ্বারে তাদের দেখা হবে।",
+      "tts_text": "সঠিক উত্তর অপশন এক। রবিবারের সকাল এগারোটায় শপিং মলের প্রবেশদ্বারে দেখা করার বিষয়ে তারা একমত হয়। বাকি অপশনগুলোর সময় ও স্থান ভুল।",
+      "visual_cues": {
+        "formula": "সময় ও স্থান নোট করুন",
+        "trap_chips": [
+          "বিকাল বা দুপুর",
+          "স্টেশন"
+        ],
+        "wrong_reasons": [
+          null,
+          "সময় ও স্থান ভুল দেওয়া হয়েছে",
+          "সময় ও স্থান ভুল দেওয়া হয়েছে"
+        ]
+      },
+      "q_bn": "দুজন কয়টায় কোথায় দেখা করবে?",
+      "opts_bn": [
+        "রবিবারের সকাল এগারোটায় শপিং মলের প্রবেশদ্বার",
+        "রবিবারের দুপুর একটায় স্টেশনের প্ল্যাটফর্ম",
+        "রবিবারের সকাল দশটায় পার্কিংয়ের সামনে"
+      ]
+    },
+    "l10_q10": {
+      "type": "listening",
+      "normal": "এম সাইজ না থাকায় এবং এল সাইজ বড় হওয়ায় সে অন্য ডিজাইনের নীল শার্ট বেছে নেয়।",
+      "full_script": "দোকানে গিয়ে পুরুষটি শার্টের সাইজ বদলাতে চায়। এম সাইজ শেষ হয়ে যাওয়ায় এবং এল সাইজ অনেক বড় হওয়ায় সে অন্য ডিজাইনের একটি নীল শার্ট নেওয়ার সিদ্ধান্ত নেয়।",
+      "tts_text": "সঠিক উত্তর অপশন তিন। এম সাইজ না থাকায় এবং এল সাইজ বড় হওয়ায় সে অন্য ডিজাইনের নীল রঙের শার্টটি বেছে নেয়। অন্য অপশনগুলো ভুল।",
+      "visual_cues": {
+        "formula": "বিকল্প সমাধান বাছাই",
+        "trap_chips": [
+          "বড় সাইজ",
+          "আগের সাইজ"
+        ],
+        "wrong_reasons": [
+          "এম সাইজ স্টকে নেই",
+          "এল সাইজ অনেক বড় বলে বাদ দেওয়া হয়েছে",
+          null
+        ]
+      },
+      "q_bn": "পুরুষটি কী করবে?",
+      "opts_bn": [
+        "এম সাইজের শার্টটি আবার খুঁজবে",
+        "এল সাইজের শার্টে বদল করবে",
+        "অন্য ডিজাইনের নীল শার্টে বদল করবে"
+      ]
+    },
+    "l10_q11": {
+      "type": "listening",
+      "normal": "দোকানি তাকে জানায় যে সেল আইটেম হওয়ায় এটি ফেরত বা বদল করা যাবে না।",
+      "full_script": "দোকানে প্রবেশ করার পর বিক্রয়কর্মী জানান যে এই জ্যাকেটটি সেলে থাকায় এর কোনো রিটার্ন বা এক্সচেঞ্জ করা সম্ভব নয়। গ্রাহক তা শুনে ট্রায়াল রুমে গিয়ে এটি পরে দেখেন।",
+      "tts_text": "দোকানে প্রবেশ করার পর বিক্রয়কর্মী জানান যে এই জ্যাকেটটি সেলে থাকায় এর কোনো রিটার্ন বা এক্সচেঞ্জ করা সম্ভব নয়। তাই অপশন এক সঠিক এবং অন্য অপশনগুলোর নিয়ম এখানে প্রযোজ্য নয়।",
+      "visual_cues": {
+        "formula": "শর্ত বা নিয়ম শুনুন",
+        "trap_chips": [
+          "সেল অফার",
+          "নগদ টাকা"
+        ],
+        "wrong_reasons": [
+          null,
+          "ক্রেডিট কার্ড ব্যবহার করা যাবে বলা হয়েছে",
+          "ট্রায়াল রুম ব্যবহার করা গেছে"
+        ]
+      },
+      "q_bn": "মহিলাটি এই জ্যাকেট সম্পর্কে কী সতর্কতা শুনেছেন?",
+      "opts_bn": [
+        "সেলে থাকায় ফেরত বা বদল করা যাবে না",
+        "শুধুমাত্র নগদে টাকা পরিশোধ করতে হবে",
+        "ট্রায়াল রুম ব্যবহার করা যাবে না"
+      ]
+    },
+    "l10_q12": {
+      "type": "listening",
+      "normal": "২০ গিগা বেশি মনে হওয়ায় সে সবচেয়ে সস্তা ৫ গিগার সি প্ল্যান বেছে নেয়।",
+      "full_script": "মোবাইল প্ল্যান পরিবর্তন করতে গিয়ে পুরুষটি জানতে পারে যে সি প্ল্যানে প্রতি মাসে ৫ গিগা ডেটা পাওয়া যায় এবং এর খরচ সবচেয়ে কম। বাড়িতে ওয়াইফাই থাকায় সে ২০ গিগার প্রয়োজন নেই মনে করে সি প্ল্যানটি বেছে নেয়।",
+      "tts_text": "সঠিক উত্তর অপশন তিন। ডেটা বেশি প্রয়োজন না থাকায় এবং খরচ সবচেয়ে কম হওয়ায় সে সি প্ল্যানটি বেছে নেয়। অন্য প্ল্যানগুলো সঠিক নয়।",
+      "visual_cues": {
+        "formula": "প্রয়োজন অনুযায়ী প্ল্যান নির্বাচন",
+        "trap_chips": [
+          "সবচেয়ে দামি প্ল্যান",
+          "মাঝারি প্ল্যান"
+        ],
+        "wrong_reasons": [
+          "সবচেয়ে দামি প্ল্যান থেকে সে সস্তা প্ল্যানে যেতে চায়",
+          "২০ গিগা তার প্রয়োজন নেই",
+          null
+        ]
+      },
+      "q_bn": "পুরুষটি কোন প্ল্যানটি নেবে?",
+      "opts_bn": [
+        "প্ল্যান এ",
+        "প্ল্যান বি",
+        "প্ল্যান সি"
+      ]
+    },
+    "l10_q13": {
+      "type": "listening",
+      "normal": "মহila tiro kache chhobi chhilo na, tai entrance er pasher machine theke chhobi tule nite bola hoyechhe.",
+      "full_script": "audio te shunte paoya jay je, library card toiri korar jonno name, thikana ebong ek ti chhobi proyojon. mahilar kache chhobi na thakay, staff tini ke entrance er pasher machine theke chhobi tule nite bolechen. tai sothik uttor opion dui.",
+      "tts_text": "লাইব্রেরি কার্ড তৈরির জন্য একটি ছবি প্রয়োজন যা মহিলার কাছে ছিল না। কর্মী তাকে বাইরে গিয়ে ছবি তুলে আনতে বলেছেন। তাই অপশন দুই সঠিক উত্তর এবং অন্য কাজগুলো এখন করতে হবে না।",
+      "visual_cues": {
+        "formula": "chhobi nei -> machine theke tule nao",
+        "trap_chips": [
+          "application form",
+          "bhingsho"
+        ],
+        "wrong_reasons": [
+          "amoni form joma dite parbe na karon chhobi nei",
+          "sothik. machine theke chhobi tule anbe",
+          "bhingsho anar kotha bola hoyni"
+        ]
+      },
+      "q_bn": "mohila ti ekhon ki korbe?",
+      "opts_bn": [
+        "turi form joma debe",
+        "baire giye chhobi tule ashbe",
+        "bhingsho ante barite jabe"
+      ]
+    },
+    "l10_q14": {
+      "type": "listening",
+      "normal": "ajke budhbar shaptahik din hoyar karone rat noy ta porjonto receptionist khola thakbe.",
+      "full_script": "audio te bolche je, shaptah e sombar theke shukrobar porjonto rat noy ta porjonto gym khola thake. ajke budhbar tai rat noy ta porjonto jete parbe.",
+      "tts_text": "অডিওতে বলা হয়েছে সোমবার থেকে শুক্রবার পর্যন্ত রাত নয়টা পর্যন্ত জিম খোলা থাকে। আজ বুধবার হওয়ায় জিম রাত নয়টা পর্যন্ত খোলা থাকবে। তাই অপশন তিন সঠিক এবং বাকি সময়গুলো ভুল।",
+      "visual_cues": {
+        "formula": "budhbar = shaptaho = rat noy ta",
+        "trap_chips": [
+          "shonibar",
+          "robibar"
+        ],
+        "wrong_reasons": [
+          "shondha choy ta robibarer somoy",
+          "aath ta shonibarer somoy",
+          "sothik. budhbar rat noy ta porjonto"
+        ]
+      },
+      "q_bn": "ajker gym er reception koyta porjonto?",
+      "opts_bn": [
+        "shondha choy ta porjonto",
+        "rat aath ta porjonto",
+        "rat noy ta porjonto"
+      ]
+    },
+    "l10_q15": {
+      "type": "listening",
+      "normal": "shonibare sobai biroto thakay robibarer dupure stationer north gate e dekha korar siddhanto hoyechhe.",
+      "full_script": "audio te shobai alochona kore thik kore je, shonibar sobar shubidha hoy na. sheshe sobar shubidha moto robibarer dupur barotae stationer north gate e barbecue korar kotha thik hoy.",
+      "tts_text": "সবাই আলোচনা করে ঠিক করে যে শনিবার সবার সুবিধা হয় না। শেষে সবার সুবিধা মতো রবিবারের দুপুর বারোটায় স্টেশনের উত্তর গেটে বারবিকিউ করার কথা ঠিক হয়। তাই অপশন দুই সঠিক উত্তর।",
+      "visual_cues": {
+        "formula": "shonibar na -> robibar dupur stationer north gate",
+        "trap_chips": [
+          "shonibari dupur",
+          "parker samne"
+        ],
+        "wrong_reasons": [
+          "shonibare shobar kaj thakay hobe na",
+          "sothik. robibari dupur ebong stationer north gate",
+          "parker kotha audio te nei"
+        ]
+      },
+      "q_bn": "barbecue kobe ebong kothay korar siddhanto holo?",
+      "opts_bn": [
+        "shonibarer dupur, stationer north gate",
+        "robibarer dupur, stationer north gate",
+        "robibarer dupur, parker samne"
+      ]
+    },
+    "l10_q16": {
+      "type": "listening",
+      "normal": "poribarer lokjonke phone korle je kono plan e bish ghonta free thake.",
+      "full_script": "audio te bolche je, poribarer sodesh ba shojon der sathe kotha bolle je kono plan e bish ghonta free ba kobul free thake. tai kono option charai free pawa jay.",
+      "tts_text": "পরিবারের সদস্য বা স্বজনদের সাথে কথা বললে নির্দিষ্ট প্ল্যানে সবসময় বিনামূল্যে কথা বলা যায়। তাই অপশন এক সঠিক উত্তর এবং অন্য শর্তগুলো এখানে প্রযোজ্য নয়।",
+      "visual_cues": {
+        "formula": "poribarer call = je kono plan e free",
+        "trap_chips": [
+          "panch min free",
+          "option chara tk"
+        ],
+        "wrong_reasons": [
+          "sothik. kokhono kono taka lage na",
+          "panch min er kono kotha nei",
+          "option charai free tai eta vul"
+        ]
+      },
+      "q_bn": "poribarer kachhe phone er charges somporke konti shotyi?",
+      "opts_bn": [
+        "kokhono free thake",
+        "prothom panch min free thake",
+        "option na nile taka nibe"
+      ]
+    },
+    "l10_q17": {
+      "type": "listening",
+      "normal": "mohila ti tar kena juto size ba design poriborton korte cheyechhilen.",
+      "full_script": "audio te shuru tei mohila ti bolchen je juto ti size ba design e somossa thakay tini ta poriborton korte chan. kintu store er niyam onujayi sale product er exchange kora jay na.",
+      "tts_text": "মহিলাটি শুরুতেই বলেছেন জুতোটির সাইজ বা ডিজাইন এ সমস্যা থাকায় তিনি তা পরিবর্তন করতে চান। তাই অপশন এক সঠিক উত্তর এবং টাকা ফেরত বা অন্য কোনো উপহারের কথা বলা হয়নি।",
+      "visual_cues": {
+        "formula": "juto uncomfortable -> size ba design change",
+        "trap_chips": [
+          "taka ferot",
+          "notun insoles"
+        ],
+        "wrong_reasons": [
+          "sothik. juto change korte cheyechhilen",
+          "taka feroter kotha bolni",
+          "insole toh pore shop assistant suggest koreche"
+        ]
+      },
+      "q_bn": "mohila ti shop assistant ke ki anurodh korechhilen?",
+      "opts_bn": [
+        "jutor size ba design poriborton",
+        "taka purotai ferot",
+        "notun insole gift deya"
+      ]
+    },
+    "l10_q18": {
+      "type": "listening",
+      "normal": "exchange korte na pere mohila ti sheshe shop assistant er poramorshe insole dekhar siddhanto nilen.",
+      "full_script": "audio er sheshe shop assistant jokhon bollo je exchange kora jabe na tobe insole use korle bhalo hobe, tokhon mohila ti raji hoye insole dekhar kotha bolen.",
+      "tts_text": "দোকানের কর্মী যখন বললেন যে জুতো বদলানো যাবে না তখন ভেতরে ইনসোল ব্যবহারের কথা বলেন এবং মহিলা তা দেখতে চান। তাই অপশন দুই সঠিক উত্তর এবং বাকি অপশনগুলো ভুল।",
+      "visual_cues": {
+        "formula": "exchange nai -> insole dekhte jabe",
+        "trap_chips": [
+          "juto pore chole jabe",
+          "onno dokane jabe"
+        ],
+        "wrong_reasons": [
+          "emon bhabe chole jayni",
+          "sothik. assistant er kotha sune insole dekhbe",
+          "onno dokane jabar kotha bolni"
+        ]
+      },
+      "q_bn": "etar por mohila ti ki korben?",
+      "opts_bn": [
+        "juto pore chole jaben",
+        "assistant er kotha sune insole dekhben",
+        "onno dokane notun juto kinben"
+      ]
+    }
+  }
+}

@@ -235,6 +235,7 @@ input:focus,select:focus{outline:2px solid var(--ac);border-color:var(--ac)}
     <button type="button" class="tab-btn sel" data-arena="main">📝 Full CBT Mocks (48)</button>
     <button type="button" class="tab-btn" data-arena="reading">📖 Reading Bank Arena (11 Mocks · 264 Qs)</button>
     <button type="button" class="tab-btn" data-arena="expression">💬 Expression Bank Arena (15 Mocks · 300 Qs)</button>
+    <button type="button" class="tab-btn" data-arena="listening">🎧 Listening Bank Arena (10 Mocks · 180 Qs)</button>
     <button type="button" class="tab-btn" data-arena="kanji">🈷️ Kanji Mocks (25 · 1,000 Qs)</button>
     <button type="button" class="tab-btn" data-arena="kanji_book">📚 Kanji Book-wise</button>
   </div>
@@ -544,7 +545,8 @@ function mediaUrl(p){if(!p)return'';if(/^https?:\/\//i.test(p))return p;const c=
 const FREE_MOCKS=new Set(['m05','m07','m18','m23','m32','m40']);
 const FREE_READING_MOCKS=new Set(['r01','r02','r03']);
 const FREE_EXPRESSION_MOCKS=new Set(['e01','e05','e15']);
-let mockIndex=[],readingIndex=[],expressionIndex=[],kanjiIndex=[],kanjiBooks=[],curBookId='starter_a1',bookTypeMode='both',curArena='main',curFilter='all',curTier='all',curMock=null,secIdx=0,qIdx=0,answers={},flags={},audioPlays={},examTimer=null,examRem=0,activeAudio=null,lastResult=null,isPaused=false;
+const FREE_LISTENING_MOCKS=new Set(['l01','l02','l03']);
+let mockIndex=[],readingIndex=[],expressionIndex=[],listeningIndex=[],kanjiIndex=[],kanjiBooks=[],curBookId='starter_a1',bookTypeMode='both',kbSubTab='exam',kbStudyLesson='1',fcMode='k2h',fcIdx=0,fcDeck=[],fcPicked=null,curArena='main',curFilter='all',curTier='all',curMock=null,secIdx=0,qIdx=0,answers={},flags={},audioPlays={},examTimer=null,examRem=0,activeAudio=null,lastResult=null,isPaused=false;
 
 function saveActiveExam(){
   if(!curMock||$('examView').classList.contains('hide'))return;
@@ -604,8 +606,8 @@ function renderHome(){
   if(isBookArena){renderKanjiBookArena();return;}
 
   const qStr=($('searchMockIn').value||'').trim().toLowerCase();
-  const activeIndex=curArena==='reading'?readingIndex:(curArena==='expression'?expressionIndex:(curArena==='kanji'?kanjiIndex:mockIndex));
-  const activeFree=curArena==='reading'?FREE_READING_MOCKS:(curArena==='expression'?FREE_EXPRESSION_MOCKS:FREE_MOCKS);
+  const activeIndex=curArena==='reading'?readingIndex:(curArena==='expression'?expressionIndex:(curArena==='listening'?listeningIndex:(curArena==='kanji'?kanjiIndex:mockIndex)));
+  const activeFree=curArena==='reading'?FREE_READING_MOCKS:(curArena==='expression'?FREE_EXPRESSION_MOCKS:(curArena==='listening'?FREE_LISTENING_MOCKS:FREE_MOCKS));
   const list=activeIndex.filter(m=>{
     const r=resMap[m.id];
     if(curFilter==='todo'&&r)return false;
@@ -679,8 +681,8 @@ document.querySelectorAll('#tierFilterRow .tab-btn').forEach(b=>b.onclick=()=>{
 $('searchMockIn').oninput=renderHome;
 $('randomMockBtn').onclick=()=>{
   const st=loadState(),resMap=st.results||{};
-  const activeIndex=curArena==='reading'?readingIndex:(curArena==='expression'?expressionIndex:mockIndex);
-  const activeFree=curArena==='reading'?FREE_READING_MOCKS:(curArena==='expression'?FREE_EXPRESSION_MOCKS:FREE_MOCKS);
+  const activeIndex=curArena==='reading'?readingIndex:(curArena==='expression'?expressionIndex:(curArena==='listening'?listeningIndex:(curArena==='kanji'?kanjiIndex:mockIndex)));
+  const activeFree=curArena==='reading'?FREE_READING_MOCKS:(curArena==='expression'?FREE_EXPRESSION_MOCKS:(curArena==='listening'?FREE_LISTENING_MOCKS:FREE_MOCKS));
   const unlocked=UNLOCK_ALL?activeIndex:activeIndex.filter(m=>activeFree.has(m.id));
   const base=curTier==='all'?unlocked:unlocked.filter(m=>(m.tier||'medium')===curTier);
   const todo=base.filter(m=>!resMap[m.id]);
@@ -721,6 +723,7 @@ async function loadExpMap(id){
 function mockJsonUrl(id){
   if(id.startsWith('r'))return `data/reading_bank/${id}.json?v=${Date.now()}`;
   if(id.startsWith('e'))return `data/expression_bank/${id}.json?v=${Date.now()}`;
+  if(id.startsWith('l'))return `data/listening_bank/${id}.json?v=${Date.now()}`;
   if(id.startsWith('k'))return `data/kanji_bank/${id}.json?v=${Date.now()}`;
   return `data/${id}.json?v=${Date.now()}`;
 }
@@ -728,9 +731,10 @@ function mockJsonUrl(id){
 async function launchMock(id,isPractice){
   const isReading=id.startsWith('r');
   const isExpr=id.startsWith('e');
+  const isListen=id.startsWith('l');
   const isKanji=id.startsWith('k');
-  const allowed=UNLOCK_ALL||isKanji||(isReading?FREE_READING_MOCKS.has(id):(isExpr?FREE_EXPRESSION_MOCKS.has(id):FREE_MOCKS.has(id)));
-  if(!allowed){toast(isReading?'🔒 Ei Reading Bank mock ta locked ache! Shudhu 3ta best mock (r01, r05, r15) free.':(isExpr?'🔒 Ei Expression Bank mock ta locked ache! Shudhu 3ta mock (e01, e05, e15) free.':'🔒 Ei mock ta locked ache! Shudhu Mock #01–#06 free.'));return}
+  const allowed=UNLOCK_ALL||isKanji||(isReading?FREE_READING_MOCKS.has(id):(isExpr?FREE_EXPRESSION_MOCKS.has(id):(isListen?FREE_LISTENING_MOCKS.has(id):FREE_MOCKS.has(id))));
+  if(!allowed){toast(isReading?'🔒 Ei Reading Bank mock ta locked ache! Shudhu 3ta best mock (r01, r05, r15) free.':(isExpr?'🔒 Ei Expression Bank mock ta locked ache! Shudhu 3ta mock (e01, e05, e15) free.':(isListen?'🔒 Ei Listening Bank mock ta locked ache! Shudhu 3ta mock (l01, l02, l03) free.':'🔒 Ei mock ta locked ache! Shudhu Mock #01–#06 free.')));return}
   try{
     const [res,expMap]=await Promise.all([
       fetch(mockJsonUrl(id)),
@@ -1334,13 +1338,20 @@ function renderResult(wrongOnly){
 
   loadKanjiDict();
   const items=wrongOnly?r.reviewItems.filter(x=>!x.isOk):r.reviewItems;
+  const stRev=loadState(),knownKj=stRev.knownKanji||{};
   $('reviewList').innerHTML=(r.noSavedAnswers?'<div class="pill warn" style="margin-bottom:10px">Ei puraton attempt-er individual answer save chilo na; notun attempt theke sob details save hobe.</div>':'')+(items.length?items.map(x=>{
     const q=x.q;
+    let knownWarn='';
+    if(!x.isOk){
+      const hitKj=Object.keys(knownKj).find(k=>(q.word&&q.word===k)||(q.jp&&q.jp.includes(k)));
+      if(hitKj)knownWarn=`<div class="pill fail" style="margin-bottom:6px;display:inline-block">⚠️ তুমি 「${esc(hitKj)}」 কাঞ্জিটি 'I Know' (পারি) মার্ক করেছিলে, তবুও ভুল হয়েছে!</div>`;
+    }
     return `<div class="rev-item ${x.isOk?'ok':'bad'}">
       <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px">
         <strong>${esc(x.sec)} — Q${x.num} <span class="mu">(${esc(q.cat||'')})</span></strong>
         <span class="pill ${x.isOk?'pass':'fail'}">${x.isOk?'✓ Correct':'✕ Wrong'}</span>
       </div>
+      ${knownWarn}
       ${q.jp?`<div style="font-size:16px;font-weight:700;margin-bottom:6px">${formatJp(q.jp,true)}</div>`:''}
       ${q.transcript?`<div class="dial-card" style="margin-bottom:8px;font-size:13px"><b>Audio Script:</b><br>${formatJp(q.transcript,true).replace(/\n/g,'<br>')}</div>`:''}
       <div style="font-size:13px">
@@ -1496,9 +1507,27 @@ async function playKanjiStroke(charsStr){
     box.innerHTML='<div class="mu" style="font-size:12px;padding:8px;text-align:center">Stroke animation offline/unavailable.</div>';
   }
 }
+function toggleKjMark(kj,kind,btn){
+  const st=loadState();
+  if(!st.markedKanji)st.markedKanji={};
+  if(!st.knownKanji)st.knownKanji={};
+  if(kind==='marked'){
+    if(st.markedKanji[kj])delete st.markedKanji[kj];
+    else{st.markedKanji[kj]=1;delete st.knownKanji[kj];}
+  }else{
+    if(st.knownKanji[kj])delete st.knownKanji[kj];
+    else{st.knownKanji[kj]=1;delete st.markedKanji[kj];}
+  }
+  saveState(st);
+  if(btn&&btn.closest('#kjPop')&&curKjAnchor){showKjPop(curKjAnchor);}
+  else if(curArena==='kanji_book'){renderKanjiBookArena();}
+}
+
+let curKjAnchor=null;
 async function showKjPop(el){
   clearKjTimers();
   const kj=el.dataset.kj;if(!kj)return;
+  curKjAnchor=el;
   const [dict,stories]=await Promise.all([loadKanjiDict(),loadKanjiStories()]);
   let entry=dict[kj];
   if(!entry){
@@ -1512,9 +1541,16 @@ async function showKjPop(el){
     ?(entry.fake===1
       ?'<div class="kj-pop-badge fake">🚫 Fake Kanji · আপনাকে বিভ্রান্ত করার জন্য দেওয়া</div>'
       :(entry.a2===1
-        ?'<div class="kj-pop-badge need">✅ Need to Learn · JFT A2 (200+ Pass)</div>'
-        :'<div class="kj-pop-badge skip">⚠️ Not Necessary to Learn (JFT A2)</div>'))
+        ?'<div class="kj-pop-badge need">✅ Must Learn</div>'
+        :'<div class="kj-pop-badge skip">⚪ Optional</div>'))
     :'';
+  const stKj=loadState();
+  const isMarked=!!(stKj.markedKanji&&stKj.markedKanji[kj]);
+  const isKnown=!!(stKj.knownKanji&&stKj.knownKanji[kj]);
+  const markBtnsHtml=(!entry||entry.fake!==1)?`<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">
+    <button type="button" class="exp-tier-btn${isMarked?' active':''}" onclick="toggleKjMark('${esc(kj)}','marked',this)">${isMarked?'🔖 Marked (Weak)':'🔖 Mark Weak'}</button>
+    <button type="button" class="exp-tier-btn${isKnown?' active':''}" onclick="toggleKjMark('${esc(kj)}','known',this)">${isKnown?'✅ Known':'✅ I Know'}</button>
+  </div>`:'';
   const seqChars=[...kj].filter(c=>/[\u4e00-\u9fff]/.test(c));
   const uniqChars=[...new Set(seqChars)];
   let storyHtml='';
@@ -1528,6 +1564,7 @@ async function showKjPop(el){
     +(entry&&entry.p?`<div class="kj-pop-pron">🗣️ উচ্চারণ: <b>${esc(entry.p)}</b></div>`:'')
     +`<div class="kj-pop-mean">${entry?esc(entry.m):'অর্থ লোড হচ্ছে / পাওয়া যায়নি'}</div>`
     +badgeHtml
+    +markBtnsHtml
     +storyHtml;
   pop.classList.remove('hide');
   positionKjPop(el);
@@ -1551,25 +1588,21 @@ window.addEventListener('keydown',e=>{
   else if(!$('backupModal').classList.contains('hide'))$('backupModal').classList.add('hide');
 });
 
-function renderKanjiBookArena(){
+async function renderKanjiBookArena(){
   const box=$('kanjiBookBox');
   if(!kanjiBooks.length){box.innerHTML='<div class="mu">Book-wise kanji data loading...</div>';return;}
   const book=kanjiBooks.find(b=>b.id===curBookId)||kanjiBooks[0];
   curBookId=book.id;
   const lNums=Object.keys(book.lessons).map(Number).sort((a,b)=>a-b);
   const minL=lNums[0]||1,maxL=lNums[lNums.length-1]||18;
+  if(!book.lessons[String(kbStudyLesson)])kbStudyLesson=String(minL);
   const totalWords=lNums.reduce((s,n)=>s+book.lessons[String(n)].length,0);
-  box.innerHTML=`
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">
-      <div>
-        <h3 style="margin:0">📚 Book-wise & Lesson-wise Kanji Exam</h3>
-        <div class="mu">Jekono book, single lesson, ba lesson range (e.g. L1–L7) select kore exam din</div>
-      </div>
-    </div>
-    <div class="filter-row" style="margin-bottom:10px">
-      ${kanjiBooks.map(b=>`<button type="button" class="tab-btn${b.id===book.id?' sel':''}" onclick="curBookId='${esc(b.id)}';renderKanjiBookArena()">${esc(b.title)}</button>`).join('')}
-    </div>
-    <div class="mu" style="margin-bottom:10px">${esc(book.subtitle)} · Total <b>${totalWords}</b> Kanji words</div>
+  const st=loadState(),markedMap=st.markedKanji||{},knownMap=st.knownKanji||{};
+  const markedKeys=Object.keys(markedMap),knownKeys=Object.keys(knownMap);
+
+  let bodyHtml='';
+  if(kbSubTab==='exam'){
+    bodyHtml=`
     <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px;padding:10px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--bg)">
       <span style="font-weight:700;font-size:13px">Lesson Range:</span>
       <label style="font-size:13px">From <select id="kbFrom" style="padding:5px 8px;border-radius:6px;border:1px solid var(--bd);background:var(--card);color:var(--tx)">${lNums.map(n=>`<option value="${n}"${n===minL?' selected':''}>L${n}</option>`).join('')}</select></label>
@@ -1586,8 +1619,182 @@ function renderKanjiBookArena(){
     <div style="font-size:12px;font-weight:700;color:var(--mu);margin-bottom:6px">Or tap any single lesson to start Practice right away:</div>
     <div style="display:flex;gap:6px;flex-wrap:wrap">
       ${lNums.map(n=>`<button type="button" class="tab-btn" onclick="$('kbFrom').value=${n};$('kbTo').value=${n};startBookKanjiExam(true)">L${n} (${book.lessons[String(n)].length})</button>`).join('')}
+    </div>`;
+  }else if(kbSubTab==='study'){
+    const stories=await loadKanjiStories();
+    const items=book.lessons[String(kbStudyLesson)]||[];
+    bodyHtml=`
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px">
+      ${lNums.map(n=>`<button type="button" class="tab-btn${String(n)===String(kbStudyLesson)?' sel':''}" onclick="kbStudyLesson='${n}';renderKanjiBookArena()">L${n} (${book.lessons[String(n)].length})</button>`).join('')}
     </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px">
+      ${items.map(it=>{
+        const isM=!!markedMap[it.w],isK=!!knownMap[it.w];
+        const sc=[...new Set([...it.w].filter(c=>/[\u4e00-\u9fff]/.test(c)))];
+        const stTxt=sc.filter(c=>stories[c]).map(c=>`<div><b>${esc(c)}</b> (${esc(stories[c].c)}): ${esc(stories[c].s)}</div>`).join('');
+        return `<div style="padding:12px;border:1px solid var(--bd);border-radius:12px;background:var(--bg);display:flex;flex-direction:column;gap:6px">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px">
+            <span class="kj-chip" data-kj="${esc(it.w)}" style="font-size:24px;font-weight:800;cursor:pointer">${esc(it.w)}</span>
+            <span style="font-size:15px;font-weight:700;color:var(--ac)">${esc(it.r)}</span>
+          </div>
+          <div style="font-size:13px">🗣️ <b>${esc(it.p)}</b> · ${esc(it.m)}</div>
+          ${stTxt?`<div style="font-size:12px;color:var(--mu);line-height:1.45;border-top:1px dashed var(--bd);padding-top:5px">${stTxt}</div>`:''}
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:4px">
+            <button type="button" class="exp-tier-btn" onclick="openKanjiDraw('${esc(it.w)}',this)">▶ Draw</button>
+            <button type="button" class="exp-tier-btn${isM?' active':''}" onclick="toggleKjMark('${esc(it.w)}','marked')">${isM?'🔖 Marked':'🔖 Mark'}</button>
+            <button type="button" class="exp-tier-btn${isK?' active':''}" onclick="toggleKjMark('${esc(it.w)}','known')">${isK?'✅ Known':'✅ Know'}</button>
+          </div>
+        </div>`;
+      }).join('')}
+    </div>`;
+  }else if(kbSubTab==='flash'){
+    if(!fcDeck.length||fcDeck._book!==book.id||fcDeck._lesson!==kbStudyLesson){
+      const src=book.lessons[String(kbStudyLesson)]||[];
+      fcDeck=src.slice();fcDeck._book=book.id;fcDeck._lesson=kbStudyLesson;fcIdx=0;fcPicked=null;
+    }
+    const allPool=Object.values(book.lessons).flat();
+    const cur=fcDeck[fcIdx%Math.max(1,fcDeck.length)];
+    let cardHtml='<div class="mu">Ei lesson-e kono kanji nei.</div>';
+    if(cur){
+      const isK2H=fcMode==='k2h';
+      const promptMain=isK2H?cur.w:cur.r;
+      const correctVal=isK2H?cur.r:cur.w;
+      if(!cur._fcOpts||cur._fcMode!==fcMode){
+        const others=allPool.filter(x=>x.w!==cur.w&&x.r!==cur.r).sort(()=>Math.random()-0.5).slice(0,5);
+        const rawOpts=[correctVal,...others.map(x=>isK2H?x.r:x.w)];
+        cur._fcOpts=[...new Set(rawOpts)].slice(0,6).sort(()=>Math.random()-0.5);
+        cur._fcMode=fcMode;
+      }
+      const isM=!!markedMap[cur.w],isK=!!knownMap[cur.w];
+      cardHtml=`
+      <div style="max-width:520px;margin:0 auto;padding:18px;border:1px solid var(--bd);border-radius:14px;background:var(--bg);text-align:center">
+        <div class="mu" style="font-size:12px">Card ${(fcIdx%fcDeck.length)+1} / ${fcDeck.length} · ${esc(cur.m)}</div>
+        <div style="font-size:38px;font-weight:800;margin:12px 0">${esc(promptMain)}</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:12px 0">
+          ${cur._fcOpts.map(opt=>{
+            let cls='btn sec';
+            if(fcPicked!==null){
+              if(opt===correctVal)cls='btn';
+              else if(opt===fcPicked)cls='btn bad';
+            }
+            return `<button type="button" class="${cls}" style="font-size:16px;padding:10px" onclick="pickFlashOpt('${esc(opt)}','${esc(correctVal)}')">${esc(opt)}</button>`;
+          }).join('')}
+        </div>
+        ${fcPicked!==null?`<div style="margin:8px 0;font-size:13px;font-weight:700;color:${fcPicked===correctVal?'var(--ok)':'var(--bad)'}">${fcPicked===correctVal?'✓ Sothik!':'✕ Bhul — Sothik: '+esc(correctVal)} (${esc(cur.p)} · ${esc(cur.m)})</div>`:''}
+        <div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:10px">
+          <button type="button" class="exp-tier-btn" onclick="openKanjiDraw('${esc(cur.w)}',this)">▶ Draw</button>
+          <button type="button" class="exp-tier-btn${isM?' active':''}" onclick="toggleKjMark('${esc(cur.w)}','marked')">${isM?'🔖 Marked':'🔖 Mark'}</button>
+          <button type="button" class="exp-tier-btn${isK?' active':''}" onclick="toggleKjMark('${esc(cur.w)}','known')">${isK?'✅ Known':'✅ Know'}</button>
+          <button type="button" class="btn" style="padding:5px 14px" onclick="fcIdx=(fcIdx+1)%fcDeck.length;fcPicked=null;renderKanjiBookArena()">Next →</button>
+        </div>
+      </div>`;
+    }
+    bodyHtml=`
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px">
+      <button type="button" class="tab-btn${fcMode==='k2h'?' sel':''}" onclick="fcMode='k2h';fcPicked=null;renderKanjiBookArena()">Kanji → 6 Hiragana</button>
+      <button type="button" class="tab-btn${fcMode==='h2k'?' sel':''}" onclick="fcMode='h2k';fcPicked=null;renderKanjiBookArena()">Hiragana → 6 Kanji</button>
+      <select onchange="kbStudyLesson=this.value;fcIdx=0;fcPicked=null;renderKanjiBookArena()" style="padding:5px 8px;border-radius:6px;border:1px solid var(--bd);background:var(--card);color:var(--tx)">
+        ${lNums.map(n=>`<option value="${n}"${String(n)===String(kbStudyLesson)?' selected':''}>Lesson ${n} (${book.lessons[String(n)].length})</option>`).join('')}
+      </select>
+    </div>${cardHtml}`;
+  }else{
+    const dict=await loadKanjiDict(),stories=await loadKanjiStories();
+    bodyHtml=`
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px">
+      <button type="button" class="btn" onclick="startMarkedKanjiExam(true)" ${markedKeys.length?'':'disabled'}>⚡ Marked Kanji Exam (${markedKeys.length})</button>
+      <button type="button" class="btn sec" onclick="startMarkedKanjiExam(false)" ${markedKeys.length?'':'disabled'}>⏱ Timed Marked Exam</button>
+      <span class="mu" style="font-size:12px">Questions k01–k25 + Main 48 mocks + Book bank theke ashbe!</span>
+    </div>
+    ${markedKeys.length?`<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px">
+      ${markedKeys.map(k=>{
+        const e=dict[k]||{};
+        const sc=[...new Set([...k].filter(c=>/[\u4e00-\u9fff]/.test(c)))];
+        const stTxt=sc.filter(c=>stories[c]).map(c=>`<div><b>${esc(c)}</b>: ${esc(stories[c].s)}</div>`).join('');
+        return `<div style="padding:10px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);font-size:13px">
+          <div style="display:flex;justify-content:space-between;align-items:baseline">
+            <b style="font-size:20px">${esc(k)}</b><span style="color:var(--ac);font-weight:700">${esc(e.r||'—')}</span>
+          </div>
+          <div class="mu" style="margin:3px 0">${esc(e.p||'')} ${e.m?'· '+esc(e.m):''}</div>
+          ${stTxt?`<div style="font-size:12px;margin:4px 0">${stTxt}</div>`:''}
+          <div style="display:flex;gap:6px;margin-top:6px">
+            <button type="button" class="exp-tier-btn" onclick="openKanjiDraw('${esc(k)}',this)">▶ Draw</button>
+            <button type="button" class="exp-tier-btn" onclick="toggleKjMark('${esc(k)}','known')">✅ Move to Known</button>
+            <button type="button" class="exp-tier-btn" onclick="toggleKjMark('${esc(k)}','marked')">✕</button>
+          </div>
+        </div>`;
+      }).join('')}
+    </div>`:'<div class="mu" style="padding:14px">Kono kanji Marked nei! Je kono kanji popup ba Study card theke <b>🔖 Mark Weak</b> click korun.</div>'}`;
+  }
+
+  box.innerHTML=`
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+      <div>
+        <h3 style="margin:0">📚 Kanji Learning & Practice Hub</h3>
+        <div class="mu">Book-wise Study, 6-Option Flashcards, Marked Kanji Exam, ar Lesson Range Test</div>
+      </div>
+      <div class="mu" style="font-size:12px">🔖 Marked: <b>${markedKeys.length}</b> · ✅ Known: <b>${knownKeys.length}</b></div>
+    </div>
+    <div class="filter-row" style="margin-bottom:10px">
+      <button type="button" class="tab-btn${kbSubTab==='exam'?' sel':''}" onclick="kbSubTab='exam';renderKanjiBookArena()">📝 Lesson Exam</button>
+      <button type="button" class="tab-btn${kbSubTab==='study'?' sel':''}" onclick="kbSubTab='study';renderKanjiBookArena()">📖 Lesson Study</button>
+      <button type="button" class="tab-btn${kbSubTab==='flash'?' sel':''}" onclick="kbSubTab='flash';renderKanjiBookArena()">🃏 Flashcards (6 Opts)</button>
+      <button type="button" class="tab-btn${kbSubTab==='marked'?' sel':''}" onclick="kbSubTab='marked';renderKanjiBookArena()">🔖 Marked Kanji (${markedKeys.length})</button>
+    </div>
+    ${(kbSubTab==='exam'||kbSubTab==='study'||kbSubTab==='flash')?`<div class="filter-row" style="margin-bottom:8px">
+      ${kanjiBooks.map(b=>`<button type="button" class="tab-btn${b.id===book.id?' sel':''}" onclick="curBookId='${esc(b.id)}';renderKanjiBookArena()">${esc(b.title)}</button>`).join('')}
+    </div>
+    <div class="mu" style="margin-bottom:10px">${esc(book.subtitle)} · Total <b>${totalWords}</b> Kanji words</div>`:''}
+    ${bodyHtml}
   `;
+}
+
+function pickFlashOpt(opt,correctVal){
+  if(fcPicked!==null)return;
+  fcPicked=opt;
+  renderKanjiBookArena();
+}
+function openKanjiDraw(kj,el){
+  el.dataset.kj=kj;
+  showKjPop(el).then(()=>playKanjiStroke(kj));
+}
+async function startMarkedKanjiExam(isPractice){
+  const st=loadState(),mKeys=Object.keys(st.markedKanji||{});
+  if(!mKeys.length){toast('Age kichu kanji Mark korun!');return;}
+  toast('Marked Kanji questions collect hocche...');
+  const mSet=new Set(mKeys);
+  const pool=[];
+  // 1. Collect from kanjiBooks
+  kanjiBooks.forEach(b=>Object.values(b.lessons).forEach(items=>items.forEach(it=>{
+    if(mSet.has(it.w)||[...it.w].some(c=>mSet.has(c))){
+      if(it.q_read)pool.push(it.q_read);
+      if(it.q_use)pool.push(it.q_use);
+    }
+  })));
+  // 2. Collect from k01-k25 + free/unlocked m01-m48 sample
+  const extraIds=[...kanjiIndex.slice(0,10).map(x=>x.id),...Array.from(FREE_MOCKS)];
+  const fetched=await Promise.all(extraIds.map(id=>fetch(mockJsonUrl(id)).then(r=>r.ok?r.json():null).catch(()=>null)));
+  fetched.forEach(m=>{
+    if(!m||!m.sections)return;
+    m.sections.forEach(s=>s.questions.forEach(q=>{
+      const c=(q.cat||'').toLowerCase();
+      if(!c.includes('kanji'))return;
+      if((q.word&&mSet.has(q.word))||mKeys.some(k=>q.jp&&q.jp.includes(k))){
+        pool.push({...q,_mockId:m.id});
+      }
+    }));
+  });
+  const uniq=[],seen=new Set();
+  pool.sort(()=>Math.random()-0.5).forEach(q=>{if(!seen.has(q.jp)){seen.add(q.jp);uniq.push(q);}});
+  if(!uniq.length){toast('Ei marked kanji-r jonno matching prosno pawa jayni.');return;}
+  const pick=uniq.slice(0,30);
+  curMock={
+    id:'marked_kanji_exam',
+    title:`Marked Kanji Exam (${pick.length} Qs)`,
+    isPractice,
+    timeMin:Math.max(10,pick.length),
+    sections:[{name:'Marked Kanji Drill',timeMin:Math.max(10,pick.length),questions:pick}]
+  };
+  startExamSession();
 }
 
 function startBookKanjiExam(isPractice){
@@ -1624,19 +1831,21 @@ function startBookKanjiExam(isPractice){
 (async()=>{
   applyTheme(localStorage.getItem(THEME_KEY)||'auto');
   try{
-    const [r1,r2,r3,r4,r5]=await Promise.all([
+    const [r1,r2,r3,r4,r5,r6]=await Promise.all([
       fetch('data/index.json?v='+Date.now()),
       fetch('data/reading_bank/index.json?v='+Date.now()),
       fetch('data/expression_bank/index.json?v='+Date.now()),
       fetch('data/kanji_bank/index.json?v='+Date.now()),
-      fetch('data/kanji_bank/books.json?v='+Date.now())
+      fetch('data/kanji_bank/books.json?v='+Date.now()),
+      fetch('data/listening_bank/index.json?v='+Date.now())
     ]);
     if(r1.ok)mockIndex=await r1.json();
     if(r2.ok)readingIndex=await r2.json();
     if(r3.ok)expressionIndex=await r3.json();
     if(r4.ok)kanjiIndex=await r4.json();
     if(r5.ok){const bd=await r5.json();kanjiBooks=bd.books||[];}
-  }catch(e){mockIndex=[];readingIndex=[];expressionIndex=[];kanjiIndex=[];kanjiBooks=[]}
+    if(r6.ok)listeningIndex=await r6.json();
+  }catch(e){mockIndex=[];readingIndex=[];expressionIndex=[];listeningIndex=[];kanjiIndex=[];kanjiBooks=[]}
   renderHome();
   try{
     const raw=localStorage.getItem(ACTIVE_EXAM_KEY);
