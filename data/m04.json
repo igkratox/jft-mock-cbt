@@ -1,1 +1,886 @@
-{"id": "m04", "title": "JFT-Basic Mock Test #04", "subtitle": "Full 4-Section CBT · 50 Questions · Easy Tier", "tier": "easy", "totalQ": 50, "listenQ": 12, "timeMin": 60, "sections": [{"name": "Script and Vocabulary", "timeMin": 15, "questions": [{"id": "m4_s1_0", "prompt": "Look at the picture from the textbook and choose the correct word.", "jp": "これは 何ですか。", "opts": ["かさ", "さいふ", "かばん"], "ans": 2, "diff": "easy", "cat": "Word Meaning", "exp": "ছবিতে কাঁধের ব্যাগ (かばん) দেখা যাচ্ছে।", "img": "images/bag.png"}, {"id": "m4_s1_1", "prompt": "Look at the illustration and choose the correct word.", "jp": "やすみの ひに （　　） へ いきます。", "opts": ["びょういん", "こうえん", "ぎんこう"], "ans": 1, "diff": "easy", "cat": "Word Meaning", "exp": "ছবিতে পার্ক (গাছ ও বেঞ্চ) দেখা যাচ্ছে, তাই こうえん।", "img": "images/vocab_cf/park.jpg"}, {"id": "m4_s1_2", "prompt": "Look at the illustration and choose the correct word.", "jp": "バスていで バスを （　　） います。", "opts": ["のって", "おりて", "まって"], "ans": 2, "diff": "easy", "cat": "Word Meaning", "exp": "ছবিতে বাস স্টপে দাঁড়িয়ে অপেক্ষা করা দেখা যাচ্ছে, তাই まって।", "img": "images/vocab_cf/wait.jpg"}, {"id": "m4_s1_3", "prompt": "How do you read the highlighted word?", "jp": "【家族】 は みんな げんきです。", "opts": ["かぞく", "きょうだい", "りょうしん"], "ans": 0, "diff": "easy", "cat": "Kanji Reading", "exp": "「家族」 = かぞく (পরিবার)।"}, {"id": "m4_s1_4", "prompt": "How do you read the highlighted word?", "jp": "【妹】は こうこうせいです。", "opts": ["いもうと", "あね", "おとうと"], "ans": 0, "diff": "easy", "cat": "Kanji Reading", "exp": "「妹」 মানে ছোট বোন, উচ্চারণ いもうと।"}, {"id": "m4_s1_5", "prompt": "How do you read the highlighted word?", "jp": "【秋】は もみじが きれいです。", "opts": ["あき", "ふゆ", "はる"], "ans": 0, "diff": "easy", "cat": "Kanji Reading", "exp": "「秋」 মানে শরৎকাল, উচ্চারণ あき।"}, {"id": "m4_s1_6", "prompt": "How do you read the highlighted word?", "jp": "【財布】を おとして しまいました。", "opts": ["かぎ", "さいふ", "けいたい"], "ans": 1, "diff": "easy", "cat": "Kanji Reading", "exp": "「財布」 মানে মানিব্যাগ, উচ্চারণ さいふ।"}, {"id": "m4_s1_7", "prompt": "Choose the correct Kanji for the highlighted word.", "jp": "あたらしい 【いえ】に ひっこしました。", "opts": ["家", "店", "部屋"], "ans": 0, "diff": "easy", "cat": "Kanji Usage", "exp": "いえ = 家 (বাড়ি)।"}, {"id": "m4_s1_8", "prompt": "Choose the correct Kanji for the highlighted word.", "jp": "【らいしゅう】 東京へ 行きます。", "opts": ["先週", "今週", "来週"], "ans": 2, "diff": "easy", "cat": "Kanji Usage", "exp": "らいしゅう = 来週 (আগামী সপ্তাহ)।"}, {"id": "m4_s1_9", "prompt": "Choose the correct Kanji for the highlighted word.", "jp": "【りょこう】が すきです。", "opts": ["旅行", "料理", "留学"], "ans": 0, "diff": "easy", "cat": "Kanji Usage", "exp": "りょこう = 旅行 (ভ্রমণ)।"}, {"id": "m4_s1_10", "prompt": "Choose the best word to fill in the blank.", "jp": "おなかが すいたので、何か （　　） たいです。", "opts": ["のみ", "たべ", "ね"], "ans": 1, "diff": "easy", "cat": "Word Usage", "exp": "ক্ষুধা লাগলে কিছু খেতে (たべたい) চায়।"}, {"id": "m4_s1_11", "prompt": "Choose the best word to fill in the blank.", "jp": "にもつが おもいので、（　　） ください。", "opts": ["まって", "おしえて", "てつだって"], "ans": 2, "diff": "easy", "cat": "Word Usage", "exp": "ভারী জিনিস বহনে সাহায্য চাওয়ার জন্য てつだって ください (সাহায্য করুন)।"}]}, {"name": "Conversation and Expression", "timeMin": 15, "questions": [{"id": "m4_s2_5", "prompt": "Choose the correct grammar to complete the sentence.", "jp": "テストの ために、毎日 べんきょう （　　） います。", "opts": ["し", "する", "して"], "ans": 2, "diff": "easy", "cat": "Grammar", "exp": "চলমান অভ্যাস বোঝাতে 「Vて います」 হয়।"}, {"id": "m4_s2_11", "prompt": "Choose the most appropriate expression.", "jp": "A: てつだって くれて ありがとう。\nB: いいえ、（　　）。", "opts": ["すみません", "よろしく", "どういたしまして"], "ans": 2, "diff": "easy", "cat": "Expression", "exp": "ধন্যবাদের উত্তরে 「どういたしまして」 (স্বাগতম) বলা হয়।"}, {"id": "m4_s2_2", "prompt": "Choose the correct grammar to complete the sentence.", "jp": "しごとの （　　） で、日本語を べんきょうして います。", "opts": ["あいだ", "まえ", "あと"], "ans": 2, "diff": "easy", "cat": "Grammar", "exp": "“কাজের পরে” বোঝাতে 「しごとの あとで」 ব্যবহৃত হয়।"}, {"id": "m4_s2_10", "prompt": "Choose the most appropriate expression.", "jp": "A: きのう、テストに ごうかく しました！\nB: わあ、（　　） ございます！", "opts": ["ありがとう", "おめでとう", "おはよう"], "ans": 1, "diff": "easy", "cat": "Expression", "exp": "সাফল্যে অভিনন্দন জানাতে 「おめでとう ございます」।"}, {"id": "m4_s2_12", "prompt": "Choose the most appropriate expression.", "jp": "（お客さまが 店に 入って きた とき）\n店員: （　　）。", "opts": ["ただいま", "いらっしゃいませ", "おじゃまします"], "ans": 1, "diff": "easy", "cat": "Expression", "exp": "দোকানে কাস্টমার আসলে স্টাফ বলে 「いらっしゃいませ」।"}, {"id": "m4_s2_3", "prompt": "Choose the correct grammar to complete the sentence.", "jp": "えきから 会社まで あるいて 15分 （　　） かかります。", "opts": ["ごろ", "だけ", "ぐらい"], "ans": 2, "diff": "easy", "cat": "Grammar", "exp": "সময়ের পরিমাণ (duration) অনুমান করতে 「ぐらい」 বসে (সময়ের বিন্দুতে ごろ)।"}, {"id": "m4_s2_7", "prompt": "Look at the picture. A friend's shoulder hurts badly. What do you say?", "jp": "ともだちが かたが いたそうです。何と 声を かけますか。", "opts": ["いらっしゃいませ。", "だいじょうぶですか。あまり むりしないで くださいね。", "おめでとう ございます。"], "ans": 1, "diff": "easy", "cat": "Expression", "exp": "কারো ব্যথা হলে সহানুভূতি দেখিয়ে 「だいじょうぶですか。あまり むりしないで くださいね」 বলতে হয়।", "img": "images/shoulder_pain.png"}, {"id": "m4_s2_9", "prompt": "Choose the most appropriate expression.", "jp": "おきゃくさんが 「すみません、しおを ください」と 言いました。店員は わたしながら 何と 言いますか。", "opts": ["はい、こちらに なります。どうぞ。", "ごちそうさまでした。", "おじゃましました。"], "ans": 0, "diff": "easy", "cat": "Expression", "exp": "ক্রেতাকে কিছু এগিয়ে দেওয়ার সময় 「はい、どうぞ / こちらに なります」 বলা হয়।"}, {"id": "m4_s2_6", "prompt": "Choose the correct grammar to complete the sentence.", "jp": "電車 （　　） 会社へ 行きます。", "opts": ["で", "に", "を"], "ans": 0, "diff": "easy", "cat": "Grammar", "exp": "যানবাহনের মাধ্যম বোঝাতে 「で」 বসে (電車で)।"}, {"id": "m4_s2_0", "prompt": "Choose the correct grammar to complete the sentence.", "jp": "日本に （　　） まえに、かんじを べんきょうしました。", "opts": ["きた", "くる", "きて"], "ans": 1, "diff": "easy", "cat": "Grammar", "exp": "'আসার আগে' বোঝাতে dictionary form (くる) + まえに বসে।"}, {"id": "m4_s2_8", "prompt": "Choose the most appropriate expression.", "jp": "A：「それは 日本語で 何と いいますか。」 B：「（　　）。」", "opts": ["「ホッチキス」が あります。", "「ホッチキス」を ください。", "「ホッチキス」と いいます。"], "ans": 2, "diff": "easy", "cat": "Expression", "exp": "কোনো বস্তুর জাপানি নাম জানতে চাইলে 「〜と いいます」 বলতে হয়।"}, {"id": "m4_s2_1", "prompt": "Choose the correct grammar to complete the sentence.", "jp": "あさ おきて （　　）、すぐ コーヒーを 飲みます。", "opts": ["ながら", "まえに", "から"], "ans": 2, "diff": "easy", "cat": "Grammar", "exp": "একটি কাজ করার পর আরেকটি করা = Vて から।"}, {"id": "m4_s2_4", "prompt": "Choose the correct grammar to complete the sentence.", "jp": "テーブルの うえに りんごが 3 （　　） あります。", "opts": ["枚", "本", "つ"], "ans": 2, "diff": "easy", "cat": "Grammar", "exp": "সাধারণ ফল বা ছোট বস্তু গণনায় 「〜つ」 (みっつ) ব্যবহৃত হয়।"}]}, {"name": "Listening Comprehension", "timeMin": 15, "questions": [{"id": "m4_s3_0", "prompt": "Listen to the conversation at a farm.", "jp": "女の人は これから 何に 水を やりますか。", "opts": ["キャベツ", "きゅうり", "トマト"], "ans": 0, "diff": "easy", "cat": "Listening", "exp": "টমেটোতে গতকাল রাতে পানি দেওয়া হয়েছে, আজ বাঁধাকপিতে (キャベツ) পানি দেবে।", "optImgs": ["images/listen_cf/L2233_a.jpg", "images/listen_cf/L2233_c.jpg", "images/listen_cf/L2233_b.jpg"], "audio": "audio_fresh/L2233.mp3", "transcript": "今日は 天気が よくて 畑が 乾いていますね。\nはい。キャベツに 水を やりましょうか。\nお願いします。トマトは 昨日の 夜 水を やったから、今日は しなくて いいですよ。"}, {"id": "m4_s3_1", "prompt": "Listen to the conversation at a tourist information center.", "jp": "自転車を 一日 借りると いくらですか。", "opts": ["1,000円", "300円", "500円"], "ans": 2, "diff": "easy", "cat": "Listening", "exp": "একদিনের জন্য সাইকেল ভাড়া ৫০০ ইয়েন (五百円)।", "audio": "audio_fresh/L2473.mp3", "transcript": "すみません、この 近くに レンタサイクルは ありますか。\nはい、駅を 出て 右に すぐ ありますよ。一日 五百円で 借りられます。"}, {"id": "m4_s3_2", "prompt": "Listen to the sentence and choose the best response.", "jp": "女の人の 言葉に 対して、どう 答えますか。", "opts": ["いいえ、読んで いません。", "すみません、書きましょうか。", "はい、いいですよ。どれですか。"], "ans": 2, "diff": "easy", "cat": "Listening", "exp": "「教えていただけませんか」(বলে দেবেন কি?) প্রশ্নের স্বাভাবিক উত্তর হলো 「はい、いいですよ。どれですか。」", "audio": "audio_fresh/L2131.mp3", "transcript": "田中さん、この 漢字の 読み方を 教えて いただけませんか。"}, {"id": "m4_s3_3", "prompt": "Listen to the voicemail from a friend.", "jp": "電話の 男の人は 友だちに 何を 頼みましたか。", "opts": ["市役所へ 一緒に 行くこと", "傘を 買うこと", "傘を 駅まで 持って 来ること"], "ans": 2, "diff": "easy", "cat": "Listening", "exp": "বৃষ্টি শুরু হওয়ায় বন্ধু তার লাল ছাতাটি স্টেশনে নিয়ে আসতে (駅まで持って来て) অনুরোধ করেছে।", "optImgs": ["images/listen_cf/L2374_b.jpg", "images/listen_cf/L2374_c.jpg", "images/listen_cf/L2374_a.jpg"], "audio": "audio_fresh/L2374.mp3", "transcript": "あ、もしもし、ケンジです。さっき 市役所へ 行ったんでしょ。\n僕の 赤い 傘を 借りて いったよね。今 雨が 降って 来たから、駅まで 持って 来て くれない？"}, {"id": "m4_s3_4", "prompt": "Listen to the conversation at a shop register.", "jp": "女の人は 何で はらいますか。", "opts": ["現金", "クレジットカード", "電子マネー"], "ans": 1, "diff": "easy", "cat": "Listening", "exp": "মহিলা ক্রেডিট কার্ড (クレジットカード) দিয়ে একবারে পেমেন্ট করছেন।", "audio": "audio_fresh/L2497.mp3", "transcript": "お会計は 全部で 二千三百円です。お支払いは いかがなさいますか。\nえーと、クレジットカードで お願いします。一回払いで。\nかしこまりました。こちらに カードを タッチして ください。"}, {"id": "m4_s3_5", "prompt": "Listen to the conversation at a register.", "jp": "男の人は 暗証番号を 入れた 後、何を 押しますか。", "opts": ["赤い ボタン", "緑色の ボタン", "青い ボタン"], "ans": 1, "diff": "easy", "cat": "Listening", "exp": "পিন দেওয়ার পর সবুজ কনফার্ম বাটন (緑色の確認ボタン) চাপতে বলেছেন।", "img": "images/listen_scenes/L2150_scene.jpg", "audio": "audio_fresh/L2150.mp3", "transcript": "すみません、この カードで 払いたいんですが、一回払いで いいですか。\nはい、一回払いで かしこまりました。暗証番号を 入力して、緑色の 確認ボタンを 押して ください。\nはい、押しました。\nありがとうございます。こちら レシートです。"}, {"id": "m4_s3_6", "prompt": "Listen to the conversation near a postbox.", "jp": "女の人は どちらの 口に ハガキを 入れますか。", "opts": ["左側", "どちらでも いい", "右側"], "ans": 0, "diff": "easy", "cat": "Listening", "exp": "সাধারণ পোস্টকার্ড (普通のハガキ) বাম দিকের স্লটে (左側) ফেলতে হবে।", "optImgs": ["images/listen_cf/L2323_a.jpg", "images/listen_cf/L2323_c.jpg", "images/listen_cf/L2323_b.jpg"], "audio": "audio_fresh/L2323.mp3", "transcript": "すみません、ポストに 入れたいんですが、どちらの 口に 入れますか。\n普通の手紙と ハガキは 左側です。速達と 外国行きは 右側に 入れて ください。\nこれは 普通の ハガキだから、左ですね。"}, {"id": "m4_s3_7", "prompt": "Listen to the conversation at a bus stop.", "jp": "お城は どのぐらいで 着きますか。", "opts": ["20分ぐらい", "10分ぐらい", "30分ぐらい"], "ans": 1, "diff": "easy", "cat": "Listening", "exp": "বাসটি পরের পরের স্টপেজেই দুর্গের সামনে থামবে, যেতে প্রায় ১০ মিনিট (十分ぐらい) লাগবে।", "audio": "audio_fresh/L2468.mp3", "transcript": "すみません、この 観光バスは お城の前で 止まりますか。\nはい、止まりますよ。次の 次の バス停です。十分ぐらいで 着きます。\nありがとうございます。じゃあ、ここで 待ちます。"}, {"id": "m4_s3_8", "prompt": "Listen to the conversation at a farm.", "jp": "男の人は どうして トラクターを 運転できませんか。", "opts": ["免許が ないから", "壊れているから", "危ないから"], "ans": 0, "diff": "easy", "cat": "Listening", "exp": "ট্রাক্টর চালানোর লাইসেন্স না থাকায় (免許がないから) চালাতে পারবে না।", "audio": "audio_fresh/L2263.mp3", "transcript": "すみません、この トラクターを 使っても いいですか。\nあ、その トラクターは 免許が ある 人しか 運転できませんよ。リンさんは 免許を 持っていますか。\nいいえ、まだ 持っていません。\nじゃあ、こっちの 手で 押す 小さい 機械を 使って ください。これなら 免許は いりません。"}, {"id": "m4_s3_9", "prompt": "Listen to the conversation at a farm.", "jp": "男の人は 何を 使いますか。", "opts": ["大きい トラック", "手で 押す 小さい 機械", "トラクター"], "ans": 1, "diff": "medium", "cat": "Listening", "exp": "লাইসেন্স লাগে না এমন হাতে ঠেলার ছোট মেশিন (手で押す小さい機械) ব্যবহার করবে।", "audio": "audio_fresh/L2263.mp3", "transcript": "すみません、この トラクターを 使っても いいですか。\nあ、その トラクターは 免許が ある 人しか 運転できませんよ。リンさんは 免許を 持っていますか。\nいいえ、まだ 持っていません。\nじゃあ、こっちの 手で 押す 小さい 機械を 使って ください。これなら 免許は いりません。"}, {"id": "m4_s3_10", "prompt": "Listen to the conversation between a worker and his boss.", "jp": "男の人は どうして 来週の 月曜日に 休みますか。", "opts": ["病院へ 行くから", "旅行に 行くから", "母を 空港へ 迎えに 行くから"], "ans": 2, "diff": "easy", "cat": "Listening", "exp": "মা জাপানে বেড়াতে আসছেন, তাই বিমানবন্দরে আনতে যাবে (母を空港へ迎えに行くから)।", "img": "images/listen_scenes/L2257_scene.jpg", "audio": "audio_fresh/L2257.mp3", "transcript": "来週の 月曜日、有給休暇を 取りたいのですが、いいですか。\n月曜日 ですか。急ですね。何か 理由が ありますか。\nはい、母が 日本へ 遊びに 来るので、空港へ 迎えに 行きたいんです。\nそうですか。それなら 大丈夫ですよ。申請書を 書いて 出して くださいね。"}, {"id": "m4_s3_11", "prompt": "Listen to the conversation between a worker and his boss.", "jp": "男の人は 休むために 何を しますか。", "opts": ["かわりに 働く 人を 探す", "申請書を 書いて 出す", "電話する"], "ans": 1, "diff": "medium", "cat": "Listening", "exp": "ছুটি নেওয়ার জন্য আবেদনপত্র লিখে জমা দিতে (申請書を書いて出す) বলা হয়েছে।", "img": "images/listen_scenes/L2257_scene.jpg", "audio": "audio_fresh/L2257.mp3", "transcript": "来週の 月曜日、有給休暇を 取りたいのですが、いいですか。\n月曜日 ですか。急ですね。何か 理由が ありますか。\nはい、母が 日本へ 遊びに 来るので、空港へ 迎えに 行きたいんです。\nそうですか。それなら 大丈夫ですよ。申請書を 書いて 出して くださいね。"}]}, {"name": "Reading Comprehension", "timeMin": 15, "questions": [{"id": "m4_s4_0", "prompt": "Read the flyer and answer.", "jp": "さんか費は いくら ですか。", "opts": ["1,000円", "むりょう", "1,500円"], "ans": 0, "diff": "easy", "cat": "Reading", "exp": "অংশগ্রহণ ফি জনপ্রতি ১,০০০ ইয়েন (1人 1,000円)।", "card": {"type": "poster", "title": "春の バーベキュー パーティー", "body": "日時：4月25日（土）11:00〜15:00\n場所：さくら公園 駐車場横\n参加費：1人 1,000円（飲み物・お肉つき）\n※雨の ときは 中止です。\n※4月20日までに 田中まで 連絡して ください。", "cardImg": "images/cards/r087.png"}, "cardImg": "images/cards/r087.png"}, {"id": "m4_s4_1", "prompt": "Read the flyer and answer.", "jp": "雨が ふったら、どうなりますか。", "opts": ["次の 日に やります", "中止に なります", "公園の 中で やります"], "ans": 1, "diff": "easy", "cat": "Reading", "exp": "বৃষ্টি হলে অনুষ্ঠান বাতিল (中止) হবে।", "card": {"type": "poster", "title": "春の バーベキュー パーティー", "body": "日時：4月25日（土）11:00〜15:00\n場所：さくら公園 駐車場横\n参加費：1人 1,000円（飲み物・お肉つき）\n※雨の ときは 中止です。\n※4月20日までに 田中まで 連絡して ください。", "cardImg": "images/cards/r087.png"}, "cardImg": "images/cards/r087.png"}, {"id": "m4_s4_2", "prompt": "Look at the coupon and answer.", "jp": "この クーポンで むりょうに なるのは どれですか。", "opts": ["ケーキ", "コーヒー", "パンセット"], "ans": 1, "diff": "easy", "cat": "Reading", "exp": "パンセット অর্ডার করলে কফি বা চা (コーヒー または 紅茶) ফ্রি পাওয়া যাবে।", "card": {"type": "coupon", "badge": "ドリンク 1杯 無料！", "title": "カフェ・みどり モーニングクーポン", "body": "朝 7:00〜10:30 の あいだに パンセットを ご注文の方に、コーヒー または 紅茶を 1杯 サービス！\n\n・土日祝日は 使えません（平日のみ）\n・他の クーポンと いっしょに 使えません", "cardImg": "images/cards/r031.png"}, "cardImg": "images/cards/r031.png"}, {"id": "m4_s4_3", "prompt": "Look at the coupon and answer.", "jp": "この クーポンは いつ つかえますか。", "opts": ["月曜日の ごご 2時", "日曜日の 朝 9時", "火曜日の 朝 9時"], "ans": 2, "diff": "hard", "cat": "Reading", "exp": "শুধুমাত্র সাপ্তাহিক কর্মদিবসে (平日のみ, শনি-রবি ও ছুটির দিন বাদে) সকাল 7:00〜10:30 পর্যন্ত ব্যবহার করা যাবে।", "card": {"type": "coupon", "badge": "ドリンク 1杯 無料！", "title": "カフェ・みどり モーニングクーポン", "body": "朝 7:00〜10:30 の あいだに パンセットを ご注文の方に、コーヒー または 紅茶を 1杯 サービス！\n\n・土日祝日は 使えません（平日のみ）\n・他の クーポンと いっしょに 使えません", "cardImg": "images/cards/r031.png"}, "cardImg": "images/cards/r031.png"}, {"id": "m4_s4_4", "prompt": "Look at the online shopping page.", "jp": "いま Lサイズを かう ことが できますか。", "opts": ["はい、たくさん あります", "いいえ、売り切れです", "はい、残りわずかです"], "ans": 1, "diff": "easy", "cat": "Reading", "exp": "L সাইজের পাশে 「売り切れ (Sold Out)」 লেখা আছে।", "card": {"type": "sns", "img": "images/cards/g12.png", "title": "通販ページ：あたたかい 冬用ジャケット", "body": "価格：4,900円（税込）\nカラー：ネイビー（紺）\nサイズ：S（在庫あり）｜ M（残りわずか）｜ L（売り切れ）", "cardImg": "images/cards/u037.png"}, "cardImg": "images/cards/u037.png"}, {"id": "m4_s4_5", "prompt": "Read the card and answer.", "jp": "500円 引きに なるには、スタンプが 何個 ひつようですか。", "opts": ["20個", "10個", "5個"], "ans": 1, "diff": "easy", "cat": "Reading", "exp": "স্ট্যাম্প ১০টি (10個) জমলে ৫০০ ইয়েন ছাড় পাওয়া যায়।", "card": {"type": "coupon", "badge": "STAMP CARD", "title": "ヘアサロン みどり", "body": "ご来店 1回につき スタンプ 1個！\nスタンプが 10個 たまると、500円 引きに なります。\n※カット・カラーのみ 対象。\n※有効期限：発行日から 1年間。", "cardImg": "images/cards/r073.png"}, "cardImg": "images/cards/r073.png"}, {"id": "m4_s4_6", "prompt": "Look at the online booking form.", "jp": "かならず 書かなければ ならない 項目（必須）でないのは どれですか。", "opts": ["でんわばんごう", "お名前", "ごしつもん"], "ans": 2, "diff": "easy", "cat": "Reading", "exp": "「ご質問」-এর পাশে 任意・書かなくてもOK (ঐচ্ছিক) লেখা আছে।", "card": {"type": "notice", "img": "images/cards/g11.png", "title": "見学（けんがく）よやくフォーム", "body": "・お名前 [必須]\n・でんわばんごう [必須]\n・ご希望の日時 [必須]\n・ごしつもん（任意・書かなくてもOK）", "cardImg": "images/cards/u036.png"}, "cardImg": "images/cards/u036.png"}, {"id": "m4_s4_7", "prompt": "Read the hotel information card.", "jp": "朝ごはんは 何時まで 食べられますか。", "opts": ["10:00まで", "9:30まで", "7:00まで"], "ans": 1, "diff": "easy", "cat": "Reading", "exp": "সকালের নাশতা (朝食) 7:00 থেকে 9:30 পর্যন্ত।", "card": {"type": "notice", "title": "ホテルの ご案内（Wi-Fi と 朝食）", "body": "● チェックアウト：朝 10:00まで（延長は 1時間 1,000円）\n● 朝食バイキング：7:00〜9:30（1階 レストラン）\n● 無料Wi-Fi パスワード：sakura2026（テレビ画面にも 出て います）", "cardImg": "images/cards/r017.png"}, "cardImg": "images/cards/r017.png"}, {"id": "m4_s4_8", "prompt": "Read the poster and answer.", "jp": "タイムセールは 何時から 何時まで ですか。", "opts": ["14:00から 15:00まで", "15:00から 16:00まで", "一日中"], "ans": 1, "diff": "easy", "cat": "Reading", "exp": "টাইম সেল আজ ১৫:০০ থেকে ১৬:০০ পর্যন্ত মাত্র ১ ঘণ্টার জন্য।", "card": {"type": "poster", "title": "家電ショップ タイムセール", "body": "本日 15:00〜16:00 の 1時間だけ！\n小型冷蔵庫（90L）\n通常価格 24,800円 → 特価 19,800円（税込）\n※限定 5台！おひとり様 1台まで。", "cardImg": "images/cards/r102.png"}, "cardImg": "images/cards/r102.png"}, {"id": "m4_s4_9", "prompt": "Read the poster and answer.", "jp": "セールで 冷蔵庫は いくら ですか。", "opts": ["5,000円", "19,800円", "24,800円"], "ans": 1, "diff": "easy", "cat": "Reading", "exp": "বিশেষ ছাড়ে দাম ১৯,৮০০ ইয়েন (税込 19,800円)।", "card": {"type": "poster", "title": "家電ショップ タイムセール", "body": "本日 15:00〜16:00 の 1時間だけ！\n小型冷蔵庫（90L）\n通常価格 24,800円 → 特価 19,800円（税込）\n※限定 5台！おひとり様 1台まで。", "cardImg": "images/cards/r102.png"}, "cardImg": "images/cards/r102.png"}, {"id": "m4_s4_10", "prompt": "Look at the store notice and answer.", "jp": "雨の 日に かいものを すると、何が もらえますか。", "opts": ["くすり 1つ", "ポイント 10倍", "ティッシュ 1箱"], "ans": 2, "diff": "easy", "cat": "Reading", "exp": "বৃষ্টির দিনে কেনাকাটা করলে ক্যাশ কাউন্টারে ১ বক্স টিস্যু উপহার পাওয়া যাবে।", "card": {"type": "coupon", "badge": "雨の日 Wポイント", "title": "ドラッグストア「みどり」", "body": "毎月 10日と 20日は ポイント 2倍デー！\nさらに、雨の 日に お買い物を すると、レジで ティッシュを 1箱 プレゼント！\n\n・営業時間：9:00〜22:00\n・処方せん（しょほうせん）受付：9:00〜18:00（日祝 休み）", "cardImg": "images/cards/r126.png"}, "cardImg": "images/cards/r126.png"}, {"id": "m4_s4_11", "prompt": "Look at the store notice and answer.", "jp": "日曜日に びょういんの 処方せん（くすり）を 出せますか。", "opts": ["はい、18時まで 出せます", "いいえ、出せません", "はい、22時まで 出せます"], "ans": 1, "diff": "hard", "cat": "Reading", "exp": "প্রেসক্রিপশন কাউন্টার রবি ও ছুটির দিনে বন্ধ থাকে (日祝 休み)।", "card": {"type": "coupon", "badge": "雨の日 Wポイント", "title": "ドラッグストア「みどり」", "body": "毎月 10日と 20日は ポイント 2倍デー！\nさらに、雨の 日に お買い物を すると、レジで ティッシュを 1箱 プレゼント！\n\n・営業時間：9:00〜22:00\n・処方せん（しょほうせん）受付：9:00〜18:00（日祝 休み）", "cardImg": "images/cards/r126.png"}, "cardImg": "images/cards/r126.png"}, {"id": "m4_s4_12", "prompt": "Read the team email.", "jp": "こんしゅうの 日曜日、れんしゅうは どこで しますか。", "opts": ["公園", "市民体育館", "学校の グラウンド"], "ans": 1, "diff": "easy", "cat": "Reading", "exp": "মাঠ ব্যবহার করা যাবে না তাই 市民体育館 (সিটি জিম)-এ হবে।", "card": {"type": "email", "title": "件名：週末の サッカー練習", "from": "キャプテン 佐藤", "body": "みんなへ\n今週の 日曜日の 練習は、グラウンドが 使えないので 市民体育館（しみんたいいくかん）に 変更します。\n時間は 同じ 13:00〜16:00です。体育館用の くつ（上履き）を わすれないで 持参（じさん）して ください。", "cardImg": "images/cards/r140.png"}, "cardImg": "images/cards/r140.png"}]}]}
+{
+  "id": "m04",
+  "title": "JFT-Basic Mock Test #04",
+  "subtitle": "Full 4-Section CBT · 50 Questions · Easy Tier",
+  "tier": "easy",
+  "totalQ": 50,
+  "listenQ": 12,
+  "timeMin": 60,
+  "sections": [
+    {
+      "name": "Script and Vocabulary",
+      "timeMin": 15,
+      "questions": [
+        {
+          "id": "m4_s1_0",
+          "prompt": "Look at the picture from the textbook and choose the correct word.",
+          "jp": "これは 何ですか。",
+          "opts": [
+            "かさ",
+            "さいふ",
+            "かばん"
+          ],
+          "ans": 2,
+          "diff": "easy",
+          "cat": "Word Meaning",
+          "exp": "ছবিতে কাঁধের ব্যাগ (かばん) দেখা যাচ্ছে।",
+          "img": "images/bag.png"
+        },
+        {
+          "id": "m4_s1_1",
+          "prompt": "Look at the illustration and choose the correct word.",
+          "jp": "やすみの ひに （　　） へ いきます。",
+          "opts": [
+            "びょういん",
+            "こうえん",
+            "ぎんこう"
+          ],
+          "ans": 1,
+          "diff": "easy",
+          "cat": "Word Meaning",
+          "exp": "ছবিতে পার্ক (গাছ ও বেঞ্চ) দেখা যাচ্ছে, তাই こうえん।",
+          "img": "images/vocab_cf/park.jpg"
+        },
+        {
+          "id": "m4_s1_2",
+          "prompt": "Look at the illustration and choose the correct word.",
+          "jp": "バスていで バスを （　　） います。",
+          "opts": [
+            "のって",
+            "おりて",
+            "まって"
+          ],
+          "ans": 2,
+          "diff": "easy",
+          "cat": "Word Meaning",
+          "exp": "ছবিতে বাস স্টপে দাঁড়িয়ে অপেক্ষা করা দেখা যাচ্ছে, তাই まって।",
+          "img": "images/vocab_cf/wait.jpg"
+        },
+        {
+          "id": "m4_s1_3",
+          "prompt": "How do you read the highlighted word?",
+          "jp": "【家族】 は みんな げんきです。",
+          "opts": [
+            "かぞく",
+            "きょうだい",
+            "りょうしん"
+          ],
+          "ans": 0,
+          "diff": "easy",
+          "cat": "Kanji Reading",
+          "exp": "「家族」 = かぞく (পরিবার)।"
+        },
+        {
+          "id": "m4_s1_4",
+          "prompt": "How do you read the highlighted word?",
+          "jp": "【妹】は こうこうせいです。",
+          "opts": [
+            "いもうと",
+            "あね",
+            "おとうと"
+          ],
+          "ans": 0,
+          "diff": "easy",
+          "cat": "Kanji Reading",
+          "exp": "「妹」 মানে ছোট বোন, উচ্চারণ いもうと।"
+        },
+        {
+          "id": "m4_s1_5",
+          "prompt": "How do you read the highlighted word?",
+          "jp": "【秋】は もみじが きれいです。",
+          "opts": [
+            "あき",
+            "ふゆ",
+            "はる"
+          ],
+          "ans": 0,
+          "diff": "easy",
+          "cat": "Kanji Reading",
+          "exp": "「秋」 মানে শরৎকাল, উচ্চারণ あき।"
+        },
+        {
+          "id": "m4_s1_6",
+          "prompt": "How do you read the highlighted word?",
+          "jp": "【財布】を おとして しまいました。",
+          "opts": [
+            "かぎ",
+            "さいふ",
+            "けいたい"
+          ],
+          "ans": 1,
+          "diff": "easy",
+          "cat": "Kanji Reading",
+          "exp": "「財布」 মানে মানিব্যাগ, উচ্চারণ さいふ।"
+        },
+        {
+          "id": "m4_s1_7",
+          "prompt": "Choose the correct Kanji for the highlighted word.",
+          "jp": "あたらしい 【いえ】に ひっこしました。",
+          "opts": [
+            "家",
+            "店",
+            "部屋"
+          ],
+          "ans": 0,
+          "diff": "easy",
+          "cat": "Kanji Usage",
+          "exp": "いえ = 家 (বাড়ি)।"
+        },
+        {
+          "id": "m4_s1_8",
+          "prompt": "Choose the correct Kanji for the highlighted word.",
+          "jp": "【らいしゅう】 東京へ 行きます。",
+          "opts": [
+            "先週",
+            "今週",
+            "来週"
+          ],
+          "ans": 2,
+          "diff": "easy",
+          "cat": "Kanji Usage",
+          "exp": "らいしゅう = 来週 (আগামী সপ্তাহ)।"
+        },
+        {
+          "id": "m4_s1_9",
+          "prompt": "Choose the correct Kanji for the highlighted word.",
+          "jp": "【りょこう】が すきです。",
+          "opts": [
+            "旅行",
+            "料理",
+            "留学"
+          ],
+          "ans": 0,
+          "diff": "easy",
+          "cat": "Kanji Usage",
+          "exp": "りょこう = 旅行 (ভ্রমণ)।"
+        },
+        {
+          "id": "m4_s1_10",
+          "prompt": "Choose the best word to fill in the blank.",
+          "jp": "おなかが すいたので、何か （　　） たいです。",
+          "opts": [
+            "のみ",
+            "たべ",
+            "ね"
+          ],
+          "ans": 1,
+          "diff": "easy",
+          "cat": "Word Usage",
+          "exp": "ক্ষুধা লাগলে কিছু খেতে (たべたい) চায়।"
+        },
+        {
+          "id": "m4_s1_11",
+          "prompt": "Choose the best word to fill in the blank.",
+          "jp": "にもつが おもいので、（　　） ください。",
+          "opts": [
+            "まって",
+            "おしえて",
+            "てつだって"
+          ],
+          "ans": 2,
+          "diff": "easy",
+          "cat": "Word Usage",
+          "exp": "ভারী জিনিস বহনে সাহায্য চাওয়ার জন্য てつだって ください (সাহায্য করুন)।"
+        }
+      ]
+    },
+    {
+      "name": "Conversation and Expression",
+      "timeMin": 15,
+      "questions": [
+        {
+          "id": "m4_s2_5",
+          "prompt": "Choose the correct grammar to complete the sentence.",
+          "jp": "テストの ために、毎日 べんきょう （　　） います。",
+          "opts": [
+            "し",
+            "する",
+            "して"
+          ],
+          "ans": 2,
+          "diff": "easy",
+          "cat": "Grammar",
+          "exp": "চলমান অভ্যাস বোঝাতে 「Vて います」 হয়।"
+        },
+        {
+          "id": "m4_s2_11",
+          "prompt": "Choose the most appropriate expression.",
+          "jp": "A: てつだって くれて ありがとう。\nB: いいえ、（　　）。",
+          "opts": [
+            "すみません",
+            "よろしく",
+            "どういたしまして"
+          ],
+          "ans": 2,
+          "diff": "easy",
+          "cat": "Expression",
+          "exp": "ধন্যবাদের উত্তরে 「どういたしまして」 (স্বাগতম) বলা হয়।"
+        },
+        {
+          "id": "m4_s2_2",
+          "prompt": "Choose the correct grammar to complete the sentence.",
+          "jp": "しごとの （　　） で、日本語を べんきょうして います。",
+          "opts": [
+            "あいだ",
+            "まえ",
+            "あと"
+          ],
+          "ans": 2,
+          "diff": "easy",
+          "cat": "Grammar",
+          "exp": "“কাজের পরে” বোঝাতে 「しごとの あとで」 ব্যবহৃত হয়।"
+        },
+        {
+          "id": "m4_s2_10",
+          "prompt": "Choose the most appropriate expression.",
+          "jp": "A: きのう、テストに ごうかく しました！\nB: わあ、（　　） ございます！",
+          "opts": [
+            "ありがとう",
+            "おめでとう",
+            "おはよう"
+          ],
+          "ans": 1,
+          "diff": "easy",
+          "cat": "Expression",
+          "exp": "সাফল্যে অভিনন্দন জানাতে 「おめでとう ございます」।"
+        },
+        {
+          "id": "m4_s2_12",
+          "prompt": "Choose the most appropriate expression.",
+          "jp": "（お客さまが 店に 入って きた とき）\n店員: （　　）。",
+          "opts": [
+            "ただいま",
+            "いらっしゃいませ",
+            "おじゃまします"
+          ],
+          "ans": 1,
+          "diff": "easy",
+          "cat": "Expression",
+          "exp": "দোকানে কাস্টমার আসলে স্টাফ বলে 「いらっしゃいませ」।"
+        },
+        {
+          "id": "m4_s2_3",
+          "prompt": "Choose the correct grammar to complete the sentence.",
+          "jp": "えきから 会社まで あるいて 15分 （　　） かかります。",
+          "opts": [
+            "ごろ",
+            "だけ",
+            "ぐらい"
+          ],
+          "ans": 2,
+          "diff": "easy",
+          "cat": "Grammar",
+          "exp": "সময়ের পরিমাণ (duration) অনুমান করতে 「ぐらい」 বসে (সময়ের বিন্দুতে ごろ)।"
+        },
+        {
+          "id": "m4_s2_7",
+          "prompt": "Look at the picture. A friend's shoulder hurts badly. What do you say?",
+          "jp": "ともだちが かたが いたそうです。何と 声を かけますか。",
+          "opts": [
+            "いらっしゃいませ。",
+            "だいじょうぶですか。あまり むりしないで くださいね。",
+            "おめでとう ございます。"
+          ],
+          "ans": 1,
+          "diff": "easy",
+          "cat": "Expression",
+          "exp": "কারো ব্যথা হলে সহানুভূতি দেখিয়ে 「だいじょうぶですか。あまり むりしないで くださいね」 বলতে হয়।",
+          "img": "images/shoulder_pain.png"
+        },
+        {
+          "id": "m4_s2_9",
+          "prompt": "Choose the most appropriate expression.",
+          "jp": "おきゃくさんが 「すみません、しおを ください」と 言いました。店員は わたしながら 何と 言いますか。",
+          "opts": [
+            "はい、こちらに なります。どうぞ。",
+            "ごちそうさまでした。",
+            "おじゃましました。"
+          ],
+          "ans": 0,
+          "diff": "easy",
+          "cat": "Expression",
+          "exp": "ক্রেতাকে কিছু এগিয়ে দেওয়ার সময় 「はい、どうぞ / こちらに なります」 বলা হয়।"
+        },
+        {
+          "id": "m4_s2_6",
+          "prompt": "Choose the correct grammar to complete the sentence.",
+          "jp": "電車 （　　） 会社へ 行きます。",
+          "opts": [
+            "で",
+            "に",
+            "を"
+          ],
+          "ans": 0,
+          "diff": "easy",
+          "cat": "Grammar",
+          "exp": "যানবাহনের মাধ্যম বোঝাতে 「で」 বসে (電車で)।"
+        },
+        {
+          "id": "m4_s2_0",
+          "prompt": "Choose the correct grammar to complete the sentence.",
+          "jp": "日本に （　　） まえに、かんじを べんきょうしました。",
+          "opts": [
+            "きた",
+            "くる",
+            "きて"
+          ],
+          "ans": 1,
+          "diff": "easy",
+          "cat": "Grammar",
+          "exp": "'আসার আগে' বোঝাতে dictionary form (くる) + まえに বসে।"
+        },
+        {
+          "id": "m4_s2_8",
+          "prompt": "Choose the most appropriate expression.",
+          "jp": "A：「それは 日本語で 何と いいますか。」 B：「（　　）。」",
+          "opts": [
+            "「ホッチキス」が あります。",
+            "「ホッチキス」を ください。",
+            "「ホッチキス」と いいます。"
+          ],
+          "ans": 2,
+          "diff": "easy",
+          "cat": "Expression",
+          "exp": "কোনো বস্তুর জাপানি নাম জানতে চাইলে 「〜と いいます」 বলতে হয়।"
+        },
+        {
+          "id": "m4_s2_1",
+          "prompt": "Choose the correct grammar to complete the sentence.",
+          "jp": "あさ おきて （　　）、すぐ コーヒーを 飲みます。",
+          "opts": [
+            "ながら",
+            "まえに",
+            "から"
+          ],
+          "ans": 2,
+          "diff": "easy",
+          "cat": "Grammar",
+          "exp": "একটি কাজ করার পর আরেকটি করা = Vて から।"
+        },
+        {
+          "id": "m4_s2_4",
+          "prompt": "Choose the correct grammar to complete the sentence.",
+          "jp": "テーブルの うえに りんごが 3 （　　） あります。",
+          "opts": [
+            "枚",
+            "本",
+            "つ"
+          ],
+          "ans": 2,
+          "diff": "easy",
+          "cat": "Grammar",
+          "exp": "সাধারণ ফল বা ছোট বস্তু গণনায় 「〜つ」 (みっつ) ব্যবহৃত হয়।"
+        }
+      ]
+    },
+    {
+      "name": "Listening Comprehension",
+      "timeMin": 15,
+      "questions": [
+        {
+          "id": "m4_s3_0",
+          "prompt": "Listen to the conversation at a farm.",
+          "jp": "女の人は これから 何に 水を やりますか。",
+          "opts": [
+            "キャベツ",
+            "きゅうり",
+            "トマト"
+          ],
+          "ans": 0,
+          "diff": "easy",
+          "cat": "Listening",
+          "exp": "টমেটোতে গতকাল রাতে পানি দেওয়া হয়েছে, আজ বাঁধাকপিতে (キャベツ) পানি দেবে।",
+          "optImgs": [
+            "images/listen_cf/L2233_a.jpg",
+            "images/listen_cf/L2233_c.jpg",
+            "images/listen_cf/L2233_b.jpg"
+          ],
+          "audio": "audio_fresh/L2233.mp3",
+          "transcript": "今日は 天気が よくて 畑が 乾いていますね。\nはい。キャベツに 水を やりましょうか。\nお願いします。トマトは 昨日の 夜 水を やったから、今日は しなくて いいですよ。"
+        },
+        {
+          "id": "m4_s3_1",
+          "prompt": "Listen to the conversation.",
+          "jp": "女の人は カードに いくら チャージしますか。",
+          "opts": [
+            "１０００円",
+            "２０００円",
+            "３０００円"
+          ],
+          "ans": 1,
+          "diff": "hard",
+          "cat": "Listening",
+          "exp": "৩,০০০ ইয়েন চার্জ করতে চাইলেও মেশিনে শুধু ১,০০০ ইয়েনের নোট চলে আর তার কাছে ২টিই আছে, তাই ২,০০০ ইয়েন চার্জ করবে।",
+          "audio": "audio_fresh/L3029.mp3",
+          "transcript": "あ、Suicaの お金が 足りないや。チャージしよう。\n今日の 電車代は 往復で ８００円くらいだよね。１０００円で いいんじゃない？\nでも、帰り道に コンビニで 飲み物も 買いたいし…… ３０００円に しようかな。\nあ、すみません。今 券売機は １０００円札しか 使えませんが、大丈夫ですか。\nあっ、１０００円札が ２枚しか ないです。じゃあ、２０００円だけ チャージします。",
+          "img": "images/listen_scenes/L3029_scene.jpg"
+        },
+        {
+          "id": "m4_s3_2",
+          "prompt": "Listen to the chef and a helper in a restaurant kitchen.",
+          "jp": "男の人は まず 何を しますか。",
+          "opts": [
+            "ねぎを 切る",
+            "お味噌汁を 作る",
+            "手を 洗う"
+          ],
+          "ans": 2,
+          "diff": "medium",
+          "cat": "Listening",
+          "exp": "রান্নাঘরে ঢোকার আগে প্রথমে (まず) সাবান দিয়ে ৩০ সেকেন্ড হাত ধুতে বলা হয়েছে।",
+          "optImgs": [
+            "images/listen_cf/L2181_b.jpg",
+            "images/listen_cf/L2181_c.jpg",
+            "images/listen_cf/L2181_a.jpg"
+          ],
+          "audio": "audio_fresh/L2181.mp3",
+          "transcript": "キッチンに 入る 前に、まず 手を 洗ってください。\nはい、石けんで 三十秒 洗いますね。\nええ。手を 洗ったら、すぐ ねぎを 切ってください。お味噌汁に 使います。\nわかりました。"
+        },
+        {
+          "id": "m4_s3_3",
+          "prompt": "Listen to the voicemail from a friend.",
+          "jp": "電話の 男の人は 友だちに 何を 頼みましたか。",
+          "opts": [
+            "市役所へ 一緒に 行くこと",
+            "傘を 買うこと",
+            "傘を 駅まで 持って 来ること"
+          ],
+          "ans": 2,
+          "diff": "easy",
+          "cat": "Listening",
+          "exp": "বৃষ্টি শুরু হওয়ায় বন্ধু তার লাল ছাতাটি স্টেশনে নিয়ে আসতে (駅まで持って来て) অনুরোধ করেছে।",
+          "optImgs": [
+            "images/listen_cf/L2374_b.jpg",
+            "images/listen_cf/L2374_c.jpg",
+            "images/listen_cf/L2374_a.jpg"
+          ],
+          "audio": "audio_fresh/L2374.mp3",
+          "transcript": "あ、もしもし、ケンジです。さっき 市役所へ 行ったんでしょ。\n僕の 赤い 傘を 借りて いったよね。今 雨が 降って 来たから、駅まで 持って 来て くれない？"
+        },
+        {
+          "id": "m4_s3_4",
+          "prompt": "Listen to the conversation at a shop register.",
+          "jp": "女の人は 何で はらいますか。",
+          "opts": [
+            "現金",
+            "クレジットカード",
+            "電子マネー"
+          ],
+          "ans": 1,
+          "diff": "easy",
+          "cat": "Listening",
+          "exp": "মহিলা ক্রেডিট কার্ড (クレジットカード) দিয়ে একবারে পেমেন্ট করছেন।",
+          "audio": "audio_fresh/L2497.mp3",
+          "transcript": "お会計は 全部で 二千三百円です。お支払いは いかがなさいますか。\nえーと、クレジットカードで お願いします。一回払いで。\nかしこまりました。こちらに カードを タッチして ください。"
+        },
+        {
+          "id": "m4_s3_5",
+          "prompt": "Listen to the conversation at a register.",
+          "jp": "男の人は 暗証番号を 入れた 後、何を 押しますか。",
+          "opts": [
+            "赤い ボタン",
+            "緑色の ボタン",
+            "青い ボタン"
+          ],
+          "ans": 1,
+          "diff": "easy",
+          "cat": "Listening",
+          "exp": "পিন দেওয়ার পর সবুজ কনফার্ম বাটন (緑色の確認ボタン) চাপতে বলেছেন।",
+          "img": "images/listen_scenes/L2150_scene.jpg",
+          "audio": "audio_fresh/L2150.mp3",
+          "transcript": "すみません、この カードで 払いたいんですが、一回払いで いいですか。\nはい、一回払いで かしこまりました。暗証番号を 入力して、緑色の 確認ボタンを 押して ください。\nはい、押しました。\nありがとうございます。こちら レシートです。"
+        },
+        {
+          "id": "m4_s3_6",
+          "prompt": "Listen to the conversation near a postbox.",
+          "jp": "女の人は どちらの 口に ハガキを 入れますか。",
+          "opts": [
+            "左側",
+            "どちらでも いい",
+            "右側"
+          ],
+          "ans": 0,
+          "diff": "easy",
+          "cat": "Listening",
+          "exp": "সাধারণ পোস্টকার্ড (普通のハガキ) বাম দিকের স্লটে (左側) ফেলতে হবে।",
+          "optImgs": [
+            "images/listen_cf/L2323_a.jpg",
+            "images/listen_cf/L2323_c.jpg",
+            "images/listen_cf/L2323_b.jpg"
+          ],
+          "audio": "audio_fresh/L2323.mp3",
+          "transcript": "すみません、ポストに 入れたいんですが、どちらの 口に 入れますか。\n普通の手紙と ハガキは 左側です。速達と 外国行きは 右側に 入れて ください。\nこれは 普通の ハガキだから、左ですね。"
+        },
+        {
+          "id": "m4_s3_7",
+          "prompt": "Listen to the conversation at a bus stop.",
+          "jp": "お城は どのぐらいで 着きますか。",
+          "opts": [
+            "20分ぐらい",
+            "10分ぐらい",
+            "30分ぐらい"
+          ],
+          "ans": 1,
+          "diff": "easy",
+          "cat": "Listening",
+          "exp": "বাসটি পরের পরের স্টপেজেই দুর্গের সামনে থামবে, যেতে প্রায় ১০ মিনিট (十分ぐらい) লাগবে।",
+          "audio": "audio_fresh/L2468.mp3",
+          "transcript": "すみません、この 観光バスは お城の前で 止まりますか。\nはい、止まりますよ。次の 次の バス停です。十分ぐらいで 着きます。\nありがとうございます。じゃあ、ここで 待ちます。"
+        },
+        {
+          "id": "m4_s3_8",
+          "prompt": "Listen to the conversation at a farm.",
+          "jp": "男の人は どうして トラクターを 運転できませんか。",
+          "opts": [
+            "免許が ないから",
+            "壊れているから",
+            "危ないから"
+          ],
+          "ans": 0,
+          "diff": "easy",
+          "cat": "Listening",
+          "exp": "ট্রাক্টর চালানোর লাইসেন্স না থাকায় (免許がないから) চালাতে পারবে না।",
+          "audio": "audio_fresh/L2263.mp3",
+          "transcript": "すみません、この トラクターを 使っても いいですか。\nあ、その トラクターは 免許が ある 人しか 運転できませんよ。リンさんは 免許を 持っていますか。\nいいえ、まだ 持っていません。\nじゃあ、こっちの 手で 押す 小さい 機械を 使って ください。これなら 免許は いりません。"
+        },
+        {
+          "id": "m4_s3_9",
+          "prompt": "Listen to the conversation at a farm.",
+          "jp": "男の人は 何を 使いますか。",
+          "opts": [
+            "大きい トラック",
+            "手で 押す 小さい 機械",
+            "トラクター"
+          ],
+          "ans": 1,
+          "diff": "medium",
+          "cat": "Listening",
+          "exp": "লাইসেন্স লাগে না এমন হাতে ঠেলার ছোট মেশিন (手で押す小さい機械) ব্যবহার করবে।",
+          "audio": "audio_fresh/L2263.mp3",
+          "transcript": "すみません、この トラクターを 使っても いいですか。\nあ、その トラクターは 免許が ある 人しか 運転できませんよ。リンさんは 免許を 持っていますか。\nいいえ、まだ 持っていません。\nじゃあ、こっちの 手で 押す 小さい 機械を 使って ください。これなら 免許は いりません。"
+        },
+        {
+          "id": "m4_s3_10",
+          "prompt": "Listen to the conversation between a worker and his boss.",
+          "jp": "男の人は どうして 来週の 月曜日に 休みますか。",
+          "opts": [
+            "病院へ 行くから",
+            "旅行に 行くから",
+            "母を 空港へ 迎えに 行くから"
+          ],
+          "ans": 2,
+          "diff": "easy",
+          "cat": "Listening",
+          "exp": "মা জাপানে বেড়াতে আসছেন, তাই বিমানবন্দরে আনতে যাবে (母を空港へ迎えに行くから)।",
+          "img": "images/listen_scenes/L2257_scene.jpg",
+          "audio": "audio_fresh/L2257.mp3",
+          "transcript": "来週の 月曜日、有給休暇を 取りたいのですが、いいですか。\n月曜日 ですか。急ですね。何か 理由が ありますか。\nはい、母が 日本へ 遊びに 来るので、空港へ 迎えに 行きたいんです。\nそうですか。それなら 大丈夫ですよ。申請書を 書いて 出して くださいね。"
+        },
+        {
+          "id": "m4_s3_11",
+          "prompt": "Listen to the conversation between a worker and his boss.",
+          "jp": "男の人は 休むために 何を しますか。",
+          "opts": [
+            "かわりに 働く 人を 探す",
+            "申請書を 書いて 出す",
+            "電話する"
+          ],
+          "ans": 1,
+          "diff": "medium",
+          "cat": "Listening",
+          "exp": "ছুটি নেওয়ার জন্য আবেদনপত্র লিখে জমা দিতে (申請書を書いて出す) বলা হয়েছে।",
+          "img": "images/listen_scenes/L2257_scene.jpg",
+          "audio": "audio_fresh/L2257.mp3",
+          "transcript": "来週の 月曜日、有給休暇を 取りたいのですが、いいですか。\n月曜日 ですか。急ですね。何か 理由が ありますか。\nはい、母が 日本へ 遊びに 来るので、空港へ 迎えに 行きたいんです。\nそうですか。それなら 大丈夫ですよ。申請書を 書いて 出して くださいね。"
+        }
+      ]
+    },
+    {
+      "name": "Reading Comprehension",
+      "timeMin": 15,
+      "questions": [
+        {
+          "id": "m4_s4_0",
+          "prompt": "Read the flyer and answer.",
+          "jp": "さんか費は いくら ですか。",
+          "opts": [
+            "1,000円",
+            "むりょう",
+            "1,500円"
+          ],
+          "ans": 0,
+          "diff": "easy",
+          "cat": "Reading",
+          "exp": "অংশগ্রহণ ফি জনপ্রতি ১,০০০ ইয়েন (1人 1,000円)।",
+          "card": {
+            "type": "poster",
+            "title": "春の バーベキュー パーティー",
+            "body": "日時：4月25日（土）11:00〜15:00\n場所：さくら公園 駐車場横\n参加費：1人 1,000円（飲み物・お肉つき）\n※雨の ときは 中止です。\n※4月20日までに 田中まで 連絡して ください。",
+            "cardImg": "images/cards/r087.png"
+          },
+          "cardImg": "images/cards/r087.png"
+        },
+        {
+          "id": "m4_s4_1",
+          "prompt": "Read the flyer and answer.",
+          "jp": "雨が ふったら、どうなりますか。",
+          "opts": [
+            "次の 日に やります",
+            "中止に なります",
+            "公園の 中で やります"
+          ],
+          "ans": 1,
+          "diff": "easy",
+          "cat": "Reading",
+          "exp": "বৃষ্টি হলে অনুষ্ঠান বাতিল (中止) হবে।",
+          "card": {
+            "type": "poster",
+            "title": "春の バーベキュー パーティー",
+            "body": "日時：4月25日（土）11:00〜15:00\n場所：さくら公園 駐車場横\n参加費：1人 1,000円（飲み物・お肉つき）\n※雨の ときは 中止です。\n※4月20日までに 田中まで 連絡して ください。",
+            "cardImg": "images/cards/r087.png"
+          },
+          "cardImg": "images/cards/r087.png"
+        },
+        {
+          "id": "m4_s4_2",
+          "prompt": "Look at the coupon and answer.",
+          "jp": "この クーポンで むりょうに なるのは どれですか。",
+          "opts": [
+            "ケーキ",
+            "コーヒー",
+            "パンセット"
+          ],
+          "ans": 1,
+          "diff": "easy",
+          "cat": "Reading",
+          "exp": "パンセット অর্ডার করলে কফি বা চা (コーヒー または 紅茶) ফ্রি পাওয়া যাবে।",
+          "card": {
+            "type": "coupon",
+            "badge": "ドリンク 1杯 無料！",
+            "title": "カフェ・みどり モーニングクーポン",
+            "body": "朝 7:00〜10:30 の あいだに パンセットを ご注文の方に、コーヒー または 紅茶を 1杯 サービス！\n\n・土日祝日は 使えません（平日のみ）\n・他の クーポンと いっしょに 使えません",
+            "cardImg": "images/cards/r031.png"
+          },
+          "cardImg": "images/cards/r031.png"
+        },
+        {
+          "id": "m4_s4_3",
+          "prompt": "Look at the coupon and answer.",
+          "jp": "この クーポンは いつ つかえますか。",
+          "opts": [
+            "月曜日の ごご 2時",
+            "日曜日の 朝 9時",
+            "火曜日の 朝 9時"
+          ],
+          "ans": 2,
+          "diff": "hard",
+          "cat": "Reading",
+          "exp": "শুধুমাত্র সাপ্তাহিক কর্মদিবসে (平日のみ, শনি-রবি ও ছুটির দিন বাদে) সকাল 7:00〜10:30 পর্যন্ত ব্যবহার করা যাবে।",
+          "card": {
+            "type": "coupon",
+            "badge": "ドリンク 1杯 無料！",
+            "title": "カフェ・みどり モーニングクーポン",
+            "body": "朝 7:00〜10:30 の あいだに パンセットを ご注文の方に、コーヒー または 紅茶を 1杯 サービス！\n\n・土日祝日は 使えません（平日のみ）\n・他の クーポンと いっしょに 使えません",
+            "cardImg": "images/cards/r031.png"
+          },
+          "cardImg": "images/cards/r031.png"
+        },
+        {
+          "id": "m4_s4_4",
+          "prompt": "Look at the online shopping page.",
+          "jp": "いま Lサイズを かう ことが できますか。",
+          "opts": [
+            "はい、たくさん あります",
+            "いいえ、売り切れです",
+            "はい、残りわずかです"
+          ],
+          "ans": 1,
+          "diff": "easy",
+          "cat": "Reading",
+          "exp": "L সাইজের পাশে 「売り切れ (Sold Out)」 লেখা আছে।",
+          "card": {
+            "type": "sns",
+            "img": "images/cards/g12.png",
+            "title": "通販ページ：あたたかい 冬用ジャケット",
+            "body": "価格：4,900円（税込）\nカラー：ネイビー（紺）\nサイズ：S（在庫あり）｜ M（残りわずか）｜ L（売り切れ）",
+            "cardImg": "images/cards/u037.png"
+          },
+          "cardImg": "images/cards/u037.png"
+        },
+        {
+          "id": "m4_s4_5",
+          "prompt": "Read the card and answer.",
+          "jp": "500円 引きに なるには、スタンプが 何個 ひつようですか。",
+          "opts": [
+            "20個",
+            "10個",
+            "5個"
+          ],
+          "ans": 1,
+          "diff": "easy",
+          "cat": "Reading",
+          "exp": "স্ট্যাম্প ১০টি (10個) জমলে ৫০০ ইয়েন ছাড় পাওয়া যায়।",
+          "card": {
+            "type": "coupon",
+            "badge": "STAMP CARD",
+            "title": "ヘアサロン みどり",
+            "body": "ご来店 1回につき スタンプ 1個！\nスタンプが 10個 たまると、500円 引きに なります。\n※カット・カラーのみ 対象。\n※有効期限：発行日から 1年間。",
+            "cardImg": "images/cards/r073.png"
+          },
+          "cardImg": "images/cards/r073.png"
+        },
+        {
+          "id": "m4_s4_6",
+          "prompt": "Look at the online booking form.",
+          "jp": "かならず 書かなければ ならない 項目（必須）でないのは どれですか。",
+          "opts": [
+            "でんわばんごう",
+            "お名前",
+            "ごしつもん"
+          ],
+          "ans": 2,
+          "diff": "easy",
+          "cat": "Reading",
+          "exp": "「ご質問」-এর পাশে 任意・書かなくてもOK (ঐচ্ছিক) লেখা আছে।",
+          "card": {
+            "type": "notice",
+            "img": "images/cards/g11.png",
+            "title": "見学（けんがく）よやくフォーム",
+            "body": "・お名前 [必須]\n・でんわばんごう [必須]\n・ご希望の日時 [必須]\n・ごしつもん（任意・書かなくてもOK）",
+            "cardImg": "images/cards/u036.png"
+          },
+          "cardImg": "images/cards/u036.png"
+        },
+        {
+          "id": "m4_s4_7",
+          "prompt": "Read the hotel information card.",
+          "jp": "朝ごはんは 何時まで 食べられますか。",
+          "opts": [
+            "10:00まで",
+            "9:30まで",
+            "7:00まで"
+          ],
+          "ans": 1,
+          "diff": "easy",
+          "cat": "Reading",
+          "exp": "সকালের নাশতা (朝食) 7:00 থেকে 9:30 পর্যন্ত।",
+          "card": {
+            "type": "notice",
+            "title": "ホテルの ご案内（Wi-Fi と 朝食）",
+            "body": "● チェックアウト：朝 10:00まで（延長は 1時間 1,000円）\n● 朝食バイキング：7:00〜9:30（1階 レストラン）\n● 無料Wi-Fi パスワード：sakura2026（テレビ画面にも 出て います）",
+            "cardImg": "images/cards/r017.png"
+          },
+          "cardImg": "images/cards/r017.png"
+        },
+        {
+          "id": "m4_s4_8",
+          "prompt": "Read the poster and answer.",
+          "jp": "タイムセールは 何時から 何時まで ですか。",
+          "opts": [
+            "14:00から 15:00まで",
+            "15:00から 16:00まで",
+            "一日中"
+          ],
+          "ans": 1,
+          "diff": "easy",
+          "cat": "Reading",
+          "exp": "টাইম সেল আজ ১৫:০০ থেকে ১৬:০০ পর্যন্ত মাত্র ১ ঘণ্টার জন্য।",
+          "card": {
+            "type": "poster",
+            "title": "家電ショップ タイムセール",
+            "body": "本日 15:00〜16:00 の 1時間だけ！\n小型冷蔵庫（90L）\n通常価格 24,800円 → 特価 19,800円（税込）\n※限定 5台！おひとり様 1台まで。",
+            "cardImg": "images/cards/r102.png"
+          },
+          "cardImg": "images/cards/r102.png"
+        },
+        {
+          "id": "m4_s4_9",
+          "prompt": "Read the poster and answer.",
+          "jp": "セールで 冷蔵庫は いくら ですか。",
+          "opts": [
+            "5,000円",
+            "19,800円",
+            "24,800円"
+          ],
+          "ans": 1,
+          "diff": "easy",
+          "cat": "Reading",
+          "exp": "বিশেষ ছাড়ে দাম ১৯,৮০০ ইয়েন (税込 19,800円)।",
+          "card": {
+            "type": "poster",
+            "title": "家電ショップ タイムセール",
+            "body": "本日 15:00〜16:00 の 1時間だけ！\n小型冷蔵庫（90L）\n通常価格 24,800円 → 特価 19,800円（税込）\n※限定 5台！おひとり様 1台まで。",
+            "cardImg": "images/cards/r102.png"
+          },
+          "cardImg": "images/cards/r102.png"
+        },
+        {
+          "id": "m4_s4_10",
+          "prompt": "Look at the store notice and answer.",
+          "jp": "雨の 日に かいものを すると、何が もらえますか。",
+          "opts": [
+            "くすり 1つ",
+            "ポイント 10倍",
+            "ティッシュ 1箱"
+          ],
+          "ans": 2,
+          "diff": "easy",
+          "cat": "Reading",
+          "exp": "বৃষ্টির দিনে কেনাকাটা করলে ক্যাশ কাউন্টারে ১ বক্স টিস্যু উপহার পাওয়া যাবে।",
+          "card": {
+            "type": "coupon",
+            "badge": "雨の日 Wポイント",
+            "title": "ドラッグストア「みどり」",
+            "body": "毎月 10日と 20日は ポイント 2倍デー！\nさらに、雨の 日に お買い物を すると、レジで ティッシュを 1箱 プレゼント！\n\n・営業時間：9:00〜22:00\n・処方せん（しょほうせん）受付：9:00〜18:00（日祝 休み）",
+            "cardImg": "images/cards/r126.png"
+          },
+          "cardImg": "images/cards/r126.png"
+        },
+        {
+          "id": "m4_s4_11",
+          "prompt": "Look at the store notice and answer.",
+          "jp": "日曜日に びょういんの 処方せん（くすり）を 出せますか。",
+          "opts": [
+            "はい、18時まで 出せます",
+            "いいえ、出せません",
+            "はい、22時まで 出せます"
+          ],
+          "ans": 1,
+          "diff": "hard",
+          "cat": "Reading",
+          "exp": "প্রেসক্রিপশন কাউন্টার রবি ও ছুটির দিনে বন্ধ থাকে (日祝 休み)।",
+          "card": {
+            "type": "coupon",
+            "badge": "雨の日 Wポイント",
+            "title": "ドラッグストア「みどり」",
+            "body": "毎月 10日と 20日は ポイント 2倍デー！\nさらに、雨の 日に お買い物を すると、レジで ティッシュを 1箱 プレゼント！\n\n・営業時間：9:00〜22:00\n・処方せん（しょほうせん）受付：9:00〜18:00（日祝 休み）",
+            "cardImg": "images/cards/r126.png"
+          },
+          "cardImg": "images/cards/r126.png"
+        },
+        {
+          "id": "m4_s4_12",
+          "prompt": "Read the team email.",
+          "jp": "こんしゅうの 日曜日、れんしゅうは どこで しますか。",
+          "opts": [
+            "公園",
+            "市民体育館",
+            "学校の グラウンド"
+          ],
+          "ans": 1,
+          "diff": "easy",
+          "cat": "Reading",
+          "exp": "মাঠ ব্যবহার করা যাবে না তাই 市民体育館 (সিটি জিম)-এ হবে।",
+          "card": {
+            "type": "email",
+            "title": "件名：週末の サッカー練習",
+            "from": "キャプテン 佐藤",
+            "body": "みんなへ\n今週の 日曜日の 練習は、グラウンドが 使えないので 市民体育館（しみんたいいくかん）に 変更します。\n時間は 同じ 13:00〜16:00です。体育館用の くつ（上履き）を わすれないで 持参（じさん）して ください。",
+            "cardImg": "images/cards/r140.png"
+          },
+          "cardImg": "images/cards/r140.png"
+        }
+      ]
+    }
+  ]
+}

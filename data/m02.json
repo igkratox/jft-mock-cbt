@@ -1,1 +1,850 @@
-{"id": "m02", "title": "JFT-Basic Mock Test #02", "subtitle": "Full 4-Section CBT · 48 Questions · Easy Tier", "tier": "easy", "totalQ": 48, "listenQ": 12, "timeMin": 60, "sections": [{"name": "Script and Vocabulary", "timeMin": 15, "questions": [{"id": "m2_s1_0", "prompt": "Look at the picture and choose the correct word.", "jp": "これは 何ですか。", "opts": ["ねむいです", "おなかが すきました", "あたまが いたいです"], "ans": 2, "diff": "easy", "cat": "Word Meaning", "exp": "মাথা ধরে ব্যথা অনুভব করছে, তাই あたまが いたいです (মাথা ব্যথা)।", "img": "images/headache.png"}, {"id": "m2_s1_1", "prompt": "Look at the illustration and choose the correct verb.", "jp": "かいだんを （　　） います。", "opts": ["おりて", "とんで", "のぼって"], "ans": 2, "diff": "easy", "cat": "Word Meaning", "exp": "সিঁড়ি বেয়ে উপরে ওঠা দেখা যাচ্ছে, তাই のぼって います।", "img": "images/vocab_cf/v_climb.jpg"}, {"id": "m2_s1_2", "prompt": "Look at the illustration and choose the correct word.", "jp": "まいにち （　　） を たべます。", "opts": ["ごはん", "うどん", "パン"], "ans": 0, "diff": "easy", "cat": "Word Meaning", "exp": "ছবিতে বাটি ভর্তি ভাত দেখা যাচ্ছে, তাই ごはん।", "img": "images/vocab_cf/rice.jpg"}, {"id": "m2_s1_3", "prompt": "How do you read the highlighted word?", "jp": "週末は よく 【公園】 で バドミントンを します。", "opts": ["びょういん", "がっこう", "こうえん"], "ans": 2, "diff": "easy", "cat": "Kanji Reading", "exp": "「公園」 মানে পার্ক, উচ্চারণ こうえん।"}, {"id": "m2_s1_4", "prompt": "How do you read the highlighted word?", "jp": "くにと 日本の 文化は 【違います】。", "opts": ["おなじです", "にています", "ちがいます"], "ans": 2, "diff": "easy", "cat": "Kanji Reading", "exp": "「違う」 মানে ভিন্ন/আলাদা, উচ্চারণ ちがいます।"}, {"id": "m2_s1_5", "prompt": "How do you read the highlighted word?", "jp": "たくさん はたらいて 【疲れました】。", "opts": ["よろこびました", "ねむりました", "つかれました"], "ans": 2, "diff": "easy", "cat": "Kanji Reading", "exp": "「疲れる」 মানে ক্লান্ত হওয়া, উচ্চারণ つかれました।"}, {"id": "m2_s1_6", "prompt": "How do you read the highlighted word?", "jp": "【自転車】 で 駅まで 10分 かかります。", "opts": ["じどうしゃ", "じてんしゃ", "でんしゃ"], "ans": 1, "diff": "easy", "cat": "Kanji Reading", "exp": "「自転車」 মানে সাইকেল, উচ্চারণ じてんしゃ।"}, {"id": "m2_s1_7", "prompt": "Choose the correct Kanji for the highlighted word.", "jp": "【ともだち】と 映画を 見ます。", "opts": ["先生", "友だち", "家族"], "ans": 1, "diff": "easy", "cat": "Kanji Usage", "exp": "ともだち = 友だち (বন্ধু)।"}, {"id": "m2_s1_8", "prompt": "Choose the correct Kanji for the highlighted word.", "jp": "つめたい 【みず】を ください。", "opts": ["牛乳", "水", "お茶"], "ans": 1, "diff": "easy", "cat": "Kanji Usage", "exp": "みず = 水 (পানি)।"}, {"id": "m2_s1_9", "prompt": "Choose the correct Kanji for the highlighted word.", "jp": "【でんわ】 を かけて ください。", "opts": ["電車", "電気", "電話"], "ans": 2, "diff": "easy", "cat": "Kanji Usage", "exp": "でんわ = 電話 (টেলিফোন)।"}, {"id": "m2_s1_10", "prompt": "Choose the best word to fill in the blank.", "jp": "かいぎの しりょうを 10まい （　　） して ください。", "opts": ["コピー", "メモ", "チェック"], "ans": 0, "diff": "easy", "cat": "Word Usage", "exp": "কাগজ ফটোকপি করা = コピー।"}]}, {"name": "Conversation and Expression", "timeMin": 15, "questions": [{"id": "m2_s2_12", "prompt": "Choose the most appropriate expression.", "jp": "A：「お国は どちらですか。」 B：「（　　）。」", "opts": ["バングラデシュ です。", "バングラデシュ語 です。", "バングラデシュ人 です。"], "ans": 0, "diff": "easy", "cat": "Expression", "exp": "দেশ জানতে চাইলে দেশের নাম 「バングラデシュ です」 বলতে হয়।"}, {"id": "m2_s2_1", "prompt": "Choose the correct grammar to complete the sentence.", "jp": "ごはんを 食べる （　　）、手を あらいます。", "opts": ["まえに", "あとで", "てから"], "ans": 0, "diff": "easy", "cat": "Grammar", "exp": "খাওয়ার আগে = 「食べる まえに」।"}, {"id": "m2_s2_4", "prompt": "Choose the correct grammar to complete the sentence.", "jp": "おなかが すいた （　　）、何か たべましょう。", "opts": ["けれど", "のに", "から"], "ans": 2, "diff": "easy", "cat": "Grammar", "exp": "কারণ বোঝাতে 「～から」।"}, {"id": "m2_s2_7", "prompt": "Look at the picture. You are taking a bus to the airport. How do you confirm with the driver?", "jp": "バスに のる まえに、くうこうへ 行くか かくにんしたいです。何と 聞きますか。", "opts": ["すみません、この バスは くうこうに 行きますか。", "すみません、バスを ください。", "すみません、くうこうは 何時ですか。"], "ans": 0, "diff": "easy", "cat": "Expression", "exp": "বাসটি এয়ারপোর্টে যাবে কিনা জানতে 「この バスは くうこうに 行きますか」 বলতে হয়।", "img": "images/bus.png"}, {"id": "m2_s2_2", "prompt": "Choose the correct grammar to complete the sentence.", "jp": "でんしゃの なかで、電話を （　　） で ください。", "opts": ["かけず", "かけなくて", "かけない"], "ans": 2, "diff": "easy", "cat": "Grammar", "exp": "না করার অনুরোধ বোঝাতে 「Vないで ください」 ব্যবহৃত হয়।"}, {"id": "m2_s2_3", "prompt": "Choose the correct grammar to complete the sentence.", "jp": "しゅうまつは ともだちと テニスを （　　） たいです。", "opts": ["する", "し", "して"], "ans": 1, "diff": "easy", "cat": "Grammar", "exp": "「します」 এর ます-stem 「し」 + 「たいです」 = 「したいです」।"}, {"id": "m2_s2_8", "prompt": "Choose the most appropriate expression.", "jp": "A: すみません、ちょっと お手洗いに 行って 来ても いいですか。\nB: はい、（　　）。", "opts": ["だめです", "けっこうです", "どうぞ"], "ans": 2, "diff": "easy", "cat": "Expression", "exp": "অনুমতি দিতে 「どうぞ」 (হ্যাঁ, অবশ্যই যান)।"}, {"id": "m2_s2_5", "prompt": "Choose the correct grammar to complete the sentence.", "jp": "わたしは 漢字を 少し 書く （　　） が できます。", "opts": ["とき", "こと", "もの"], "ans": 1, "diff": "easy", "cat": "Grammar", "exp": "সক্ষমতা বোঝাতে 「V-dictionary + ことができます」 বসে।"}, {"id": "m2_s2_0", "prompt": "Choose the correct grammar to complete the sentence.", "jp": "ここは きけんですから、はいって （　　）。", "opts": ["もいいです", "はいけません", "みます"], "ans": 1, "diff": "easy", "cat": "Grammar", "exp": "নিষেধ বোঝাতে 「V-ては いけません」 বসে।"}, {"id": "m2_s2_6", "prompt": "Choose the correct grammar to complete the sentence.", "jp": "ちちは 60さいですが、まだ 毎日 （　　） います。", "opts": ["はたらく", "はたらいて", "はたらいた"], "ans": 1, "diff": "easy", "cat": "Grammar", "exp": "চলমান অবস্থা/পেশা বোঝাতে 「Vて います」।"}, {"id": "m2_s2_9", "prompt": "Choose the most appropriate expression.", "jp": "おきゃくさんを しばらく 待たせて しまったとき、店員は 何と 言いますか。", "opts": ["おまたせ いたしました。", "おつかれさまでした。", "いってらっしゃいませ。"], "ans": 0, "diff": "easy", "cat": "Expression", "exp": "অপেক্ষা করানোর পর ক্ষমা চেয়ে 「おまたせ いたしました」 বলা হয়।"}, {"id": "m2_s2_11", "prompt": "Choose the most appropriate expression.", "jp": "部屋が あついです。まどを あけたい とき、何と 言いますか。", "opts": ["まどを あけないでください。", "まどを あけても いいですか。", "まどを あけてください。"], "ans": 1, "diff": "easy", "cat": "Expression", "exp": "নিজের কাজের জন্য অনুমতি চাইতে 「V-てもいいですか」 ব্যবহৃত হয়।"}, {"id": "m2_s2_10", "prompt": "Choose the most appropriate expression.", "jp": "仕事が おわって、先に 帰る とき、同僚に 何と 言いますか。", "opts": ["いらっしゃいませ。", "おさきに しつれいします。", "おじゃまします。"], "ans": 1, "diff": "easy", "cat": "Expression", "exp": "অফিসে সবার আগে বাড়ি যাওয়ার সময় 「おさきに しつれいします」 বলতে হয়।"}]}, {"name": "Listening Comprehension", "timeMin": 15, "questions": [{"id": "m2_s3_0", "prompt": "Listen to the conversation at a bank.", "jp": "男の人は これから どこへ 行きますか。", "opts": ["三番窓口", "ATM", "二階"], "ans": 0, "diff": "easy", "cat": "Listening", "exp": "বিদেশে টাকা পাঠানোর (海外への送金) কাজ ATM-এ হয় না, তাই ৩ নম্বর কাউন্টারে (三番窓口) যেতে হবে।", "img": "images/listen_cards/L2310_card.jpg", "audio": "audio_fresh/L2310.mp3", "transcript": "あのう、国へ お金を 送りたいんですが、この ATMで できますか。\n海外への 送金は ATMでは できません。あちらの 三番窓口へ どうぞ。\nわかりました。ありがとうございます。"}, {"id": "m2_s3_1", "prompt": "Listen to the two friends talking.", "jp": "二人は 今日 何を 食べますか。", "opts": ["焼肉", "回転寿司", "鍋"], "ans": 2, "diff": "easy", "cat": "Listening", "exp": "আজ ঠান্ডা পড়েছে তাই সবাই মিলে গরম নাবে (鍋) খাবেন।", "optImgs": ["images/listen_cf/L2520_b.jpg", "images/listen_cf/L2520_c.jpg", "images/listen_cf/L2520_a.jpg"], "audio": "audio_fresh/L2520.mp3", "transcript": "きょうは 寒いから、みんなで 温かい 鍋を 食べようよ。\n賛成！ 野菜も たくさん 食べられるしね。"}, {"id": "m2_s3_2", "prompt": "Listen to the conversation at a convenience store.", "jp": "男の人は コンビニで 何を もらいますか。", "opts": ["お箸を 二膳", "お箸と 袋", "袋だけ"], "ans": 0, "diff": "easy", "cat": "Listening", "exp": "খাবার গরম করা ও ২ জোড়া চপস্টিক (お箸を二膳) নিয়েছে, কিন্তু মাই-ব্যাগ থাকায় 袋 নেয়নি।", "img": "images/listen_scenes/L2002_scene.jpg", "audio": "audio_fresh/L2002.mp3", "transcript": "いらっしゃいませ。お弁当は温めますか。\nはい、お願いします。それと、お箸を二膳ください。\nかしこまりました。袋はお使いになりますか。\nいいえ、マイバッグがありますから大丈夫です。ところで、このあたりに新しいパン屋さんができましたよね。\nええ、駅の南口ですよね。すごく人気ですよ。では、全部で六百四十円です。"}, {"id": "m2_s3_3", "prompt": "Listen to the conversation in a warehouse.", "jp": "女の人は この後、段ボールを どうしますか。", "opts": ["木の パレットの 上に 積む", "テープを はる", "トラックに 乗せる"], "ans": 0, "diff": "easy", "cat": "Listening", "exp": "ট্রাক এখনো আসেনি, তাই কার্ডবোর্ডের বাক্সগুলো কাঠের প্যালেটের (木のパレット) ওপর সাজিয়ে রাখতে বলা হয়েছে।", "optImgs": ["images/listen_cf/L2177_a.jpg", "images/listen_cf/L2177_c.jpg", "images/listen_cf/L2177_b.jpg"], "audio": "audio_fresh/L2177.mp3", "transcript": "この 段ボール、もう テープを はりましたか。\nはい、全部 はりました。トラックに 乗せますか。\nいいえ、まだ トラックが 来ていないので、あそこの 木の パレットの 上に 積んでおいて ください。"}, {"id": "m2_s3_4", "prompt": "Listen to the hospital announcement.", "jp": "せきが ある 人は どうしますか。", "opts": ["受付で 薬を もらう", "外で 待つ", "マスクを つける"], "ans": 2, "diff": "easy", "cat": "Listening", "exp": "ঘোষণায় বলা হয়েছে কাশি বা জ্বর থাকলে অবশ্যই মাস্ক পরতে হবে (マスクをつけてください)।", "optImgs": ["images/listen_cf/L2286_b.jpg", "images/listen_cf/L2286_c.jpg", "images/listen_cf/L2286_a.jpg"], "audio": "audio_fresh/L2286.mp3", "transcript": "病院から お願いです。\nせきや 熱が ある 方は、かならず マスクを つけて ください。\nマスクを お持ちで ない 方は、受付で 一枚 五十円で 買うことが できます。"}, {"id": "m2_s3_5", "prompt": "Listen to the conversation at an apartment.", "jp": "女の人が 気に入った 台所は どれですか。", "opts": ["電子レンジだけの 台所", "ガスコンロが 二つある 台所", "IHが 一つある 台所"], "ans": 1, "diff": "easy", "cat": "Listening", "exp": "রান্নার জন্য দুটি গ্যাস বার্নার (ガスコンロが二つ) থাকায় মেয়েটির রান্নাঘরটি পছন্দ হয়েছে।", "optImgs": ["images/listen_cf/L2386_c.jpg", "images/listen_cf/L2386_a.jpg", "images/listen_cf/L2386_b.jpg"], "audio": "audio_fresh/L2386.mp3", "transcript": "毎日 自炊するので、台所が 広い 部屋が いいです。\nそれなら、この部屋は いかがですか。コンロが 二つ ありますよ。\nわあ、ガスコンロが 二つ！これなら 料理しやすいですね。"}, {"id": "m2_s3_6", "prompt": "Listen to the conversation in a restaurant kitchen.", "jp": "冷蔵庫から 出しては いけない ものは 何ですか。", "opts": ["お肉", "飲み物", "野菜"], "ans": 0, "diff": "easy", "cat": "Listening", "exp": "মাংস সহজে নষ্ট হয় বলে মাংস (お肉) বের করা যাবে না; শুধু সবজি ও পানীয় বের করতে হবে।", "img": "images/listen_scenes/L2065_scene.jpg", "audio": "audio_fresh/L2065.mp3", "transcript": "アリさん、これから 冷蔵庫の 中を 掃除しますね。\nはい、お手伝いします。この お肉は 外に 出しますか。\nいいえ、お肉は 傷みやすいから 出さないで。野菜と 飲み物だけ 外に 出して ください。"}, {"id": "m2_s3_7", "prompt": "Listen to the conversation at a shoe store.", "jp": "男の人は どの 靴を はいて みますか。", "opts": ["黒い ブーツ", "茶色い 革靴", "白い スニーカー"], "ans": 1, "diff": "easy", "cat": "Listening", "exp": "পুরুষটি বাদামী চামড়ার জুতা (茶色い革靴) পরে দেখতে চেয়েছেন।", "optImgs": ["images/listen_cf/L2492_c.jpg", "images/listen_cf/L2492_a.jpg", "images/listen_cf/L2492_b.jpg"], "audio": "audio_fresh/L2492.mp3", "transcript": "すみません、あの 茶色い 革靴を はいて みても いいですか。\nどうぞ。サイズは いくつですか。\n二十六センチを お願いします。"}, {"id": "m2_s3_8", "prompt": "Listen to the two coworkers talking.", "jp": "女の人は 次の 料理教室で 何を 作りますか。", "opts": ["カレー", "お寿司", "肉じゃが"], "ans": 1, "diff": "easy", "cat": "Listening", "exp": "গত সপ্তাহে নিকুজাগা বানিয়েছে, আর পরের ক্লাসে সুশি (お寿司) বানানোর চেষ্টা করবে।", "audio": "audio_fresh/L2460.mp3", "transcript": "日本の 料理教室に 通い始めました。\nへえ、いいなあ。どんな 料理を 作りますか。\n先週は 肉じゃがを 作りました。次は お寿司に 挑戦します。"}, {"id": "m2_s3_9", "prompt": "Listen to the voicemail from a hospital.", "jp": "健康診断の 結果は どうやって もらいますか。", "opts": ["メールで 届く", "家に 送られて 来る", "月曜日に 病院へ 取りに 行く"], "ans": 1, "diff": "easy", "cat": "Listening", "exp": "স্বাস্থ্য পরীক্ষার রেজাল্ট ভালো এসেছে এবং আগামী সোমবার বাড়িতে পাঠিয়ে দেওয়া হবে (家へ送ります), নিতে আসতে হবে না।", "audio": "audio_fresh/L2371.mp3", "transcript": "もしもし、南病院の 検査室です。\n先週 受けた 健康診断の 結果が 出ました。特に 悪い ところは ありませんでしたよ。\n結果は 来週の 月曜日に 家へ 送りますので、わざわざ 取りに 来なくても 大丈夫です。"}, {"id": "m2_s3_10", "prompt": "Listen to the conversation.", "jp": "女の人は どこで 待ちますか。", "opts": ["ロビー", "部屋の前", "管理人の 部屋"], "ans": 0, "diff": "easy", "cat": "Listening", "exp": "চাবি ভেতরে রেখে বের হয়ে যাওয়ায় ম্যানেজার অতিরিক্ত চাবি নিয়ে আসা পর্যন্ত লবিতে (ロビー) অপেক্ষা করতে বলেছেন।", "audio": "audio_fresh/L2415.mp3", "transcript": "すみません、アパートの 鍵を 部屋の中に 忘れて 出てしまいました。\nあらら、大変ですね。今 合鍵を 持っていきますから、ロビーで 待っていてください。\nありがとうございます。助かります。"}, {"id": "m2_s3_11", "prompt": "Listen to the cafe clerk. Choose the best response.", "jp": "どう 返事しますか。", "opts": ["はい、以上で お願いします。", "はい、冷たいので。", "ええ、持ち帰りで。"], "ans": 0, "diff": "easy", "cat": "Listening", "exp": "'অর্ডার কি এগুলোই?' জিজ্ঞেস করলে 'হ্যাঁ, এগুলোই' (はい、以上でお願いします) বলতে হয়।", "audio": "audio_fresh/L2571.mp3", "transcript": "ご注文は 以上で よろしいですか。"}]}, {"name": "Reading Comprehension", "timeMin": 15, "questions": [{"id": "m2_s4_0", "prompt": "Read the group chat message.", "jp": "食べられない ものが ある人は、いつまでに れんらくしますか。", "opts": ["とうじつ 18:30まで", "水曜日まで", "金曜日まで"], "ans": 1, "diff": "easy", "cat": "Reading", "exp": "বুধবারের মধ্যে (水曜日までに) জানাতে বলা হয়েছে।", "card": {"type": "sns", "title": "グループチャット：送別会（そうべつかい）", "body": "「みなさんへ：来週 金曜日 18:30から 駅前の『さくら居酒屋』で マリアさんの 送別会を します。会費は 3,500円です。アレルギーや 食べられない ものが ある人は、水曜日までに わたしに 教えて くださいね！」", "cardImg": "images/cards/r043.png"}, "cardImg": "images/cards/r043.png"}, {"id": "m2_s4_1", "prompt": "Read the poster and answer.", "jp": "おとなの さんか費は いくら ですか。", "opts": ["むりょう", "500円", "1000円"], "ans": 1, "diff": "easy", "cat": "Reading", "exp": "অংশগ্রহণ ফি 500 ইয়েন (শুধু মাধ্যমিক স্কুল বা তার নিচের বয়সীদের জন্য ফ্রি)।", "card": {"type": "poster", "title": "駅前カフェ 特別イベントの ご案内", "body": "日時：10月3日(金) 10:00〜15:00\n場所：駅前カフェ 2階ホール\n参加費：500円（中学生以下は 無料）\n定員：先着 30名\n※申し込みは 前日までに 受付へ おねがいします。", "cardImg": "images/cards/r071.png"}, "cardImg": "images/cards/r071.png"}, {"id": "m2_s4_2", "prompt": "Read the poster and answer.", "jp": "もうしこみは いつまでに しますか。", "opts": ["ぜんじつまでに", "とうじつの 朝に", "1週間あとに"], "ans": 0, "diff": "medium", "cat": "Reading", "exp": "আগের দিনের মধ্যে (前日までに) রিসেপশনে আবেদন করতে হবে।", "card": {"type": "poster", "title": "駅前カフェ 特別イベントの ご案内", "body": "日時：10月3日(金) 10:00〜15:00\n場所：駅前カフェ 2階ホール\n参加費：500円（中学生以下は 無料）\n定員：先着 30名\n※申し込みは 前日までに 受付へ おねがいします。", "cardImg": "images/cards/r071.png"}, "cardImg": "images/cards/r071.png"}, {"id": "m2_s4_3", "prompt": "Read the SNS post and answer.", "jp": "この 人は なにが おいしかったと かいて いますか。", "opts": ["ケーキ", "ラーメン", "カレーパン"], "ans": 2, "diff": "easy", "cat": "Reading", "exp": "পোস্টে লেখা আছে কারি ব্রেড (カレーパン) খুব সুস্বাদু ছিল।", "card": {"type": "sns", "author": "さくら市の 暮らし (郵便局)", "date": "12月10日(木)", "body": "きょう 郵便局の 近くに あたらしい パン屋さんが オープンしました！\n朝 14:00 から あいて いて、カレーパンが とても おいしかったです。\nあしたの 朝も 買いに 行く つもりです。", "cardImg": "images/cards/u025.png"}, "cardImg": "images/cards/u025.png"}, {"id": "m2_s4_4", "prompt": "Read the post and answer.", "jp": "おんせんに 入る まえに 何を しますか。", "opts": ["ごはんを 食べます", "からだを あらいます", "タオルを おゆに 入れます"], "ans": 1, "diff": "easy", "cat": "Reading", "exp": "পোস্টে লেখা আছে: 「入る まえに、まず からだを きれいに あらいます」।", "card": {"type": "sns", "author": "ゆき (Yuki)", "date": "5月10日", "body": "きょうは はじめて 日本の おんせんに 行きました！\nおふろに 入る まえに、まず からだを きれいに あらいます。\nタオルは おふろの 中に 入れちゃ だめだと 友だちに おしえて もらいました。\nおゆは ちょっと あつかったけど、とても きもちよかったです！", "cardImg": "images/cards/u004.png"}, "cardImg": "images/cards/u004.png"}, {"id": "m2_s4_5", "prompt": "Read the post and answer.", "jp": "おんせんで きをつける ことは 何ですか。", "opts": ["タオルを おふろに 入れないこと", "おゆを つめたく すること", "一人で 入らないこと"], "ans": 0, "diff": "medium", "cat": "Reading", "exp": "লেখা আছে: 「タオルは おふろの 中に 入れちゃ だめ」।", "card": {"type": "sns", "author": "ゆき (Yuki)", "date": "5月10日", "body": "きょうは はじめて 日本の おんせんに 行きました！\nおふろに 入る まえに、まず からだを きれいに あらいます。\nタオルは おふろの 中に 入れちゃ だめだと 友だちに おしえて もらいました。\nおゆは ちょっと あつかったけど、とても きもちよかったです！", "cardImg": "images/cards/u004.png"}, "cardImg": "images/cards/u004.png"}, {"id": "m2_s4_6", "prompt": "Read the library guide and answer.", "jp": "本を 1回に 何冊まで 借りられますか。", "opts": ["10冊まで", "2冊まで", "3冊まで"], "ans": 0, "diff": "easy", "cat": "Reading", "exp": "বই ও ম্যাগাজিন একজন সর্বোচ্চ ১০টি (10冊まで) ২ সপ্তাহের জন্য ধার নিতে পারবেন।", "card": {"type": "poster", "title": "図書館（としょかん） ご利用カード 作り方", "body": "1. 申込書に 名前・住所・電話番号を かいて ください。\n2. 本人確認書類（在留カード・運転免許証など）を 見せて ください。\n\n【借りられる 数と 期間】\n・本・雑誌：ひとり 10冊まで（2週間）\n・CD・DVD：ひとり 3点まで（1週間）\n※かえす ときは、夜でも 入口の「返却ポスト」に 入れられます。", "cardImg": "images/cards/r079.png"}, "cardImg": "images/cards/r079.png"}, {"id": "m2_s4_7", "prompt": "Read the library guide and answer.", "jp": "夜 としょかんが しまっている とき、本を どうやって かえしますか。", "opts": ["つぎの 日まで 家に おきます", "入口の 返却ポストに 入れます", "郵便で おくります"], "ans": 1, "diff": "medium", "cat": "Reading", "exp": "রাতের বেলায়ও প্রবেশপথের রিটার্ন বক্সে (返却ポスト) বই ফেরত দেওয়া যাবে।", "card": {"type": "poster", "title": "図書館（としょかん） ご利用カード 作り方", "body": "1. 申込書に 名前・住所・電話番号を かいて ください。\n2. 本人確認書類（在留カード・運転免許証など）を 見せて ください。\n\n【借りられる 数と 期間】\n・本・雑誌：ひとり 10冊まで（2週間）\n・CD・DVD：ひとり 3点まで（1週間）\n※かえす ときは、夜でも 入口の「返却ポスト」に 入れられます。", "cardImg": "images/cards/r079.png"}, "cardImg": "images/cards/r079.png"}, {"id": "m2_s4_8", "prompt": "Look at the station guide and answer.", "jp": "新宿へ 行く 人は 何番線へ 行きますか。", "opts": ["1・2番線", "4・5番線", "3・6番線"], "ans": 0, "diff": "easy", "cat": "Reading", "exp": "শিনজুকু যাওয়ার চুও লাইন ১ ও ২ নম্বর প্ল্যাটফর্মে।", "card": {"type": "ticket", "badge": "JR 案内", "title": "東京駅 のりかえ案内", "body": "・中央線（ちゅうおうせん）：1・2番線（新宿・高尾 方面）\n・山手線（やまのてせん）：4・5番線（上野・品川 方面）\n・京浜東北線：3・6番線\n\n※エレベーターは ホームの 中央（ちゅうおう）に あります。\n※切符の 変更は「みどりの窓口（まどぐち）」へ お越し ください。", "cardImg": "images/cards/r039.png"}, "cardImg": "images/cards/r039.png"}, {"id": "m2_s4_9", "prompt": "Look at the station guide and answer.", "jp": "切符を かえたい ときは、どこへ 行きますか。", "opts": ["1番線", "ホームの 中央", "みどりの窓口"], "ans": 2, "diff": "medium", "cat": "Reading", "exp": "টিকিট পরিবর্তনের জন্য 「みどりの窓口」-তে যেতে হবে।", "card": {"type": "ticket", "badge": "JR 案内", "title": "東京駅 のりかえ案内", "body": "・中央線（ちゅうおうせん）：1・2番線（新宿・高尾 方面）\n・山手線（やまのてせん）：4・5番線（上野・品川 方面）\n・京浜東北線：3・6番線\n\n※エレベーターは ホームの 中央（ちゅうおう）に あります。\n※切符の 変更は「みどりの窓口（まどぐち）」へ お越し ください。", "cardImg": "images/cards/r039.png"}, "cardImg": "images/cards/r039.png"}, {"id": "m2_s4_10", "prompt": "Read the post and answer.", "jp": "アミンさんは きょう 何を しましたか。", "opts": ["じぶんの へやを そうじしました", "友だちの 引っこしを 手伝いました", "ピザを つくりました"], "ans": 1, "diff": "easy", "cat": "Reading", "exp": "বন্ধুর বাসা পরিবর্তনে সাহায্য করেছেন (引っこしを 手伝いました)।", "card": {"type": "sns", "author": "アミン (Amin)", "date": "3月20日", "body": "きょう、会社の 友だちの 引っこしを 手伝いました。\nにもつが とても 多かったですが、4人で はこんだので、2じかんで おわりました。\nお礼に、友だちが おいしい ピザと ビールを ごちそうして くれました。\nつかれたけど、とても たのしかったです。", "cardImg": "images/cards/u014.png"}, "cardImg": "images/cards/u014.png"}, {"id": "m2_s4_11", "prompt": "Read the post and answer.", "jp": "引っこしは 何人で しましたか。", "opts": ["2人", "4人", "1人"], "ans": 1, "diff": "easy", "cat": "Reading", "exp": "৪ জনে (4人で) মিলে ২ ঘণ্টায় শেষ করেছেন।", "card": {"type": "sns", "author": "アミン (Amin)", "date": "3月20日", "body": "きょう、会社の 友だちの 引っこしを 手伝いました。\nにもつが とても 多かったですが、4人で はこんだので、2じかんで おわりました。\nお礼に、友だちが おいしい ピザと ビールを ごちそうして くれました。\nつかれたけど、とても たのしかったです。", "cardImg": "images/cards/u014.png"}, "cardImg": "images/cards/u014.png"}]}]}
+{
+  "id": "m02",
+  "title": "JFT-Basic Mock Test #02",
+  "subtitle": "Full 4-Section CBT · 48 Questions · Easy Tier",
+  "tier": "easy",
+  "totalQ": 48,
+  "listenQ": 12,
+  "timeMin": 60,
+  "sections": [
+    {
+      "name": "Script and Vocabulary",
+      "timeMin": 15,
+      "questions": [
+        {
+          "id": "m2_s1_0",
+          "prompt": "Look at the picture and choose the correct word.",
+          "jp": "これは 何ですか。",
+          "opts": [
+            "ねむいです",
+            "おなかが すきました",
+            "あたまが いたいです"
+          ],
+          "ans": 2,
+          "diff": "easy",
+          "cat": "Word Meaning",
+          "exp": "মাথা ধরে ব্যথা অনুভব করছে, তাই あたまが いたいです (মাথা ব্যথা)।",
+          "img": "images/headache.png"
+        },
+        {
+          "id": "m2_s1_1",
+          "prompt": "Look at the illustration and choose the correct verb.",
+          "jp": "かいだんを （　　） います。",
+          "opts": [
+            "おりて",
+            "とんで",
+            "のぼって"
+          ],
+          "ans": 2,
+          "diff": "easy",
+          "cat": "Word Meaning",
+          "exp": "সিঁড়ি বেয়ে উপরে ওঠা দেখা যাচ্ছে, তাই のぼって います।",
+          "img": "images/vocab_cf/v_climb.jpg"
+        },
+        {
+          "id": "m2_s1_2",
+          "prompt": "Look at the illustration and choose the correct word.",
+          "jp": "まいにち （　　） を たべます。",
+          "opts": [
+            "ごはん",
+            "うどん",
+            "パン"
+          ],
+          "ans": 0,
+          "diff": "easy",
+          "cat": "Word Meaning",
+          "exp": "ছবিতে বাটি ভর্তি ভাত দেখা যাচ্ছে, তাই ごはん।",
+          "img": "images/vocab_cf/rice.jpg"
+        },
+        {
+          "id": "m2_s1_3",
+          "prompt": "How do you read the highlighted word?",
+          "jp": "週末は よく 【公園】 で バドミントンを します。",
+          "opts": [
+            "びょういん",
+            "がっこう",
+            "こうえん"
+          ],
+          "ans": 2,
+          "diff": "easy",
+          "cat": "Kanji Reading",
+          "exp": "「公園」 মানে পার্ক, উচ্চারণ こうえん।"
+        },
+        {
+          "id": "m2_s1_4",
+          "prompt": "How do you read the highlighted word?",
+          "jp": "くにと 日本の 文化は 【違います】。",
+          "opts": [
+            "おなじです",
+            "にています",
+            "ちがいます"
+          ],
+          "ans": 2,
+          "diff": "easy",
+          "cat": "Kanji Reading",
+          "exp": "「違う」 মানে ভিন্ন/আলাদা, উচ্চারণ ちがいます।"
+        },
+        {
+          "id": "m2_s1_5",
+          "prompt": "How do you read the highlighted word?",
+          "jp": "たくさん はたらいて 【疲れました】。",
+          "opts": [
+            "よろこびました",
+            "ねむりました",
+            "つかれました"
+          ],
+          "ans": 2,
+          "diff": "easy",
+          "cat": "Kanji Reading",
+          "exp": "「疲れる」 মানে ক্লান্ত হওয়া, উচ্চারণ つかれました।"
+        },
+        {
+          "id": "m2_s1_6",
+          "prompt": "How do you read the highlighted word?",
+          "jp": "【自転車】 で 駅まで 10分 かかります。",
+          "opts": [
+            "じどうしゃ",
+            "じてんしゃ",
+            "でんしゃ"
+          ],
+          "ans": 1,
+          "diff": "easy",
+          "cat": "Kanji Reading",
+          "exp": "「自転車」 মানে সাইকেল, উচ্চারণ じてんしゃ।"
+        },
+        {
+          "id": "m2_s1_7",
+          "prompt": "Choose the correct Kanji for the highlighted word.",
+          "jp": "【ともだち】と 映画を 見ます。",
+          "opts": [
+            "先生",
+            "友だち",
+            "家族"
+          ],
+          "ans": 1,
+          "diff": "easy",
+          "cat": "Kanji Usage",
+          "exp": "ともだち = 友だち (বন্ধু)।"
+        },
+        {
+          "id": "m2_s1_8",
+          "prompt": "Choose the correct Kanji for the highlighted word.",
+          "jp": "つめたい 【みず】を ください。",
+          "opts": [
+            "牛乳",
+            "水",
+            "お茶"
+          ],
+          "ans": 1,
+          "diff": "easy",
+          "cat": "Kanji Usage",
+          "exp": "みず = 水 (পানি)।"
+        },
+        {
+          "id": "m2_s1_9",
+          "prompt": "Choose the correct Kanji for the highlighted word.",
+          "jp": "【でんわ】 を かけて ください。",
+          "opts": [
+            "電車",
+            "電気",
+            "電話"
+          ],
+          "ans": 2,
+          "diff": "easy",
+          "cat": "Kanji Usage",
+          "exp": "でんわ = 電話 (টেলিফোন)।"
+        },
+        {
+          "id": "m2_s1_10",
+          "prompt": "Choose the best word to fill in the blank.",
+          "jp": "かいぎの しりょうを 10まい （　　） して ください。",
+          "opts": [
+            "コピー",
+            "メモ",
+            "チェック"
+          ],
+          "ans": 0,
+          "diff": "easy",
+          "cat": "Word Usage",
+          "exp": "কাগজ ফটোকপি করা = コピー।"
+        }
+      ]
+    },
+    {
+      "name": "Conversation and Expression",
+      "timeMin": 15,
+      "questions": [
+        {
+          "id": "m2_s2_12",
+          "prompt": "Choose the most appropriate expression.",
+          "jp": "A：「お国は どちらですか。」 B：「（　　）。」",
+          "opts": [
+            "バングラデシュ です。",
+            "バングラデシュ語 です。",
+            "バングラデシュ人 です。"
+          ],
+          "ans": 0,
+          "diff": "easy",
+          "cat": "Expression",
+          "exp": "দেশ জানতে চাইলে দেশের নাম 「バングラデシュ です」 বলতে হয়।"
+        },
+        {
+          "id": "m2_s2_1",
+          "prompt": "Choose the correct grammar to complete the sentence.",
+          "jp": "ごはんを 食べる （　　）、手を あらいます。",
+          "opts": [
+            "まえに",
+            "あとで",
+            "てから"
+          ],
+          "ans": 0,
+          "diff": "easy",
+          "cat": "Grammar",
+          "exp": "খাওয়ার আগে = 「食べる まえに」।"
+        },
+        {
+          "id": "m2_s2_4",
+          "prompt": "Choose the correct grammar to complete the sentence.",
+          "jp": "おなかが すいた （　　）、何か たべましょう。",
+          "opts": [
+            "けれど",
+            "のに",
+            "から"
+          ],
+          "ans": 2,
+          "diff": "easy",
+          "cat": "Grammar",
+          "exp": "কারণ বোঝাতে 「～から」।"
+        },
+        {
+          "id": "m2_s2_7",
+          "prompt": "Look at the picture. You are taking a bus to the airport. How do you confirm with the driver?",
+          "jp": "バスに のる まえに、くうこうへ 行くか かくにんしたいです。何と 聞きますか。",
+          "opts": [
+            "すみません、この バスは くうこうに 行きますか。",
+            "すみません、バスを ください。",
+            "すみません、くうこうは 何時ですか。"
+          ],
+          "ans": 0,
+          "diff": "easy",
+          "cat": "Expression",
+          "exp": "বাসটি এয়ারপোর্টে যাবে কিনা জানতে 「この バスは くうこうに 行きますか」 বলতে হয়।",
+          "img": "images/bus.png"
+        },
+        {
+          "id": "m2_s2_2",
+          "prompt": "Choose the correct grammar to complete the sentence.",
+          "jp": "でんしゃの なかで、電話を （　　） で ください。",
+          "opts": [
+            "かけず",
+            "かけなくて",
+            "かけない"
+          ],
+          "ans": 2,
+          "diff": "easy",
+          "cat": "Grammar",
+          "exp": "না করার অনুরোধ বোঝাতে 「Vないで ください」 ব্যবহৃত হয়।"
+        },
+        {
+          "id": "m2_s2_3",
+          "prompt": "Choose the correct grammar to complete the sentence.",
+          "jp": "しゅうまつは ともだちと テニスを （　　） たいです。",
+          "opts": [
+            "する",
+            "し",
+            "して"
+          ],
+          "ans": 1,
+          "diff": "easy",
+          "cat": "Grammar",
+          "exp": "「します」 এর ます-stem 「し」 + 「たいです」 = 「したいです」।"
+        },
+        {
+          "id": "m2_s2_8",
+          "prompt": "Choose the most appropriate expression.",
+          "jp": "A: すみません、ちょっと お手洗いに 行って 来ても いいですか。\nB: はい、（　　）。",
+          "opts": [
+            "だめです",
+            "けっこうです",
+            "どうぞ"
+          ],
+          "ans": 2,
+          "diff": "easy",
+          "cat": "Expression",
+          "exp": "অনুমতি দিতে 「どうぞ」 (হ্যাঁ, অবশ্যই যান)।"
+        },
+        {
+          "id": "m2_s2_5",
+          "prompt": "Choose the correct grammar to complete the sentence.",
+          "jp": "わたしは 漢字を 少し 書く （　　） が できます。",
+          "opts": [
+            "とき",
+            "こと",
+            "もの"
+          ],
+          "ans": 1,
+          "diff": "easy",
+          "cat": "Grammar",
+          "exp": "সক্ষমতা বোঝাতে 「V-dictionary + ことができます」 বসে।"
+        },
+        {
+          "id": "m2_s2_0",
+          "prompt": "Choose the correct grammar to complete the sentence.",
+          "jp": "ここは きけんですから、はいって （　　）。",
+          "opts": [
+            "もいいです",
+            "はいけません",
+            "みます"
+          ],
+          "ans": 1,
+          "diff": "easy",
+          "cat": "Grammar",
+          "exp": "নিষেধ বোঝাতে 「V-ては いけません」 বসে।"
+        },
+        {
+          "id": "m2_s2_6",
+          "prompt": "Choose the correct grammar to complete the sentence.",
+          "jp": "ちちは 60さいですが、まだ 毎日 （　　） います。",
+          "opts": [
+            "はたらく",
+            "はたらいて",
+            "はたらいた"
+          ],
+          "ans": 1,
+          "diff": "easy",
+          "cat": "Grammar",
+          "exp": "চলমান অবস্থা/পেশা বোঝাতে 「Vて います」।"
+        },
+        {
+          "id": "m2_s2_9",
+          "prompt": "Choose the most appropriate expression.",
+          "jp": "おきゃくさんを しばらく 待たせて しまったとき、店員は 何と 言いますか。",
+          "opts": [
+            "おまたせ いたしました。",
+            "おつかれさまでした。",
+            "いってらっしゃいませ。"
+          ],
+          "ans": 0,
+          "diff": "easy",
+          "cat": "Expression",
+          "exp": "অপেক্ষা করানোর পর ক্ষমা চেয়ে 「おまたせ いたしました」 বলা হয়।"
+        },
+        {
+          "id": "m2_s2_11",
+          "prompt": "Choose the most appropriate expression.",
+          "jp": "部屋が あついです。まどを あけたい とき、何と 言いますか。",
+          "opts": [
+            "まどを あけないでください。",
+            "まどを あけても いいですか。",
+            "まどを あけてください。"
+          ],
+          "ans": 1,
+          "diff": "easy",
+          "cat": "Expression",
+          "exp": "নিজের কাজের জন্য অনুমতি চাইতে 「V-てもいいですか」 ব্যবহৃত হয়।"
+        },
+        {
+          "id": "m2_s2_10",
+          "prompt": "Choose the most appropriate expression.",
+          "jp": "仕事が おわって、先に 帰る とき、同僚に 何と 言いますか。",
+          "opts": [
+            "いらっしゃいませ。",
+            "おさきに しつれいします。",
+            "おじゃまします。"
+          ],
+          "ans": 1,
+          "diff": "easy",
+          "cat": "Expression",
+          "exp": "অফিসে সবার আগে বাড়ি যাওয়ার সময় 「おさきに しつれいします」 বলতে হয়।"
+        }
+      ]
+    },
+    {
+      "name": "Listening Comprehension",
+      "timeMin": 15,
+      "questions": [
+        {
+          "id": "m2_s3_0",
+          "prompt": "Listen to the conversation at a bank.",
+          "jp": "男の人は これから どこへ 行きますか。",
+          "opts": [
+            "三番窓口",
+            "ATM",
+            "二階"
+          ],
+          "ans": 0,
+          "diff": "easy",
+          "cat": "Listening",
+          "exp": "বিদেশে টাকা পাঠানোর (海外への送金) কাজ ATM-এ হয় না, তাই ৩ নম্বর কাউন্টারে (三番窓口) যেতে হবে।",
+          "img": "images/listen_cards/L2310_card.jpg",
+          "audio": "audio_fresh/L2310.mp3",
+          "transcript": "あのう、国へ お金を 送りたいんですが、この ATMで できますか。\n海外への 送金は ATMでは できません。あちらの 三番窓口へ どうぞ。\nわかりました。ありがとうございます。"
+        },
+        {
+          "id": "m2_s3_1",
+          "prompt": "Listen to the conversation.",
+          "jp": "病院の 休みは 何曜日ですか。",
+          "opts": [
+            "水曜日と 日曜日",
+            "木曜日と 日曜日",
+            "水曜日と 土曜日"
+          ],
+          "ans": 0,
+          "diff": "medium",
+          "cat": "Listening",
+          "exp": "আগে বৃহস্পতিবার বন্ধ থাকলেও এই মাস থেকে বুধবার ও রবিবার বন্ধ থাকে।",
+          "audio": "audio_fresh/L3027.mp3",
+          "transcript": "ねえ、明日の 木曜日、一緒に 病院へ 行かない？\nあ、木曜日は 病院 休みじゃ なかったっけ。\nあ、こんにちは。先週までは 木曜日 休みでしたが、今月から 水曜日と 日曜日に 変わりましたよ。\nえっ、じゃあ 明日の 木曜日は 開いて いるんですね！\nはい、木曜日は 午後 ６時まで やって いますよ。",
+          "img": "images/listen_scenes/L3027_scene.jpg"
+        },
+        {
+          "id": "m2_s3_2",
+          "prompt": "Listen to the conversation at a convenience store.",
+          "jp": "男の人は コンビニで 何を もらいますか。",
+          "opts": [
+            "お箸を 二膳",
+            "お箸と 袋",
+            "袋だけ"
+          ],
+          "ans": 0,
+          "diff": "easy",
+          "cat": "Listening",
+          "exp": "খাবার গরম করা ও ২ জোড়া চপস্টিক (お箸を二膳) নিয়েছে, কিন্তু মাই-ব্যাগ থাকায় 袋 নেয়নি।",
+          "img": "images/listen_scenes/L2002_scene.jpg",
+          "audio": "audio_fresh/L2002.mp3",
+          "transcript": "いらっしゃいませ。お弁当は温めますか。\nはい、お願いします。それと、お箸を二膳ください。\nかしこまりました。袋はお使いになりますか。\nいいえ、マイバッグがありますから大丈夫です。ところで、このあたりに新しいパン屋さんができましたよね。\nええ、駅の南口ですよね。すごく人気ですよ。では、全部で六百四十円です。"
+        },
+        {
+          "id": "m2_s3_3",
+          "prompt": "Listen to the conversation in a warehouse.",
+          "jp": "女の人は この後、段ボールを どうしますか。",
+          "opts": [
+            "木の パレットの 上に 積む",
+            "テープを はる",
+            "トラックに 乗せる"
+          ],
+          "ans": 0,
+          "diff": "easy",
+          "cat": "Listening",
+          "exp": "ট্রাক এখনো আসেনি, তাই কার্ডবোর্ডের বাক্সগুলো কাঠের প্যালেটের (木のパレット) ওপর সাজিয়ে রাখতে বলা হয়েছে।",
+          "optImgs": [
+            "images/listen_cf/L2177_a.jpg",
+            "images/listen_cf/L2177_c.jpg",
+            "images/listen_cf/L2177_b.jpg"
+          ],
+          "audio": "audio_fresh/L2177.mp3",
+          "transcript": "この 段ボール、もう テープを はりましたか。\nはい、全部 はりました。トラックに 乗せますか。\nいいえ、まだ トラックが 来ていないので、あそこの 木の パレットの 上に 積んでおいて ください。"
+        },
+        {
+          "id": "m2_s3_4",
+          "prompt": "Listen to the hospital announcement.",
+          "jp": "せきが ある 人は どうしますか。",
+          "opts": [
+            "受付で 薬を もらう",
+            "外で 待つ",
+            "マスクを つける"
+          ],
+          "ans": 2,
+          "diff": "easy",
+          "cat": "Listening",
+          "exp": "ঘোষণায় বলা হয়েছে কাশি বা জ্বর থাকলে অবশ্যই মাস্ক পরতে হবে (マスクをつけてください)।",
+          "optImgs": [
+            "images/listen_cf/L2286_b.jpg",
+            "images/listen_cf/L2286_c.jpg",
+            "images/listen_cf/L2286_a.jpg"
+          ],
+          "audio": "audio_fresh/L2286.mp3",
+          "transcript": "病院から お願いです。\nせきや 熱が ある 方は、かならず マスクを つけて ください。\nマスクを お持ちで ない 方は、受付で 一枚 五十円で 買うことが できます。"
+        },
+        {
+          "id": "m2_s3_5",
+          "prompt": "Listen to the conversation at an apartment.",
+          "jp": "女の人が 気に入った 台所は どれですか。",
+          "opts": [
+            "電子レンジだけの 台所",
+            "ガスコンロが 二つある 台所",
+            "IHが 一つある 台所"
+          ],
+          "ans": 1,
+          "diff": "easy",
+          "cat": "Listening",
+          "exp": "রান্নার জন্য দুটি গ্যাস বার্নার (ガスコンロが二つ) থাকায় মেয়েটির রান্নাঘরটি পছন্দ হয়েছে।",
+          "optImgs": [
+            "images/listen_cf/L2386_c.jpg",
+            "images/listen_cf/L2386_a.jpg",
+            "images/listen_cf/L2386_b.jpg"
+          ],
+          "audio": "audio_fresh/L2386.mp3",
+          "transcript": "毎日 自炊するので、台所が 広い 部屋が いいです。\nそれなら、この部屋は いかがですか。コンロが 二つ ありますよ。\nわあ、ガスコンロが 二つ！これなら 料理しやすいですね。"
+        },
+        {
+          "id": "m2_s3_6",
+          "prompt": "Listen to the conversation in a restaurant kitchen.",
+          "jp": "冷蔵庫から 出しては いけない ものは 何ですか。",
+          "opts": [
+            "お肉",
+            "飲み物",
+            "野菜"
+          ],
+          "ans": 0,
+          "diff": "easy",
+          "cat": "Listening",
+          "exp": "মাংস সহজে নষ্ট হয় বলে মাংস (お肉) বের করা যাবে না; শুধু সবজি ও পানীয় বের করতে হবে।",
+          "img": "images/listen_scenes/L2065_scene.jpg",
+          "audio": "audio_fresh/L2065.mp3",
+          "transcript": "アリさん、これから 冷蔵庫の 中を 掃除しますね。\nはい、お手伝いします。この お肉は 外に 出しますか。\nいいえ、お肉は 傷みやすいから 出さないで。野菜と 飲み物だけ 外に 出して ください。"
+        },
+        {
+          "id": "m2_s3_7",
+          "prompt": "Listen to the conversation at a car rental shop.",
+          "jp": "男の人は どんな 車を 借りますか。",
+          "opts": [
+            "大きい ワゴン車",
+            "一番 小さい 車",
+            "バイク"
+          ],
+          "ans": 1,
+          "diff": "hard",
+          "cat": "Listening",
+          "exp": "২ জন এবং জিনিসপত্র কম হওয়ায় সবচেয়ে ছোট গাড়ি (一番小さい車 / 軽自動車) ভাড়া নিচ্ছে।",
+          "optImgs": [
+            "images/listen_cf/L2481_b.jpg",
+            "images/listen_cf/L2481_a.jpg",
+            "images/listen_cf/L2481_c.jpg"
+          ],
+          "audio": "audio_fresh/L2481.mp3",
+          "transcript": "レンタカーの ご予約ですね。何人で 乗りますか。\n二人です。荷物も 少ないので、一番 小さい 車で いいです。\nわかりました。では、軽自動車に しましょう。一日 五千円です。"
+        },
+        {
+          "id": "m2_s3_8",
+          "prompt": "Listen to the conversation at a convenience store.",
+          "jp": "女の人は いくらの シールを 買いますか。",
+          "opts": [
+            "300円",
+            "800円",
+            "500円"
+          ],
+          "ans": 2,
+          "diff": "hard",
+          "cat": "Listening",
+          "exp": "ছোট টেবিলের জন্য ৫০০ ইয়েনের (五百円) সোদাই-গোমি স্টিকার ১টি কিনছে।",
+          "audio": "audio_fresh/L2424.mp3",
+          "transcript": "すみません、粗大ゴミの シールを 買いたいんですが。\nはい、何円の シールですか。三百円と 五百円が ありますが。\n小さい テーブルなので、五百円の シールを 一枚 ください。"
+        },
+        {
+          "id": "m2_s3_9",
+          "prompt": "Listen to the voicemail from a hospital.",
+          "jp": "健康診断の 結果は どうやって もらいますか。",
+          "opts": [
+            "メールで 届く",
+            "家に 送られて 来る",
+            "月曜日に 病院へ 取りに 行く"
+          ],
+          "ans": 1,
+          "diff": "easy",
+          "cat": "Listening",
+          "exp": "স্বাস্থ্য পরীক্ষার রেজাল্ট ভালো এসেছে এবং আগামী সোমবার বাড়িতে পাঠিয়ে দেওয়া হবে (家へ送ります), নিতে আসতে হবে না।",
+          "audio": "audio_fresh/L2371.mp3",
+          "transcript": "もしもし、南病院の 検査室です。\n先週 受けた 健康診断の 結果が 出ました。特に 悪い ところは ありませんでしたよ。\n結果は 来週の 月曜日に 家へ 送りますので、わざわざ 取りに 来なくても 大丈夫です。"
+        },
+        {
+          "id": "m2_s3_10",
+          "prompt": "Listen to the conversation.",
+          "jp": "女の人は どこで 待ちますか。",
+          "opts": [
+            "ロビー",
+            "部屋の前",
+            "管理人の 部屋"
+          ],
+          "ans": 0,
+          "diff": "easy",
+          "cat": "Listening",
+          "exp": "চাবি ভেতরে রেখে বের হয়ে যাওয়ায় ম্যানেজার অতিরিক্ত চাবি নিয়ে আসা পর্যন্ত লবিতে (ロビー) অপেক্ষা করতে বলেছেন।",
+          "audio": "audio_fresh/L2415.mp3",
+          "transcript": "すみません、アパートの 鍵を 部屋の中に 忘れて 出てしまいました。\nあらら、大変ですね。今 合鍵を 持っていきますから、ロビーで 待っていてください。\nありがとうございます。助かります。"
+        },
+        {
+          "id": "m2_s3_11",
+          "prompt": "Listen to the bus terminal announcement.",
+          "jp": "大阪行きの バスは どこから 出発しますか。",
+          "opts": [
+            "6番乗り場",
+            "8番乗り場",
+            "4番乗り場"
+          ],
+          "ans": 0,
+          "diff": "medium",
+          "cat": "Listening",
+          "exp": "স্বাভাবিক ৪ নম্বর গেটের বদলে আজ ৬ নম্বর গেট (6番乗り場) থেকে ছাড়বে।",
+          "audio": "audio_fresh/L2561.mp3",
+          "transcript": "乗り場の 変更を お知らせ いたします。八時十分発、大阪行きの バスは、いつもの 四番乗り場では なく、六番乗り場から 出発いたします。お乗り遅れの ないよう ご注意 ください。"
+        }
+      ]
+    },
+    {
+      "name": "Reading Comprehension",
+      "timeMin": 15,
+      "questions": [
+        {
+          "id": "m2_s4_0",
+          "prompt": "Read the group chat message.",
+          "jp": "食べられない ものが ある人は、いつまでに れんらくしますか。",
+          "opts": [
+            "とうじつ 18:30まで",
+            "水曜日まで",
+            "金曜日まで"
+          ],
+          "ans": 1,
+          "diff": "easy",
+          "cat": "Reading",
+          "exp": "বুধবারের মধ্যে (水曜日までに) জানাতে বলা হয়েছে।",
+          "card": {
+            "type": "sns",
+            "title": "グループチャット：送別会（そうべつかい）",
+            "body": "「みなさんへ：来週 金曜日 18:30から 駅前の『さくら居酒屋』で マリアさんの 送別会を します。会費は 3,500円です。アレルギーや 食べられない ものが ある人は、水曜日までに わたしに 教えて くださいね！」",
+            "cardImg": "images/cards/r043.png"
+          },
+          "cardImg": "images/cards/r043.png"
+        },
+        {
+          "id": "m2_s4_1",
+          "prompt": "Read the poster and answer.",
+          "jp": "おとなの さんか費は いくら ですか。",
+          "opts": [
+            "むりょう",
+            "500円",
+            "1000円"
+          ],
+          "ans": 1,
+          "diff": "easy",
+          "cat": "Reading",
+          "exp": "অংশগ্রহণ ফি 500 ইয়েন (শুধু মাধ্যমিক স্কুল বা তার নিচের বয়সীদের জন্য ফ্রি)।",
+          "card": {
+            "type": "poster",
+            "title": "駅前カフェ 特別イベントの ご案内",
+            "body": "日時：10月3日(金) 10:00〜15:00\n場所：駅前カフェ 2階ホール\n参加費：500円（中学生以下は 無料）\n定員：先着 30名\n※申し込みは 前日までに 受付へ おねがいします。",
+            "cardImg": "images/cards/r071.png"
+          },
+          "cardImg": "images/cards/r071.png"
+        },
+        {
+          "id": "m2_s4_2",
+          "prompt": "Read the poster and answer.",
+          "jp": "もうしこみは いつまでに しますか。",
+          "opts": [
+            "ぜんじつまでに",
+            "とうじつの 朝に",
+            "1週間あとに"
+          ],
+          "ans": 0,
+          "diff": "medium",
+          "cat": "Reading",
+          "exp": "আগের দিনের মধ্যে (前日までに) রিসেপশনে আবেদন করতে হবে।",
+          "card": {
+            "type": "poster",
+            "title": "駅前カフェ 特別イベントの ご案内",
+            "body": "日時：10月3日(金) 10:00〜15:00\n場所：駅前カフェ 2階ホール\n参加費：500円（中学生以下は 無料）\n定員：先着 30名\n※申し込みは 前日までに 受付へ おねがいします。",
+            "cardImg": "images/cards/r071.png"
+          },
+          "cardImg": "images/cards/r071.png"
+        },
+        {
+          "id": "m2_s4_3",
+          "prompt": "Read the SNS post and answer.",
+          "jp": "この 人は なにが おいしかったと かいて いますか。",
+          "opts": [
+            "ケーキ",
+            "ラーメン",
+            "カレーパン"
+          ],
+          "ans": 2,
+          "diff": "easy",
+          "cat": "Reading",
+          "exp": "পোস্টে লেখা আছে কারি ব্রেড (カレーパン) খুব সুস্বাদু ছিল।",
+          "card": {
+            "type": "sns",
+            "author": "さくら市の 暮らし (郵便局)",
+            "date": "12月10日(木)",
+            "body": "きょう 郵便局の 近くに あたらしい パン屋さんが オープンしました！\n朝 14:00 から あいて いて、カレーパンが とても おいしかったです。\nあしたの 朝も 買いに 行く つもりです。",
+            "cardImg": "images/cards/u025.png"
+          },
+          "cardImg": "images/cards/u025.png"
+        },
+        {
+          "id": "m2_s4_4",
+          "prompt": "Read the post and answer.",
+          "jp": "おんせんに 入る まえに 何を しますか。",
+          "opts": [
+            "ごはんを 食べます",
+            "からだを あらいます",
+            "タオルを おゆに 入れます"
+          ],
+          "ans": 1,
+          "diff": "easy",
+          "cat": "Reading",
+          "exp": "পোস্টে লেখা আছে: 「入る まえに、まず からだを きれいに あらいます」।",
+          "card": {
+            "type": "sns",
+            "author": "ゆき (Yuki)",
+            "date": "5月10日",
+            "body": "きょうは はじめて 日本の おんせんに 行きました！\nおふろに 入る まえに、まず からだを きれいに あらいます。\nタオルは おふろの 中に 入れちゃ だめだと 友だちに おしえて もらいました。\nおゆは ちょっと あつかったけど、とても きもちよかったです！",
+            "cardImg": "images/cards/u004.png"
+          },
+          "cardImg": "images/cards/u004.png"
+        },
+        {
+          "id": "m2_s4_5",
+          "prompt": "Read the post and answer.",
+          "jp": "おんせんで きをつける ことは 何ですか。",
+          "opts": [
+            "タオルを おふろに 入れないこと",
+            "おゆを つめたく すること",
+            "一人で 入らないこと"
+          ],
+          "ans": 0,
+          "diff": "medium",
+          "cat": "Reading",
+          "exp": "লেখা আছে: 「タオルは おふろの 中に 入れちゃ だめ」।",
+          "card": {
+            "type": "sns",
+            "author": "ゆき (Yuki)",
+            "date": "5月10日",
+            "body": "きょうは はじめて 日本の おんせんに 行きました！\nおふろに 入る まえに、まず からだを きれいに あらいます。\nタオルは おふろの 中に 入れちゃ だめだと 友だちに おしえて もらいました。\nおゆは ちょっと あつかったけど、とても きもちよかったです！",
+            "cardImg": "images/cards/u004.png"
+          },
+          "cardImg": "images/cards/u004.png"
+        },
+        {
+          "id": "m2_s4_6",
+          "prompt": "Read the library guide and answer.",
+          "jp": "本を 1回に 何冊まで 借りられますか。",
+          "opts": [
+            "10冊まで",
+            "2冊まで",
+            "3冊まで"
+          ],
+          "ans": 0,
+          "diff": "easy",
+          "cat": "Reading",
+          "exp": "বই ও ম্যাগাজিন একজন সর্বোচ্চ ১০টি (10冊まで) ২ সপ্তাহের জন্য ধার নিতে পারবেন।",
+          "card": {
+            "type": "poster",
+            "title": "図書館（としょかん） ご利用カード 作り方",
+            "body": "1. 申込書に 名前・住所・電話番号を かいて ください。\n2. 本人確認書類（在留カード・運転免許証など）を 見せて ください。\n\n【借りられる 数と 期間】\n・本・雑誌：ひとり 10冊まで（2週間）\n・CD・DVD：ひとり 3点まで（1週間）\n※かえす ときは、夜でも 入口の「返却ポスト」に 入れられます。",
+            "cardImg": "images/cards/r079.png"
+          },
+          "cardImg": "images/cards/r079.png"
+        },
+        {
+          "id": "m2_s4_7",
+          "prompt": "Read the library guide and answer.",
+          "jp": "夜 としょかんが しまっている とき、本を どうやって かえしますか。",
+          "opts": [
+            "つぎの 日まで 家に おきます",
+            "入口の 返却ポストに 入れます",
+            "郵便で おくります"
+          ],
+          "ans": 1,
+          "diff": "medium",
+          "cat": "Reading",
+          "exp": "রাতের বেলায়ও প্রবেশপথের রিটার্ন বক্সে (返却ポスト) বই ফেরত দেওয়া যাবে।",
+          "card": {
+            "type": "poster",
+            "title": "図書館（としょかん） ご利用カード 作り方",
+            "body": "1. 申込書に 名前・住所・電話番号を かいて ください。\n2. 本人確認書類（在留カード・運転免許証など）を 見せて ください。\n\n【借りられる 数と 期間】\n・本・雑誌：ひとり 10冊まで（2週間）\n・CD・DVD：ひとり 3点まで（1週間）\n※かえす ときは、夜でも 入口の「返却ポスト」に 入れられます。",
+            "cardImg": "images/cards/r079.png"
+          },
+          "cardImg": "images/cards/r079.png"
+        },
+        {
+          "id": "m2_s4_8",
+          "prompt": "Look at the station guide and answer.",
+          "jp": "新宿へ 行く 人は 何番線へ 行きますか。",
+          "opts": [
+            "1・2番線",
+            "4・5番線",
+            "3・6番線"
+          ],
+          "ans": 0,
+          "diff": "easy",
+          "cat": "Reading",
+          "exp": "শিনজুকু যাওয়ার চুও লাইন ১ ও ২ নম্বর প্ল্যাটফর্মে।",
+          "card": {
+            "type": "ticket",
+            "badge": "JR 案内",
+            "title": "東京駅 のりかえ案内",
+            "body": "・中央線（ちゅうおうせん）：1・2番線（新宿・高尾 方面）\n・山手線（やまのてせん）：4・5番線（上野・品川 方面）\n・京浜東北線：3・6番線\n\n※エレベーターは ホームの 中央（ちゅうおう）に あります。\n※切符の 変更は「みどりの窓口（まどぐち）」へ お越し ください。",
+            "cardImg": "images/cards/r039.png"
+          },
+          "cardImg": "images/cards/r039.png"
+        },
+        {
+          "id": "m2_s4_9",
+          "prompt": "Look at the station guide and answer.",
+          "jp": "切符を かえたい ときは、どこへ 行きますか。",
+          "opts": [
+            "1番線",
+            "ホームの 中央",
+            "みどりの窓口"
+          ],
+          "ans": 2,
+          "diff": "medium",
+          "cat": "Reading",
+          "exp": "টিকিট পরিবর্তনের জন্য 「みどりの窓口」-তে যেতে হবে।",
+          "card": {
+            "type": "ticket",
+            "badge": "JR 案内",
+            "title": "東京駅 のりかえ案内",
+            "body": "・中央線（ちゅうおうせん）：1・2番線（新宿・高尾 方面）\n・山手線（やまのてせん）：4・5番線（上野・品川 方面）\n・京浜東北線：3・6番線\n\n※エレベーターは ホームの 中央（ちゅうおう）に あります。\n※切符の 変更は「みどりの窓口（まどぐち）」へ お越し ください。",
+            "cardImg": "images/cards/r039.png"
+          },
+          "cardImg": "images/cards/r039.png"
+        },
+        {
+          "id": "m2_s4_10",
+          "prompt": "Read the post and answer.",
+          "jp": "アミンさんは きょう 何を しましたか。",
+          "opts": [
+            "じぶんの へやを そうじしました",
+            "友だちの 引っこしを 手伝いました",
+            "ピザを つくりました"
+          ],
+          "ans": 1,
+          "diff": "easy",
+          "cat": "Reading",
+          "exp": "বন্ধুর বাসা পরিবর্তনে সাহায্য করেছেন (引っこしを 手伝いました)।",
+          "card": {
+            "type": "sns",
+            "author": "アミン (Amin)",
+            "date": "3月20日",
+            "body": "きょう、会社の 友だちの 引っこしを 手伝いました。\nにもつが とても 多かったですが、4人で はこんだので、2じかんで おわりました。\nお礼に、友だちが おいしい ピザと ビールを ごちそうして くれました。\nつかれたけど、とても たのしかったです。",
+            "cardImg": "images/cards/u014.png"
+          },
+          "cardImg": "images/cards/u014.png"
+        },
+        {
+          "id": "m2_s4_11",
+          "prompt": "Read the post and answer.",
+          "jp": "引っこしは 何人で しましたか。",
+          "opts": [
+            "2人",
+            "4人",
+            "1人"
+          ],
+          "ans": 1,
+          "diff": "easy",
+          "cat": "Reading",
+          "exp": "৪ জনে (4人で) মিলে ২ ঘণ্টায় শেষ করেছেন।",
+          "card": {
+            "type": "sns",
+            "author": "アミン (Amin)",
+            "date": "3月20日",
+            "body": "きょう、会社の 友だちの 引っこしを 手伝いました。\nにもつが とても 多かったですが、4人で はこんだので、2じかんで おわりました。\nお礼に、友だちが おいしい ピザと ビールを ごちそうして くれました。\nつかれたけど、とても たのしかったです。",
+            "cardImg": "images/cards/u014.png"
+          },
+          "cardImg": "images/cards/u014.png"
+        }
+      ]
+    }
+  ]
+}

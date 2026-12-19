@@ -1,566 +1,14 @@
 {
   "id": "r08",
-  "title": "Reading Bank #08 · Machines, Appliances & Recipes",
-  "tier": "medium",
+  "title": "Reading Bank #08 · Health, Safety & Alerts",
   "subtitle": "12 Cards · 24 Questions · Medium Tier",
+  "tier": "medium",
   "timeMin": 20,
   "sections": [
     {
-      "name": "JFT Reading Topics",
-      "timeMin": 20,
+      "id": "s4",
+      "name": "Reading Comprehension",
       "questions": [
-        {
-          "id": "r08_c01_q1",
-          "cardId": "RD_085",
-          "topic": "BICYCLE_PARKING",
-          "storeName": "さくら第２駐輪場",
-          "cat": "Reading",
-          "diff": "medium",
-          "prompt": "Read the document and answer.",
-          "jp": "自転車を1日だけ止めたいとき、いくらかかりますか。",
-          "opts": [
-            "200円",
-            "2,500円",
-            "無料"
-          ],
-          "ans": 0,
-          "exp": "「1日利用：200円」と書いてあるので、1日だけなら200円です。",
-          "cardImg": "images/reading_cards/RD_085.jpg",
-          "card": {
-            "type": "notice",
-            "badge": "駐輪場案内",
-            "title": "駐輪場利用について",
-            "body": "利用時間：6:00〜23:00\n1日利用：200円\n月ぎめ利用：2,500円\n利用にはステッカーが必要です\nステッカーなしの自転車は撤去します\n撤去自転車の返却は管理室まで"
-          },
-          "geminiPrompt": "A realistic Japanese bicycle parking lot notice board at a public facility. The sign is titled '駐輪場利用について' and displays the following text in clear, legible Japanese: '利用時間：6:00〜23:00\n1日利用：200円\n月ぎめ利用：2,500円\n利用にはステッカーが必要です\nステッカーなしの自転車は撤去します\n撤去自転車の返却は管理室まで'. The sign should use high-contrast colors and look official, with all Japanese text exactly as provided."
-        },
-        {
-          "id": "r08_c01_q2",
-          "cardId": "RD_085",
-          "topic": "BICYCLE_PARKING",
-          "storeName": "さくら第２駐輪場",
-          "cat": "Reading",
-          "diff": "medium",
-          "prompt": "Read the document and answer.",
-          "jp": "ステッカーがない自転車はどうなりますか。",
-          "opts": [
-            "利用できる",
-            "撤去される",
-            "無料になる"
-          ],
-          "ans": 1,
-          "exp": "「ステッカーなしの自転車は撤去します」とあるので、撤去されます。",
-          "cardImg": "images/reading_cards/RD_085.jpg",
-          "card": {
-            "type": "notice",
-            "badge": "駐輪場案内",
-            "title": "駐輪場利用について",
-            "body": "利用時間：6:00〜23:00\n1日利用：200円\n月ぎめ利用：2,500円\n利用にはステッカーが必要です\nステッカーなしの自転車は撤去します\n撤去自転車の返却は管理室まで"
-          },
-          "geminiPrompt": "A realistic Japanese bicycle parking lot notice board at a public facility. The sign is titled '駐輪場利用について' and displays the following text in clear, legible Japanese: '利用時間：6:00〜23:00\n1日利用：200円\n月ぎめ利用：2,500円\n利用にはステッカーが必要です\nステッカーなしの自転車は撤去します\n撤去自転車の返却は管理室まで'. The sign should use high-contrast colors and look official, with all Japanese text exactly as provided."
-        },
-        {
-          "id": "r08_c02_q1",
-          "cardId": "RD_086",
-          "topic": "POST_PACKAGE_FORM",
-          "storeName": "ゆうパック伝票",
-          "cat": "Reading",
-          "diff": "medium",
-          "prompt": "Read the document and answer.",
-          "jp": "この荷物は、いつ、どの時間に届けますか。",
-          "opts": [
-            "6月15日 18-20時",
-            "6月15日 午前中",
-            "6月16日 18-20時"
-          ],
-          "ans": 0,
-          "exp": "お届け日と時間帯の行に「6月15日（金）」と「18-20時」と書いてあります。",
-          "cardImg": "images/reading_cards/RD_086.jpg",
-          "card": {
-            "type": "notice",
-            "badge": "宅配伝票",
-            "title": "お届け希望日時・注意事項",
-            "body": "お届け日：6月15日（金）\n時間帯：18-20時\nワレモノ：はい\n代金引換：3,200円\n送り先：田中一郎 様\n電話：080-1234-5678"
-          },
-          "geminiPrompt": "A realistic Japanese postal parcel form (ゆうパック伝票) filled out by hand or printed, showing the section with delivery date, time slot, fragile item checkbox, and COD amount. Clearly display the Japanese text: お届け希望日時・注意事項, お届け日：6月15日（金）, 時間帯：18-20時, ワレモノ：はい, 代金引換：3,200円, 送り先：田中一郎 様, 電話：080-1234-5678. High contrast, all text sharp and readable, authentic postal form layout."
-        },
-        {
-          "id": "r08_c02_q2",
-          "cardId": "RD_086",
-          "topic": "POST_PACKAGE_FORM",
-          "storeName": "ゆうパック伝票",
-          "cat": "Reading",
-          "diff": "medium",
-          "prompt": "Read the document and answer.",
-          "jp": "この荷物はワレモノですか。また、代金引換はいくらですか。",
-          "opts": [
-            "いいえ、2,500円",
-            "はい、3,200円",
-            "はい、2,000円"
-          ],
-          "ans": 1,
-          "exp": "「ワレモノ：はい」と「代金引換：3,200円」と書いてあるので、正しい答えは2番です。",
-          "cardImg": "images/reading_cards/RD_086.jpg",
-          "card": {
-            "type": "notice",
-            "badge": "宅配伝票",
-            "title": "お届け希望日時・注意事項",
-            "body": "お届け日：6月15日（金）\n時間帯：18-20時\nワレモノ：はい\n代金引換：3,200円\n送り先：田中一郎 様\n電話：080-1234-5678"
-          },
-          "geminiPrompt": "A realistic Japanese postal parcel form (ゆうパック伝票) filled out by hand or printed, showing the section with delivery date, time slot, fragile item checkbox, and COD amount. Clearly display the Japanese text: お届け希望日時・注意事項, お届け日：6月15日（金）, 時間帯：18-20時, ワレモノ：はい, 代金引換：3,200円, 送り先：田中一郎 様, 電話：080-1234-5678. High contrast, all text sharp and readable, authentic postal form layout."
-        },
-        {
-          "id": "r08_c03_q1",
-          "cardId": "RD_087",
-          "topic": "CAMPAIGN_LOTTERY",
-          "storeName": "本町スーパー 抽選キャンペーン",
-          "cat": "Reading",
-          "diff": "medium",
-          "prompt": "Read the document and answer.",
-          "jp": "このキャンペーンに参加するには、どうすればいいですか。",
-          "opts": [
-            "1,500円以上買って、レシートをサービスカウンターに持っていく",
-            "何も買わなくても、応募できる",
-            "1,000円以上買えば、応募できる"
-          ],
-          "ans": 0,
-          "exp": "ドকুমেন্টে লেখা আছে: 参加条件：1,500円以上お買い上げの方 এবং 応募方法：レシートをサービスカウンターへ, তাই ১,৫০০ ইয়েনের বেশি কিনে রিসিট জমা দিতে হবে।",
-          "cardImg": "images/reading_cards/RD_087.jpg",
-          "card": {
-            "type": "notice",
-            "badge": "キャンペーン",
-            "title": "夏の抽選キャンペーンのお知らせ",
-            "body": "期間：6月10日〜6月25日\n参加条件：1,500円以上お買い上げの方\n応募方法：レシートをサービスカウンターへ\n賞品：A賞 お米5kg（10名）\nB賞 ギフトカード1,000円分（30名）\n当選発表：6月30日 店内掲示"
-          },
-          "geminiPrompt": "A realistic Japanese supermarket campaign poster on a bulletin board. Large, clear Japanese text with the heading 夏の抽選キャンペーンのお知らせ and the body: 期間：6月10日〜6月25日, 参加条件：1,500円以上お買い上げの方, 応募方法：レシートをサービスカウンターへ, 賞品：A賞 お米5kg（10名）, B賞 ギフトカード1,000円分（30名）, 当選発表：6月30日 店内掲示. Bright, attractive design, all Japanese text is sharp and legible."
-        },
-        {
-          "id": "r08_c03_q2",
-          "cardId": "RD_087",
-          "topic": "CAMPAIGN_LOTTERY",
-          "storeName": "本町スーパー 抽選キャンペーン",
-          "cat": "Reading",
-          "diff": "medium",
-          "prompt": "Read the document and answer.",
-          "jp": "B賞のギフトカードは何人がもらえますか。",
-          "opts": [
-            "10人",
-            "30人",
-            "100人"
-          ],
-          "ans": 1,
-          "exp": "賞品のところに書いて আছে: B賞 ギフトカード1,000円分（30名）, তাই ৩০ জন গিফট কার্ড পাবে।",
-          "cardImg": "images/reading_cards/RD_087.jpg",
-          "card": {
-            "type": "notice",
-            "badge": "キャンペーン",
-            "title": "夏の抽選キャンペーンのお知らせ",
-            "body": "期間：6月10日〜6月25日\n参加条件：1,500円以上お買い上げの方\n応募方法：レシートをサービスカウンターへ\n賞品：A賞 お米5kg（10名）\nB賞 ギフトカード1,000円分（30名）\n当選発表：6月30日 店内掲示"
-          },
-          "geminiPrompt": "A realistic Japanese supermarket campaign poster on a bulletin board. Large, clear Japanese text with the heading 夏の抽選キャンペーンのお知らせ and the body: 期間：6月10日〜6月25日, 参加条件：1,500円以上お買い上げの方, 応募方法：レシートをサービスカウンターへ, 賞品：A賞 お米5kg（10名）, B賞 ギフトカード1,000円分（30名）, 当選発表：6月30日 店内掲示. Bright, attractive design, all Japanese text is sharp and legible."
-        },
-        {
-          "id": "r08_c04_q1",
-          "cardId": "RD_088",
-          "topic": "SECOND_HAND_FREE",
-          "storeName": "さくら町 無料ゆずり板",
-          "cat": "Reading",
-          "diff": "medium",
-          "prompt": "Read the document and answer.",
-          "jp": "自転車をもらいたい人は、いつ行けばいいですか。",
-          "opts": [
-            "午前9時から12時まで",
-            "夕方18時以降",
-            "いつでもいい"
-          ],
-          "ans": 0,
-          "exp": "自転車の受け取り時間は「午前9時～12時」と書いてあります。",
-          "cardImg": "images/reading_cards/RD_088.jpg",
-          "card": {
-            "type": "notice",
-            "badge": "ゆずります",
-            "title": "無料でもらえます！",
-            "body": "◆電子レンジ　2018年製　きれいです\n　受け取り：さくら町1-5-8 夕方18時以降\n◆自転車　少し古い　こわれていません\n　受け取り：さくら町2-3-2 午前9時～12時\nどちらも無料です。"
-          },
-          "geminiPrompt": "A realistic Japanese community notice board for free second-hand items, titled '無料でもらえます！' at the top. Two item listings: one for a 2018 microwave (電子レンジ), pickup at さくら町1-5-8 after 18:00; and one for a used bicycle (自転車), pickup at さくら町2-3-2 between 9:00 and 12:00. Both are free. All Japanese text from the card.title and card.body is clearly visible, high contrast, no gibberish."
-        },
-        {
-          "id": "r08_c04_q2",
-          "cardId": "RD_088",
-          "topic": "SECOND_HAND_FREE",
-          "storeName": "さくら町 無料ゆずり板",
-          "cat": "Reading",
-          "diff": "medium",
-          "prompt": "Read the document and answer.",
-          "jp": "電子レンジをもらうには、どこへ行きますか。",
-          "opts": [
-            "さくら町2-3-2",
-            "さくら町1-5-8",
-            "さくら町3-1-1"
-          ],
-          "ans": 1,
-          "exp": "電子レンジの受け取り場所は「さくら町1-5-8」と書いてあります。",
-          "cardImg": "images/reading_cards/RD_088.jpg",
-          "card": {
-            "type": "notice",
-            "badge": "ゆずります",
-            "title": "無料でもらえます！",
-            "body": "◆電子レンジ　2018年製　きれいです\n　受け取り：さくら町1-5-8 夕方18時以降\n◆自転車　少し古い　こわれていません\n　受け取り：さくら町2-3-2 午前9時～12時\nどちらも無料です。"
-          },
-          "geminiPrompt": "A realistic Japanese community notice board for free second-hand items, titled '無料でもらえます！' at the top. Two item listings: one for a 2018 microwave (電子レンジ), pickup at さくら町1-5-8 after 18:00; and one for a used bicycle (自転車), pickup at さくら町2-3-2 between 9:00 and 12:00. Both are free. All Japanese text from the card.title and card.body is clearly visible, high contrast, no gibberish."
-        },
-        {
-          "id": "r08_c05_q1",
-          "cardId": "RD_089",
-          "topic": "ROOM_RENT_AD",
-          "storeName": "メゾンさくら 賃貸情報",
-          "cat": "Reading",
-          "diff": "medium",
-          "prompt": "Read the document and answer.",
-          "jp": "この部屋の家賃と管理費を合わせると、毎月いくらですか。",
-          "opts": [
-            "51,000円",
-            "48,000円",
-            "3,000円"
-          ],
-          "ans": 0,
-          "exp": "家賃48,000円と管理費3,000円を足すと、合計51,000円になります。",
-          "cardImg": "images/reading_cards/RD_089.jpg",
-          "card": {
-            "type": "notice",
-            "badge": "賃貸案内",
-            "title": "ワンルーム 入居者募集",
-            "body": "家賃：48,000円／月\n管理費：3,000円\n敷金：1ヶ月分\n駅から徒歩7分\n2階・南向き\nペット不可\n即入居可"
-          },
-          "geminiPrompt": "A realistic Japanese apartment rental notice posted on a bulletin board. The document is titled 'ワンルーム 入居者募集' and lists details in clear Japanese: 家賃：48,000円／月, 管理費：3,000円, 敷金：1ヶ月分, 駅から徒歩7分, 2階・南向き, ペット不可, 即入居可. The text is legible, with a neat layout, high contrast, and no gibberish."
-        },
-        {
-          "id": "r08_c05_q2",
-          "cardId": "RD_089",
-          "topic": "ROOM_RENT_AD",
-          "storeName": "メゾンさくら 賃貸情報",
-          "cat": "Reading",
-          "diff": "medium",
-          "prompt": "Read the document and answer.",
-          "jp": "この部屋はどのような人は入れませんか。",
-          "opts": [
-            "学生",
-            "ペットを飼っている人",
-            "すぐ住みたい人"
-          ],
-          "ans": 1,
-          "exp": "「ペット不可」と書いてあるので、ペットを飼っている人は入れません。",
-          "cardImg": "images/reading_cards/RD_089.jpg",
-          "card": {
-            "type": "notice",
-            "badge": "賃貸案内",
-            "title": "ワンルーム 入居者募集",
-            "body": "家賃：48,000円／月\n管理費：3,000円\n敷金：1ヶ月分\n駅から徒歩7分\n2階・南向き\nペット不可\n即入居可"
-          },
-          "geminiPrompt": "A realistic Japanese apartment rental notice posted on a bulletin board. The document is titled 'ワンルーム 入居者募集' and lists details in clear Japanese: 家賃：48,000円／月, 管理費：3,000円, 敷金：1ヶ月分, 駅から徒歩7分, 2階・南向き, ペット不可, 即入居可. The text is legible, with a neat layout, high contrast, and no gibberish."
-        },
-        {
-          "id": "r08_c06_q1",
-          "cardId": "RD_090",
-          "topic": "SALARY_TIMESHEET",
-          "storeName": "さくらカフェ　給与明細",
-          "cat": "Reading",
-          "diff": "medium",
-          "prompt": "Read the document and answer.",
-          "jp": "モハメドさんの5月の残業時間は何時間ですか。",
-          "opts": [
-            "8時間",
-            "12時間",
-            "72時間"
-          ],
-          "ans": 0,
-          "exp": "「残業時間：8時間」と書いてあります。",
-          "cardImg": "images/reading_cards/RD_090.jpg",
-          "card": {
-            "type": "notice",
-            "badge": "給与明細",
-            "title": "2024年5月　アルバイト給与明細",
-            "body": "氏名：モハメド　アリ\n勤務日数：12日\n勤務時間：72時間\n時給：1,050円\n残業時間：8時間（時給1,313円）\n支給合計：86,504円\n交通費：3,000円"
-          },
-          "geminiPrompt": "A realistic Japanese salary slip (給与明細) from a small cafe named 'さくらカフェ'. It is for May 2024, for a part-time worker named モハメド アリ. The slip shows: 氏名：モハメド アリ, 勤務日数：12日, 勤務時間：72時間, 時給：1,050円, 残業時間：8時間（時給1,313円）, 支給合計：86,504円, 交通費：3,000円. The text is clear, with neat columns, and the document looks official and simple."
-        },
-        {
-          "id": "r08_c06_q2",
-          "cardId": "RD_090",
-          "topic": "SALARY_TIMESHEET",
-          "storeName": "さくらカフェ　給与明細",
-          "cat": "Reading",
-          "diff": "medium",
-          "prompt": "Read the document and answer.",
-          "jp": "モハメドさんの時給はいくらですか。",
-          "opts": [
-            "1,313円",
-            "1,050円",
-            "3,000円"
-          ],
-          "ans": 1,
-          "exp": "「時給：1,050円」と明記されています。",
-          "cardImg": "images/reading_cards/RD_090.jpg",
-          "card": {
-            "type": "notice",
-            "badge": "給与明細",
-            "title": "2024年5月　アルバイト給与明細",
-            "body": "氏名：モハメド　アリ\n勤務日数：12日\n勤務時間：72時間\n時給：1,050円\n残業時間：8時間（時給1,313円）\n支給合計：86,504円\n交通費：3,000円"
-          },
-          "geminiPrompt": "A realistic Japanese salary slip (給与明細) from a small cafe named 'さくらカフェ'. It is for May 2024, for a part-time worker named モハメド アリ. The slip shows: 氏名：モハメド アリ, 勤務日数：12日, 勤務時間：72時間, 時給：1,050円, 残業時間：8時間（時給1,313円）, 支給合計：86,504円, 交通費：3,000円. The text is clear, with neat columns, and the document looks official and simple."
-        },
-        {
-          "id": "r08_c07_q1",
-          "cardId": "RD_091",
-          "topic": "POOL_ONSEN_RULE",
-          "storeName": "さくら温泉プール",
-          "cat": "Reading",
-          "diff": "medium",
-          "prompt": "Read the document and answer.",
-          "jp": "プールに入るとき、どれが必要ですか。",
-          "opts": [
-            "スイムキャップ",
-            "タオル",
-            "スマートフォン"
-          ],
-          "ans": 0,
-          "exp": "１行目に「必ずスイムキャップをかぶってください」と書いてあります。",
-          "cardImg": "images/reading_cards/RD_091.jpg",
-          "card": {
-            "type": "notice",
-            "badge": "利用ルール",
-            "title": "プール・温泉ご利用の注意",
-            "body": "1. プールでは必ずスイムキャップをかぶってください。\n2. タトゥーのある方はご利用できません。\n3. 入る前にシャワーをあびてください。\n4. スマートフォンの使用は禁止です。\n5. 温泉は午後10時まで利用できます。"
-          },
-          "geminiPrompt": "A realistic Japanese notice board posted at a swimming pool and onsen facility. The sign is titled 'プール・温泉ご利用の注意' and lists 5 rules in clear Japanese text: 1. プールでは必ずスイムキャップをかぶってください。 2. タトゥーのある方はご利用できません。 3. 入る前にシャワーをあびてください。 4. スマートフォンの使用は禁止です。 5. 温泉は午後10時まで利用できます。 The document is clean, high-contrast, and all Japanese text is legible and matches exactly."
-        },
-        {
-          "id": "r08_c07_q2",
-          "cardId": "RD_091",
-          "topic": "POOL_ONSEN_RULE",
-          "storeName": "さくら温泉プール",
-          "cat": "Reading",
-          "diff": "medium",
-          "prompt": "Read the document and answer.",
-          "jp": "タトゥーがある人は、さくら温泉プールを使えますか。",
-          "opts": [
-            "はい、使えます。",
-            "いいえ、使えません。",
-            "午後10時まで使えます。"
-          ],
-          "ans": 1,
-          "exp": "２行目に「タトゥーのある方はご利用できません」と書いてあります。",
-          "cardImg": "images/reading_cards/RD_091.jpg",
-          "card": {
-            "type": "notice",
-            "badge": "利用ルール",
-            "title": "プール・温泉ご利用の注意",
-            "body": "1. プールでは必ずスイムキャップをかぶってください。\n2. タトゥーのある方はご利用できません。\n3. 入る前にシャワーをあびてください。\n4. スマートフォンの使用は禁止です。\n5. 温泉は午後10時まで利用できます。"
-          },
-          "geminiPrompt": "A realistic Japanese notice board posted at a swimming pool and onsen facility. The sign is titled 'プール・温泉ご利用の注意' and lists 5 rules in clear Japanese text: 1. プールでは必ずスイムキャップをかぶってください。 2. タトゥーのある方はご利用できません。 3. 入る前にシャワーをあびてください。 4. スマートフォンの使用は禁止です。 5. 温泉は午後10時まで利用できます。 The document is clean, high-contrast, and all Japanese text is legible and matches exactly."
-        },
-        {
-          "id": "c01_c08_q1",
-          "couponId": "CPN_008",
-          "storeName": "星空カフェ",
-          "cat": "Reading",
-          "diff": "easy",
-          "prompt": "Read the coupon and answer.",
-          "jp": "2026年12月15日に カフェで コーヒーを 300円で 買います。この クーポンは 使えますか。",
-          "opts": [
-            "はい、使えます。",
-            "いいえ、使えません。",
-            "わかりません。"
-          ],
-          "ans": 0,
-          "exp": "কুপনের ব্যবহার শর্তে ১ ডিসেম্বর থেকে ৩১ ডিসেম্বর ২০২৬ পর্যন্ত দেওয়া আছে, তাই ১৫ ডিসেম্বর ব্যবহার করা যাবে।",
-          "cardImg": "images/reading_cards/CPN_008.jpg",
-          "card": {
-            "type": "coupon",
-            "badge": "割引券",
-            "title": "全品 10% OFF",
-            "body": "全品 10% OFF\n有効期限: 2026年12月31日\n利用条件: 2026年12月1日から2026年12月31日まで\n対象外: すでに割引された商品\n注意事項: 1回のご来店につき1枚まで"
-          },
-          "geminiPrompt": "Create a realistic flat‑lay Japanese coupon card for a café named \"星空カフェ\". The card should display the badge \"割引券\", the title \"全品 10% OFF\" and the body text exactly as provided, with clear, legible Japanese characters. Use a clean white background, high contrast black text, and include typical coupon elements like a border and a small logo placeholder. Render the card as a digital UI coupon, front‑facing, with no extra graphics or gibberish.",
-          "cardId": "CPN_008",
-          "topic": "COUPON"
-        },
-        {
-          "id": "c01_c08_q2",
-          "couponId": "CPN_008",
-          "storeName": "星空カフェ",
-          "cat": "Reading",
-          "diff": "easy",
-          "prompt": "Read the coupon and answer.",
-          "jp": "この クーポンで すでに 割引された ケーキを 買うと 割引されますか。",
-          "opts": [
-            "はい、割引されます。",
-            "いいえ、割引されません。",
-            "場合によります。"
-          ],
-          "ans": 1,
-          "exp": "কুপনে \"対象外: すでに割引された商品\" বলা আছে, তাই ইতিমধ্যে ছাড়যুক্ত কেকের ওপর আর ছাড় পাওয়া যাবে না।",
-          "cardImg": "images/reading_cards/CPN_008.jpg",
-          "card": {
-            "type": "coupon",
-            "badge": "割引券",
-            "title": "全品 10% OFF",
-            "body": "全品 10% OFF\n有効期限: 2026年12月31日\n利用条件: 2026年12月1日から2026年12月31日まで\n対象外: すでに割引された商品\n注意事項: 1回のご来店につき1枚まで"
-          },
-          "geminiPrompt": "Create a realistic flat‑lay Japanese coupon card for a café named \"星空カフェ\". The card should display the badge \"割引券\", the title \"全品 10% OFF\" and the body text exactly as provided, with clear, legible Japanese characters. Use a clean white background, high contrast black text, and include typical coupon elements like a border and a small logo placeholder. Render the card as a digital UI coupon, front‑facing, with no extra graphics or gibberish.",
-          "cardId": "CPN_008",
-          "topic": "COUPON"
-        },
-        {
-          "id": "r08_c09_q1",
-          "cardId": "RD_093",
-          "topic": "COUPON",
-          "storeName": "スーパーひまわり クーポン券",
-          "cat": "Reading",
-          "diff": "medium",
-          "prompt": "Read the document and answer.",
-          "jp": "このクーポンはどの曜日に使えませんか。",
-          "opts": [
-            "火曜日",
-            "水曜日",
-            "土曜日"
-          ],
-          "ans": 0,
-          "exp": "「毎週火曜日は使用できません」と書いてあるので、火曜日に使えません。",
-          "cardImg": "images/reading_cards/RD_093.jpg",
-          "card": {
-            "type": "notice",
-            "badge": "クーポン",
-            "title": "500円割引クーポン",
-            "body": "1,500円以上お買い上げで500円引き\n有効期限：2024年7月31日まで\n毎週火曜日は使用できません\n酒・タバコは対象外\n他の割引と併用不可\nレジでご提示ください"
-          },
-          "geminiPrompt": "A realistic Japanese supermarket coupon with a bold header '500円割引クーポン'. The body text clearly shows: '1,500円以上お買い上げで500円引き', '有効期限：2024年7月31日まで', '毎週火曜日は使用できません', '酒・タバコは対象外', '他の割引と併用不可', 'レジでご提示ください'. The layout is clean, high-contrast, and all Japanese text is legible."
-        },
-        {
-          "id": "r08_c09_q2",
-          "cardId": "RD_093",
-          "topic": "COUPON",
-          "storeName": "スーパーひまわり クーポン券",
-          "cat": "Reading",
-          "diff": "medium",
-          "prompt": "Read the document and answer.",
-          "jp": "クーポンを使うために、最低いくら買い物をしなければなりませんか。",
-          "opts": [
-            "500円",
-            "1,500円",
-            "2,000円"
-          ],
-          "ans": 1,
-          "exp": "「1,500円以上お買い上げで500円引き」とあるので、1,500円以上買う必要があります。",
-          "cardImg": "images/reading_cards/RD_093.jpg",
-          "card": {
-            "type": "notice",
-            "badge": "クーポン",
-            "title": "500円割引クーポン",
-            "body": "1,500円以上お買い上げで500円引き\n有効期限：2024年7月31日まで\n毎週火曜日は使用できません\n酒・タバコは対象外\n他の割引と併用不可\nレジでご提示ください"
-          },
-          "geminiPrompt": "A realistic Japanese supermarket coupon with a bold header '500円割引クーポン'. The body text clearly shows: '1,500円以上お買い上げで500円引き', '有効期限：2024年7月31日まで', '毎週火曜日は使用できません', '酒・タバコは対象外', '他の割引と併用不可', 'レジでご提示ください'. The layout is clean, high-contrast, and all Japanese text is legible."
-        },
-        {
-          "id": "r08_c10_q1",
-          "cardId": "RD_094",
-          "topic": "STORE_SALE",
-          "storeName": "ドラッグストア すみれ町店",
-          "cat": "Reading",
-          "diff": "medium",
-          "prompt": "Read the document and answer.",
-          "jp": "このセールで、化粧品を会員カードで買うと、どうなりますか。",
-          "opts": [
-            "2割引と5%OFFの両方があります。",
-            "2つ買うと1つ無料になります。",
-            "日用品と食品も安くなります。"
-          ],
-          "ans": 0,
-          "exp": "「全ての化粧品 2割引」と「会員カードで さらに5%OFF」と書いてあります。",
-          "cardImg": "images/reading_cards/RD_094.jpg",
-          "card": {
-            "type": "notice",
-            "badge": "セール",
-            "title": "夏の大セール！",
-            "body": "6月15日〜6月20日\n全ての化粧品 2割引\n会員カードで さらに5%OFF\n※日用品・食品は割引対象外\n2つ買うと1つ無料（シャンプーのみ）\nぜひご利用ください！"
-          },
-          "geminiPrompt": "A realistic Japanese drugstore sale poster displayed at the entrance. The poster has the title '夏の大セール！' at the top, and below it, clear, legible Japanese text as follows: '6月15日〜6月20日\n全ての化粧品 2割引\n会員カードで さらに5%OFF\n※日用品・食品は割引対象外\n2つ買うと1つ無料（シャンプーのみ）\nぜひご利用ください！'. Use bright colors, high contrast, and ensure all Japanese text is sharp and readable, with no gibberish."
-        },
-        {
-          "id": "r08_c10_q2",
-          "cardId": "RD_094",
-          "topic": "STORE_SALE",
-          "storeName": "ドラッグストア すみれ町店",
-          "cat": "Reading",
-          "diff": "medium",
-          "prompt": "Read the document and answer.",
-          "jp": "シャンプーを2つ買うと、どうなりますか。",
-          "opts": [
-            "2割引になります。",
-            "1つ無料でもらえます。",
-            "5%OFFだけです。"
-          ],
-          "ans": 1,
-          "exp": "「2つ買うと1つ無料（シャンプーのみ）」と書いてあります。",
-          "cardImg": "images/reading_cards/RD_094.jpg",
-          "card": {
-            "type": "notice",
-            "badge": "セール",
-            "title": "夏の大セール！",
-            "body": "6月15日〜6月20日\n全ての化粧品 2割引\n会員カードで さらに5%OFF\n※日用品・食品は割引対象外\n2つ買うと1つ無料（シャンプーのみ）\nぜひご利用ください！"
-          },
-          "geminiPrompt": "A realistic Japanese drugstore sale poster displayed at the entrance. The poster has the title '夏の大セール！' at the top, and below it, clear, legible Japanese text as follows: '6月15日〜6月20日\n全ての化粧品 2割引\n会員カードで さらに5%OFF\n※日用品・食品は割引対象外\n2つ買うと1つ無料（シャンプーのみ）\nぜひご利用ください！'. Use bright colors, high contrast, and ensure all Japanese text is sharp and readable, with no gibberish."
-        },
-        {
-          "id": "r08_c11_q1",
-          "cardId": "RD_095",
-          "topic": "MENU",
-          "storeName": "カフェ もも メニュー",
-          "cat": "Reading",
-          "diff": "medium",
-          "prompt": "Read the document and answer.",
-          "jp": "今、ランチタイムにサンドイッチセットを注文できますか。",
-          "opts": [
-            "いいえ、できません。",
-            "はい、できます。",
-            "14:30以降ならできます。"
-          ],
-          "ans": 0,
-          "exp": "Aセット（サンドイッチ）は「売り切れ」と書いてあるので、注文できません。",
-          "cardImg": "images/reading_cards/RD_095.jpg",
-          "card": {
-            "type": "menu",
-            "badge": "メニュー",
-            "title": "ランチセットメニュー",
-            "body": "Aセット：サンドイッチ＋サラダ＋ドリンク　税込750円\nBセット：カレーライス＋スープ＋ドリンク　税込850円\n※ランチタイム 11:00〜14:30\n大盛り＋100円\nBセットは卵アレルギーの方はご注意ください\nAセット 売り切れ"
-          },
-          "geminiPrompt": "A realistic Japanese cafe lunch menu printed on a single page, with the title 'ランチセットメニュー' at the top. The menu lists two sets: 'Aセット：サンドイッチ＋サラダ＋ドリンク　税込750円' and 'Bセット：カレーライス＋スープ＋ドリンク　税込850円'. Below, it says '※ランチタイム 11:00〜14:30', '大盛り＋100円', 'Bセットは卵アレルギーの方はご注意ください', and 'Aセット 売り切れ'. All Japanese text is clear, legible, and high contrast. No gibberish."
-        },
-        {
-          "id": "r08_c11_q2",
-          "cardId": "RD_095",
-          "topic": "MENU",
-          "storeName": "カフェ もも メニュー",
-          "cat": "Reading",
-          "diff": "medium",
-          "prompt": "Read the document and answer.",
-          "jp": "Bセットを大盛りにすると、いくらになりますか。",
-          "opts": [
-            "850円",
-            "950円",
-            "750円"
-          ],
-          "ans": 1,
-          "exp": "Bセットは850円で、大盛りは＋100円なので、合計950円になります。",
-          "cardImg": "images/reading_cards/RD_095.jpg",
-          "card": {
-            "type": "menu",
-            "badge": "メニュー",
-            "title": "ランチセットメニュー",
-            "body": "Aセット：サンドイッチ＋サラダ＋ドリンク　税込750円\nBセット：カレーライス＋スープ＋ドリンク　税込850円\n※ランチタイム 11:00〜14:30\n大盛り＋100円\nBセットは卵アレルギーの方はご注意ください\nAセット 売り切れ"
-          },
-          "geminiPrompt": "A realistic Japanese cafe lunch menu printed on a single page, with the title 'ランチセットメニュー' at the top. The menu lists two sets: 'Aセット：サンドイッチ＋サラダ＋ドリンク　税込750円' and 'Bセット：カレーライス＋スープ＋ドリンク　税込850円'. Below, it says '※ランチタイム 11:00〜14:30', '大盛り＋100円', 'Bセットは卵アレルギーの方はご注意ください', and 'Aセット 売り切れ'. All Japanese text is clear, legible, and high contrast. No gibberish."
-        },
         {
           "id": "r08_c12_q1",
           "cardId": "RD_096",
@@ -610,612 +58,558 @@
             "body": "いつもご利用ありがとうございます。\n営業時間：10:00〜19:00\n定休日：毎週火曜日\n6月15日（金）は棚卸しのため休業します。\n6月16日（土）は通常営業します。\nご迷惑をおかけしますが、よろしくお願いいたします。"
           },
           "geminiPrompt": "A realistic Japanese bookstore notice posted near the entrance. The sign is on white paper with blue border, clear black text. It displays the EXACT Japanese text: title '営業時間・臨時休業のお知らせ' at the top, then the body lines about regular hours, closed day (火曜日), special closure on June 15th, and normal business on June 16th. All text is sharp and legible, with a neat, authentic layout."
+        },
+        {
+          "id": "r09_c01_q1",
+          "cardId": "RD_097",
+          "topic": "OFFICE_FACTORY",
+          "storeName": "さくら電子工場 お知らせ",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the document and answer.",
+          "jp": "資材倉庫にはいつ入ることができますか。",
+          "opts": [
+            "入ることができません",
+            "8:00〜17:00だけ入れます",
+            "13:00〜15:00だけ入れます"
+          ],
+          "ans": 0,
+          "exp": "資材倉庫（終日）と書いてあるので、いつでも入れません。",
+          "cardImg": "images/reading_cards/RD_097.jpg",
+          "card": {
+            "type": "notice",
+            "badge": "お知らせ",
+            "title": "工場内立入禁止エリアについて",
+            "body": "安全のため、下記エリアは立入禁止です。\n1. 機械室（8:00〜17:00）\n2. 資材倉庫（終日）\n3. 検査室（13:00〜15:00のみ可）\n※用事がある場合は、必ず上司に連絡してください。\nご協力をお願いします。"
+          },
+          "geminiPrompt": "A realistic Japanese factory wall notice sign with the title '工場内立入禁止エリアについて' and the body text listing restricted areas and times as shown, in clear black Japanese font on a white background, high contrast, no gibberish. The text must be large and legible, with bullet points and a polite request at the end."
+        },
+        {
+          "id": "r09_c01_q2",
+          "cardId": "RD_097",
+          "topic": "OFFICE_FACTORY",
+          "storeName": "さくら電子工場 お知らせ",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the document and answer.",
+          "jp": "検査室に入りたいとき、13:00前に入ることはできますか。",
+          "opts": [
+            "はい、できます",
+            "いいえ、できません",
+            "上司に連絡すればできます"
+          ],
+          "ans": 1,
+          "exp": "検査室は13:00〜15:00のみ可と書いてあるので、13:00前は入れません。",
+          "cardImg": "images/reading_cards/RD_097.jpg",
+          "card": {
+            "type": "notice",
+            "badge": "お知らせ",
+            "title": "工場内立入禁止エリアについて",
+            "body": "安全のため、下記エリアは立入禁止です。\n1. 機械室（8:00〜17:00）\n2. 資材倉庫（終日）\n3. 検査室（13:00〜15:00のみ可）\n※用事がある場合は、必ず上司に連絡してください。\nご協力をお願いします。"
+          },
+          "geminiPrompt": "A realistic Japanese factory wall notice sign with the title '工場内立入禁止エリアについて' and the body text listing restricted areas and times as shown, in clear black Japanese font on a white background, high contrast, no gibberish. The text must be large and legible, with bullet points and a polite request at the end."
+        },
+        {
+          "id": "r09_c03_q1",
+          "cardId": "RD_099",
+          "topic": "APARTMENT_NOTICE",
+          "storeName": "さくらハイツ アパート掲示板",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the document and answer.",
+          "jp": "燃えないゴミはいつ出せますか。",
+          "opts": [
+            "第2水曜日の8時まで",
+            "毎週火曜日の8時まで",
+            "毎週金曜日の8時まで"
+          ],
+          "ans": 0,
+          "exp": "燃えないゴミは「第2水曜日 8:00まで」と書いてあります。",
+          "cardImg": "images/reading_cards/RD_099.jpg",
+          "card": {
+            "type": "notice",
+            "badge": "お知らせ",
+            "title": "ゴミ出し・断水のお知らせ",
+            "body": "■ ゴミ出しルール\n燃えるゴミ：火・金 8:00まで\n燃えないゴミ：第2水曜日 8:00まで\n■ 断水のお知らせ\n6月15日（水）10:00〜15:00\n※ この時間、水が使えません"
+          },
+          "geminiPrompt": "A realistic Japanese apartment notice pinned on a bulletin board. The notice has a clear header: ゴミ出し・断水のお知らせ. The body lists: ゴミ出しルール, 燃えるゴミ：火・金 8:00まで, 燃えないゴミ：第2水曜日 8:00まで, and 断水のお知らせ 6月15日（水）10:00〜15:00 ※ この時間、水が使えません. All Japanese text from the card.title and card.body is clearly visible and legible, with high contrast, no gibberish."
+        },
+        {
+          "id": "r09_c03_q2",
+          "cardId": "RD_099",
+          "topic": "APARTMENT_NOTICE",
+          "storeName": "さくらハイツ アパート掲示板",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the document and answer.",
+          "jp": "6月15日（水）の10時から15時は、何ができませんか。",
+          "opts": [
+            "ゴミを出すこと",
+            "水を使うこと",
+            "電気を使うこと"
+          ],
+          "ans": 1,
+          "exp": "「この時間、水が使えません」と書いてあるので、水を使うことができません。",
+          "cardImg": "images/reading_cards/RD_099.jpg",
+          "card": {
+            "type": "notice",
+            "badge": "お知らせ",
+            "title": "ゴミ出し・断水のお知らせ",
+            "body": "■ ゴミ出しルール\n燃えるゴミ：火・金 8:00まで\n燃えないゴミ：第2水曜日 8:00まで\n■ 断水のお知らせ\n6月15日（水）10:00〜15:00\n※ この時間、水が使えません"
+          },
+          "geminiPrompt": "A realistic Japanese apartment notice pinned on a bulletin board. The notice has a clear header: ゴミ出し・断水のお知らせ. The body lists: ゴミ出しルール, 燃えるゴミ：火・金 8:00まで, 燃えないゴミ：第2水曜日 8:00まで, and 断水のお知らせ 6月15日（水）10:00〜15:00 ※ この時間、水が使えません. All Japanese text from the card.title and card.body is clearly visible and legible, with high contrast, no gibberish."
+        },
+        {
+          "id": "r09_c04_q1",
+          "cardId": "RD_100",
+          "topic": "STATION_BUS",
+          "storeName": "さくら駅 バス時刻表",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the document and answer.",
+          "jp": "平日、1番のりばから9時30分に出るバスはどこへ行きますか。",
+          "opts": [
+            "さくら病院",
+            "市役所前",
+            "駅前広場"
+          ],
+          "ans": 0,
+          "exp": "1番のりばの9:30のバスは「さくら病院行き」と書いてあります。",
+          "cardImg": "images/reading_cards/RD_100.jpg",
+          "card": {
+            "type": "notice",
+            "badge": "時刻表",
+            "title": "バス時刻表（平日）",
+            "body": "1番のりば　さくら病院行き\n8:10　9:30　11:00　14:20\n2番のりば　市役所前行き\n8:45　10:15　12:30　15:00\n※11:00のバスは土日運休\n運賃：大人200円　こども100円"
+          },
+          "geminiPrompt": "A realistic Japanese bus timetable poster at a train station, titled 'バス時刻表（平日）'. It shows two routes: '1番のりば さくら病院行き' with times 8:10, 9:30, 11:00, 14:20; and '2番のりば 市役所前行き' with times 8:45, 10:15, 12:30, 15:00. There is a note: '※11:00のバスは土日運休' and a fare line: '運賃：大人200円　こども100円'. The Japanese text must be clear, legible, and high contrast on a timetable board."
+        },
+        {
+          "id": "r09_c04_q2",
+          "cardId": "RD_100",
+          "topic": "STATION_BUS",
+          "storeName": "さくら駅 バス時刻表",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the document and answer.",
+          "jp": "土曜日、1番のりばの11:00のバスはどうなりますか。",
+          "opts": [
+            "通常通り運行する",
+            "運休する",
+            "時間が変更になる"
+          ],
+          "ans": 1,
+          "exp": "「※11:00のバスは土日運休」とあるので、土曜日は運休します。",
+          "cardImg": "images/reading_cards/RD_100.jpg",
+          "card": {
+            "type": "notice",
+            "badge": "時刻表",
+            "title": "バス時刻表（平日）",
+            "body": "1番のりば　さくら病院行き\n8:10　9:30　11:00　14:20\n2番のりば　市役所前行き\n8:45　10:15　12:30　15:00\n※11:00のバスは土日運休\n運賃：大人200円　こども100円"
+          },
+          "geminiPrompt": "A realistic Japanese bus timetable poster at a train station, titled 'バス時刻表（平日）'. It shows two routes: '1番のりば さくら病院行き' with times 8:10, 9:30, 11:00, 14:20; and '2番のりば 市役所前行き' with times 8:45, 10:15, 12:30, 15:00. There is a note: '※11:00のバスは土日運休' and a fare line: '運賃：大人200円　こども100円'. The Japanese text must be clear, legible, and high contrast on a timetable board."
+        },
+        {
+          "id": "r09_c05_q1",
+          "cardId": "RD_101",
+          "topic": "EVENT_POSTER",
+          "storeName": "さくら公園 春の音楽フェス",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the document and answer.",
+          "jp": "このイベントに参加したいとき、どうやって予約しますか。",
+          "opts": [
+            "電話で予約する",
+            "メールで予約する",
+            "当日会場で予約する"
+          ],
+          "ans": 0,
+          "exp": "「予約：4月10日までに電話で予約」と書いてあります。",
+          "cardImg": "images/reading_cards/RD_101.jpg",
+          "card": {
+            "type": "notice",
+            "badge": "イベント",
+            "title": "春の音楽フェスのお知らせ",
+            "body": "日　時：4月15日（土）10:00～16:00\n会　場：さくら公園　野外ステージ\n参加費：大人500円　子ども200円\n予約：4月10日までに電話で予約\n雨天の場合：室内ホールで開催します"
+          },
+          "geminiPrompt": "A realistic Japanese event poster for a spring music festival at Sakura Park. The poster should have a cheerful design, clear Japanese text with the EXACT wording: title '春の音楽フェスのお知らせ', and body lines: '日　時：4月15日（土）10:00～16:00', '会　場：さくら公園　野外ステージ', '参加費：大人500円　子ども200円', '予約：4月10日までに電話で予約', '雨天の場合：室内ホールで開催します'. All text must be sharp and fully legible, with high contrast."
+        },
+        {
+          "id": "r09_c05_q2",
+          "cardId": "RD_101",
+          "topic": "EVENT_POSTER",
+          "storeName": "さくら公園 春の音楽フェス",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the document and answer.",
+          "jp": "4月15日に雨がふったら、イベントはどこで行われますか。",
+          "opts": [
+            "中止になる",
+            "室内ホールで行う",
+            "次の日に行う"
+          ],
+          "ans": 1,
+          "exp": "「雨天の場合：室内ホールで開催します」と書いてあるので、室内ホールです。",
+          "cardImg": "images/reading_cards/RD_101.jpg",
+          "card": {
+            "type": "notice",
+            "badge": "イベント",
+            "title": "春の音楽フェスのお知らせ",
+            "body": "日　時：4月15日（土）10:00～16:00\n会　場：さくら公園　野外ステージ\n参加費：大人500円　子ども200円\n予約：4月10日までに電話で予約\n雨天の場合：室内ホールで開催します"
+          },
+          "geminiPrompt": "A realistic Japanese event poster for a spring music festival at Sakura Park. The poster should have a cheerful design, clear Japanese text with the EXACT wording: title '春の音楽フェスのお知らせ', and body lines: '日　時：4月15日（土）10:00～16:00', '会　場：さくら公園　野外ステージ', '参加費：大人500円　子ども200円', '予約：4月10日までに電話で予約', '雨天の場合：室内ホールで開催します'. All text must be sharp and fully legible, with high contrast."
+        },
+        {
+          "id": "c03_c10_q1",
+          "couponId": "CPN_034",
+          "storeName": "潮風食堂",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the coupon and answer.",
+          "jp": "火曜日の昼食に定食を注文します。このクーポンは使えますか。",
+          "opts": [
+            "はい、使えます",
+            "いいえ、使えません",
+            "使えるかどうか分かりません"
+          ],
+          "ans": 0,
+          "exp": "কুপনটি শুধুমাত্র平日の11時〜14時ে বৈধ, তাই মঙ্গলবার দুপুরে ব্যবহার করা যায়।",
+          "cardImg": "images/coupon_cards/CPN_07.jpg",
+          "card": {
+            "type": "coupon",
+            "badge": "割引券",
+            "title": "全品 30% OFF",
+            "body": "全品 30% 割引\n有効期限: 2024年12月31日まで\n利用条件: 平日のみ 11:00〜14:00 にご利用ください\n対象外: ラーメン単品、飲み物\n1人 1枚まで、他の割引と併用不可",
+            "cardImg": "images/coupon_cards/CPN_07.jpg"
+          },
+          "geminiPrompt": "Create a realistic flat‑lay Japanese restaurant coupon card for \"潮風食堂\". The card should display the badge \"割引券\", the title \"全品 30% OFF\", and the body text exactly as provided: each line separated clearly, high‑contrast black text on a white background, with a subtle red accent border. Include the store name at the top, and render the coupon as a printable paper style, legible and clean."
+        },
+        {
+          "id": "c03_c10_q2",
+          "couponId": "CPN_034",
+          "storeName": "潮風食堂",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the coupon and answer.",
+          "jp": "土曜日の午後13時にラーメン単品を注文します。このクーポンは使えますか。",
+          "opts": [
+            "はい、使えます",
+            "いいえ、使えません",
+            "一部だけ使えます"
+          ],
+          "ans": 1,
+          "exp": "কুপনটি শুধুমাত্র平日 এবং ラーメン単品は対象外, তাই শনিবারে ও রামেন একক আইটেমে ব্যবহার করা যায় না।",
+          "cardImg": "images/coupon_cards/CPN_07.jpg",
+          "card": {
+            "type": "coupon",
+            "badge": "割引券",
+            "title": "全品 30% OFF",
+            "body": "全品 30% 割引\n有効期限: 2024年12月31日まで\n利用条件: 平日のみ 11:00〜14:00 にご利用ください\n対象外: ラーメン単品、飲み物\n1人 1枚まで、他の割引と併用不可",
+            "cardImg": "images/coupon_cards/CPN_07.jpg"
+          },
+          "geminiPrompt": "Create a realistic flat‑lay Japanese restaurant coupon card for \"潮風食堂\". The card should display the badge \"割引券\", the title \"全品 30% OFF\", and the body text exactly as provided: each line separated clearly, high‑contrast black text on a white background, with a subtle red accent border. Include the store name at the top, and render the coupon as a printable paper style, legible and clean."
+        },
+        {
+          "id": "r09_c06_q1",
+          "cardId": "RD_102",
+          "topic": "HOSPITAL_CLINIC",
+          "storeName": "みどりクリニック 診療案内",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the document and answer.",
+          "jp": "土曜日の午後2時に行きたいです。クリニックは開いていますか。",
+          "opts": [
+            "いいえ、休診です。",
+            "はい、開いています。",
+            "はい、午前だけ開いています。"
+          ],
+          "ans": 0,
+          "exp": "土曜日は「9:00〜13:00」と「※土曜日は午後休診です」と書いてあります。",
+          "cardImg": "images/reading_cards/RD_102.jpg",
+          "card": {
+            "type": "notice",
+            "badge": "診療時間",
+            "title": "みどりクリニック　診療時間",
+            "body": "月〜金　9:00〜12:00　14:00〜18:00\n土　　　9:00〜13:00\n日・祝　休診\n受付は診療終了の30分前まで\n※土曜日は午後休診です"
+          },
+          "geminiPrompt": "A realistic Japanese hospital/clinic signboard showing consultation hours and reception cutoff. The sign should clearly display the following Japanese text: title 'みどりクリニック　診療時間' at the top, then the body lines: '月〜金　9:00〜12:00　14:00〜18:00', '土　　　9:00〜13:00', '日・祝　休診', '受付は診療終了の30分前まで', and '※土曜日は午後休診です'. The layout should look like a real clinic notice, with text in high contrast and all lines legible."
+        },
+        {
+          "id": "r09_c06_q2",
+          "cardId": "RD_102",
+          "topic": "HOSPITAL_CLINIC",
+          "storeName": "みどりクリニック 診療案内",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the document and answer.",
+          "jp": "平日の午後5時30分に受付できますか。",
+          "opts": [
+            "できません。",
+            "できます。",
+            "日によって違います。"
+          ],
+          "ans": 1,
+          "exp": "平日は「14:00〜18:00」で、受付は診療終了の30分前までなので、午後5時30分は受付できます。",
+          "cardImg": "images/reading_cards/RD_102.jpg",
+          "card": {
+            "type": "notice",
+            "badge": "診療時間",
+            "title": "みどりクリニック　診療時間",
+            "body": "月〜金　9:00〜12:00　14:00〜18:00\n土　　　9:00〜13:00\n日・祝　休診\n受付は診療終了の30分前まで\n※土曜日は午後休診です"
+          },
+          "geminiPrompt": "A realistic Japanese hospital/clinic signboard showing consultation hours and reception cutoff. The sign should clearly display the following Japanese text: title 'みどりクリニック　診療時間' at the top, then the body lines: '月〜金　9:00〜12:00　14:00〜18:00', '土　　　9:00〜13:00', '日・祝　休診', '受付は診療終了の30分前まで', and '※土曜日は午後休診です'. The layout should look like a real clinic notice, with text in high contrast and all lines legible."
+        },
+        {
+          "id": "r09_c11_q1",
+          "cardId": "RD_107",
+          "topic": "PRODUCT_LABEL",
+          "storeName": "さくら食品 サンドイッチラベル",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the document and answer.",
+          "jp": "このサンドイッチはどのように保存しますか。",
+          "opts": [
+            "10℃以下で冷蔵する",
+            "常温で保存する",
+            "冷凍する"
+          ],
+          "ans": 0,
+          "exp": "保存方法の行に「10℃以下で保存してください（要冷蔵）」と書いてあります。",
+          "cardImg": "images/reading_cards/RD_107.jpg",
+          "card": {
+            "type": "notice",
+            "badge": "商品ラベル",
+            "title": "たまごサンド（２個入り）",
+            "body": "名称：調理パン\n原材料：小麦粉、たまご、マヨネーズ\n内容量：2個\n保存方法：10℃以下で保存してください（要冷蔵）\n加熱目安：500W 40秒／600W 30秒\n賞味期限：2024年7月2日"
+          },
+          "geminiPrompt": "A realistic Japanese food label for a sandwich pack, with a white background and clear black text. The label shows the title 'たまごサンド（２個入り）' at the top, then lines for: 名称：調理パン, 原材料：小麦粉、たまご、マヨネーズ, 内容量：2個, 保存方法：10℃以下で保存してください（要冷蔵）, 加熱目安：500W 40秒／600W 30秒, and 賞味期限：2024年7月2日. All Japanese text from the card is clearly visible and legible."
+        },
+        {
+          "id": "r09_c11_q2",
+          "cardId": "RD_107",
+          "topic": "PRODUCT_LABEL",
+          "storeName": "さくら食品 サンドイッチラベル",
+          "cat": "Reading",
+          "diff": "medium",
+          "prompt": "Read the document and answer.",
+          "jp": "電子レンジ600Wで温めるとき、何秒必要ですか。",
+          "opts": [
+            "40秒",
+            "30秒",
+            "50秒"
+          ],
+          "ans": 1,
+          "exp": "加熱目安の行に「600W 30秒」と書いてあります。",
+          "cardImg": "images/reading_cards/RD_107.jpg",
+          "card": {
+            "type": "notice",
+            "badge": "商品ラベル",
+            "title": "たまごサンド（２個入り）",
+            "body": "名称：調理パン\n原材料：小麦粉、たまご、マヨネーズ\n内容量：2個\n保存方法：10℃以下で保存してください（要冷蔵）\n加熱目安：500W 40秒／600W 30秒\n賞味期限：2024年7月2日"
+          },
+          "geminiPrompt": "A realistic Japanese food label for a sandwich pack, with a white background and clear black text. The label shows the title 'たまごサンド（２個入り）' at the top, then lines for: 名称：調理パン, 原材料：小麦粉、たまご、マヨネーズ, 内容量：2個, 保存方法：10℃以下で保存してください（要冷蔵）, 加熱目安：500W 40秒／600W 30秒, and 賞味期限：2024年7月2日. All Japanese text from the card is clearly visible and legible."
+        },
+        {
+          "id": "r10_c01_q1",
+          "cardId": "RD_109",
+          "topic": "TICKET",
+          "storeName": "さくらホール チケット売場",
+          "cat": "Reading",
+          "diff": "hard",
+          "prompt": "Read the document and answer.",
+          "jp": "6月10日に大人2人と小学生1人が当日券で入場する場合、合計いくらですか。",
+          "opts": [
+            "6,500円",
+            "7,000円",
+            "5,000円"
+          ],
+          "ans": 0,
+          "exp": "当日券は大人2,500円、子供1,500円です。2,500円×2＋1,500円＝6,500円。",
+          "cardImg": "images/reading_cards/RD_109.jpg",
+          "card": {
+            "type": "ticket",
+            "badge": "チケット",
+            "title": "演劇『春の夢』チケットご案内",
+            "body": "公演日：6月10日（日）\n開場：13:00　開演：14:00\n席番号：B-12\n入場口：西ゲート\n前売券：大人2,000円　子供1,000円\n当日券：大人2,500円　子供1,500円\n※子供は小学生以下のみ"
+          },
+          "geminiPrompt": "A realistic Japanese theater ticket counter sign for 'さくらホール', displaying the ticket information for the play '春の夢'. The sign clearly shows the Japanese text: 演劇『春の夢』チケットご案内, 公演日：6月10日（日）, 開場：13:00　開演：14:00, 席番号：B-12, 入場口：西ゲート, 前売券：大人2,000円　子供1,000円, 当日券：大人2,500円　子供1,500円, ※子供は小学生以下のみ. The layout is neat, high contrast, and all Japanese text is fully legible."
+        },
+        {
+          "id": "r10_c01_q2",
+          "cardId": "RD_109",
+          "topic": "TICKET",
+          "storeName": "さくらホール チケット売場",
+          "cat": "Reading",
+          "diff": "hard",
+          "prompt": "Read the document and answer.",
+          "jp": "中学生1人は子供料金でチケットを買えますか。",
+          "opts": [
+            "はい、買えます",
+            "いいえ、買えません",
+            "どちらでもいいです"
+          ],
+          "ans": 1,
+          "exp": "「※子供は小学生以下のみ」と書いてあるので、中学生は子供料金で買えません。",
+          "cardImg": "images/reading_cards/RD_109.jpg",
+          "card": {
+            "type": "ticket",
+            "badge": "チケット",
+            "title": "演劇『春の夢』チケットご案内",
+            "body": "公演日：6月10日（日）\n開場：13:00　開演：14:00\n席番号：B-12\n入場口：西ゲート\n前売券：大人2,000円　子供1,000円\n当日券：大人2,500円　子供1,500円\n※子供は小学生以下のみ"
+          },
+          "geminiPrompt": "A realistic Japanese theater ticket counter sign for 'さくらホール', displaying the ticket information for the play '春の夢'. The sign clearly shows the Japanese text: 演劇『春の夢』チケットご案内, 公演日：6月10日（日）, 開場：13:00　開演：14:00, 席番号：B-12, 入場口：西ゲート, 前売券：大人2,000円　子供1,000円, 当日券：大人2,500円　子供1,500円, ※子供は小学生以下のみ. The layout is neat, high contrast, and all Japanese text is fully legible."
+        },
+        {
+          "id": "r10_c02_q1",
+          "cardId": "RD_110",
+          "topic": "RECEIPT",
+          "storeName": "スーパーさくら レシート",
+          "cat": "Reading",
+          "diff": "hard",
+          "prompt": "Read the document and answer.",
+          "jp": "お客様は、りんごと牛乳を買いました。どちらも8%の税金ですが、2つの合計金額はいくらですか。",
+          "opts": [
+            "300円",
+            "120円",
+            "180円"
+          ],
+          "ans": 0,
+          "exp": "りんご120円＋牛乳180円＝300円。レシートの2行目と3行目を見てください。",
+          "cardImg": "images/reading_cards/RD_110.jpg",
+          "card": {
+            "type": "receipt",
+            "badge": "レシート",
+            "title": "お買い上げ明細",
+            "body": "2024年6月12日 18:25\nりんご 2個 120円(8%)\n牛乳 1本 180円(8%)\nお弁当 1個 400円(10%)\n合計 700円\n消費税 56円\nお預かり 1,000円\nお釣り 300円"
+          },
+          "geminiPrompt": "A realistic Japanese supermarket receipt from スーパーさくら, dated 2024年6月12日 18:25. The receipt clearly shows the following Japanese text: お買い上げ明細 at the top, then the items りんご 2個 120円(8%), 牛乳 1本 180円(8%), お弁当 1個 400円(10%), then 合計 700円, 消費税 56円, お預かり 1,000円, お釣り 300円. The receipt is white, text is black, layout is typical for Japanese supermarket receipts, and all Japanese text is clear and legible."
+        },
+        {
+          "id": "r10_c02_q2",
+          "cardId": "RD_110",
+          "topic": "RECEIPT",
+          "storeName": "スーパーさくら レシート",
+          "cat": "Reading",
+          "diff": "hard",
+          "prompt": "Read the document and answer.",
+          "jp": "お弁当の税率は10%です。このお弁当を買わなかった場合、合計金額はいくらになりますか。",
+          "opts": [
+            "700円",
+            "300円",
+            "400円"
+          ],
+          "ans": 1,
+          "exp": "お弁当を買わないと、りんごと牛乳だけなので合計は300円になります。",
+          "cardImg": "images/reading_cards/RD_110.jpg",
+          "card": {
+            "type": "receipt",
+            "badge": "レシート",
+            "title": "お買い上げ明細",
+            "body": "2024年6月12日 18:25\nりんご 2個 120円(8%)\n牛乳 1本 180円(8%)\nお弁当 1個 400円(10%)\n合計 700円\n消費税 56円\nお預かり 1,000円\nお釣り 300円"
+          },
+          "geminiPrompt": "A realistic Japanese supermarket receipt from スーパーさくら, dated 2024年6月12日 18:25. The receipt clearly shows the following Japanese text: お買い上げ明細 at the top, then the items りんご 2個 120円(8%), 牛乳 1本 180円(8%), お弁当 1個 400円(10%), then 合計 700円, 消費税 56円, お預かり 1,000円, お釣り 300円. The receipt is white, text is black, layout is typical for Japanese supermarket receipts, and all Japanese text is clear and legible."
+        },
+        {
+          "id": "r10_c03_q1",
+          "cardId": "RD_111",
+          "topic": "PRICE_TABLE",
+          "storeName": "カラオケ花火 料金表",
+          "cat": "Reading",
+          "diff": "hard",
+          "prompt": "Read the document and answer.",
+          "jp": "金曜日の19時から21時まで2時間カラオケを利用すると、いくらかかりますか。（飲み物代は含みません）",
+          "opts": [
+            "1,200円",
+            "800円",
+            "1,600円"
+          ],
+          "ans": 0,
+          "exp": "金曜日19時は平日18:00〜23:00の1時間600円なので、2時間で600円×2＝1,200円かかります。",
+          "cardImg": "images/reading_cards/RD_111.jpg",
+          "card": {
+            "type": "notice",
+            "badge": "料金表",
+            "title": "カラオケ花火 ご利用料金",
+            "body": "平日 10:00〜18:00　1時間 400円\n平日 18:00〜23:00　1時間 600円\n土日祝 10:00〜23:00　1時間 800円\nフリータイム（18:00〜23:00）\n平日 1,800円／土日祝 2,500円\n※飲み物代別　※祝前日は土日祝料金"
+          },
+          "geminiPrompt": "A realistic Japanese karaoke price table poster for 'カラオケ花火'. The poster clearly displays the following Japanese text: title 'カラオケ花火 ご利用料金' and body lines: '平日 10:00〜18:00　1時間 400円', '平日 18:00〜23:00　1時間 600円', '土日祝 10:00〜23:00　1時間 800円', 'フリータイム（18:00〜23:00）', '平日 1,800円／土日祝 2,500円', '※飲み物代別　※祝前日は土日祝料金'. The design is bright, high contrast, and easy to read, with a karaoke shop vibe and no gibberish."
+        },
+        {
+          "id": "r10_c03_q2",
+          "cardId": "RD_111",
+          "topic": "PRICE_TABLE",
+          "storeName": "カラオケ花火 料金表",
+          "cat": "Reading",
+          "diff": "hard",
+          "prompt": "Read the document and answer.",
+          "jp": "土曜日の18時から23時までフリータイムを利用したいです。料金はいくらですか。",
+          "opts": [
+            "1,800円",
+            "2,500円",
+            "3,000円"
+          ],
+          "ans": 1,
+          "exp": "土曜日は土日祝なので、フリータイム（18:00〜23:00）は2,500円です。",
+          "cardImg": "images/reading_cards/RD_111.jpg",
+          "card": {
+            "type": "notice",
+            "badge": "料金表",
+            "title": "カラオケ花火 ご利用料金",
+            "body": "平日 10:00〜18:00　1時間 400円\n平日 18:00〜23:00　1時間 600円\n土日祝 10:00〜23:00　1時間 800円\nフリータイム（18:00〜23:00）\n平日 1,800円／土日祝 2,500円\n※飲み物代別　※祝前日は土日祝料金"
+          },
+          "geminiPrompt": "A realistic Japanese karaoke price table poster for 'カラオケ花火'. The poster clearly displays the following Japanese text: title 'カラオケ花火 ご利用料金' and body lines: '平日 10:00〜18:00　1時間 400円', '平日 18:00〜23:00　1時間 600円', '土日祝 10:00〜23:00　1時間 800円', 'フリータイム（18:00〜23:00）', '平日 1,800円／土日祝 2,500円', '※飲み物代別　※祝前日は土日祝料金'. The design is bright, high contrast, and easy to read, with a karaoke shop vibe and no gibberish."
+        },
+        {
+          "id": "r10_c04_q1",
+          "cardId": "RD_112",
+          "topic": "FLOOR_GUIDE",
+          "storeName": "グリーンモール フロアガイド",
+          "cat": "Reading",
+          "diff": "hard",
+          "prompt": "Read the document and answer.",
+          "jp": "男性が映画を見たあと、すぐ近くのトイレに行きたいです。どの階でトイレが使えますか。",
+          "opts": [
+            "5Fと2F",
+            "3FとB1F",
+            "4Fと1F"
+          ],
+          "ans": 0,
+          "exp": "映画館は4Fにありますが、4Fにはトイレがありません。男性トイレは5Fと2Fにあります。",
+          "cardImg": "images/reading_cards/RD_112.jpg",
+          "card": {
+            "type": "notice",
+            "badge": "フロアガイド",
+            "title": "グリーンモール　フロア案内",
+            "body": "5F　レストラン／トイレ（男性・女性）\n4F　映画館／非常口\n3F　書店／カフェ／トイレ（女性）\n2F　洋服店／子ども広場／トイレ（男性）\n1F　食品売場／総合案内／出口\nB1F　駐車場／トイレ（多目的）"
+          },
+          "geminiPrompt": "A realistic Japanese shopping mall floor guide poster. It clearly displays the title グリーンモール　フロア案内 at the top. Below, show a vertical list with floors 5F, 4F, 3F, 2F, 1F, B1F, and for each, exactly the Japanese text from the card.body, including icons for toilets, exit, emergency exit, etc. The text must be sharp and fully legible, with high contrast. No gibberish."
+        },
+        {
+          "id": "r10_c04_q2",
+          "cardId": "RD_112",
+          "topic": "FLOOR_GUIDE",
+          "storeName": "グリーンモール フロアガイド",
+          "cat": "Reading",
+          "diff": "hard",
+          "prompt": "Read the document and answer.",
+          "jp": "車いすの人が使えるトイレはどの階にありますか。",
+          "opts": [
+            "1F",
+            "B1F",
+            "3F"
+          ],
+          "ans": 1,
+          "exp": "B1Fに「トイレ（多目的）」と書いてあり、車いすの人も使えます。",
+          "cardImg": "images/reading_cards/RD_112.jpg",
+          "card": {
+            "type": "notice",
+            "badge": "フロアガイド",
+            "title": "グリーンモール　フロア案内",
+            "body": "5F　レストラン／トイレ（男性・女性）\n4F　映画館／非常口\n3F　書店／カフェ／トイレ（女性）\n2F　洋服店／子ども広場／トイレ（男性）\n1F　食品売場／総合案内／出口\nB1F　駐車場／トイレ（多目的）"
+          },
+          "geminiPrompt": "A realistic Japanese shopping mall floor guide poster. It clearly displays the title グリーンモール　フロア案内 at the top. Below, show a vertical list with floors 5F, 4F, 3F, 2F, 1F, B1F, and for each, exactly the Japanese text from the card.body, including icons for toilets, exit, emergency exit, etc. The text must be sharp and fully legible, with high contrast. No gibberish."
         }
       ]
-    }
-  ],
-  "questions": [
-    {
-      "id": "r08_c01_q1",
-      "cardId": "RD_085",
-      "topic": "BICYCLE_PARKING",
-      "storeName": "さくら第２駐輪場",
-      "cat": "Reading",
-      "diff": "medium",
-      "prompt": "Read the document and answer.",
-      "jp": "自転車を1日だけ止めたいとき、いくらかかりますか。",
-      "opts": [
-        "200円",
-        "2,500円",
-        "無料"
-      ],
-      "ans": 0,
-      "exp": "「1日利用：200円」と書いてあるので、1日だけなら200円です。",
-      "cardImg": "images/reading_cards/RD_085.jpg",
-      "card": {
-        "type": "notice",
-        "badge": "駐輪場案内",
-        "title": "駐輪場利用について",
-        "body": "利用時間：6:00〜23:00\n1日利用：200円\n月ぎめ利用：2,500円\n利用にはステッカーが必要です\nステッカーなしの自転車は撤去します\n撤去自転車の返却は管理室まで"
-      },
-      "geminiPrompt": "A realistic Japanese bicycle parking lot notice board at a public facility. The sign is titled '駐輪場利用について' and displays the following text in clear, legible Japanese: '利用時間：6:00〜23:00\n1日利用：200円\n月ぎめ利用：2,500円\n利用にはステッカーが必要です\nステッカーなしの自転車は撤去します\n撤去自転車の返却は管理室まで'. The sign should use high-contrast colors and look official, with all Japanese text exactly as provided."
-    },
-    {
-      "id": "r08_c01_q2",
-      "cardId": "RD_085",
-      "topic": "BICYCLE_PARKING",
-      "storeName": "さくら第２駐輪場",
-      "cat": "Reading",
-      "diff": "medium",
-      "prompt": "Read the document and answer.",
-      "jp": "ステッカーがない自転車はどうなりますか。",
-      "opts": [
-        "利用できる",
-        "撤去される",
-        "無料になる"
-      ],
-      "ans": 1,
-      "exp": "「ステッカーなしの自転車は撤去します」とあるので、撤去されます。",
-      "cardImg": "images/reading_cards/RD_085.jpg",
-      "card": {
-        "type": "notice",
-        "badge": "駐輪場案内",
-        "title": "駐輪場利用について",
-        "body": "利用時間：6:00〜23:00\n1日利用：200円\n月ぎめ利用：2,500円\n利用にはステッカーが必要です\nステッカーなしの自転車は撤去します\n撤去自転車の返却は管理室まで"
-      },
-      "geminiPrompt": "A realistic Japanese bicycle parking lot notice board at a public facility. The sign is titled '駐輪場利用について' and displays the following text in clear, legible Japanese: '利用時間：6:00〜23:00\n1日利用：200円\n月ぎめ利用：2,500円\n利用にはステッカーが必要です\nステッカーなしの自転車は撤去します\n撤去自転車の返却は管理室まで'. The sign should use high-contrast colors and look official, with all Japanese text exactly as provided."
-    },
-    {
-      "id": "r08_c02_q1",
-      "cardId": "RD_086",
-      "topic": "POST_PACKAGE_FORM",
-      "storeName": "ゆうパック伝票",
-      "cat": "Reading",
-      "diff": "medium",
-      "prompt": "Read the document and answer.",
-      "jp": "この荷物は、いつ、どの時間に届けますか。",
-      "opts": [
-        "6月15日 18-20時",
-        "6月15日 午前中",
-        "6月16日 18-20時"
-      ],
-      "ans": 0,
-      "exp": "お届け日と時間帯の行に「6月15日（金）」と「18-20時」と書いてあります。",
-      "cardImg": "images/reading_cards/RD_086.jpg",
-      "card": {
-        "type": "notice",
-        "badge": "宅配伝票",
-        "title": "お届け希望日時・注意事項",
-        "body": "お届け日：6月15日（金）\n時間帯：18-20時\nワレモノ：はい\n代金引換：3,200円\n送り先：田中一郎 様\n電話：080-1234-5678"
-      },
-      "geminiPrompt": "A realistic Japanese postal parcel form (ゆうパック伝票) filled out by hand or printed, showing the section with delivery date, time slot, fragile item checkbox, and COD amount. Clearly display the Japanese text: お届け希望日時・注意事項, お届け日：6月15日（金）, 時間帯：18-20時, ワレモノ：はい, 代金引換：3,200円, 送り先：田中一郎 様, 電話：080-1234-5678. High contrast, all text sharp and readable, authentic postal form layout."
-    },
-    {
-      "id": "r08_c02_q2",
-      "cardId": "RD_086",
-      "topic": "POST_PACKAGE_FORM",
-      "storeName": "ゆうパック伝票",
-      "cat": "Reading",
-      "diff": "medium",
-      "prompt": "Read the document and answer.",
-      "jp": "この荷物はワレモノですか。また、代金引換はいくらですか。",
-      "opts": [
-        "いいえ、2,500円",
-        "はい、3,200円",
-        "はい、2,000円"
-      ],
-      "ans": 1,
-      "exp": "「ワレモノ：はい」と「代金引換：3,200円」と書いてあるので、正しい答えは2番です。",
-      "cardImg": "images/reading_cards/RD_086.jpg",
-      "card": {
-        "type": "notice",
-        "badge": "宅配伝票",
-        "title": "お届け希望日時・注意事項",
-        "body": "お届け日：6月15日（金）\n時間帯：18-20時\nワレモノ：はい\n代金引換：3,200円\n送り先：田中一郎 様\n電話：080-1234-5678"
-      },
-      "geminiPrompt": "A realistic Japanese postal parcel form (ゆうパック伝票) filled out by hand or printed, showing the section with delivery date, time slot, fragile item checkbox, and COD amount. Clearly display the Japanese text: お届け希望日時・注意事項, お届け日：6月15日（金）, 時間帯：18-20時, ワレモノ：はい, 代金引換：3,200円, 送り先：田中一郎 様, 電話：080-1234-5678. High contrast, all text sharp and readable, authentic postal form layout."
-    },
-    {
-      "id": "r08_c03_q1",
-      "cardId": "RD_087",
-      "topic": "CAMPAIGN_LOTTERY",
-      "storeName": "本町スーパー 抽選キャンペーン",
-      "cat": "Reading",
-      "diff": "medium",
-      "prompt": "Read the document and answer.",
-      "jp": "このキャンペーンに参加するには、どうすればいいですか。",
-      "opts": [
-        "1,500円以上買って、レシートをサービスカウンターに持っていく",
-        "何も買わなくても、応募できる",
-        "1,000円以上買えば、応募できる"
-      ],
-      "ans": 0,
-      "exp": "ドকুমেন্টে লেখা আছে: 参加条件：1,500円以上お買い上げの方 এবং 応募方法：レシートをサービスカウンターへ, তাই ১,৫০০ ইয়েনের বেশি কিনে রিসিট জমা দিতে হবে।",
-      "cardImg": "images/reading_cards/RD_087.jpg",
-      "card": {
-        "type": "notice",
-        "badge": "キャンペーン",
-        "title": "夏の抽選キャンペーンのお知らせ",
-        "body": "期間：6月10日〜6月25日\n参加条件：1,500円以上お買い上げの方\n応募方法：レシートをサービスカウンターへ\n賞品：A賞 お米5kg（10名）\nB賞 ギフトカード1,000円分（30名）\n当選発表：6月30日 店内掲示"
-      },
-      "geminiPrompt": "A realistic Japanese supermarket campaign poster on a bulletin board. Large, clear Japanese text with the heading 夏の抽選キャンペーンのお知らせ and the body: 期間：6月10日〜6月25日, 参加条件：1,500円以上お買い上げの方, 応募方法：レシートをサービスカウンターへ, 賞品：A賞 お米5kg（10名）, B賞 ギフトカード1,000円分（30名）, 当選発表：6月30日 店内掲示. Bright, attractive design, all Japanese text is sharp and legible."
-    },
-    {
-      "id": "r08_c03_q2",
-      "cardId": "RD_087",
-      "topic": "CAMPAIGN_LOTTERY",
-      "storeName": "本町スーパー 抽選キャンペーン",
-      "cat": "Reading",
-      "diff": "medium",
-      "prompt": "Read the document and answer.",
-      "jp": "B賞のギフトカードは何人がもらえますか。",
-      "opts": [
-        "10人",
-        "30人",
-        "100人"
-      ],
-      "ans": 1,
-      "exp": "賞品のところに書いて আছে: B賞 ギフトカード1,000円分（30名）, তাই ৩০ জন গিফট কার্ড পাবে।",
-      "cardImg": "images/reading_cards/RD_087.jpg",
-      "card": {
-        "type": "notice",
-        "badge": "キャンペーン",
-        "title": "夏の抽選キャンペーンのお知らせ",
-        "body": "期間：6月10日〜6月25日\n参加条件：1,500円以上お買い上げの方\n応募方法：レシートをサービスカウンターへ\n賞品：A賞 お米5kg（10名）\nB賞 ギフトカード1,000円分（30名）\n当選発表：6月30日 店内掲示"
-      },
-      "geminiPrompt": "A realistic Japanese supermarket campaign poster on a bulletin board. Large, clear Japanese text with the heading 夏の抽選キャンペーンのお知らせ and the body: 期間：6月10日〜6月25日, 参加条件：1,500円以上お買い上げの方, 応募方法：レシートをサービスカウンターへ, 賞品：A賞 お米5kg（10名）, B賞 ギフトカード1,000円分（30名）, 当選発表：6月30日 店内掲示. Bright, attractive design, all Japanese text is sharp and legible."
-    },
-    {
-      "id": "r08_c04_q1",
-      "cardId": "RD_088",
-      "topic": "SECOND_HAND_FREE",
-      "storeName": "さくら町 無料ゆずり板",
-      "cat": "Reading",
-      "diff": "medium",
-      "prompt": "Read the document and answer.",
-      "jp": "自転車をもらいたい人は、いつ行けばいいですか。",
-      "opts": [
-        "午前9時から12時まで",
-        "夕方18時以降",
-        "いつでもいい"
-      ],
-      "ans": 0,
-      "exp": "自転車の受け取り時間は「午前9時～12時」と書いてあります。",
-      "cardImg": "images/reading_cards/RD_088.jpg",
-      "card": {
-        "type": "notice",
-        "badge": "ゆずります",
-        "title": "無料でもらえます！",
-        "body": "◆電子レンジ　2018年製　きれいです\n　受け取り：さくら町1-5-8 夕方18時以降\n◆自転車　少し古い　こわれていません\n　受け取り：さくら町2-3-2 午前9時～12時\nどちらも無料です。"
-      },
-      "geminiPrompt": "A realistic Japanese community notice board for free second-hand items, titled '無料でもらえます！' at the top. Two item listings: one for a 2018 microwave (電子レンジ), pickup at さくら町1-5-8 after 18:00; and one for a used bicycle (自転車), pickup at さくら町2-3-2 between 9:00 and 12:00. Both are free. All Japanese text from the card.title and card.body is clearly visible, high contrast, no gibberish."
-    },
-    {
-      "id": "r08_c04_q2",
-      "cardId": "RD_088",
-      "topic": "SECOND_HAND_FREE",
-      "storeName": "さくら町 無料ゆずり板",
-      "cat": "Reading",
-      "diff": "medium",
-      "prompt": "Read the document and answer.",
-      "jp": "電子レンジをもらうには、どこへ行きますか。",
-      "opts": [
-        "さくら町2-3-2",
-        "さくら町1-5-8",
-        "さくら町3-1-1"
-      ],
-      "ans": 1,
-      "exp": "電子レンジの受け取り場所は「さくら町1-5-8」と書いてあります。",
-      "cardImg": "images/reading_cards/RD_088.jpg",
-      "card": {
-        "type": "notice",
-        "badge": "ゆずります",
-        "title": "無料でもらえます！",
-        "body": "◆電子レンジ　2018年製　きれいです\n　受け取り：さくら町1-5-8 夕方18時以降\n◆自転車　少し古い　こわれていません\n　受け取り：さくら町2-3-2 午前9時～12時\nどちらも無料です。"
-      },
-      "geminiPrompt": "A realistic Japanese community notice board for free second-hand items, titled '無料でもらえます！' at the top. Two item listings: one for a 2018 microwave (電子レンジ), pickup at さくら町1-5-8 after 18:00; and one for a used bicycle (自転車), pickup at さくら町2-3-2 between 9:00 and 12:00. Both are free. All Japanese text from the card.title and card.body is clearly visible, high contrast, no gibberish."
-    },
-    {
-      "id": "r08_c05_q1",
-      "cardId": "RD_089",
-      "topic": "ROOM_RENT_AD",
-      "storeName": "メゾンさくら 賃貸情報",
-      "cat": "Reading",
-      "diff": "medium",
-      "prompt": "Read the document and answer.",
-      "jp": "この部屋の家賃と管理費を合わせると、毎月いくらですか。",
-      "opts": [
-        "51,000円",
-        "48,000円",
-        "3,000円"
-      ],
-      "ans": 0,
-      "exp": "家賃48,000円と管理費3,000円を足すと、合計51,000円になります。",
-      "cardImg": "images/reading_cards/RD_089.jpg",
-      "card": {
-        "type": "notice",
-        "badge": "賃貸案内",
-        "title": "ワンルーム 入居者募集",
-        "body": "家賃：48,000円／月\n管理費：3,000円\n敷金：1ヶ月分\n駅から徒歩7分\n2階・南向き\nペット不可\n即入居可"
-      },
-      "geminiPrompt": "A realistic Japanese apartment rental notice posted on a bulletin board. The document is titled 'ワンルーム 入居者募集' and lists details in clear Japanese: 家賃：48,000円／月, 管理費：3,000円, 敷金：1ヶ月分, 駅から徒歩7分, 2階・南向き, ペット不可, 即入居可. The text is legible, with a neat layout, high contrast, and no gibberish."
-    },
-    {
-      "id": "r08_c05_q2",
-      "cardId": "RD_089",
-      "topic": "ROOM_RENT_AD",
-      "storeName": "メゾンさくら 賃貸情報",
-      "cat": "Reading",
-      "diff": "medium",
-      "prompt": "Read the document and answer.",
-      "jp": "この部屋はどのような人は入れませんか。",
-      "opts": [
-        "学生",
-        "ペットを飼っている人",
-        "すぐ住みたい人"
-      ],
-      "ans": 1,
-      "exp": "「ペット不可」と書いてあるので、ペットを飼っている人は入れません。",
-      "cardImg": "images/reading_cards/RD_089.jpg",
-      "card": {
-        "type": "notice",
-        "badge": "賃貸案内",
-        "title": "ワンルーム 入居者募集",
-        "body": "家賃：48,000円／月\n管理費：3,000円\n敷金：1ヶ月分\n駅から徒歩7分\n2階・南向き\nペット不可\n即入居可"
-      },
-      "geminiPrompt": "A realistic Japanese apartment rental notice posted on a bulletin board. The document is titled 'ワンルーム 入居者募集' and lists details in clear Japanese: 家賃：48,000円／月, 管理費：3,000円, 敷金：1ヶ月分, 駅から徒歩7分, 2階・南向き, ペット不可, 即入居可. The text is legible, with a neat layout, high contrast, and no gibberish."
-    },
-    {
-      "id": "r08_c06_q1",
-      "cardId": "RD_090",
-      "topic": "SALARY_TIMESHEET",
-      "storeName": "さくらカフェ　給与明細",
-      "cat": "Reading",
-      "diff": "medium",
-      "prompt": "Read the document and answer.",
-      "jp": "モハメドさんの5月の残業時間は何時間ですか。",
-      "opts": [
-        "8時間",
-        "12時間",
-        "72時間"
-      ],
-      "ans": 0,
-      "exp": "「残業時間：8時間」と書いてあります。",
-      "cardImg": "images/reading_cards/RD_090.jpg",
-      "card": {
-        "type": "notice",
-        "badge": "給与明細",
-        "title": "2024年5月　アルバイト給与明細",
-        "body": "氏名：モハメド　アリ\n勤務日数：12日\n勤務時間：72時間\n時給：1,050円\n残業時間：8時間（時給1,313円）\n支給合計：86,504円\n交通費：3,000円"
-      },
-      "geminiPrompt": "A realistic Japanese salary slip (給与明細) from a small cafe named 'さくらカフェ'. It is for May 2024, for a part-time worker named モハメド アリ. The slip shows: 氏名：モハメド アリ, 勤務日数：12日, 勤務時間：72時間, 時給：1,050円, 残業時間：8時間（時給1,313円）, 支給合計：86,504円, 交通費：3,000円. The text is clear, with neat columns, and the document looks official and simple."
-    },
-    {
-      "id": "r08_c06_q2",
-      "cardId": "RD_090",
-      "topic": "SALARY_TIMESHEET",
-      "storeName": "さくらカフェ　給与明細",
-      "cat": "Reading",
-      "diff": "medium",
-      "prompt": "Read the document and answer.",
-      "jp": "モハメドさんの時給はいくらですか。",
-      "opts": [
-        "1,313円",
-        "1,050円",
-        "3,000円"
-      ],
-      "ans": 1,
-      "exp": "「時給：1,050円」と明記されています。",
-      "cardImg": "images/reading_cards/RD_090.jpg",
-      "card": {
-        "type": "notice",
-        "badge": "給与明細",
-        "title": "2024年5月　アルバイト給与明細",
-        "body": "氏名：モハメド　アリ\n勤務日数：12日\n勤務時間：72時間\n時給：1,050円\n残業時間：8時間（時給1,313円）\n支給合計：86,504円\n交通費：3,000円"
-      },
-      "geminiPrompt": "A realistic Japanese salary slip (給与明細) from a small cafe named 'さくらカフェ'. It is for May 2024, for a part-time worker named モハメド アリ. The slip shows: 氏名：モハメド アリ, 勤務日数：12日, 勤務時間：72時間, 時給：1,050円, 残業時間：8時間（時給1,313円）, 支給合計：86,504円, 交通費：3,000円. The text is clear, with neat columns, and the document looks official and simple."
-    },
-    {
-      "id": "r08_c07_q1",
-      "cardId": "RD_091",
-      "topic": "POOL_ONSEN_RULE",
-      "storeName": "さくら温泉プール",
-      "cat": "Reading",
-      "diff": "medium",
-      "prompt": "Read the document and answer.",
-      "jp": "プールに入るとき、どれが必要ですか。",
-      "opts": [
-        "スイムキャップ",
-        "タオル",
-        "スマートフォン"
-      ],
-      "ans": 0,
-      "exp": "１行目に「必ずスイムキャップをかぶってください」と書いてあります。",
-      "cardImg": "images/reading_cards/RD_091.jpg",
-      "card": {
-        "type": "notice",
-        "badge": "利用ルール",
-        "title": "プール・温泉ご利用の注意",
-        "body": "1. プールでは必ずスイムキャップをかぶってください。\n2. タトゥーのある方はご利用できません。\n3. 入る前にシャワーをあびてください。\n4. スマートフォンの使用は禁止です。\n5. 温泉は午後10時まで利用できます。"
-      },
-      "geminiPrompt": "A realistic Japanese notice board posted at a swimming pool and onsen facility. The sign is titled 'プール・温泉ご利用の注意' and lists 5 rules in clear Japanese text: 1. プールでは必ずスイムキャップをかぶってください。 2. タトゥーのある方はご利用できません。 3. 入る前にシャワーをあびてください。 4. スマートフォンの使用は禁止です。 5. 温泉は午後10時まで利用できます。 The document is clean, high-contrast, and all Japanese text is legible and matches exactly."
-    },
-    {
-      "id": "r08_c07_q2",
-      "cardId": "RD_091",
-      "topic": "POOL_ONSEN_RULE",
-      "storeName": "さくら温泉プール",
-      "cat": "Reading",
-      "diff": "medium",
-      "prompt": "Read the document and answer.",
-      "jp": "タトゥーがある人は、さくら温泉プールを使えますか。",
-      "opts": [
-        "はい、使えます。",
-        "いいえ、使えません。",
-        "午後10時まで使えます。"
-      ],
-      "ans": 1,
-      "exp": "２行目に「タトゥーのある方はご利用できません」と書いてあります。",
-      "cardImg": "images/reading_cards/RD_091.jpg",
-      "card": {
-        "type": "notice",
-        "badge": "利用ルール",
-        "title": "プール・温泉ご利用の注意",
-        "body": "1. プールでは必ずスイムキャップをかぶってください。\n2. タトゥーのある方はご利用できません。\n3. 入る前にシャワーをあびてください。\n4. スマートフォンの使用は禁止です。\n5. 温泉は午後10時まで利用できます。"
-      },
-      "geminiPrompt": "A realistic Japanese notice board posted at a swimming pool and onsen facility. The sign is titled 'プール・温泉ご利用の注意' and lists 5 rules in clear Japanese text: 1. プールでは必ずスイムキャップをかぶってください。 2. タトゥーのある方はご利用できません。 3. 入る前にシャワーをあびてください。 4. スマートフォンの使用は禁止です。 5. 温泉は午後10時まで利用できます。 The document is clean, high-contrast, and all Japanese text is legible and matches exactly."
-    },
-    {
-      "id": "c01_c08_q1",
-      "couponId": "CPN_008",
-      "storeName": "星空カフェ",
-      "cat": "Reading",
-      "diff": "easy",
-      "prompt": "Read the coupon and answer.",
-      "jp": "2026年12月15日に カフェで コーヒーを 300円で 買います。この クーポンは 使えますか。",
-      "opts": [
-        "はい、使えます。",
-        "いいえ、使えません。",
-        "わかりません。"
-      ],
-      "ans": 0,
-      "exp": "কুপনের ব্যবহার শর্তে ১ ডিসেম্বর থেকে ৩১ ডিসেম্বর ২০২৬ পর্যন্ত দেওয়া আছে, তাই ১৫ ডিসেম্বর ব্যবহার করা যাবে।",
-      "cardImg": "images/reading_cards/CPN_008.jpg",
-      "card": {
-        "type": "coupon",
-        "badge": "割引券",
-        "title": "全品 10% OFF",
-        "body": "全品 10% OFF\n有効期限: 2026年12月31日\n利用条件: 2026年12月1日から2026年12月31日まで\n対象外: すでに割引された商品\n注意事項: 1回のご来店につき1枚まで"
-      },
-      "geminiPrompt": "Create a realistic flat‑lay Japanese coupon card for a café named \"星空カフェ\". The card should display the badge \"割引券\", the title \"全品 10% OFF\" and the body text exactly as provided, with clear, legible Japanese characters. Use a clean white background, high contrast black text, and include typical coupon elements like a border and a small logo placeholder. Render the card as a digital UI coupon, front‑facing, with no extra graphics or gibberish.",
-      "cardId": "CPN_008",
-      "topic": "COUPON"
-    },
-    {
-      "id": "c01_c08_q2",
-      "couponId": "CPN_008",
-      "storeName": "星空カフェ",
-      "cat": "Reading",
-      "diff": "easy",
-      "prompt": "Read the coupon and answer.",
-      "jp": "この クーポンで すでに 割引された ケーキを 買うと 割引されますか。",
-      "opts": [
-        "はい、割引されます。",
-        "いいえ、割引されません。",
-        "場合によります。"
-      ],
-      "ans": 1,
-      "exp": "কুপনে \"対象外: すでに割引された商品\" বলা আছে, তাই ইতিমধ্যে ছাড়যুক্ত কেকের ওপর আর ছাড় পাওয়া যাবে না।",
-      "cardImg": "images/reading_cards/CPN_008.jpg",
-      "card": {
-        "type": "coupon",
-        "badge": "割引券",
-        "title": "全品 10% OFF",
-        "body": "全品 10% OFF\n有効期限: 2026年12月31日\n利用条件: 2026年12月1日から2026年12月31日まで\n対象外: すでに割引された商品\n注意事項: 1回のご来店につき1枚まで"
-      },
-      "geminiPrompt": "Create a realistic flat‑lay Japanese coupon card for a café named \"星空カフェ\". The card should display the badge \"割引券\", the title \"全品 10% OFF\" and the body text exactly as provided, with clear, legible Japanese characters. Use a clean white background, high contrast black text, and include typical coupon elements like a border and a small logo placeholder. Render the card as a digital UI coupon, front‑facing, with no extra graphics or gibberish.",
-      "cardId": "CPN_008",
-      "topic": "COUPON"
-    },
-    {
-      "id": "r08_c09_q1",
-      "cardId": "RD_093",
-      "topic": "COUPON",
-      "storeName": "スーパーひまわり クーポン券",
-      "cat": "Reading",
-      "diff": "medium",
-      "prompt": "Read the document and answer.",
-      "jp": "このクーポンはどの曜日に使えませんか。",
-      "opts": [
-        "火曜日",
-        "水曜日",
-        "土曜日"
-      ],
-      "ans": 0,
-      "exp": "「毎週火曜日は使用できません」と書いてあるので、火曜日に使えません。",
-      "cardImg": "images/reading_cards/RD_093.jpg",
-      "card": {
-        "type": "notice",
-        "badge": "クーポン",
-        "title": "500円割引クーポン",
-        "body": "1,500円以上お買い上げで500円引き\n有効期限：2024年7月31日まで\n毎週火曜日は使用できません\n酒・タバコは対象外\n他の割引と併用不可\nレジでご提示ください"
-      },
-      "geminiPrompt": "A realistic Japanese supermarket coupon with a bold header '500円割引クーポン'. The body text clearly shows: '1,500円以上お買い上げで500円引き', '有効期限：2024年7月31日まで', '毎週火曜日は使用できません', '酒・タバコは対象外', '他の割引と併用不可', 'レジでご提示ください'. The layout is clean, high-contrast, and all Japanese text is legible."
-    },
-    {
-      "id": "r08_c09_q2",
-      "cardId": "RD_093",
-      "topic": "COUPON",
-      "storeName": "スーパーひまわり クーポン券",
-      "cat": "Reading",
-      "diff": "medium",
-      "prompt": "Read the document and answer.",
-      "jp": "クーポンを使うために、最低いくら買い物をしなければなりませんか。",
-      "opts": [
-        "500円",
-        "1,500円",
-        "2,000円"
-      ],
-      "ans": 1,
-      "exp": "「1,500円以上お買い上げで500円引き」とあるので、1,500円以上買う必要があります。",
-      "cardImg": "images/reading_cards/RD_093.jpg",
-      "card": {
-        "type": "notice",
-        "badge": "クーポン",
-        "title": "500円割引クーポン",
-        "body": "1,500円以上お買い上げで500円引き\n有効期限：2024年7月31日まで\n毎週火曜日は使用できません\n酒・タバコは対象外\n他の割引と併用不可\nレジでご提示ください"
-      },
-      "geminiPrompt": "A realistic Japanese supermarket coupon with a bold header '500円割引クーポン'. The body text clearly shows: '1,500円以上お買い上げで500円引き', '有効期限：2024年7月31日まで', '毎週火曜日は使用できません', '酒・タバコは対象外', '他の割引と併用不可', 'レジでご提示ください'. The layout is clean, high-contrast, and all Japanese text is legible."
-    },
-    {
-      "id": "r08_c10_q1",
-      "cardId": "RD_094",
-      "topic": "STORE_SALE",
-      "storeName": "ドラッグストア すみれ町店",
-      "cat": "Reading",
-      "diff": "medium",
-      "prompt": "Read the document and answer.",
-      "jp": "このセールで、化粧品を会員カードで買うと、どうなりますか。",
-      "opts": [
-        "2割引と5%OFFの両方があります。",
-        "2つ買うと1つ無料になります。",
-        "日用品と食品も安くなります。"
-      ],
-      "ans": 0,
-      "exp": "「全ての化粧品 2割引」と「会員カードで さらに5%OFF」と書いてあります。",
-      "cardImg": "images/reading_cards/RD_094.jpg",
-      "card": {
-        "type": "notice",
-        "badge": "セール",
-        "title": "夏の大セール！",
-        "body": "6月15日〜6月20日\n全ての化粧品 2割引\n会員カードで さらに5%OFF\n※日用品・食品は割引対象外\n2つ買うと1つ無料（シャンプーのみ）\nぜひご利用ください！"
-      },
-      "geminiPrompt": "A realistic Japanese drugstore sale poster displayed at the entrance. The poster has the title '夏の大セール！' at the top, and below it, clear, legible Japanese text as follows: '6月15日〜6月20日\n全ての化粧品 2割引\n会員カードで さらに5%OFF\n※日用品・食品は割引対象外\n2つ買うと1つ無料（シャンプーのみ）\nぜひご利用ください！'. Use bright colors, high contrast, and ensure all Japanese text is sharp and readable, with no gibberish."
-    },
-    {
-      "id": "r08_c10_q2",
-      "cardId": "RD_094",
-      "topic": "STORE_SALE",
-      "storeName": "ドラッグストア すみれ町店",
-      "cat": "Reading",
-      "diff": "medium",
-      "prompt": "Read the document and answer.",
-      "jp": "シャンプーを2つ買うと、どうなりますか。",
-      "opts": [
-        "2割引になります。",
-        "1つ無料でもらえます。",
-        "5%OFFだけです。"
-      ],
-      "ans": 1,
-      "exp": "「2つ買うと1つ無料（シャンプーのみ）」と書いてあります。",
-      "cardImg": "images/reading_cards/RD_094.jpg",
-      "card": {
-        "type": "notice",
-        "badge": "セール",
-        "title": "夏の大セール！",
-        "body": "6月15日〜6月20日\n全ての化粧品 2割引\n会員カードで さらに5%OFF\n※日用品・食品は割引対象外\n2つ買うと1つ無料（シャンプーのみ）\nぜひご利用ください！"
-      },
-      "geminiPrompt": "A realistic Japanese drugstore sale poster displayed at the entrance. The poster has the title '夏の大セール！' at the top, and below it, clear, legible Japanese text as follows: '6月15日〜6月20日\n全ての化粧品 2割引\n会員カードで さらに5%OFF\n※日用品・食品は割引対象外\n2つ買うと1つ無料（シャンプーのみ）\nぜひご利用ください！'. Use bright colors, high contrast, and ensure all Japanese text is sharp and readable, with no gibberish."
-    },
-    {
-      "id": "r08_c11_q1",
-      "cardId": "RD_095",
-      "topic": "MENU",
-      "storeName": "カフェ もも メニュー",
-      "cat": "Reading",
-      "diff": "medium",
-      "prompt": "Read the document and answer.",
-      "jp": "今、ランチタイムにサンドイッチセットを注文できますか。",
-      "opts": [
-        "いいえ、できません。",
-        "はい、できます。",
-        "14:30以降ならできます。"
-      ],
-      "ans": 0,
-      "exp": "Aセット（サンドイッチ）は「売り切れ」と書いてあるので、注文できません。",
-      "cardImg": "images/reading_cards/RD_095.jpg",
-      "card": {
-        "type": "menu",
-        "badge": "メニュー",
-        "title": "ランチセットメニュー",
-        "body": "Aセット：サンドイッチ＋サラダ＋ドリンク　税込750円\nBセット：カレーライス＋スープ＋ドリンク　税込850円\n※ランチタイム 11:00〜14:30\n大盛り＋100円\nBセットは卵アレルギーの方はご注意ください\nAセット 売り切れ"
-      },
-      "geminiPrompt": "A realistic Japanese cafe lunch menu printed on a single page, with the title 'ランチセットメニュー' at the top. The menu lists two sets: 'Aセット：サンドイッチ＋サラダ＋ドリンク　税込750円' and 'Bセット：カレーライス＋スープ＋ドリンク　税込850円'. Below, it says '※ランチタイム 11:00〜14:30', '大盛り＋100円', 'Bセットは卵アレルギーの方はご注意ください', and 'Aセット 売り切れ'. All Japanese text is clear, legible, and high contrast. No gibberish."
-    },
-    {
-      "id": "r08_c11_q2",
-      "cardId": "RD_095",
-      "topic": "MENU",
-      "storeName": "カフェ もも メニュー",
-      "cat": "Reading",
-      "diff": "medium",
-      "prompt": "Read the document and answer.",
-      "jp": "Bセットを大盛りにすると、いくらになりますか。",
-      "opts": [
-        "850円",
-        "950円",
-        "750円"
-      ],
-      "ans": 1,
-      "exp": "Bセットは850円で、大盛りは＋100円なので、合計950円になります。",
-      "cardImg": "images/reading_cards/RD_095.jpg",
-      "card": {
-        "type": "menu",
-        "badge": "メニュー",
-        "title": "ランチセットメニュー",
-        "body": "Aセット：サンドイッチ＋サラダ＋ドリンク　税込750円\nBセット：カレーライス＋スープ＋ドリンク　税込850円\n※ランチタイム 11:00〜14:30\n大盛り＋100円\nBセットは卵アレルギーの方はご注意ください\nAセット 売り切れ"
-      },
-      "geminiPrompt": "A realistic Japanese cafe lunch menu printed on a single page, with the title 'ランチセットメニュー' at the top. The menu lists two sets: 'Aセット：サンドイッチ＋サラダ＋ドリンク　税込750円' and 'Bセット：カレーライス＋スープ＋ドリンク　税込850円'. Below, it says '※ランチタイム 11:00〜14:30', '大盛り＋100円', 'Bセットは卵アレルギーの方はご注意ください', and 'Aセット 売り切れ'. All Japanese text is clear, legible, and high contrast. No gibberish."
-    },
-    {
-      "id": "r08_c12_q1",
-      "cardId": "RD_096",
-      "topic": "STORE_NOTICE",
-      "storeName": "ブックショップ青空 お知らせ",
-      "cat": "Reading",
-      "diff": "medium",
-      "prompt": "Read the document and answer.",
-      "jp": "ブックショップ青空は6月15日に営業していますか。",
-      "opts": [
-        "いいえ、休業です。",
-        "はい、営業しています。",
-        "午後だけ営業します。"
-      ],
-      "ans": 0,
-      "exp": "「6月15日（金）は棚卸しのため休業します。」と書いてあるので、その日はお店が閉まっています。",
-      "cardImg": "images/reading_cards/RD_096.jpg",
-      "card": {
-        "type": "notice",
-        "badge": "お知らせ",
-        "title": "営業時間・臨時休業のお知らせ",
-        "body": "いつもご利用ありがとうございます。\n営業時間：10:00〜19:00\n定休日：毎週火曜日\n6月15日（金）は棚卸しのため休業します。\n6月16日（土）は通常営業します。\nご迷惑をおかけしますが、よろしくお願いいたします。"
-      },
-      "geminiPrompt": "A realistic Japanese bookstore notice posted near the entrance. The sign is on white paper with blue border, clear black text. It displays the EXACT Japanese text: title '営業時間・臨時休業のお知らせ' at the top, then the body lines about regular hours, closed day (火曜日), special closure on June 15th, and normal business on June 16th. All text is sharp and legible, with a neat, authentic layout."
-    },
-    {
-      "id": "r08_c12_q2",
-      "cardId": "RD_096",
-      "topic": "STORE_NOTICE",
-      "storeName": "ブックショップ青空 お知らせ",
-      "cat": "Reading",
-      "diff": "medium",
-      "prompt": "Read the document and answer.",
-      "jp": "このお店は毎週いつ休みですか。",
-      "opts": [
-        "月曜日",
-        "火曜日",
-        "土曜日"
-      ],
-      "ans": 1,
-      "exp": "「定休日：毎週火曜日」とあるので、毎週火曜日に休みです。",
-      "cardImg": "images/reading_cards/RD_096.jpg",
-      "card": {
-        "type": "notice",
-        "badge": "お知らせ",
-        "title": "営業時間・臨時休業のお知らせ",
-        "body": "いつもご利用ありがとうございます。\n営業時間：10:00〜19:00\n定休日：毎週火曜日\n6月15日（金）は棚卸しのため休業します。\n6月16日（土）は通常営業します。\nご迷惑をおかけしますが、よろしくお願いいたします。"
-      },
-      "geminiPrompt": "A realistic Japanese bookstore notice posted near the entrance. The sign is on white paper with blue border, clear black text. It displays the EXACT Japanese text: title '営業時間・臨時休業のお知らせ' at the top, then the body lines about regular hours, closed day (火曜日), special closure on June 15th, and normal business on June 16th. All text is sharp and legible, with a neat, authentic layout."
     }
   ]
 }

@@ -1,1221 +1,615 @@
 {
   "id": "r03",
-  "title": "Reading Bank #03 · Town Life: Shops, Apartments & Trash",
-  "tier": "medium",
-  "subtitle": "12 Cards · 24 Questions · Medium Tier",
+  "title": "Reading Bank #03 · Mixed Real-Life CBT II",
+  "subtitle": "12 Cards · 24 Questions · Hard Tier",
+  "tier": "hard",
   "timeMin": 20,
   "sections": [
     {
-      "name": "JFT Reading Topics",
-      "timeMin": 20,
+      "id": "s4",
+      "name": "Reading Comprehension",
       "questions": [
         {
-          "id": "r03_c01_q1",
-          "cardId": "RD_025",
-          "topic": "WEATHER",
-          "storeName": "東京 天気予報",
+          "id": "r14_c03_q1",
+          "cardId": "RD_159",
+          "topic": "SIGN_BOARD",
+          "storeName": "オフィス入口ドア",
           "cat": "Reading",
-          "diff": "medium",
+          "diff": "hard",
           "prompt": "Read the document and answer.",
-          "jp": "明日は洗濯をどこでしますか。",
+          "jp": "6月8日の10時にこのドアを使いたいです。どうしたらいいですか？",
           "opts": [
-            "外で",
-            "部屋の中で",
-            "コインランドリーで"
+            "北側ドアを使います。",
+            "このドアを押して開けます。",
+            "しばらく待ちます。"
           ],
           "ans": 0,
-          "exp": "文書に「洗濯: 外干しOK」と書いてあるので、外で洗濯をします。",
-          "cardImg": "images/reading_cards/RD_025.jpg",
+          "exp": "修理中は「通常の出入りは北側ドアをご利用ください」と書いてあります。",
+          "cardImg": "images/reading_cards/RD_159.jpg",
           "card": {
             "type": "notice",
-            "badge": "天気予報",
-            "title": "明日の天気 (10月15日 月)",
-            "body": "天気: 晴れ\n最高気温: 24度\n最低気温: 15度\n風: 北西の風 2メートル\n洗濯: 外干しOK\n傘: 不要"
+            "badge": "張り紙",
+            "title": "ドア故障中　使用禁止",
+            "body": "このドアは現在故障中です。\n6月8日（土）9:00〜18:00 修理作業を行います。\n修理中は出入口として使えません。\n非常時のみ使用可（押して開けてください）。\n通常の出入りは北側ドアをご利用ください。\nご協力をお願いいたします。"
           },
-          "geminiPrompt": "A clean, modern digital weather forecast card design for a Japanese mobile app or website. White background with light blue accents. The header '明日の天気 (10月15日 月)' is in bold black text. Below, a large sun icon indicates '晴れ' (Sunny). The temperature range '24度' (High) and '15度' (Low) are displayed prominently in large font. Wind information '北西の風 2メートル' is shown with a small wind icon. At the bottom, two icons: a clothesline icon with text '洗濯: 外干しOK' and a crossed-out umbrella icon with text '傘: 不要'. The layout is structured, high contrast, and legible."
+          "geminiPrompt": "A realistic Japanese office entrance door with a taped notice. The notice has a bold header 'ドア故障中　使用禁止' and below it, six crisp lines of Japanese text exactly as in the card.body, high contrast, clear font. The sign should look official and easy to read, with no gibberish."
         },
         {
-          "id": "r03_c01_q2",
-          "cardId": "RD_025",
-          "topic": "WEATHER",
-          "storeName": "東京 天気予報",
+          "id": "r14_c03_q2",
+          "cardId": "RD_159",
+          "topic": "SIGN_BOARD",
+          "storeName": "オフィス入口ドア",
           "cat": "Reading",
-          "diff": "medium",
+          "diff": "hard",
           "prompt": "Read the document and answer.",
-          "jp": "明日の最高気温と最低気温の差は何度ですか。",
+          "jp": "火事が起きた場合、このドアはどう使いますか？",
           "opts": [
-            "8度",
-            "9度",
-            "10度"
+            "使えません。",
+            "押して開けます。",
+            "北側ドアを使います。"
           ],
           "ans": 1,
-          "exp": "最高気温は24度、最低気温は15度です。24から15を引くと9度になります。",
-          "cardImg": "images/reading_cards/RD_025.jpg",
+          "exp": "「非常時のみ使用可（押して開けてください）」と書いてあるので、火事の時は押して開けます。",
+          "cardImg": "images/reading_cards/RD_159.jpg",
           "card": {
             "type": "notice",
-            "badge": "天気予報",
-            "title": "明日の天気 (10月15日 月)",
-            "body": "天気: 晴れ\n最高気温: 24度\n最低気温: 15度\n風: 北西の風 2メートル\n洗濯: 外干しOK\n傘: 不要"
+            "badge": "張り紙",
+            "title": "ドア故障中　使用禁止",
+            "body": "このドアは現在故障中です。\n6月8日（土）9:00〜18:00 修理作業を行います。\n修理中は出入口として使えません。\n非常時のみ使用可（押して開けてください）。\n通常の出入りは北側ドアをご利用ください。\nご協力をお願いいたします。"
           },
-          "geminiPrompt": "A clean, modern digital weather forecast card design for a Japanese mobile app or website. White background with light blue accents. The header '明日の天気 (10月15日 月)' is in bold black text. Below, a large sun icon indicates '晴れ' (Sunny). The temperature range '24度' (High) and '15度' (Low) are displayed prominently in large font. Wind information '北西の風 2メートル' is shown with a small wind icon. At the bottom, two icons: a clothesline icon with text '洗濯: 外干しOK' and a crossed-out umbrella icon with text '傘: 不要'. The layout is structured, high contrast, and legible."
+          "geminiPrompt": "A realistic Japanese office entrance door with a taped notice. The notice has a bold header 'ドア故障中　使用禁止' and below it, six crisp lines of Japanese text exactly as in the card.body, high contrast, clear font. The sign should look official and easy to read, with no gibberish."
         },
         {
-          "id": "r03_c02_q1",
-          "cardId": "RD_026",
-          "topic": "DISASTER_NOTICE",
-          "storeName": "ひまわり町 防災課",
+          "id": "r14_c04_q1",
+          "cardId": "RD_160",
+          "topic": "ATM_MACHINE",
+          "storeName": "さくら銀行ATM画面",
           "cat": "Reading",
-          "diff": "medium",
+          "diff": "hard",
           "prompt": "Read the document and answer.",
-          "jp": "地震が起きたとき、どこに避難すればいいですか。",
+          "jp": "土曜日の19時に3万円を引き出すと、手数料はいくらかかりますか。",
           "opts": [
-            "町立第一中学校",
-            "町立第一小学校",
-            "町役場"
+            "110円",
+            "0円",
+            "220円"
+          ],
+          "ans": 0,
+          "exp": "土日祝は手数料110円がかかると書いてあります。",
+          "cardImg": "images/reading_cards/RD_160.jpg",
+          "card": {
+            "type": "notice",
+            "badge": "ATM案内",
+            "title": "現金引き出しご利用案内",
+            "body": "1. 「引き出し」ボタンを押してください。\n2. キャッシュカードを入れてください。\n3. 4桁の暗証番号を入力してください。\n4. 金額を選び、「確認」ボタンを押します。\n※平日18時以降と土日祝は手数料110円がかかります。\n※1回の引き出し限度額は5万円までです。\n※暗証番号を3回間違えるとカードが使えなくなります。"
+          },
+          "geminiPrompt": "A realistic Japanese ATM machine touchscreen interface showing a step-by-step instruction notice. The screen displays the header '現金引き出しご利用案内' and the following steps: 1. 「引き出し」ボタンを押してください。2. キャッシュカードを入れてください。3. 4桁の暗証番号を入力してください。4. 金額を選び、「確認」ボタンを押します。 At the bottom, smaller text: ※平日18時以降と土日祝は手数料110円がかかります。※1回の引き出し限度額は5万円までです。※暗証番号を3回間違えるとカードが使えなくなります。 The Japanese text should be clear, legible, and high-contrast, on a realistic ATM screen."
+        },
+        {
+          "id": "r14_c04_q2",
+          "cardId": "RD_160",
+          "topic": "ATM_MACHINE",
+          "storeName": "さくら銀行ATM画面",
+          "cat": "Reading",
+          "diff": "hard",
+          "prompt": "Read the document and answer.",
+          "jp": "暗証番号を2回間違えたら、どうなりますか。",
+          "opts": [
+            "カードが使えなくなる",
+            "もう1回入力できる",
+            "手数料がかかる"
           ],
           "ans": 1,
-          "exp": "文書の「避難所：町立第一小学校」という行から、第一小学校が避難場所だとわかります。",
-          "cardImg": "images/reading_cards/RD_026.jpg",
+          "exp": "3回間違えると使えなくなるので、2回ならもう1回入力できます。",
+          "cardImg": "images/reading_cards/RD_160.jpg",
           "card": {
             "type": "notice",
-            "badge": "避難所",
-            "title": "地震・台風 避難所のご案内",
-            "body": "避難所：町立第一小学校\n開放時間：地震・台風発生時\n対象者：町民全員\n持ち物：水・食料・着替え\n注意：車での入場は禁止です"
+            "badge": "ATM案内",
+            "title": "現金引き出しご利用案内",
+            "body": "1. 「引き出し」ボタンを押してください。\n2. キャッシュカードを入れてください。\n3. 4桁の暗証番号を入力してください。\n4. 金額を選び、「確認」ボタンを押します。\n※平日18時以降と土日祝は手数料110円がかかります。\n※1回の引き出し限度額は5万円までです。\n※暗証番号を3回間違えるとカードが使えなくなります。"
           },
-          "geminiPrompt": "A realistic Japanese municipal disaster safety notice poster. White background with a clean, official layout. Top header in bold black Japanese text: '地震・台風 避難所のご案内'. Below, a list of details in clear, legible Japanese font: '避難所：町立第一小学校', '開放時間：地震・台風発生時', '対象者：町民全員', '持ち物：水・食料・着替え', '注意：車での入場は禁止です'. High contrast, no gibberish, authentic government document style."
+          "geminiPrompt": "A realistic Japanese ATM machine touchscreen interface showing a step-by-step instruction notice. The screen displays the header '現金引き出しご利用案内' and the following steps: 1. 「引き出し」ボタンを押してください。2. キャッシュカードを入れてください。3. 4桁の暗証番号を入力してください。4. 金額を選び、「確認」ボタンを押します。 At the bottom, smaller text: ※平日18時以降と土日祝は手数料110円がかかります。※1回の引き出し限度額は5万円までです。※暗証番号を3回間違えるとカードが使えなくなります。 The Japanese text should be clear, legible, and high-contrast, on a realistic ATM screen."
         },
         {
-          "id": "r03_c02_q2",
-          "cardId": "RD_026",
-          "topic": "DISASTER_NOTICE",
-          "storeName": "ひまわり町 防災課",
+          "id": "r14_c05_q1",
+          "cardId": "RD_161",
+          "topic": "APPLIANCE_GUIDE",
+          "storeName": "パナソニック洗濯機 操作パネル",
           "cat": "Reading",
-          "diff": "medium",
+          "diff": "hard",
           "prompt": "Read the document and answer.",
-          "jp": "避難所に行くとき、車を使うことはできますか。",
+          "jp": "「お急ぎ」コースを使いたいとき、予約ボタンは使えますか。",
           "opts": [
-            "はい、できます。",
-            "いいえ、できません。",
-            "夜だけできます。"
+            "いいえ、使えません。",
+            "はい、使えます。",
+            "水量ボタンを使います。"
+          ],
+          "ans": 0,
+          "exp": "※「お急ぎ」コースは予約不可 と書いてあるので、予約ボタンは使えません。",
+          "cardImg": "images/reading_cards/RD_161.jpg",
+          "card": {
+            "type": "notice",
+            "badge": "使い方",
+            "title": "洗濯機の使い方ガイド",
+            "body": "1. 電源ボタンを押します。\n2. 「標準」「お急ぎ」「おしゃれ着」からコースを選びます。\n3. 水量ボタンで水の量を設定します。\n4. 「予約」ボタンで1〜9時間後にスタート可能。\n5. 「スタート」ボタンを押すと運転開始。\n※「お急ぎ」コースは予約不可。\n※「おしゃれ着」コースは水量「中」以下のみ。"
+          },
+          "geminiPrompt": "A realistic Japanese washing machine control panel instruction sticker, with clear, legible Japanese text as in the card: title '洗濯機の使い方ガイド' and the body instructions exactly as written, with numbered steps, two asterisked notes, and button names in Japanese. The layout should look like a real home appliance guide, high contrast, no gibberish."
+        },
+        {
+          "id": "r14_c05_q2",
+          "cardId": "RD_161",
+          "topic": "APPLIANCE_GUIDE",
+          "storeName": "パナソニック洗濯機 操作パネル",
+          "cat": "Reading",
+          "diff": "hard",
+          "prompt": "Read the document and answer.",
+          "jp": "「おしゃれ着」コースを使うとき、水量はどう設定しますか。",
+          "opts": [
+            "水量「多」でもいいです。",
+            "水量「中」か「少」にします。",
+            "水量は選べません。"
           ],
           "ans": 1,
-          "exp": "文書の「注意：車での入場は禁止です」という行から、車は使えないことがわかります。",
-          "cardImg": "images/reading_cards/RD_026.jpg",
+          "exp": "※「おしゃれ着」コースは水量「中」以下のみ とあるので、「中」か「少」にします。",
+          "cardImg": "images/reading_cards/RD_161.jpg",
           "card": {
             "type": "notice",
-            "badge": "避難所",
-            "title": "地震・台風 避難所のご案内",
-            "body": "避難所：町立第一小学校\n開放時間：地震・台風発生時\n対象者：町民全員\n持ち物：水・食料・着替え\n注意：車での入場は禁止です"
+            "badge": "使い方",
+            "title": "洗濯機の使い方ガイド",
+            "body": "1. 電源ボタンを押します。\n2. 「標準」「お急ぎ」「おしゃれ着」からコースを選びます。\n3. 水量ボタンで水の量を設定します。\n4. 「予約」ボタンで1〜9時間後にスタート可能。\n5. 「スタート」ボタンを押すと運転開始。\n※「お急ぎ」コースは予約不可。\n※「おしゃれ着」コースは水量「中」以下のみ。"
           },
-          "geminiPrompt": "A realistic Japanese municipal disaster safety notice poster. White background with a clean, official layout. Top header in bold black Japanese text: '地震・台風 避難所のご案内'. Below, a list of details in clear, legible Japanese font: '避難所：町立第一小学校', '開放時間：地震・台風発生時', '対象者：町民全員', '持ち物：水・食料・着替え', '注意：車での入場は禁止です'. High contrast, no gibberish, authentic government document style."
+          "geminiPrompt": "A realistic Japanese washing machine control panel instruction sticker, with clear, legible Japanese text as in the card: title '洗濯機の使い方ガイド' and the body instructions exactly as written, with numbered steps, two asterisked notes, and button names in Japanese. The layout should look like a real home appliance guide, high contrast, no gibberish."
         },
         {
-          "id": "c01_c03_q1",
-          "couponId": "CPN_003",
-          "storeName": "ミツバチベーカリー",
+          "id": "r14_c06_q1",
+          "cardId": "RD_162",
+          "topic": "RECIPE",
+          "storeName": "家庭料理レシピカード",
           "cat": "Reading",
-          "diff": "easy",
+          "diff": "hard",
+          "prompt": "Read the document and answer.",
+          "jp": "このレシピで、じゃがいもがないときは、どうしますか。",
+          "opts": [
+            "にんじんを2本使います。",
+            "玉ねぎを2個使います。",
+            "カレールーを200g使います。"
+          ],
+          "ans": 0,
+          "exp": "最後の行に「じゃがいもがない場合、にんじんを2本にする」と書いてあります。",
+          "cardImg": "images/reading_cards/RD_162.jpg",
+          "card": {
+            "type": "notice",
+            "badge": "レシピ",
+            "title": "簡単！野菜カレーの作り方",
+            "body": "材料（2人分）\n玉ねぎ 1個\nにんじん 1本\nじゃがいも 2個\nカレールー 100g\n水 400ml\n作り方\n1. 野菜を一口大に切る。\n2. 玉ねぎ・にんじん・じゃがいもを中火で5分炒める。\n3. 水を加え、10分煮る。\n4. カレールーを入れ、さらに5分煮る。\n※じゃがいもがない場合、にんじんを2本にする。"
+          },
+          "geminiPrompt": "A realistic Japanese home recipe card on a white background, with a neat handwritten or printed style. The card title '簡単！野菜カレーの作り方' is prominent at the top. Below, ingredients and steps are listed exactly as in the provided Japanese text, including the note about replacing potatoes. The text is clear, legible, and well-aligned. There are no extra images or decorations, just the authentic Japanese recipe as described."
+        },
+        {
+          "id": "r14_c06_q2",
+          "cardId": "RD_162",
+          "topic": "RECIPE",
+          "storeName": "家庭料理レシピカード",
+          "cat": "Reading",
+          "diff": "hard",
+          "prompt": "Read the document and answer.",
+          "jp": "このカレーを2人分作るには、水は何ml使いますか。",
+          "opts": [
+            "200ml",
+            "400ml",
+            "800ml"
+          ],
+          "ans": 1,
+          "exp": "材料のところに「水 400ml」と書いてあるので、400ml使います。",
+          "cardImg": "images/reading_cards/RD_162.jpg",
+          "card": {
+            "type": "notice",
+            "badge": "レシピ",
+            "title": "簡単！野菜カレーの作り方",
+            "body": "材料（2人分）\n玉ねぎ 1個\nにんじん 1本\nじゃがいも 2個\nカレールー 100g\n水 400ml\n作り方\n1. 野菜を一口大に切る。\n2. 玉ねぎ・にんじん・じゃがいもを中火で5分炒める。\n3. 水を加え、10分煮る。\n4. カレールーを入れ、さらに5分煮る。\n※じゃがいもがない場合、にんじんを2本にする。"
+          },
+          "geminiPrompt": "A realistic Japanese home recipe card on a white background, with a neat handwritten or printed style. The card title '簡単！野菜カレーの作り方' is prominent at the top. Below, ingredients and steps are listed exactly as in the provided Japanese text, including the note about replacing potatoes. The text is clear, legible, and well-aligned. There are no extra images or decorations, just the authentic Japanese recipe as described."
+        },
+        {
+          "id": "c05_c01_q1",
+          "couponId": "CPN_049",
+          "storeName": "星空カフェ",
+          "cat": "Reading",
+          "diff": "medium",
           "prompt": "Read the coupon and answer.",
-          "jp": "2024年12月15日に コーヒーを 1杯 買います。この クーポンは 使えますか。",
+          "jp": "このクーポンは土曜日に使えますか。",
           "opts": [
-            "はい、使えます",
-            "いいえ、使えません",
+            "はい",
+            "いいえ",
             "わかりません"
           ],
-          "ans": 0,
-          "exp": "কুপনটি ১ ডিসেম্বর থেকে ৩১ ডিসেম্বর পর্যন্ত বৈধ, তাই ১৫ ডিসেম্বর ব্যবহার করা যায়।",
-          "cardImg": "images/reading_cards/CPN_003.jpg",
+          "ans": 1,
+          "exp": "ক্লিপে লেখা আছে \"利用条件：平日のみ\" তাই শনিবারে ব্যবহার করা যাবে না।",
+          "cardImg": "images/coupon_cards/CPN_11.jpg",
           "card": {
             "type": "coupon",
-            "badge": "割引券",
-            "title": "全品 10% OFF",
-            "body": "全品 10% OFF\n有効期限: 2024年12月31日まで\n利用条件: 2024年12月1日から2024年12月31日までにご来店の方\n対象外: すでに割引された商品\n※ 他のクーポンとの併用はできません"
+            "badge": "アプリ限定",
+            "title": "ドリンク 1杯無料",
+            "body": "ドリンク1杯無料（※通常価格200円相当）\n有効期限：2024年12月31日まで\n利用条件：平日のみ、会員限定、1回限り\n対象外：アルコール飲料、季節限定メニュー\n注意事項：他の割引と併用不可",
+            "cardImg": "images/coupon_cards/CPN_11.jpg"
           },
-          "geminiPrompt": "Create a clean, realistic flat‑lay image of a Japanese retail coupon card for ミツバチベーカリー. The card should display the badge \"割引券\", the title \"全品 10% OFF\", and the body text exactly as follows, each line clearly legible:\n全品 10% OFF\n有効期限: 2024年12月31日まで\n利用条件: 2024年12月1日から2024年12月31日までにご来店の方\n対象外: すでに割引された商品\n※ 他のクーポンとの併用はできません\nUse high contrast, white background, and realistic paper texture.",
-          "cardId": "CPN_003",
-          "topic": "COUPON"
+          "geminiPrompt": "Create a realistic flat‑lay image of a Japanese coffee shop coupon card. The card should display the exact Japanese text: title \"ドリンク 1杯無料\" and the body lines exactly as provided, with clear legible fonts. Use a clean white background, high contrast black text, and include a small app logo icon indicating \"アプリ限定\" at the top. The style should look like a digital coupon displayed on a smartphone screen, with realistic shadows and crisp edges."
         },
         {
-          "id": "c01_c03_q2",
-          "couponId": "CPN_003",
-          "storeName": "ミツバチベーカリー",
+          "id": "c05_c01_q2",
+          "couponId": "CPN_049",
+          "storeName": "星空カフェ",
           "cat": "Reading",
-          "diff": "easy",
+          "diff": "medium",
           "prompt": "Read the coupon and answer.",
-          "jp": "この クーポンは すでに 割引された ケーキ に 使えますか。",
+          "jp": "このクーポンは会員でなくても使えますか。",
           "opts": [
-            "はい、使えます",
-            "いいえ、使えません",
+            "はい",
+            "いいえ",
             "場合によります"
           ],
           "ans": 1,
-          "exp": "কুপনে \"対象外: すでに割引された商品\" উল্লেখ আছে, তাই না।",
-          "cardImg": "images/reading_cards/CPN_003.jpg",
+          "exp": "ক্লিপে \"会員限定\" শর্ত আছে, তাই অ-সদস্যরা ব্যবহার করতে পারবে না।",
+          "cardImg": "images/coupon_cards/CPN_11.jpg",
           "card": {
             "type": "coupon",
-            "badge": "割引券",
-            "title": "全品 10% OFF",
-            "body": "全品 10% OFF\n有効期限: 2024年12月31日まで\n利用条件: 2024年12月1日から2024年12月31日までにご来店の方\n対象外: すでに割引された商品\n※ 他のクーポンとの併用はできません"
+            "badge": "アプリ限定",
+            "title": "ドリンク 1杯無料",
+            "body": "ドリンク1杯無料（※通常価格200円相当）\n有効期限：2024年12月31日まで\n利用条件：平日のみ、会員限定、1回限り\n対象外：アルコール飲料、季節限定メニュー\n注意事項：他の割引と併用不可",
+            "cardImg": "images/coupon_cards/CPN_11.jpg"
           },
-          "geminiPrompt": "Create a clean, realistic flat‑lay image of a Japanese retail coupon card for ミツバチベーカリー. The card should display the badge \"割引券\", the title \"全品 10% OFF\", and the body text exactly as follows, each line clearly legible:\n全品 10% OFF\n有効期限: 2024年12月31日まで\n利用条件: 2024年12月1日から2024年12月31日までにご来店の方\n対象外: すでに割引された商品\n※ 他のクーポンとの併用はできません\nUse high contrast, white background, and realistic paper texture.",
-          "cardId": "CPN_003",
-          "topic": "COUPON"
+          "geminiPrompt": "Create a realistic flat‑lay image of a Japanese coffee shop coupon card. The card should display the exact Japanese text: title \"ドリンク 1杯無料\" and the body lines exactly as provided, with clear legible fonts. Use a clean white background, high contrast black text, and include a small app logo icon indicating \"アプリ限定\" at the top. The style should look like a digital coupon displayed on a smartphone screen, with realistic shadows and crisp edges."
         },
         {
-          "id": "r03_c06_q1",
-          "cardId": "RD_030",
+          "id": "r14_c09_q1",
+          "cardId": "RD_165",
+          "topic": "COURSE_AD",
+          "storeName": "さくら日本語学院 コース案内",
+          "cat": "Reading",
+          "diff": "hard",
+          "prompt": "Read the document and answer.",
+          "jp": "中級クラスに入りたい人は、いつまでに申し込む必要がありますか。",
+          "opts": [
+            "6月20日まで",
+            "6月15日まで",
+            "7月1日まで"
+          ],
+          "ans": 0,
+          "exp": "申込締切は「6月20日（木）」と書いてあります。",
+          "cardImg": "images/reading_cards/RD_165.jpg",
+          "card": {
+            "type": "notice",
+            "badge": "コース案内",
+            "title": "2024年 夏期日本語コース募集",
+            "body": "初級クラス：月・木 18:00-19:30\n中級クラス：火・金 18:00-19:30\n受講料：月額8,000円（税込）\n入学金：5,000円（初回のみ）\n申込締切：6月20日（木）\n※中級クラスは定員15名、満員の場合は締切前でも受付終了\n"
+          },
+          "geminiPrompt": "A realistic Japanese language school course advertisement poster pinned on a bulletin board. The poster displays the following Japanese text clearly and legibly: title '2024年 夏期日本語コース募集' at the top, then the body text with class schedules, fees, and enrollment deadline exactly as written. Use high contrast, neat fonts, and a simple, authentic Japanese layout. No gibberish, all text must match the sample."
+        },
+        {
+          "id": "r14_c09_q2",
+          "cardId": "RD_165",
+          "topic": "COURSE_AD",
+          "storeName": "さくら日本語学院 コース案内",
+          "cat": "Reading",
+          "diff": "hard",
+          "prompt": "Read the document and answer.",
+          "jp": "中級クラスが6月18日に定員になった場合、6月19日に申し込みはできますか。",
+          "opts": [
+            "はい、できます",
+            "いいえ、できません",
+            "7月からできます"
+          ],
+          "ans": 1,
+          "exp": "「満員の場合は締切前でも受付終了」とあるので、定員になったら締切前でも申し込めません。",
+          "cardImg": "images/reading_cards/RD_165.jpg",
+          "card": {
+            "type": "notice",
+            "badge": "コース案内",
+            "title": "2024年 夏期日本語コース募集",
+            "body": "初級クラス：月・木 18:00-19:30\n中級クラス：火・金 18:00-19:30\n受講料：月額8,000円（税込）\n入学金：5,000円（初回のみ）\n申込締切：6月20日（木）\n※中級クラスは定員15名、満員の場合は締切前でも受付終了\n"
+          },
+          "geminiPrompt": "A realistic Japanese language school course advertisement poster pinned on a bulletin board. The poster displays the following Japanese text clearly and legibly: title '2024年 夏期日本語コース募集' at the top, then the body text with class schedules, fees, and enrollment deadline exactly as written. Use high contrast, neat fonts, and a simple, authentic Japanese layout. No gibberish, all text must match the sample."
+        },
+        {
+          "id": "r14_c12_q1",
+          "cardId": "RD_168",
           "topic": "BANK_CITY_OFFICE",
-          "storeName": "さくら市役所",
+          "storeName": "さくら市役所 市民課窓口",
           "cat": "Reading",
-          "diff": "medium",
+          "diff": "hard",
           "prompt": "Read the document and answer.",
-          "jp": "田中さんは土曜日にパスポートを申請したいです。行けますか。",
+          "jp": "土曜日に住民票をもらいたいとき、どうしますか。",
           "opts": [
-            "行けます。",
-            "行けません。",
-            "16:00からです。"
+            "もらえません",
+            "300円でできます",
+            "印鑑があればできます"
           ],
-          "ans": 1,
-          "exp": "文書には「土・日・祝日は休館です」と書いてあるので、土曜日に行けません。",
-          "cardImg": "images/reading_cards/RD_030.jpg",
+          "ans": 0,
+          "exp": "※土・日・祝日は受付できません と書いてあるので、土曜日はもらえません。",
+          "cardImg": "images/reading_cards/RD_168.jpg",
           "card": {
             "type": "notice",
             "badge": "お知らせ",
-            "title": "パスポート申請のご案内",
-            "body": "受付時間：平日 9:00～16:00\n（土・日・祝日は休館です）\n必要なもの：\n・パスポート用写真 1枚\n・在留カード\n・印鑑（シャチハタ不可）\n申請料：3,000円\n※ 代理人が申請する場合は、委任状が必要です。"
+            "title": "住民票発行について",
+            "body": "受付時間：8:30〜17:15（平日のみ）\n必要書類：本人確認書類（在留カード等）\n手数料：1通300円\n※土・日・祝日は受付できません\n※代理人の場合、委任状と印鑑が必要です\n※12:00〜13:00は混雑しますのでご注意ください"
           },
-          "geminiPrompt": "A clean, official Japanese municipal government notice posted on a white wall. The header 'さくら市役所' is at the top in bold black font. Below it, a box with the title 'パスポート申請のご案内'. The body text lists opening hours, required items (photo, residence card, seal), and fee in clear, legible Japanese text. The design is minimalist, professional, and high-contrast, typical of a Japanese city hall information board."
+          "geminiPrompt": "A realistic Japanese city office (shiyakusho) counter notice board about issuing resident certificates. The notice includes the header '住民票発行について' and the following Japanese text: '受付時間：8:30〜17:15（平日のみ） 必要書類：本人確認書類（在留カード等） 手数料：1通300円 ※土・日・祝日は受付できません ※代理人の場合、委任状と印鑑が必要です ※12:00〜13:00は混雑しますのでご注意ください'. All text must be clear, legible, and high contrast on a white or light background, with no gibberish."
         },
         {
-          "id": "r03_c06_q2",
-          "cardId": "RD_030",
+          "id": "r14_c12_q2",
+          "cardId": "RD_168",
           "topic": "BANK_CITY_OFFICE",
-          "storeName": "さくら市役所",
+          "storeName": "さくら市役所 市民課窓口",
           "cat": "Reading",
-          "diff": "medium",
+          "diff": "hard",
           "prompt": "Read the document and answer.",
-          "jp": "山田さんは代理人に申請を頼むつもりです。必要なものは何ですか。",
+          "jp": "代理人が住民票をもらうとき、何が必要ですか。",
           "opts": [
-            "写真と在留カード",
-            "委任状",
-            "シャチハタ"
+            "本人確認書類だけ",
+            "委任状と印鑑",
+            "手数料はいりません"
           ],
           "ans": 1,
-          "exp": "文書の最後の行に「代理人が申請する場合は、委任状が必要です」と書いてあります。",
-          "cardImg": "images/reading_cards/RD_030.jpg",
+          "exp": "代理人の場合、委任状と印鑑が必要です と書いてあります。",
+          "cardImg": "images/reading_cards/RD_168.jpg",
           "card": {
             "type": "notice",
             "badge": "お知らせ",
-            "title": "パスポート申請のご案内",
-            "body": "受付時間：平日 9:00～16:00\n（土・日・祝日は休館です）\n必要なもの：\n・パスポート用写真 1枚\n・在留カード\n・印鑑（シャチハタ不可）\n申請料：3,000円\n※ 代理人が申請する場合は、委任状が必要です。"
+            "title": "住民票発行について",
+            "body": "受付時間：8:30〜17:15（平日のみ）\n必要書類：本人確認書類（在留カード等）\n手数料：1通300円\n※土・日・祝日は受付できません\n※代理人の場合、委任状と印鑑が必要です\n※12:00〜13:00は混雑しますのでご注意ください"
           },
-          "geminiPrompt": "A clean, official Japanese municipal government notice posted on a white wall. The header 'さくら市役所' is at the top in bold black font. Below it, a box with the title 'パスポート申請のご案内'. The body text lists opening hours, required items (photo, residence card, seal), and fee in clear, legible Japanese text. The design is minimalist, professional, and high-contrast, typical of a Japanese city hall information board."
+          "geminiPrompt": "A realistic Japanese city office (shiyakusho) counter notice board about issuing resident certificates. The notice includes the header '住民票発行について' and the following Japanese text: '受付時間：8:30〜17:15（平日のみ） 必要書類：本人確認書類（在留カード等） 手数料：1通300円 ※土・日・祝日は受付できません ※代理人の場合、委任状と印鑑が必要です ※12:00〜13:00は混雑しますのでご注意ください'. All text must be clear, legible, and high contrast on a white or light background, with no gibberish."
         },
         {
-          "id": "r03_c07_q1",
-          "cardId": "RD_031",
+          "id": "r15_c01_q1",
+          "cardId": "RD_169",
           "topic": "SNS_LINE_CHAT",
-          "storeName": "LINEグループ「土曜ピクニック」",
+          "storeName": "LINEグループチャット：ピクニック計画",
           "cat": "Reading",
-          "diff": "medium",
+          "diff": "hard",
           "prompt": "Read the document and answer.",
-          "jp": "土曜日のピクニックはどこで行いますか。",
+          "jp": "ピクニックの新しい集合時間と場所はどこですか。",
           "opts": [
-            "公園",
-            "市立図書館の前の広場",
-            "山田さんの家"
+            "11:30にみどりの丘公園",
+            "10:00にさくら公園",
+            "11:30にさくら公園"
           ],
-          "ans": 1,
-          "exp": "山田さんのメッセージに「公園ではなく、市立図書館の前の広場です」と書いてあります。",
-          "cardImg": "images/reading_cards/RD_031.jpg",
+          "ans": 0,
+          "exp": "本文の『日時が5月7日（日）10:00→11:30に変更』『場所もさくら公園→みどりの丘公園』から、正しい答えは11:30にみどりの丘公園。",
+          "cardImg": "images/reading_cards/RD_169.jpg",
           "card": {
-            "type": "chat",
-            "badge": "LINE",
-            "title": "土曜ピクニックの予定変更",
-            "body": "山田：みんな、土曜日のピクニック、場所を変えます。\n山田：公園ではなく、市立図書館の前の広場です。\n山田：時間は13:00から14:00に変更です。\n佐藤：了解です。私はお茶を持参します。\n鈴木：私はサンドイッチを作ります。\n山田：参加できる人は、木曜日の20:00までに返信してください。"
+            "type": "notice",
+            "badge": "LINEチャット",
+            "title": "【ピクニック日時・持ち物変更】",
+            "body": "みなさん、こんにちは！\nピクニックの日時が5月7日（日）10:00→11:30に変更です。\n場所もさくら公園→みどりの丘公園になりました。\n持ち物：\n・田中さん：おにぎり\n・リナさん：飲み物とお菓子\n・アリ：バドミントンセット\n参加できる人は5月4日（金）18:00までに返信してください。\nリナさんが来られない場合、飲み物は田中さんが持ってきます。"
           },
-          "geminiPrompt": "A realistic screenshot of a Japanese LINE group chat interface. The group name at the top is '土曜ピクニック'. The chat bubbles contain the following exact Japanese text in order: 1. Blue bubble (right): '山田：みんな、土曜日のピクニック、場所を変えます。' 2. Blue bubble (right): '山田：公園ではなく、市立図書館の前の広場です。' 3. Blue bubble (right): '山田：時間は13:00から14:00に変更です。' 4. White bubble (left): '佐藤：了解です。私はお茶を持参します。' 5. White bubble (left): '鈴木：私はサンドイッチを作ります。' 6. Blue bubble (right): '山田：参加できる人は、木曜日の20:00までに返信してください。' Clean, high-contrast, legible font, standard LINE UI style."
+          "geminiPrompt": "A realistic smartphone screenshot of a Japanese LINE group chat about a picnic. The chat background is white, and the message bubble clearly displays the EXACT Japanese text from card.title and card.body, with clear font and high contrast. Show a typical LINE group chat interface with Japanese names and avatars, making sure the notice text is prominent and legible."
         },
         {
-          "id": "r03_c07_q2",
-          "cardId": "RD_031",
+          "id": "r15_c01_q2",
+          "cardId": "RD_169",
           "topic": "SNS_LINE_CHAT",
-          "storeName": "LINEグループ「土曜ピクニック」",
+          "storeName": "LINEグループチャット：ピクニック計画",
           "cat": "Reading",
-          "diff": "medium",
+          "diff": "hard",
           "prompt": "Read the document and answer.",
-          "jp": "参加できる人は、いつまでに返信しなければなりませんか。",
+          "jp": "もしリナさんが来られない場合、飲み物はだれが持ってきますか。",
           "opts": [
-            "木曜日の20:00まで",
-            "土曜日の13:00まで",
-            "金曜日の20:00まで"
+            "アリさん",
+            "田中さん",
+            "リナさん"
           ],
-          "ans": 0,
-          "exp": "最後のメッセージに「木曜日の20:00までに返信してください」とあります。",
-          "cardImg": "images/reading_cards/RD_031.jpg",
+          "ans": 1,
+          "exp": "『リナさんが来られない場合、飲み物は田中さんが持ってきます』と書いてあるので、田中さんが持ってきます。",
+          "cardImg": "images/reading_cards/RD_169.jpg",
           "card": {
-            "type": "chat",
-            "badge": "LINE",
-            "title": "土曜ピクニックの予定変更",
-            "body": "山田：みんな、土曜日のピクニック、場所を変えます。\n山田：公園ではなく、市立図書館の前の広場です。\n山田：時間は13:00から14:00に変更です。\n佐藤：了解です。私はお茶を持参します。\n鈴木：私はサンドイッチを作ります。\n山田：参加できる人は、木曜日の20:00までに返信してください。"
+            "type": "notice",
+            "badge": "LINEチャット",
+            "title": "【ピクニック日時・持ち物変更】",
+            "body": "みなさん、こんにちは！\nピクニックの日時が5月7日（日）10:00→11:30に変更です。\n場所もさくら公園→みどりの丘公園になりました。\n持ち物：\n・田中さん：おにぎり\n・リナさん：飲み物とお菓子\n・アリ：バドミントンセット\n参加できる人は5月4日（金）18:00までに返信してください。\nリナさんが来られない場合、飲み物は田中さんが持ってきます。"
           },
-          "geminiPrompt": "A realistic screenshot of a Japanese LINE group chat interface. The group name at the top is '土曜ピクニック'. The chat bubbles contain the following exact Japanese text in order: 1. Blue bubble (right): '山田：みんな、土曜日のピクニック、場所を変えます。' 2. Blue bubble (right): '山田：公園ではなく、市立図書館の前の広場です。' 3. Blue bubble (right): '山田：時間は13:00から14:00に変更です。' 4. White bubble (left): '佐藤：了解です。私はお茶を持参します。' 5. White bubble (left): '鈴木：私はサンドイッチを作ります。' 6. Blue bubble (right): '山田：参加できる人は、木曜日の20:00までに返信してください。' Clean, high-contrast, legible font, standard LINE UI style."
+          "geminiPrompt": "A realistic smartphone screenshot of a Japanese LINE group chat about a picnic. The chat background is white, and the message bubble clearly displays the EXACT Japanese text from card.title and card.body, with clear font and high contrast. Show a typical LINE group chat interface with Japanese names and avatars, making sure the notice text is prominent and legible."
         },
         {
-          "id": "r03_c08_q1",
-          "cardId": "RD_032",
+          "id": "r15_c02_q1",
+          "cardId": "RD_170",
           "topic": "UTILITY_BILL",
-          "storeName": "東京ガス 請求書",
+          "storeName": "さくら電力株式会社 請求書",
           "cat": "Reading",
-          "diff": "medium",
+          "diff": "hard",
           "prompt": "Read the document and answer.",
-          "jp": "この請求書の支払期限はいつですか。",
+          "jp": "田中さんが6月9日にコンビニで支払うと、いくら払いますか。",
           "opts": [
-            "2023年10月31日",
-            "2023年11月15日",
-            "2023年12月15日"
+            "6,350円",
+            "6,850円",
+            "7,050円"
           ],
-          "ans": 1,
-          "exp": "文書の「支払期限：2023年11月15日」という行から、支払期限が11月15日だとわかります。",
-          "cardImg": "images/reading_cards/RD_032.jpg",
+          "ans": 0,
+          "exp": "6月10日までに支払うと500円割引なので、6,850円−500円＝6,350円。",
+          "cardImg": "images/reading_cards/RD_170.jpg",
           "card": {
             "type": "notice",
-            "badge": "請求書",
-            "title": "東京ガス 請求書",
-            "body": "お名前：山田 太郎\n請求期間：2023年10月1日～10月31日\n使用量：120立方メートル\n金額：4,500円\n支払期限：2023年11月15日\n※コンビニエンスストアでもお支払いいただけます。"
+            "badge": "公共料金",
+            "title": "電気料金ご請求のお知らせ",
+            "body": "ご契約者：田中 太郎 様\nご利用期間：2024年5月1日〜5月31日\nご請求金額：6,850円（税込）\n支払期限：2024年6月20日\n支払方法：コンビニ・銀行・クレジット\n※6月10日までに支払う場合、500円割引\n※6月21日以降は200円の延滞料金が加算されます"
           },
-          "geminiPrompt": "A realistic, high-resolution image of a Japanese utility bill (Tokyo Gas) printed on white A4 paper. The document features a clean, professional layout with a red and blue header logo for 'Tokyo Gas'. The text is sharp, black, and clearly legible in Japanese. It lists the customer name 'Yamada Taro', the billing period 'Oct 1, 2023 - Oct 31, 2023', usage '120 cubic meters', amount '4,500 yen', and due date 'Nov 15, 2023'. A small note at the bottom mentions payment at convenience stores. The background is a plain light gray desk surface. No gibberish text, high contrast."
+          "geminiPrompt": "A realistic Japanese electricity bill from 'さくら電力株式会社' with the header '電気料金ご請求のお知らせ' and the following details clearly visible: ご契約者：田中 太郎 様, ご利用期間：2024年5月1日〜5月31日, ご請求金額：6,850円（税込）, 支払期限：2024年6月20日, 支払方法：コンビニ・銀行・クレジット, ※6月10日までに支払う場合、500円割引, ※6月21日以降は200円の延滞料金が加算されます. The document should look like an official Japanese utility bill, with all text legible and high contrast."
         },
         {
-          "id": "r03_c08_q2",
-          "cardId": "RD_032",
+          "id": "r15_c02_q2",
+          "cardId": "RD_170",
           "topic": "UTILITY_BILL",
-          "storeName": "東京ガス 請求書",
+          "storeName": "さくら電力株式会社 請求書",
           "cat": "Reading",
-          "diff": "medium",
+          "diff": "hard",
           "prompt": "Read the document and answer.",
-          "jp": "この請求書の金額はいくらですか。",
+          "jp": "田中さんが6月22日に銀行で支払うと、合計いくら必要ですか。",
           "opts": [
-            "4,500円",
-            "120円",
-            "1,500円"
-          ],
-          "ans": 0,
-          "exp": "文書の「金額：4,500円」という行から、請求金額が4,500円だとわかります。",
-          "cardImg": "images/reading_cards/RD_032.jpg",
-          "card": {
-            "type": "notice",
-            "badge": "請求書",
-            "title": "東京ガス 請求書",
-            "body": "お名前：山田 太郎\n請求期間：2023年10月1日～10月31日\n使用量：120立方メートル\n金額：4,500円\n支払期限：2023年11月15日\n※コンビニエンスストアでもお支払いいただけます。"
-          },
-          "geminiPrompt": "A realistic, high-resolution image of a Japanese utility bill (Tokyo Gas) printed on white A4 paper. The document features a clean, professional layout with a red and blue header logo for 'Tokyo Gas'. The text is sharp, black, and clearly legible in Japanese. It lists the customer name 'Yamada Taro', the billing period 'Oct 1, 2023 - Oct 31, 2023', usage '120 cubic meters', amount '4,500 yen', and due date 'Nov 15, 2023'. A small note at the bottom mentions payment at convenience stores. The background is a plain light gray desk surface. No gibberish text, high contrast."
-        },
-        {
-          "id": "r03_c09_q1",
-          "cardId": "RD_033",
-          "topic": "POINT_STAMP_CARD",
-          "storeName": "コメダ珈琲 大宮店",
-          "cat": "Reading",
-          "diff": "medium",
-          "prompt": "Read the document and answer.",
-          "jp": "10スタンプで何もらえますか。",
-          "opts": [
-            "100円分",
-            "1杯無料券",
-            "コーヒー豆"
+            "6,850円",
+            "7,050円",
+            "7,350円"
           ],
           "ans": 1,
-          "exp": "文書の2番目に「10スタンプで1杯無料券がもらえます」と書いてあるからです。",
-          "cardImg": "images/reading_cards/RD_033.jpg",
+          "exp": "6月21日以降は200円の延滞料金が加算されるので、6,850円＋200円＝7,050円。",
+          "cardImg": "images/reading_cards/RD_170.jpg",
           "card": {
             "type": "notice",
-            "badge": "ポイントカード",
-            "title": "スタンプカードのご案内",
-            "body": "1. 100円ごとに1スタンプ付与。\n2. 10スタンプで1杯無料券がもらえます。\n3. 有効期限：発行から3ヶ月間。\n4. 毎月1日は「ポイント2倍デー」です。\n5. 2倍デーは、通常100円→1スタンプのところ、100円→2スタンプになります。\n6. 紙ナプキン代はポイント対象外です。"
+            "badge": "公共料金",
+            "title": "電気料金ご請求のお知らせ",
+            "body": "ご契約者：田中 太郎 様\nご利用期間：2024年5月1日〜5月31日\nご請求金額：6,850円（税込）\n支払期限：2024年6月20日\n支払方法：コンビニ・銀行・クレジット\n※6月10日までに支払う場合、500円割引\n※6月21日以降は200円の延滞料金が加算されます"
           },
-          "geminiPrompt": "A clean, realistic Japanese cafe stamp card (point card) design. White background with a light blue header saying 'コメダ珈琲 大宮店' and a badge 'ポイントカード'. The main title is 'スタンプカードのご案内'. Below, list 6 numbered rules in clear, bold Japanese text exactly as provided: '1. 100円ごとに1スタンプ付与。', '2. 10スタンプで1杯無料券がもらえます。', '3. 有効期限：発行から3ヶ月間。', '4. 毎月1日は「ポイント2倍デー」です。', '5. 2倍デーは、通常100円→1スタンプのところ、100円→2スタンプになります。', '6. 紙ナプキン代はポイント対象外です。'. Include a small illustration of a coffee cup and a stamp icon. High contrast, legible font, no gibberish."
+          "geminiPrompt": "A realistic Japanese electricity bill from 'さくら電力株式会社' with the header '電気料金ご請求のお知らせ' and the following details clearly visible: ご契約者：田中 太郎 様, ご利用期間：2024年5月1日〜5月31日, ご請求金額：6,850円（税込）, 支払期限：2024年6月20日, 支払方法：コンビニ・銀行・クレジット, ※6月10日までに支払う場合、500円割引, ※6月21日以降は200円の延滞料金が加算されます. The document should look like an official Japanese utility bill, with all text legible and high contrast."
         },
         {
-          "id": "r03_c09_q2",
-          "cardId": "RD_033",
-          "topic": "POINT_STAMP_CARD",
-          "storeName": "コメダ珈琲 大宮店",
+          "id": "c05_c02_q1",
+          "couponId": "CPN_050",
+          "storeName": "とんこつラーメン ひかり",
           "cat": "Reading",
           "diff": "medium",
-          "prompt": "Read the document and answer.",
-          "jp": "毎月1日に500円払ったら、何スタンプもらえますか。",
+          "prompt": "Read the coupon and answer.",
+          "jp": "日曜日に ラーメン を 注文したら このクーポンは 使えますか。",
           "opts": [
-            "5スタンプ",
-            "10スタンプ",
-            "20スタンプ"
+            "はい",
+            "いいえ",
+            "わかりません"
           ],
           "ans": 1,
-          "exp": "毎月1日は「ポイント2倍デー」で、100円で2スタンプです。500円なので 500÷100×2＝10スタンプになります。",
-          "cardImg": "images/reading_cards/RD_033.jpg",
+          "exp": "কুপনটি শুধুমাত্র সোমবার‑শুক্রবারে (平日のみ) ব্যবহার করা যায়, তাই রবিবারে ব্যবহার করা যাবে না।",
+          "cardImg": "images/coupon_cards/CPN_12.jpg",
           "card": {
-            "type": "notice",
-            "badge": "ポイントカード",
-            "title": "スタンプカードのご案内",
-            "body": "1. 100円ごとに1スタンプ付与。\n2. 10スタンプで1杯無料券がもらえます。\n3. 有効期限：発行から3ヶ月間。\n4. 毎月1日は「ポイント2倍デー」です。\n5. 2倍デーは、通常100円→1スタンプのところ、100円→2スタンプになります。\n6. 紙ナプキン代はポイント対象外です。"
+            "type": "coupon",
+            "badge": "アプリ限定",
+            "title": "全品 500円 OFF",
+            "body": "全品 500円 OFF（1回限り）\n有効期限：2024年12月31日まで\n利用条件：アプリ会員限定、平日のみ（月〜金）\n対象外：カスタムトッピング、セットメニュー\n注意事項：他の割引と併用不可、画面提示のみ",
+            "cardImg": "images/coupon_cards/CPN_12.jpg"
           },
-          "geminiPrompt": "A clean, realistic Japanese cafe stamp card (point card) design. White background with a light blue header saying 'コメダ珈琲 大宮店' and a badge 'ポイントカード'. The main title is 'スタンプカードのご案内'. Below, list 6 numbered rules in clear, bold Japanese text exactly as provided: '1. 100円ごとに1スタンプ付与。', '2. 10スタンプで1杯無料券がもらえます。', '3. 有効期限：発行から3ヶ月間。', '4. 毎月1日は「ポイント2倍デー」です。', '5. 2倍デーは、通常100円→1スタンプのところ、100円→2スタンプになります。', '6. 紙ナプキン代はポイント対象外です。'. Include a small illustration of a coffee cup and a stamp icon. High contrast, legible font, no gibberish."
+          "geminiPrompt": "Create a realistic flat‑lay Japanese restaurant coupon card for \"とんこつラーメン ひかり\". The card should have a badge that reads \"アプリ限定\", a title \"全品 500円 OFF\", and the body text exactly as follows, each line clearly legible:\n全品 500円 OFF（1回限り）\n有効期限：2024年12月31日まで\n利用条件：アプリ会員限定、平日のみ（月〜金）\n対象外：カスタムトッピング、セットメニュー\n注意事項：他の割引と併用不可、画面提示のみ\nUse high contrast colors, clean typography, and a smartphone screen illustration indicating the coupon is displayed on a phone. No extra graphics or gibberish."
         },
         {
-          "id": "r03_c10_q1",
-          "cardId": "RD_034",
-          "topic": "HOTEL_STAY_GUIDE",
-          "storeName": "ホテル・アネックス 新宿",
+          "id": "c05_c02_q2",
+          "couponId": "CPN_050",
+          "storeName": "とんこつラーメン ひかり",
           "cat": "Reading",
           "diff": "medium",
-          "prompt": "Read the document and answer.",
-          "jp": "朝食を食べられる時間は何時から何時までですか。",
+          "prompt": "Read the coupon and answer.",
+          "jp": "すでに このクーポンを 使った後、同じ日に もう一つ の ラーメン を 注文したら 使えますか。",
           "opts": [
-            "7:00から10:00まで",
-            "15:00から11:00まで",
-            "24時間いつでも"
-          ],
-          "ans": 0,
-          "exp": "文書の3行目に「朝食：7:00～10:00」と書かれているので、正解は7:00から10:00までです。",
-          "cardImg": "images/reading_cards/RD_034.jpg",
-          "card": {
-            "type": "notice",
-            "badge": "宿泊案内",
-            "title": "ご宿泊のお客様へ",
-            "body": "チェックイン：15:00～\nチェックアウト：11:00まで\n朝食：7:00～10:00（1階レストラン）\nWi-Fi：無料（パスワード：hotel2024）\n貴重品：フロントで預かります（24時間）\nルームサービス：24時間対応"
-          },
-          "geminiPrompt": "A clean, professional Japanese hotel information card printed on white paper with a subtle blue border. The title 'ホテル・アネックス 新宿' is at the top in bold. Below it, the text is clearly legible in Japanese: 'チェックイン：15:00～', 'チェックアウト：11:00まで', '朝食：7:00～10:00（1階レストラン）', 'Wi-Fi：無料（パスワード：hotel2024）', '貴重品：フロントで預かります（24時間）', 'ルームサービス：24時間対応'. High contrast, sharp text, no gibberish, realistic document style."
-        },
-        {
-          "id": "r03_c10_q2",
-          "cardId": "RD_034",
-          "topic": "HOTEL_STAY_GUIDE",
-          "storeName": "ホテル・アネックス 新宿",
-          "cat": "Reading",
-          "diff": "medium",
-          "prompt": "Read the document and answer.",
-          "jp": "Wi-Fiのパスワードは何ですか。",
-          "opts": [
-            "hotel2024",
-            "shinjuku2024",
-            "free_wifi"
-          ],
-          "ans": 0,
-          "exp": "文書の4行目に「Wi-Fi：無料（パスワード：hotel2024）」と書かれているので、パスワードはhotel2024です。",
-          "cardImg": "images/reading_cards/RD_034.jpg",
-          "card": {
-            "type": "notice",
-            "badge": "宿泊案内",
-            "title": "ご宿泊のお客様へ",
-            "body": "チェックイン：15:00～\nチェックアウト：11:00まで\n朝食：7:00～10:00（1階レストラン）\nWi-Fi：無料（パスワード：hotel2024）\n貴重品：フロントで預かります（24時間）\nルームサービス：24時間対応"
-          },
-          "geminiPrompt": "A clean, professional Japanese hotel information card printed on white paper with a subtle blue border. The title 'ホテル・アネックス 新宿' is at the top in bold. Below it, the text is clearly legible in Japanese: 'チェックイン：15:00～', 'チェックアウト：11:00まで', '朝食：7:00～10:00（1階レストラン）', 'Wi-Fi：無料（パスワード：hotel2024）', '貴重品：フロントで預かります（24時間）', 'ルームサービス：24時間対応'. High contrast, sharp text, no gibberish, realistic document style."
-        },
-        {
-          "id": "r03_c11_q1",
-          "cardId": "RD_035",
-          "topic": "HEALTH_CHECKUP",
-          "storeName": "健康診断のお知らせ",
-          "cat": "Reading",
-          "diff": "medium",
-          "prompt": "Read the document and answer.",
-          "jp": "健康診断の日に、朝は何をしないでください。",
-          "opts": [
-            "食事をしないでください",
-            "水を飲んでください",
-            "早く来てください"
-          ],
-          "ans": 0,
-          "exp": "文書の「注意」の項目に「検査当日の朝は、食事をしないでください」と書いてあります。",
-          "cardImg": "images/reading_cards/RD_035.jpg",
-          "card": {
-            "type": "notice",
-            "badge": "お知らせ",
-            "title": "健康診断のお知らせ",
-            "body": "日付：2024年11月20日（水）\n時間：午前9時～11時\n場所：市役所 3階 会議室\n\n【持ち物】\n・健康診断票\n・水筒（水分補給用）\n\n【注意】\n・検査当日の朝は、食事をしないでください。\n・尿の検査があるため、水分は少量だけ飲んでください。"
-          },
-          "geminiPrompt": "A clean, professional Japanese notice posted on a whiteboard or paper, titled '健康診断のお知らせ'. The text is in clear, bold Japanese Mincho font. It lists the date '2024年11月20日（水）', time '午前9時～11時', and location '市役所 3階 会議室'. Below, there are sections for '持ち物' (Items to bring: 健康診断票, 水筒) and '注意' (Notes: No food in the morning, small amount of water only for urine test). The design is simple, with a light blue header and black text on a white background, high contrast, no gibberish."
-        },
-        {
-          "id": "r03_c11_q2",
-          "cardId": "RD_035",
-          "topic": "HEALTH_CHECKUP",
-          "storeName": "健康診断のお知らせ",
-          "cat": "Reading",
-          "diff": "medium",
-          "prompt": "Read the document and answer.",
-          "jp": "健康診断の日に、水筒を持っていくのはなぜですか。",
-          "opts": [
-            "検査中に水分を少し飲むため",
-            "昼ご飯を食べるため",
-            "尿の検査をしないため"
-          ],
-          "ans": 0,
-          "exp": "「尿の検査があるため、水分は少量だけ飲んでください」とあるので、水筒を持っていくのは水分補給のためです。",
-          "cardImg": "images/reading_cards/RD_035.jpg",
-          "card": {
-            "type": "notice",
-            "badge": "お知らせ",
-            "title": "健康診断のお知らせ",
-            "body": "日付：2024年11月20日（水）\n時間：午前9時～11時\n場所：市役所 3階 会議室\n\n【持ち物】\n・健康診断票\n・水筒（水分補給用）\n\n【注意】\n・検査当日の朝は、食事をしないでください。\n・尿の検査があるため、水分は少量だけ飲んでください。"
-          },
-          "geminiPrompt": "A clean, professional Japanese notice posted on a whiteboard or paper, titled '健康診断のお知らせ'. The text is in clear, bold Japanese Mincho font. It lists the date '2024年11月20日（水）', time '午前9時～11時', and location '市役所 3階 会議室'. Below, there are sections for '持ち物' (Items to bring: 健康診断票, 水筒) and '注意' (Notes: No food in the morning, small amount of water only for urine test). The design is simple, with a light blue header and black text on a white background, high contrast, no gibberish."
-        },
-        {
-          "id": "r03_c12_q1",
-          "cardId": "RD_036",
-          "topic": "GARBAGE_CALENDAR",
-          "storeName": "ひまわり町 ゴミ収集カレンダー",
-          "cat": "Reading",
-          "diff": "medium",
-          "prompt": "Read the document and answer.",
-          "jp": "木曜日に燃えるゴミを出したいです。正しいですか。",
-          "opts": [
-            "はい、木曜日は燃えるゴミの日です。",
-            "いいえ、木曜日は燃えないゴミの日です。",
-            "いいえ、木曜日は収集がありません。"
-          ],
-          "ans": 0,
-          "exp": "カレンダーの「木曜日：燃えるゴミ」という行を見ると、木曜日は燃えるゴミの収集日だと分かります。",
-          "cardImg": "images/reading_cards/RD_036.jpg",
-          "card": {
-            "type": "notice",
-            "badge": "カレンダー",
-            "title": "ゴミ収集日",
-            "body": "月曜日：燃えるゴミ\n火曜日：燃えないゴミ\n水曜日：資源ゴミ（瓶・缶・ペットボトル）\n木曜日：燃えるゴミ\n金曜日：燃えないゴミ\n土曜日：資源ゴミ（紙類）\n日曜日：収集なし\n※収集は午前8時までにお願いします。"
-          },
-          "geminiPrompt": "A clean, realistic Japanese municipal garbage collection calendar poster. White background with a simple grid or list format. The header 'ゴミ収集日' is in bold black. The list shows days of the week (月曜日 to 日曜日) aligned with specific garbage types (燃えるゴミ, 燃えないゴミ, 資源ゴミ). A small icon of a trash bin is visible. The text is crisp, high contrast, and legible. No English text. The style is official and informative, typical of a Japanese town hall notice."
-        },
-        {
-          "id": "r03_c12_q2",
-          "cardId": "RD_036",
-          "topic": "GARBAGE_CALENDAR",
-          "storeName": "ひまわり町 ゴミ収集カレンダー",
-          "cat": "Reading",
-          "diff": "medium",
-          "prompt": "Read the document and answer.",
-          "jp": "土曜日に新聞紙（紙類）を出したいです。正しいですか。",
-          "opts": [
-            "いいえ、土曜日は収集がありません。",
-            "いいえ、土曜日は燃えるゴミの日です。",
-            "はい、土曜日は資源ゴミ（紙類）の日です。"
-          ],
-          "ans": 2,
-          "exp": "カレンダーの「土曜日：資源ゴミ（紙類）」という行を見ると、土曜日に紙類を捨てていいと分かります。",
-          "cardImg": "images/reading_cards/RD_036.jpg",
-          "card": {
-            "type": "notice",
-            "badge": "カレンダー",
-            "title": "ゴミ収集日",
-            "body": "月曜日：燃えるゴミ\n火曜日：燃えないゴミ\n水曜日：資源ゴミ（瓶・缶・ペットボトル）\n木曜日：燃えるゴミ\n金曜日：燃えないゴミ\n土曜日：資源ゴミ（紙類）\n日曜日：収集なし\n※収集は午前8時までにお願いします。"
-          },
-          "geminiPrompt": "A clean, realistic Japanese municipal garbage collection calendar poster. White background with a simple grid or list format. The header 'ゴミ収集日' is in bold black. The list shows days of the week (月曜日 to 日曜日) aligned with specific garbage types (燃えるゴミ, 燃えないゴミ, 資源ゴミ). A small icon of a trash bin is visible. The text is crisp, high contrast, and legible. No English text. The style is official and informative, typical of a Japanese town hall notice."
-        },
-        {
-          "id": "r03_c11_q1",
-          "cardId": "RD_035",
-          "topic": "HEALTH_CHECKUP",
-          "storeName": "みどりクリニック",
-          "cat": "Reading",
-          "diff": "medium",
-          "prompt": "Read the document and answer.",
-          "jp": "健康診断の日、朝ごはんを食べてもいいですか。",
-          "opts": [
-            "いいえ、食べてはいけません。",
-            "はい、食べてもいいです。",
-            "パンだけなら食べてもいいです。"
-          ],
-          "ans": 0,
-          "exp": "注意のところに「朝ごはんは食べないでください」と書いてあります。",
-          "cardImg": "images/reading_cards/RD_035.jpg",
-          "card": {
-            "type": "notice",
-            "badge": "健康診断",
-            "title": "健康診断のご案内",
-            "body": "日付：6月15日（金）\n時間：午前8時30分〜11時\n持ち物：保険証、尿検査の容器\n注意：朝ごはんは食べないでください\n水とお茶は飲んでも大丈夫です\n受付は8時15分からです"
-          },
-          "geminiPrompt": "A realistic Japanese health clinic notice posted on a wall, with clear, legible Japanese text. Title: 健康診断のご案内. Body: 日付：6月15日（金）\n時間：午前8時30分〜11時\n持ち物：保険証、尿検査の容器\n注意：朝ごはんは食べないでください\n水とお茶は飲んでも大丈夫です\n受付は8時15分からです. High contrast, white background, neat layout, no gibberish."
-        },
-        {
-          "id": "r03_c11_q2",
-          "cardId": "RD_035",
-          "topic": "HEALTH_CHECKUP",
-          "storeName": "みどりクリニック",
-          "cat": "Reading",
-          "diff": "medium",
-          "prompt": "Read the document and answer.",
-          "jp": "健康診断の日に持っていくものはどれですか。",
-          "opts": [
-            "お弁当と水",
-            "保険証と尿検査の容器",
-            "薬とお茶"
+            "はい",
+            "いいえ",
+            "たぶん"
           ],
           "ans": 1,
-          "exp": "持ち物のところに「保険証、尿検査の容器」と書いてあります。",
-          "cardImg": "images/reading_cards/RD_035.jpg",
+          "exp": "কুপনটি \"1回限り\" বলে, তাই একবার ব্যবহার করার পর একই দিনে আবার ব্যবহার করা যাবে না।",
+          "cardImg": "images/coupon_cards/CPN_12.jpg",
           "card": {
-            "type": "notice",
-            "badge": "健康診断",
-            "title": "健康診断のご案内",
-            "body": "日付：6月15日（金）\n時間：午前8時30分〜11時\n持ち物：保険証、尿検査の容器\n注意：朝ごはんは食べないでください\n水とお茶は飲んでも大丈夫です\n受付は8時15分からです"
+            "type": "coupon",
+            "badge": "アプリ限定",
+            "title": "全品 500円 OFF",
+            "body": "全品 500円 OFF（1回限り）\n有効期限：2024年12月31日まで\n利用条件：アプリ会員限定、平日のみ（月〜金）\n対象外：カスタムトッピング、セットメニュー\n注意事項：他の割引と併用不可、画面提示のみ",
+            "cardImg": "images/coupon_cards/CPN_12.jpg"
           },
-          "geminiPrompt": "A realistic Japanese health clinic notice posted on a wall, with clear, legible Japanese text. Title: 健康診断のご案内. Body: 日付：6月15日（金）\n時間：午前8時30分〜11時\n持ち物：保険証、尿検査の容器\n注意：朝ごはんは食べないでください\n水とお茶は飲んでも大丈夫です\n受付は8時15分からです. High contrast, white background, neat layout, no gibberish."
+          "geminiPrompt": "Create a realistic flat‑lay Japanese restaurant coupon card for \"とんこつラーメン ひかり\". The card should have a badge that reads \"アプリ限定\", a title \"全品 500円 OFF\", and the body text exactly as follows, each line clearly legible:\n全品 500円 OFF（1回限り）\n有効期限：2024年12月31日まで\n利用条件：アプリ会員限定、平日のみ（月〜金）\n対象外：カスタムトッピング、セットメニュー\n注意事項：他の割引と併用不可、画面提示のみ\nUse high contrast colors, clean typography, and a smartphone screen illustration indicating the coupon is displayed on a phone. No extra graphics or gibberish."
         },
         {
-          "id": "r03_c12_q1",
-          "cardId": "RD_036",
-          "topic": "GARBAGE_CALENDAR",
-          "storeName": "すずき町 ゴミカレンダー",
+          "id": "r15_c07_q1",
+          "cardId": "RD_175",
+          "topic": "MOBILE_SIM_FLYER",
+          "storeName": "モバイルさくら SIMプラン案内",
           "cat": "Reading",
-          "diff": "medium",
+          "diff": "hard",
           "prompt": "Read the document and answer.",
-          "jp": "6月14日（金）は、どのゴミを出す日ですか。",
+          "jp": "6月に新しくさくらスタンダードを契約し、10か月後に解約した場合、手数料はいくらですか。",
           "opts": [
-            "資源ゴミ",
-            "燃えるゴミ",
-            "燃えないゴミ"
+            "3,000円",
+            "500円",
+            "0円"
           ],
           "ans": 0,
-          "exp": "6/14（金）は「資源ゴミ」と書いてあります。",
-          "cardImg": "images/reading_cards/RD_036.jpg",
+          "exp": "12か月未満で解約の場合、解約手数料3,000円と書いてあります。",
+          "cardImg": "images/reading_cards/RD_175.jpg",
           "card": {
             "type": "notice",
-            "badge": "ゴミ収集",
-            "title": "6月 ゴミ収集カレンダー",
-            "body": "月・木：燃えるゴミ\n水：燃えないゴミ（第1・第3）\n金：資源ゴミ\n収集時間：朝8時まで\n6/7（金）資源ゴミ\n6/14（金）資源ゴミ\n6/21（金）資源ゴミ"
+            "badge": "携帯プラン",
+            "title": "SIMプランキャンペーンのお知らせ",
+            "body": "さくらライトプラン：5GB 1,200円/月\nさくらスタンダード：15GB 2,500円/月\nさくらプレミアム：30GB 4,000円/月\nキャンペーン：6月中に契約すると初月500円引き\n※12か月未満で解約の場合、解約手数料3,000円\n※キャンペーンは新規契約のみ対象"
           },
-          "geminiPrompt": "A realistic Japanese neighborhood garbage collection calendar poster for June titled '6月 ゴミ収集カレンダー' from 'すずき町', with a clear table or list showing: 月・木：燃えるゴミ, 水：燃えないゴミ（第1・第3）, 金：資源ゴミ, 収集時間：朝8時まで, and three Fridays (6/7, 6/14, 6/21) marked as 資源ゴミ. All Japanese text from the card.title and card.body must be clearly visible, high contrast, no gibberish."
+          "geminiPrompt": "A realistic Japanese mobile SIM plan flyer for 'モバイルさくら', showing a clear table or list with three plans: さくらライトプラン：5GB 1,200円/月, さくらスタンダード：15GB 2,500円/月, さくらプレミアム：30GB 4,000円/月. Prominently display the campaign: '6月中に契約すると初月500円引き', and the contract rule: '12か月未満で解約の場合、解約手数料3,000円', and 'キャンペーンは新規契約のみ対象'. Flyer should look modern, colorful, and all Japanese text must be exactly as in the card.body, high contrast, no gibberish."
         },
         {
-          "id": "r03_c12_q2",
-          "cardId": "RD_036",
-          "topic": "GARBAGE_CALENDAR",
-          "storeName": "すずき町 ゴミカレンダー",
+          "id": "r15_c07_q2",
+          "cardId": "RD_175",
+          "topic": "MOBILE_SIM_FLYER",
+          "storeName": "モバイルさくら SIMプラン案内",
           "cat": "Reading",
-          "diff": "medium",
+          "diff": "hard",
           "prompt": "Read the document and answer.",
-          "jp": "燃えないゴミは6月に何回出せますか。",
+          "jp": "6月に新規でさくらプレミアムを契約した場合、1か月目の料金はいくらですか。",
           "opts": [
-            "1回",
-            "2回",
-            "4回"
+            "4,000円",
+            "3,500円",
+            "3,000円"
           ],
           "ans": 1,
-          "exp": "水曜日の第1・第3だけなので、6月は2回です。",
-          "cardImg": "images/reading_cards/RD_036.jpg",
+          "exp": "6月中に契約すると初月500円引きなので、4,000円-500円=3,500円になります。",
+          "cardImg": "images/reading_cards/RD_175.jpg",
           "card": {
             "type": "notice",
-            "badge": "ゴミ収集",
-            "title": "6月 ゴミ収集カレンダー",
-            "body": "月・木：燃えるゴミ\n水：燃えないゴミ（第1・第3）\n金：資源ゴミ\n収集時間：朝8時まで\n6/7（金）資源ゴミ\n6/14（金）資源ゴミ\n6/21（金）資源ゴミ"
+            "badge": "携帯プラン",
+            "title": "SIMプランキャンペーンのお知らせ",
+            "body": "さくらライトプラン：5GB 1,200円/月\nさくらスタンダード：15GB 2,500円/月\nさくらプレミアム：30GB 4,000円/月\nキャンペーン：6月中に契約すると初月500円引き\n※12か月未満で解約の場合、解約手数料3,000円\n※キャンペーンは新規契約のみ対象"
           },
-          "geminiPrompt": "A realistic Japanese neighborhood garbage collection calendar poster for June titled '6月 ゴミ収集カレンダー' from 'すずき町', with a clear table or list showing: 月・木：燃えるゴミ, 水：燃えないゴミ（第1・第3）, 金：資源ゴミ, 収集時間：朝8時まで, and three Fridays (6/7, 6/14, 6/21) marked as 資源ゴミ. All Japanese text from the card.title and card.body must be clearly visible, high contrast, no gibberish."
+          "geminiPrompt": "A realistic Japanese mobile SIM plan flyer for 'モバイルさくら', showing a clear table or list with three plans: さくらライトプラン：5GB 1,200円/月, さくらスタンダード：15GB 2,500円/月, さくらプレミアム：30GB 4,000円/月. Prominently display the campaign: '6月中に契約すると初月500円引き', and the contract rule: '12か月未満で解約の場合、解約手数料3,000円', and 'キャンペーンは新規契約のみ対象'. Flyer should look modern, colorful, and all Japanese text must be exactly as in the card.body, high contrast, no gibberish."
+        },
+        {
+          "id": "r15_c08_q1",
+          "cardId": "RD_176",
+          "topic": "CLEANING_CARE_TAG",
+          "storeName": "さくらクリーニング伝票",
+          "cat": "Reading",
+          "diff": "hard",
+          "prompt": "Read the document and answer.",
+          "jp": "ハサンさんはウールコートをコインランドリーで洗えますか。",
+          "opts": [
+            "いいえ、できません。",
+            "はい、できます。",
+            "しみ抜きのときだけできます。"
+          ],
+          "ans": 0,
+          "exp": "「コインランドリー使用不可」と書いてあるので、コインランドリーでは洗えません。",
+          "cardImg": "images/reading_cards/RD_176.jpg",
+          "card": {
+            "type": "notice",
+            "badge": "クリーニング伝票",
+            "title": "お預かり品　取扱い注意",
+            "body": "お客様名：ハサン様\n品名：ウールコート\n洗濯方法：ドライクリーニングのみ\n仕上がり予定日：6月18日（火）\nコインランドリー使用不可\nしみ抜き追加料金：500円\n※しみ抜き希望の場合のみ、6月20日以降受取可"
+          },
+          "geminiPrompt": "A realistic Japanese dry cleaning slip with a clear title 'お預かり品　取扱い注意' at the top. Below, show neat handwritten or printed Japanese text: お客様名：ハサン様, 品名：ウールコート, 洗濯方法：ドライクリーニングのみ, 仕上がり予定日：6月18日（火）, コインランドリー使用不可, しみ抜き追加料金：500円, and a note: ※しみ抜き希望の場合のみ、6月20日以降受取可. The slip should look authentic, with visible lines and high contrast Japanese text, no gibberish."
+        },
+        {
+          "id": "r15_c08_q2",
+          "cardId": "RD_176",
+          "topic": "CLEANING_CARE_TAG",
+          "storeName": "さくらクリーニング伝票",
+          "cat": "Reading",
+          "diff": "hard",
+          "prompt": "Read the document and answer.",
+          "jp": "ハサンさんがしみ抜きを希望した場合、いつからコートを受け取れますか。",
+          "opts": [
+            "6月18日から",
+            "6月20日以降",
+            "6月16日から"
+          ],
+          "ans": 1,
+          "exp": "「しみ抜き希望の場合のみ、6月20日以降受取可」と書いてあります。",
+          "cardImg": "images/reading_cards/RD_176.jpg",
+          "card": {
+            "type": "notice",
+            "badge": "クリーニング伝票",
+            "title": "お預かり品　取扱い注意",
+            "body": "お客様名：ハサン様\n品名：ウールコート\n洗濯方法：ドライクリーニングのみ\n仕上がり予定日：6月18日（火）\nコインランドリー使用不可\nしみ抜き追加料金：500円\n※しみ抜き希望の場合のみ、6月20日以降受取可"
+          },
+          "geminiPrompt": "A realistic Japanese dry cleaning slip with a clear title 'お預かり品　取扱い注意' at the top. Below, show neat handwritten or printed Japanese text: お客様名：ハサン様, 品名：ウールコート, 洗濯方法：ドライクリーニングのみ, 仕上がり予定日：6月18日（火）, コインランドリー使用不可, しみ抜き追加料金：500円, and a note: ※しみ抜き希望の場合のみ、6月20日以降受取可. The slip should look authentic, with visible lines and high contrast Japanese text, no gibberish."
         }
       ]
-    }
-  ],
-  "questions": [
-    {
-      "id": "r03_c01_q1",
-      "cardId": "RD_025",
-      "topic": "WEATHER",
-      "storeName": "東京 天気予報",
-      "cat": "Reading",
-      "diff": "medium",
-      "prompt": "Read the document and answer.",
-      "jp": "明日は洗濯をどこでしますか。",
-      "opts": [
-        "外で",
-        "部屋の中で",
-        "コインランドリーで"
-      ],
-      "ans": 0,
-      "exp": "文書に「洗濯: 外干しOK」と書いてあるので、外で洗濯をします。",
-      "cardImg": "images/reading_cards/RD_025.jpg",
-      "card": {
-        "type": "notice",
-        "badge": "天気予報",
-        "title": "明日の天気 (10月15日 月)",
-        "body": "天気: 晴れ\n最高気温: 24度\n最低気温: 15度\n風: 北西の風 2メートル\n洗濯: 外干しOK\n傘: 不要"
-      },
-      "geminiPrompt": "A clean, modern digital weather forecast card design for a Japanese mobile app or website. White background with light blue accents. The header '明日の天気 (10月15日 月)' is in bold black text. Below, a large sun icon indicates '晴れ' (Sunny). The temperature range '24度' (High) and '15度' (Low) are displayed prominently in large font. Wind information '北西の風 2メートル' is shown with a small wind icon. At the bottom, two icons: a clothesline icon with text '洗濯: 外干しOK' and a crossed-out umbrella icon with text '傘: 不要'. The layout is structured, high contrast, and legible."
-    },
-    {
-      "id": "r03_c01_q2",
-      "cardId": "RD_025",
-      "topic": "WEATHER",
-      "storeName": "東京 天気予報",
-      "cat": "Reading",
-      "diff": "medium",
-      "prompt": "Read the document and answer.",
-      "jp": "明日の最高気温と最低気温の差は何度ですか。",
-      "opts": [
-        "8度",
-        "9度",
-        "10度"
-      ],
-      "ans": 1,
-      "exp": "最高気温は24度、最低気温は15度です。24から15を引くと9度になります。",
-      "cardImg": "images/reading_cards/RD_025.jpg",
-      "card": {
-        "type": "notice",
-        "badge": "天気予報",
-        "title": "明日の天気 (10月15日 月)",
-        "body": "天気: 晴れ\n最高気温: 24度\n最低気温: 15度\n風: 北西の風 2メートル\n洗濯: 外干しOK\n傘: 不要"
-      },
-      "geminiPrompt": "A clean, modern digital weather forecast card design for a Japanese mobile app or website. White background with light blue accents. The header '明日の天気 (10月15日 月)' is in bold black text. Below, a large sun icon indicates '晴れ' (Sunny). The temperature range '24度' (High) and '15度' (Low) are displayed prominently in large font. Wind information '北西の風 2メートル' is shown with a small wind icon. At the bottom, two icons: a clothesline icon with text '洗濯: 外干しOK' and a crossed-out umbrella icon with text '傘: 不要'. The layout is structured, high contrast, and legible."
-    },
-    {
-      "id": "r03_c02_q1",
-      "cardId": "RD_026",
-      "topic": "DISASTER_NOTICE",
-      "storeName": "ひまわり町 防災課",
-      "cat": "Reading",
-      "diff": "medium",
-      "prompt": "Read the document and answer.",
-      "jp": "地震が起きたとき、どこに避難すればいいですか。",
-      "opts": [
-        "町立第一中学校",
-        "町立第一小学校",
-        "町役場"
-      ],
-      "ans": 1,
-      "exp": "文書の「避難所：町立第一小学校」という行から、第一小学校が避難場所だとわかります。",
-      "cardImg": "images/reading_cards/RD_026.jpg",
-      "card": {
-        "type": "notice",
-        "badge": "避難所",
-        "title": "地震・台風 避難所のご案内",
-        "body": "避難所：町立第一小学校\n開放時間：地震・台風発生時\n対象者：町民全員\n持ち物：水・食料・着替え\n注意：車での入場は禁止です"
-      },
-      "geminiPrompt": "A realistic Japanese municipal disaster safety notice poster. White background with a clean, official layout. Top header in bold black Japanese text: '地震・台風 避難所のご案内'. Below, a list of details in clear, legible Japanese font: '避難所：町立第一小学校', '開放時間：地震・台風発生時', '対象者：町民全員', '持ち物：水・食料・着替え', '注意：車での入場は禁止です'. High contrast, no gibberish, authentic government document style."
-    },
-    {
-      "id": "r03_c02_q2",
-      "cardId": "RD_026",
-      "topic": "DISASTER_NOTICE",
-      "storeName": "ひまわり町 防災課",
-      "cat": "Reading",
-      "diff": "medium",
-      "prompt": "Read the document and answer.",
-      "jp": "避難所に行くとき、車を使うことはできますか。",
-      "opts": [
-        "はい、できます。",
-        "いいえ、できません。",
-        "夜だけできます。"
-      ],
-      "ans": 1,
-      "exp": "文書の「注意：車での入場は禁止です」という行から、車は使えないことがわかります。",
-      "cardImg": "images/reading_cards/RD_026.jpg",
-      "card": {
-        "type": "notice",
-        "badge": "避難所",
-        "title": "地震・台風 避難所のご案内",
-        "body": "避難所：町立第一小学校\n開放時間：地震・台風発生時\n対象者：町民全員\n持ち物：水・食料・着替え\n注意：車での入場は禁止です"
-      },
-      "geminiPrompt": "A realistic Japanese municipal disaster safety notice poster. White background with a clean, official layout. Top header in bold black Japanese text: '地震・台風 避難所のご案内'. Below, a list of details in clear, legible Japanese font: '避難所：町立第一小学校', '開放時間：地震・台風発生時', '対象者：町民全員', '持ち物：水・食料・着替え', '注意：車での入場は禁止です'. High contrast, no gibberish, authentic government document style."
-    },
-    {
-      "id": "c01_c03_q1",
-      "couponId": "CPN_003",
-      "storeName": "ミツバチベーカリー",
-      "cat": "Reading",
-      "diff": "easy",
-      "prompt": "Read the coupon and answer.",
-      "jp": "2024年12月15日に コーヒーを 1杯 買います。この クーポンは 使えますか。",
-      "opts": [
-        "はい、使えます",
-        "いいえ、使えません",
-        "わかりません"
-      ],
-      "ans": 0,
-      "exp": "কুপনটি ১ ডিসেম্বর থেকে ৩১ ডিসেম্বর পর্যন্ত বৈধ, তাই ১৫ ডিসেম্বর ব্যবহার করা যায়।",
-      "cardImg": "images/reading_cards/CPN_003.jpg",
-      "card": {
-        "type": "coupon",
-        "badge": "割引券",
-        "title": "全品 10% OFF",
-        "body": "全品 10% OFF\n有効期限: 2024年12月31日まで\n利用条件: 2024年12月1日から2024年12月31日までにご来店の方\n対象外: すでに割引された商品\n※ 他のクーポンとの併用はできません"
-      },
-      "geminiPrompt": "Create a clean, realistic flat‑lay image of a Japanese retail coupon card for ミツバチベーカリー. The card should display the badge \"割引券\", the title \"全品 10% OFF\", and the body text exactly as follows, each line clearly legible:\n全品 10% OFF\n有効期限: 2024年12月31日まで\n利用条件: 2024年12月1日から2024年12月31日までにご来店の方\n対象外: すでに割引された商品\n※ 他のクーポンとの併用はできません\nUse high contrast, white background, and realistic paper texture.",
-      "cardId": "CPN_003",
-      "topic": "COUPON"
-    },
-    {
-      "id": "c01_c03_q2",
-      "couponId": "CPN_003",
-      "storeName": "ミツバチベーカリー",
-      "cat": "Reading",
-      "diff": "easy",
-      "prompt": "Read the coupon and answer.",
-      "jp": "この クーポンは すでに 割引された ケーキ に 使えますか。",
-      "opts": [
-        "はい、使えます",
-        "いいえ、使えません",
-        "場合によります"
-      ],
-      "ans": 1,
-      "exp": "কুপনে \"対象外: すでに割引された商品\" উল্লেখ আছে, তাই না।",
-      "cardImg": "images/reading_cards/CPN_003.jpg",
-      "card": {
-        "type": "coupon",
-        "badge": "割引券",
-        "title": "全品 10% OFF",
-        "body": "全品 10% OFF\n有効期限: 2024年12月31日まで\n利用条件: 2024年12月1日から2024年12月31日までにご来店の方\n対象外: すでに割引された商品\n※ 他のクーポンとの併用はできません"
-      },
-      "geminiPrompt": "Create a clean, realistic flat‑lay image of a Japanese retail coupon card for ミツバチベーカリー. The card should display the badge \"割引券\", the title \"全品 10% OFF\", and the body text exactly as follows, each line clearly legible:\n全品 10% OFF\n有効期限: 2024年12月31日まで\n利用条件: 2024年12月1日から2024年12月31日までにご来店の方\n対象外: すでに割引された商品\n※ 他のクーポンとの併用はできません\nUse high contrast, white background, and realistic paper texture.",
-      "cardId": "CPN_003",
-      "topic": "COUPON"
-    },
-    {
-      "id": "r03_c06_q1",
-      "cardId": "RD_030",
-      "topic": "BANK_CITY_OFFICE",
-      "storeName": "さくら市役所",
-      "cat": "Reading",
-      "diff": "medium",
-      "prompt": "Read the document and answer.",
-      "jp": "田中さんは土曜日にパスポートを申請したいです。行けますか。",
-      "opts": [
-        "行けます。",
-        "行けません。",
-        "16:00からです。"
-      ],
-      "ans": 1,
-      "exp": "文書には「土・日・祝日は休館です」と書いてあるので、土曜日に行けません。",
-      "cardImg": "images/reading_cards/RD_030.jpg",
-      "card": {
-        "type": "notice",
-        "badge": "お知らせ",
-        "title": "パスポート申請のご案内",
-        "body": "受付時間：平日 9:00～16:00\n（土・日・祝日は休館です）\n必要なもの：\n・パスポート用写真 1枚\n・在留カード\n・印鑑（シャチハタ不可）\n申請料：3,000円\n※ 代理人が申請する場合は、委任状が必要です。"
-      },
-      "geminiPrompt": "A clean, official Japanese municipal government notice posted on a white wall. The header 'さくら市役所' is at the top in bold black font. Below it, a box with the title 'パスポート申請のご案内'. The body text lists opening hours, required items (photo, residence card, seal), and fee in clear, legible Japanese text. The design is minimalist, professional, and high-contrast, typical of a Japanese city hall information board."
-    },
-    {
-      "id": "r03_c06_q2",
-      "cardId": "RD_030",
-      "topic": "BANK_CITY_OFFICE",
-      "storeName": "さくら市役所",
-      "cat": "Reading",
-      "diff": "medium",
-      "prompt": "Read the document and answer.",
-      "jp": "山田さんは代理人に申請を頼むつもりです。必要なものは何ですか。",
-      "opts": [
-        "写真と在留カード",
-        "委任状",
-        "シャチハタ"
-      ],
-      "ans": 1,
-      "exp": "文書の最後の行に「代理人が申請する場合は、委任状が必要です」と書いてあります。",
-      "cardImg": "images/reading_cards/RD_030.jpg",
-      "card": {
-        "type": "notice",
-        "badge": "お知らせ",
-        "title": "パスポート申請のご案内",
-        "body": "受付時間：平日 9:00～16:00\n（土・日・祝日は休館です）\n必要なもの：\n・パスポート用写真 1枚\n・在留カード\n・印鑑（シャチハタ不可）\n申請料：3,000円\n※ 代理人が申請する場合は、委任状が必要です。"
-      },
-      "geminiPrompt": "A clean, official Japanese municipal government notice posted on a white wall. The header 'さくら市役所' is at the top in bold black font. Below it, a box with the title 'パスポート申請のご案内'. The body text lists opening hours, required items (photo, residence card, seal), and fee in clear, legible Japanese text. The design is minimalist, professional, and high-contrast, typical of a Japanese city hall information board."
-    },
-    {
-      "id": "r03_c07_q1",
-      "cardId": "RD_031",
-      "topic": "SNS_LINE_CHAT",
-      "storeName": "LINEグループ「土曜ピクニック」",
-      "cat": "Reading",
-      "diff": "medium",
-      "prompt": "Read the document and answer.",
-      "jp": "土曜日のピクニックはどこで行いますか。",
-      "opts": [
-        "公園",
-        "市立図書館の前の広場",
-        "山田さんの家"
-      ],
-      "ans": 1,
-      "exp": "山田さんのメッセージに「公園ではなく、市立図書館の前の広場です」と書いてあります。",
-      "cardImg": "images/reading_cards/RD_031.jpg",
-      "card": {
-        "type": "chat",
-        "badge": "LINE",
-        "title": "土曜ピクニックの予定変更",
-        "body": "山田：みんな、土曜日のピクニック、場所を変えます。\n山田：公園ではなく、市立図書館の前の広場です。\n山田：時間は13:00から14:00に変更です。\n佐藤：了解です。私はお茶を持参します。\n鈴木：私はサンドイッチを作ります。\n山田：参加できる人は、木曜日の20:00までに返信してください。"
-      },
-      "geminiPrompt": "A realistic screenshot of a Japanese LINE group chat interface. The group name at the top is '土曜ピクニック'. The chat bubbles contain the following exact Japanese text in order: 1. Blue bubble (right): '山田：みんな、土曜日のピクニック、場所を変えます。' 2. Blue bubble (right): '山田：公園ではなく、市立図書館の前の広場です。' 3. Blue bubble (right): '山田：時間は13:00から14:00に変更です。' 4. White bubble (left): '佐藤：了解です。私はお茶を持参します。' 5. White bubble (left): '鈴木：私はサンドイッチを作ります。' 6. Blue bubble (right): '山田：参加できる人は、木曜日の20:00までに返信してください。' Clean, high-contrast, legible font, standard LINE UI style."
-    },
-    {
-      "id": "r03_c07_q2",
-      "cardId": "RD_031",
-      "topic": "SNS_LINE_CHAT",
-      "storeName": "LINEグループ「土曜ピクニック」",
-      "cat": "Reading",
-      "diff": "medium",
-      "prompt": "Read the document and answer.",
-      "jp": "参加できる人は、いつまでに返信しなければなりませんか。",
-      "opts": [
-        "木曜日の20:00まで",
-        "土曜日の13:00まで",
-        "金曜日の20:00まで"
-      ],
-      "ans": 0,
-      "exp": "最後のメッセージに「木曜日の20:00までに返信してください」とあります。",
-      "cardImg": "images/reading_cards/RD_031.jpg",
-      "card": {
-        "type": "chat",
-        "badge": "LINE",
-        "title": "土曜ピクニックの予定変更",
-        "body": "山田：みんな、土曜日のピクニック、場所を変えます。\n山田：公園ではなく、市立図書館の前の広場です。\n山田：時間は13:00から14:00に変更です。\n佐藤：了解です。私はお茶を持参します。\n鈴木：私はサンドイッチを作ります。\n山田：参加できる人は、木曜日の20:00までに返信してください。"
-      },
-      "geminiPrompt": "A realistic screenshot of a Japanese LINE group chat interface. The group name at the top is '土曜ピクニック'. The chat bubbles contain the following exact Japanese text in order: 1. Blue bubble (right): '山田：みんな、土曜日のピクニック、場所を変えます。' 2. Blue bubble (right): '山田：公園ではなく、市立図書館の前の広場です。' 3. Blue bubble (right): '山田：時間は13:00から14:00に変更です。' 4. White bubble (left): '佐藤：了解です。私はお茶を持参します。' 5. White bubble (left): '鈴木：私はサンドイッチを作ります。' 6. Blue bubble (right): '山田：参加できる人は、木曜日の20:00までに返信してください。' Clean, high-contrast, legible font, standard LINE UI style."
-    },
-    {
-      "id": "r03_c08_q1",
-      "cardId": "RD_032",
-      "topic": "UTILITY_BILL",
-      "storeName": "東京ガス 請求書",
-      "cat": "Reading",
-      "diff": "medium",
-      "prompt": "Read the document and answer.",
-      "jp": "この請求書の支払期限はいつですか。",
-      "opts": [
-        "2023年10月31日",
-        "2023年11月15日",
-        "2023年12月15日"
-      ],
-      "ans": 1,
-      "exp": "文書の「支払期限：2023年11月15日」という行から、支払期限が11月15日だとわかります。",
-      "cardImg": "images/reading_cards/RD_032.jpg",
-      "card": {
-        "type": "notice",
-        "badge": "請求書",
-        "title": "東京ガス 請求書",
-        "body": "お名前：山田 太郎\n請求期間：2023年10月1日～10月31日\n使用量：120立方メートル\n金額：4,500円\n支払期限：2023年11月15日\n※コンビニエンスストアでもお支払いいただけます。"
-      },
-      "geminiPrompt": "A realistic, high-resolution image of a Japanese utility bill (Tokyo Gas) printed on white A4 paper. The document features a clean, professional layout with a red and blue header logo for 'Tokyo Gas'. The text is sharp, black, and clearly legible in Japanese. It lists the customer name 'Yamada Taro', the billing period 'Oct 1, 2023 - Oct 31, 2023', usage '120 cubic meters', amount '4,500 yen', and due date 'Nov 15, 2023'. A small note at the bottom mentions payment at convenience stores. The background is a plain light gray desk surface. No gibberish text, high contrast."
-    },
-    {
-      "id": "r03_c08_q2",
-      "cardId": "RD_032",
-      "topic": "UTILITY_BILL",
-      "storeName": "東京ガス 請求書",
-      "cat": "Reading",
-      "diff": "medium",
-      "prompt": "Read the document and answer.",
-      "jp": "この請求書の金額はいくらですか。",
-      "opts": [
-        "4,500円",
-        "120円",
-        "1,500円"
-      ],
-      "ans": 0,
-      "exp": "文書の「金額：4,500円」という行から、請求金額が4,500円だとわかります。",
-      "cardImg": "images/reading_cards/RD_032.jpg",
-      "card": {
-        "type": "notice",
-        "badge": "請求書",
-        "title": "東京ガス 請求書",
-        "body": "お名前：山田 太郎\n請求期間：2023年10月1日～10月31日\n使用量：120立方メートル\n金額：4,500円\n支払期限：2023年11月15日\n※コンビニエンスストアでもお支払いいただけます。"
-      },
-      "geminiPrompt": "A realistic, high-resolution image of a Japanese utility bill (Tokyo Gas) printed on white A4 paper. The document features a clean, professional layout with a red and blue header logo for 'Tokyo Gas'. The text is sharp, black, and clearly legible in Japanese. It lists the customer name 'Yamada Taro', the billing period 'Oct 1, 2023 - Oct 31, 2023', usage '120 cubic meters', amount '4,500 yen', and due date 'Nov 15, 2023'. A small note at the bottom mentions payment at convenience stores. The background is a plain light gray desk surface. No gibberish text, high contrast."
-    },
-    {
-      "id": "r03_c09_q1",
-      "cardId": "RD_033",
-      "topic": "POINT_STAMP_CARD",
-      "storeName": "コメダ珈琲 大宮店",
-      "cat": "Reading",
-      "diff": "medium",
-      "prompt": "Read the document and answer.",
-      "jp": "10スタンプで何もらえますか。",
-      "opts": [
-        "100円分",
-        "1杯無料券",
-        "コーヒー豆"
-      ],
-      "ans": 1,
-      "exp": "文書の2番目に「10スタンプで1杯無料券がもらえます」と書いてあるからです。",
-      "cardImg": "images/reading_cards/RD_033.jpg",
-      "card": {
-        "type": "notice",
-        "badge": "ポイントカード",
-        "title": "スタンプカードのご案内",
-        "body": "1. 100円ごとに1スタンプ付与。\n2. 10スタンプで1杯無料券がもらえます。\n3. 有効期限：発行から3ヶ月間。\n4. 毎月1日は「ポイント2倍デー」です。\n5. 2倍デーは、通常100円→1スタンプのところ、100円→2スタンプになります。\n6. 紙ナプキン代はポイント対象外です。"
-      },
-      "geminiPrompt": "A clean, realistic Japanese cafe stamp card (point card) design. White background with a light blue header saying 'コメダ珈琲 大宮店' and a badge 'ポイントカード'. The main title is 'スタンプカードのご案内'. Below, list 6 numbered rules in clear, bold Japanese text exactly as provided: '1. 100円ごとに1スタンプ付与。', '2. 10スタンプで1杯無料券がもらえます。', '3. 有効期限：発行から3ヶ月間。', '4. 毎月1日は「ポイント2倍デー」です。', '5. 2倍デーは、通常100円→1スタンプのところ、100円→2スタンプになります。', '6. 紙ナプキン代はポイント対象外です。'. Include a small illustration of a coffee cup and a stamp icon. High contrast, legible font, no gibberish."
-    },
-    {
-      "id": "r03_c09_q2",
-      "cardId": "RD_033",
-      "topic": "POINT_STAMP_CARD",
-      "storeName": "コメダ珈琲 大宮店",
-      "cat": "Reading",
-      "diff": "medium",
-      "prompt": "Read the document and answer.",
-      "jp": "毎月1日に500円払ったら、何スタンプもらえますか。",
-      "opts": [
-        "5スタンプ",
-        "10スタンプ",
-        "20スタンプ"
-      ],
-      "ans": 1,
-      "exp": "毎月1日は「ポイント2倍デー」で、100円で2スタンプです。500円なので 500÷100×2＝10スタンプになります。",
-      "cardImg": "images/reading_cards/RD_033.jpg",
-      "card": {
-        "type": "notice",
-        "badge": "ポイントカード",
-        "title": "スタンプカードのご案内",
-        "body": "1. 100円ごとに1スタンプ付与。\n2. 10スタンプで1杯無料券がもらえます。\n3. 有効期限：発行から3ヶ月間。\n4. 毎月1日は「ポイント2倍デー」です。\n5. 2倍デーは、通常100円→1スタンプのところ、100円→2スタンプになります。\n6. 紙ナプキン代はポイント対象外です。"
-      },
-      "geminiPrompt": "A clean, realistic Japanese cafe stamp card (point card) design. White background with a light blue header saying 'コメダ珈琲 大宮店' and a badge 'ポイントカード'. The main title is 'スタンプカードのご案内'. Below, list 6 numbered rules in clear, bold Japanese text exactly as provided: '1. 100円ごとに1スタンプ付与。', '2. 10スタンプで1杯無料券がもらえます。', '3. 有効期限：発行から3ヶ月間。', '4. 毎月1日は「ポイント2倍デー」です。', '5. 2倍デーは、通常100円→1スタンプのところ、100円→2スタンプになります。', '6. 紙ナプキン代はポイント対象外です。'. Include a small illustration of a coffee cup and a stamp icon. High contrast, legible font, no gibberish."
-    },
-    {
-      "id": "r03_c10_q1",
-      "cardId": "RD_034",
-      "topic": "HOTEL_STAY_GUIDE",
-      "storeName": "ホテル・アネックス 新宿",
-      "cat": "Reading",
-      "diff": "medium",
-      "prompt": "Read the document and answer.",
-      "jp": "朝食を食べられる時間は何時から何時までですか。",
-      "opts": [
-        "7:00から10:00まで",
-        "15:00から11:00まで",
-        "24時間いつでも"
-      ],
-      "ans": 0,
-      "exp": "文書の3行目に「朝食：7:00～10:00」と書かれているので、正解は7:00から10:00までです。",
-      "cardImg": "images/reading_cards/RD_034.jpg",
-      "card": {
-        "type": "notice",
-        "badge": "宿泊案内",
-        "title": "ご宿泊のお客様へ",
-        "body": "チェックイン：15:00～\nチェックアウト：11:00まで\n朝食：7:00～10:00（1階レストラン）\nWi-Fi：無料（パスワード：hotel2024）\n貴重品：フロントで預かります（24時間）\nルームサービス：24時間対応"
-      },
-      "geminiPrompt": "A clean, professional Japanese hotel information card printed on white paper with a subtle blue border. The title 'ホテル・アネックス 新宿' is at the top in bold. Below it, the text is clearly legible in Japanese: 'チェックイン：15:00～', 'チェックアウト：11:00まで', '朝食：7:00～10:00（1階レストラン）', 'Wi-Fi：無料（パスワード：hotel2024）', '貴重品：フロントで預かります（24時間）', 'ルームサービス：24時間対応'. High contrast, sharp text, no gibberish, realistic document style."
-    },
-    {
-      "id": "r03_c10_q2",
-      "cardId": "RD_034",
-      "topic": "HOTEL_STAY_GUIDE",
-      "storeName": "ホテル・アネックス 新宿",
-      "cat": "Reading",
-      "diff": "medium",
-      "prompt": "Read the document and answer.",
-      "jp": "Wi-Fiのパスワードは何ですか。",
-      "opts": [
-        "hotel2024",
-        "shinjuku2024",
-        "free_wifi"
-      ],
-      "ans": 0,
-      "exp": "文書の4行目に「Wi-Fi：無料（パスワード：hotel2024）」と書かれているので、パスワードはhotel2024です。",
-      "cardImg": "images/reading_cards/RD_034.jpg",
-      "card": {
-        "type": "notice",
-        "badge": "宿泊案内",
-        "title": "ご宿泊のお客様へ",
-        "body": "チェックイン：15:00～\nチェックアウト：11:00まで\n朝食：7:00～10:00（1階レストラン）\nWi-Fi：無料（パスワード：hotel2024）\n貴重品：フロントで預かります（24時間）\nルームサービス：24時間対応"
-      },
-      "geminiPrompt": "A clean, professional Japanese hotel information card printed on white paper with a subtle blue border. The title 'ホテル・アネックス 新宿' is at the top in bold. Below it, the text is clearly legible in Japanese: 'チェックイン：15:00～', 'チェックアウト：11:00まで', '朝食：7:00～10:00（1階レストラン）', 'Wi-Fi：無料（パスワード：hotel2024）', '貴重品：フロントで預かります（24時間）', 'ルームサービス：24時間対応'. High contrast, sharp text, no gibberish, realistic document style."
-    },
-    {
-      "id": "r03_c11_q1",
-      "cardId": "RD_035",
-      "topic": "HEALTH_CHECKUP",
-      "storeName": "健康診断のお知らせ",
-      "cat": "Reading",
-      "diff": "medium",
-      "prompt": "Read the document and answer.",
-      "jp": "健康診断の日に、朝は何をしないでください。",
-      "opts": [
-        "食事をしないでください",
-        "水を飲んでください",
-        "早く来てください"
-      ],
-      "ans": 0,
-      "exp": "文書の「注意」の項目に「検査当日の朝は、食事をしないでください」と書いてあります。",
-      "cardImg": "images/reading_cards/RD_035.jpg",
-      "card": {
-        "type": "notice",
-        "badge": "お知らせ",
-        "title": "健康診断のお知らせ",
-        "body": "日付：2024年11月20日（水）\n時間：午前9時～11時\n場所：市役所 3階 会議室\n\n【持ち物】\n・健康診断票\n・水筒（水分補給用）\n\n【注意】\n・検査当日の朝は、食事をしないでください。\n・尿の検査があるため、水分は少量だけ飲んでください。"
-      },
-      "geminiPrompt": "A clean, professional Japanese notice posted on a whiteboard or paper, titled '健康診断のお知らせ'. The text is in clear, bold Japanese Mincho font. It lists the date '2024年11月20日（水）', time '午前9時～11時', and location '市役所 3階 会議室'. Below, there are sections for '持ち物' (Items to bring: 健康診断票, 水筒) and '注意' (Notes: No food in the morning, small amount of water only for urine test). The design is simple, with a light blue header and black text on a white background, high contrast, no gibberish."
-    },
-    {
-      "id": "r03_c11_q2",
-      "cardId": "RD_035",
-      "topic": "HEALTH_CHECKUP",
-      "storeName": "健康診断のお知らせ",
-      "cat": "Reading",
-      "diff": "medium",
-      "prompt": "Read the document and answer.",
-      "jp": "健康診断の日に、水筒を持っていくのはなぜですか。",
-      "opts": [
-        "検査中に水分を少し飲むため",
-        "昼ご飯を食べるため",
-        "尿の検査をしないため"
-      ],
-      "ans": 0,
-      "exp": "「尿の検査があるため、水分は少量だけ飲んでください」とあるので、水筒を持っていくのは水分補給のためです。",
-      "cardImg": "images/reading_cards/RD_035.jpg",
-      "card": {
-        "type": "notice",
-        "badge": "お知らせ",
-        "title": "健康診断のお知らせ",
-        "body": "日付：2024年11月20日（水）\n時間：午前9時～11時\n場所：市役所 3階 会議室\n\n【持ち物】\n・健康診断票\n・水筒（水分補給用）\n\n【注意】\n・検査当日の朝は、食事をしないでください。\n・尿の検査があるため、水分は少量だけ飲んでください。"
-      },
-      "geminiPrompt": "A clean, professional Japanese notice posted on a whiteboard or paper, titled '健康診断のお知らせ'. The text is in clear, bold Japanese Mincho font. It lists the date '2024年11月20日（水）', time '午前9時～11時', and location '市役所 3階 会議室'. Below, there are sections for '持ち物' (Items to bring: 健康診断票, 水筒) and '注意' (Notes: No food in the morning, small amount of water only for urine test). The design is simple, with a light blue header and black text on a white background, high contrast, no gibberish."
-    },
-    {
-      "id": "r03_c12_q1",
-      "cardId": "RD_036",
-      "topic": "GARBAGE_CALENDAR",
-      "storeName": "ひまわり町 ゴミ収集カレンダー",
-      "cat": "Reading",
-      "diff": "medium",
-      "prompt": "Read the document and answer.",
-      "jp": "木曜日に燃えるゴミを出したいです。正しいですか。",
-      "opts": [
-        "はい、木曜日は燃えるゴミの日です。",
-        "いいえ、木曜日は燃えないゴミの日です。",
-        "いいえ、木曜日は収集がありません。"
-      ],
-      "ans": 0,
-      "exp": "カレンダーの「木曜日：燃えるゴミ」という行を見ると、木曜日は燃えるゴミの収集日だと分かります。",
-      "cardImg": "images/reading_cards/RD_036.jpg",
-      "card": {
-        "type": "notice",
-        "badge": "カレンダー",
-        "title": "ゴミ収集日",
-        "body": "月曜日：燃えるゴミ\n火曜日：燃えないゴミ\n水曜日：資源ゴミ（瓶・缶・ペットボトル）\n木曜日：燃えるゴミ\n金曜日：燃えないゴミ\n土曜日：資源ゴミ（紙類）\n日曜日：収集なし\n※収集は午前8時までにお願いします。"
-      },
-      "geminiPrompt": "A clean, realistic Japanese municipal garbage collection calendar poster. White background with a simple grid or list format. The header 'ゴミ収集日' is in bold black. The list shows days of the week (月曜日 to 日曜日) aligned with specific garbage types (燃えるゴミ, 燃えないゴミ, 資源ゴミ). A small icon of a trash bin is visible. The text is crisp, high contrast, and legible. No English text. The style is official and informative, typical of a Japanese town hall notice."
-    },
-    {
-      "id": "r03_c12_q2",
-      "cardId": "RD_036",
-      "topic": "GARBAGE_CALENDAR",
-      "storeName": "ひまわり町 ゴミ収集カレンダー",
-      "cat": "Reading",
-      "diff": "medium",
-      "prompt": "Read the document and answer.",
-      "jp": "土曜日に新聞紙（紙類）を出したいです。正しいですか。",
-      "opts": [
-        "いいえ、土曜日は収集がありません。",
-        "いいえ、土曜日は燃えるゴミの日です。",
-        "はい、土曜日は資源ゴミ（紙類）の日です。"
-      ],
-      "ans": 2,
-      "exp": "カレンダーの「土曜日：資源ゴミ（紙類）」という行を見ると、土曜日に紙類を捨てていいと分かります。",
-      "cardImg": "images/reading_cards/RD_036.jpg",
-      "card": {
-        "type": "notice",
-        "badge": "カレンダー",
-        "title": "ゴミ収集日",
-        "body": "月曜日：燃えるゴミ\n火曜日：燃えないゴミ\n水曜日：資源ゴミ（瓶・缶・ペットボトル）\n木曜日：燃えるゴミ\n金曜日：燃えないゴミ\n土曜日：資源ゴミ（紙類）\n日曜日：収集なし\n※収集は午前8時までにお願いします。"
-      },
-      "geminiPrompt": "A clean, realistic Japanese municipal garbage collection calendar poster. White background with a simple grid or list format. The header 'ゴミ収集日' is in bold black. The list shows days of the week (月曜日 to 日曜日) aligned with specific garbage types (燃えるゴミ, 燃えないゴミ, 資源ゴミ). A small icon of a trash bin is visible. The text is crisp, high contrast, and legible. No English text. The style is official and informative, typical of a Japanese town hall notice."
-    },
-    {
-      "id": "r03_c11_q1",
-      "cardId": "RD_035",
-      "topic": "HEALTH_CHECKUP",
-      "storeName": "みどりクリニック",
-      "cat": "Reading",
-      "diff": "medium",
-      "prompt": "Read the document and answer.",
-      "jp": "健康診断の日、朝ごはんを食べてもいいですか。",
-      "opts": [
-        "いいえ、食べてはいけません。",
-        "はい、食べてもいいです。",
-        "パンだけなら食べてもいいです。"
-      ],
-      "ans": 0,
-      "exp": "注意のところに「朝ごはんは食べないでください」と書いてあります。",
-      "cardImg": "images/reading_cards/RD_035.jpg",
-      "card": {
-        "type": "notice",
-        "badge": "健康診断",
-        "title": "健康診断のご案内",
-        "body": "日付：6月15日（金）\n時間：午前8時30分〜11時\n持ち物：保険証、尿検査の容器\n注意：朝ごはんは食べないでください\n水とお茶は飲んでも大丈夫です\n受付は8時15分からです"
-      },
-      "geminiPrompt": "A realistic Japanese health clinic notice posted on a wall, with clear, legible Japanese text. Title: 健康診断のご案内. Body: 日付：6月15日（金）\n時間：午前8時30分〜11時\n持ち物：保険証、尿検査の容器\n注意：朝ごはんは食べないでください\n水とお茶は飲んでも大丈夫です\n受付は8時15分からです. High contrast, white background, neat layout, no gibberish."
-    },
-    {
-      "id": "r03_c11_q2",
-      "cardId": "RD_035",
-      "topic": "HEALTH_CHECKUP",
-      "storeName": "みどりクリニック",
-      "cat": "Reading",
-      "diff": "medium",
-      "prompt": "Read the document and answer.",
-      "jp": "健康診断の日に持っていくものはどれですか。",
-      "opts": [
-        "お弁当と水",
-        "保険証と尿検査の容器",
-        "薬とお茶"
-      ],
-      "ans": 1,
-      "exp": "持ち物のところに「保険証、尿検査の容器」と書いてあります。",
-      "cardImg": "images/reading_cards/RD_035.jpg",
-      "card": {
-        "type": "notice",
-        "badge": "健康診断",
-        "title": "健康診断のご案内",
-        "body": "日付：6月15日（金）\n時間：午前8時30分〜11時\n持ち物：保険証、尿検査の容器\n注意：朝ごはんは食べないでください\n水とお茶は飲んでも大丈夫です\n受付は8時15分からです"
-      },
-      "geminiPrompt": "A realistic Japanese health clinic notice posted on a wall, with clear, legible Japanese text. Title: 健康診断のご案内. Body: 日付：6月15日（金）\n時間：午前8時30分〜11時\n持ち物：保険証、尿検査の容器\n注意：朝ごはんは食べないでください\n水とお茶は飲んでも大丈夫です\n受付は8時15分からです. High contrast, white background, neat layout, no gibberish."
-    },
-    {
-      "id": "r03_c12_q1",
-      "cardId": "RD_036",
-      "topic": "GARBAGE_CALENDAR",
-      "storeName": "すずき町 ゴミカレンダー",
-      "cat": "Reading",
-      "diff": "medium",
-      "prompt": "Read the document and answer.",
-      "jp": "6月14日（金）は、どのゴミを出す日ですか。",
-      "opts": [
-        "資源ゴミ",
-        "燃えるゴミ",
-        "燃えないゴミ"
-      ],
-      "ans": 0,
-      "exp": "6/14（金）は「資源ゴミ」と書いてあります。",
-      "cardImg": "images/reading_cards/RD_036.jpg",
-      "card": {
-        "type": "notice",
-        "badge": "ゴミ収集",
-        "title": "6月 ゴミ収集カレンダー",
-        "body": "月・木：燃えるゴミ\n水：燃えないゴミ（第1・第3）\n金：資源ゴミ\n収集時間：朝8時まで\n6/7（金）資源ゴミ\n6/14（金）資源ゴミ\n6/21（金）資源ゴミ"
-      },
-      "geminiPrompt": "A realistic Japanese neighborhood garbage collection calendar poster for June titled '6月 ゴミ収集カレンダー' from 'すずき町', with a clear table or list showing: 月・木：燃えるゴミ, 水：燃えないゴミ（第1・第3）, 金：資源ゴミ, 収集時間：朝8時まで, and three Fridays (6/7, 6/14, 6/21) marked as 資源ゴミ. All Japanese text from the card.title and card.body must be clearly visible, high contrast, no gibberish."
-    },
-    {
-      "id": "r03_c12_q2",
-      "cardId": "RD_036",
-      "topic": "GARBAGE_CALENDAR",
-      "storeName": "すずき町 ゴミカレンダー",
-      "cat": "Reading",
-      "diff": "medium",
-      "prompt": "Read the document and answer.",
-      "jp": "燃えないゴミは6月に何回出せますか。",
-      "opts": [
-        "1回",
-        "2回",
-        "4回"
-      ],
-      "ans": 1,
-      "exp": "水曜日の第1・第3だけなので、6月は2回です。",
-      "cardImg": "images/reading_cards/RD_036.jpg",
-      "card": {
-        "type": "notice",
-        "badge": "ゴミ収集",
-        "title": "6月 ゴミ収集カレンダー",
-        "body": "月・木：燃えるゴミ\n水：燃えないゴミ（第1・第3）\n金：資源ゴミ\n収集時間：朝8時まで\n6/7（金）資源ゴミ\n6/14（金）資源ゴミ\n6/21（金）資源ゴミ"
-      },
-      "geminiPrompt": "A realistic Japanese neighborhood garbage collection calendar poster for June titled '6月 ゴミ収集カレンダー' from 'すずき町', with a clear table or list showing: 月・木：燃えるゴミ, 水：燃えないゴミ（第1・第3）, 金：資源ゴミ, 収集時間：朝8時まで, and three Fridays (6/7, 6/14, 6/21) marked as 資源ゴミ. All Japanese text from the card.title and card.body must be clearly visible, high contrast, no gibberish."
     }
   ]
 }
