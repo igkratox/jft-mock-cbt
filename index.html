@@ -192,6 +192,7 @@ input:focus,select:focus{outline:2px solid var(--ac);border-color:var(--ac)}
 .kj-pop-badge{display:inline-flex;align-items:center;gap:5px;margin-top:8px;padding:4px 9px;border-radius:7px;font-size:11.5px;font-weight:700;line-height:1.3}
 .kj-pop-badge.need{background:rgba(22,163,74,.14);color:var(--ok);border:1px solid rgba(22,163,74,.38)}
 .kj-pop-badge.skip{background:rgba(234,179,8,.16);color:var(--warn);border:1px solid rgba(234,179,8,.42)}
+.kj-pop-badge.fake{background:rgba(220,38,38,.12);color:var(--bad);border:1px solid rgba(220,38,38,.38)}
 .bn-trans-panel{margin-top:8px;padding:10px 12px;border-radius:10px;background:var(--bg);border:1px solid var(--bd);font-size:13px;line-height:1.6;text-wrap:pretty}
 .bn-opt-row{margin-top:4px;padding:4px 8px;border-radius:6px;background:var(--card);border:1px solid var(--bd)}
 @media print{.noprint{display:none!important}body{background:#fff;color:#000}}
@@ -1098,11 +1099,11 @@ function buildDetailedExp(q,u,isOk){
   const usrTxt=u!==undefined&&q.opts&&q.opts[u]?q.opts[u]:'';
 
   if(cat.includes('kanji reading')&&hl){
-    parts.push(`<div><b>Target Kanji:</b> <span class="k-hl">${esc(hl)}</span> → Sothik reading: <b style="color:var(--ok)">${esc(ansTxt)}</b></div>`);
-    if(!isOk&&usrTxt)parts.push(`<div class="mu">Apni <b>${esc(usrTxt)}</b> diyechilen, kintu <b>${esc(hl)}</b>-er asol reading holo <b>${esc(ansTxt)}</b>.</div>`);
+    parts.push(`<div><b>Target Kanji:</b> <span class="k-hl">${formatJp(hl,true)}</span> → Sothik reading: <b style="color:var(--ok)">${formatJp(ansTxt,true)}</b></div>`);
+    if(!isOk&&usrTxt)parts.push(`<div class="mu">Apni <b>${formatJp(usrTxt,true)}</b> diyechilen, kintu <b>${formatJp(hl,true)}</b>-er asol reading holo <b>${formatJp(ansTxt,true)}</b>.</div>`);
   }else if(cat.includes('kanji usage')&&hl){
-    parts.push(`<div><b>Target Word:</b> <span class="k-hl">${esc(hl)}</span> → Sothik Kanji: <b style="color:var(--ok)">${esc(ansTxt)}</b></div>`);
-    if(!isOk&&usrTxt)parts.push(`<div class="mu">Apni <b>${esc(usrTxt)}</b> diyechilen, kintu <b>${esc(hl)}</b> lekhar sothik kanji holo <b>${esc(ansTxt)}</b>.</div>`);
+    parts.push(`<div><b>Target Word:</b> <span class="k-hl">${formatJp(hl,true)}</span> → Sothik Kanji: <b style="color:var(--ok)">${formatJp(ansTxt,true)}</b></div>`);
+    if(!isOk&&usrTxt)parts.push(`<div class="mu">Apni <b>${formatJp(usrTxt,true)}</b> diyechilen, kintu <b>${formatJp(hl,true)}</b> lekhar sothik kanji holo <b>${formatJp(ansTxt,true)}</b>.</div>`);
   }else if(cat.includes('reading')){
     const focus=findFocusLine(q.card&&q.card.body,q);
     if(focus)parts.push(`<div class="exp-focus"><b>🎯 Focus Line (Jekhane Answer Ache):</b><br>${formatJp(focus,true)}</div>`);
@@ -1369,9 +1370,11 @@ async function showKjPop(el){
   }
   const pop=$('kjPop');
   const badgeHtml=entry
-    ?(entry.a2===1
-      ?'<div class="kj-pop-badge need">✅ Need to Learn · JFT A2 (200+ Pass)</div>'
-      :'<div class="kj-pop-badge skip">⚠️ Not Necessary to Learn (JFT A2)</div>')
+    ?(entry.fake===1
+      ?'<div class="kj-pop-badge fake">🚫 Fake Kanji · আপনাকে বিভ্রান্ত করার জন্য দেওয়া</div>'
+      :(entry.a2===1
+        ?'<div class="kj-pop-badge need">✅ Need to Learn · JFT A2 (200+ Pass)</div>'
+        :'<div class="kj-pop-badge skip">⚠️ Not Necessary to Learn (JFT A2)</div>'))
     :'';
   pop.innerHTML=`<div class="kj-pop-hd"><span class="kj-pop-kanji">${esc(kj)}</span><span class="kj-pop-read">${esc(entry?entry.r:'—')}</span></div>`
     +(entry&&entry.p?`<div class="kj-pop-pron">🗣️ উচ্চারণ: <b>${esc(entry.p)}</b></div>`:'')
