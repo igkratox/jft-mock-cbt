@@ -54,7 +54,7 @@ def is_valid_tts_text(text: str) -> tuple[bool, str]:
         return False, f"too short ({len(t)})"
     if JP_RE.search(t):
         return False, "contains Japanese Kanji/Kana"
-    for bad in ['"', "'", "—", "–", "*", "#"]:
+    for bad in ['"', "'", "—", "–", "*", "#", "～", "〜", "~"]:
         if bad in t:
             return False, f"contains {bad!r}"
     return True, "ok"
