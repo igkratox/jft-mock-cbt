@@ -690,7 +690,8 @@ $('randomMockBtn').onclick=()=>{
 };
 
 let curExpMap={};
-let kanjiDict=null;
+let kanjiDict=null,kanjiStories=null;
+const kjSvgCache={};
 async function loadKanjiDict(){
   if(kanjiDict)return kanjiDict;
   try{
@@ -698,6 +699,14 @@ async function loadKanjiDict(){
     if(r.ok)kanjiDict=await r.json();
   }catch(e){}
   return kanjiDict||{};
+}
+async function loadKanjiStories(){
+  if(kanjiStories)return kanjiStories;
+  try{
+    const r=await fetch('data/kanji_stories.json?v='+Date.now());
+    if(r.ok)kanjiStories=await r.json();
+  }catch(e){}
+  return kanjiStories||{};
 }
 async function loadExpMap(id){
   try{
@@ -1433,9 +1442,50 @@ $('zoomCloseBtn').onclick=closeZoom;
 $('imgZoomModal').onclick=e=>{if(e.target===$('imgZoomModal')||e.target===$('zoomStage'))closeZoom()};
 
 function hideKjPop(){$('kjPop').classList.add('hide')}
+function positionKjPop(el){
+  const pop=$('kjPop'),rect=el.getBoundingClientRect(),pw=pop.offsetWidth||260,ph=pop.offsetHeight||130;
+  let left=Math.max(10,Math.min(window.innerWidth-pw-10,rect.left));
+  let top=rect.bottom+8;
+  if(top+ph>window.innerHeight-10)top=Math.max(10,rect.top-ph-8);
+  pop.style.left=left+'px';pop.style.top=top+'px';
+}
+async function playKanjiStroke(ch,anchorEl){
+  const box=$('kjStrokeBox');if(!box)return;
+  box.classList.remove('hide');
+  box.innerHTML='<div class="mu" style="font-size:12px;padding:8px">Stroke loading...</div>';
+  if(anchorEl)positionKjPop(anchorEl);
+  const hex=ch.codePointAt(0).toString(16).padStart(5,'0');
+  try{
+    let svgTxt=kjSvgCache[hex];
+    if(!svgTxt){
+      const r=await fetch(`https://cdn.jsdelivr.net/gh/KanjiVG/kanjivg@master/kanji/${hex}.svg`);
+      if(!r.ok)throw new Error('SVG not found');
+      svgTxt=await r.text();kjSvgCache[hex]=svgTxt;
+    }
+    const doc=new DOMParser().parseFromString(svgTxt,'image/svg+xml');
+    const paths=[...doc.querySelectorAll('path')].map(p=>p.getAttribute('d')).filter(Boolean);
+    if(!paths.length)throw new Error('No strokes');
+    const bg=paths.map(d=>`<path d="${d}" fill="none" stroke="#cbd5e1" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`).join('');
+    const fg=paths.map((d,i)=>`<path class="kj-anim-s" data-idx="${i}" d="${d}" fill="none" stroke="#0f766e" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>`).join('');
+    box.innerHTML=`<div style="display:flex;align-items:center;gap:10px;padding-top:6px"><svg viewBox="0 0 109 109" width="96" height="96" style="background:#fff;border:1px solid var(--bd);border-radius:10px;flex-shrink:0">${bg}${fg}</svg><div style="font-size:12px;line-height:1.45"><b>${esc(ch)}</b> · ${paths.length} strokes<div class="mu" style="margin-top:4px">Official KanjiVG stroke order</div><button type="button" class="exp-tier-btn" style="margin-top:6px" onclick="playKanjiStroke('${esc(ch)}')">↻ Replay</button></div></div>`;
+    const els=[...box.querySelectorAll('.kj-anim-s')];
+    let delay=60;
+    els.forEach(p=>{
+      const len=p.getTotalLength?p.getTotalLength():120;
+      p.style.strokeDasharray=len;p.style.strokeDashoffset=len;
+      setTimeout(()=>{p.style.transition='stroke-dashoffset 0.42s ease';p.style.strokeDashoffset='0';},delay);
+      delay+=450;
+    });
+    if(anchorEl)positionKjPop(anchorEl);
+  }catch(e){
+    box.innerHTML='<div class="mu" style="font-size:12px;padding:6px">Stroke animation offline/unavailable.</div>';
+  }
+}
+let curKjAnchor=null;
 async function showKjPop(el){
   const kj=el.dataset.kj;if(!kj)return;
-  const dict=await loadKanjiDict();
+  curKjAnchor=el;
+  const [dict,stories]=await Promise.all([loadKanjiDict(),loadKanjiStories()]);
   let entry=dict[kj];
   if(!entry){
     for(let l=kj.length-1;l>=1;l--){
@@ -1450,17 +1500,20 @@ async function showKjPop(el){
         ?'<div class="kj-pop-badge need">✅ Need to Learn · JFT A2 (200+ Pass)</div>'
         :'<div class="kj-pop-badge skip">⚠️ Not Necessary to Learn (JFT A2)</div>'))
     :'';
+  const kChars=[...new Set([...kj].filter(c=>/[\u4e00-\u9fff]/.test(c)))];
+  let storyHtml='';
+  if((!entry||entry.fake!==1)&&kChars.length){
+    const sLines=kChars.filter(c=>stories[c]).map(c=>`<div style="margin-top:4px"><b>${esc(c)}</b> (${esc(stories[c].c)}): ${esc(stories[c].s)}</div>`).join('');
+    const animBtns=kChars.map(c=>`<button type="button" class="exp-tier-btn" onclick="playKanjiStroke('${esc(c)}',curKjAnchor)">▶ Draw ${esc(c)}</button>`).join(' ');
+    storyHtml=`<div style="margin-top:8px;padding-top:6px;border-top:1px dashed var(--bd);font-size:12px;line-height:1.45">${sLines}<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">${animBtns}</div><div id="kjStrokeBox" class="hide"></div></div>`;
+  }
   pop.innerHTML=`<div class="kj-pop-hd"><span class="kj-pop-kanji">${esc(kj)}</span><span class="kj-pop-read">${esc(entry?entry.r:'—')}</span></div>`
     +(entry&&entry.p?`<div class="kj-pop-pron">🗣️ উচ্চারণ: <b>${esc(entry.p)}</b></div>`:'')
     +`<div class="kj-pop-mean">${entry?esc(entry.m):'অর্থ লোড হচ্ছে / পাওয়া যায়নি'}</div>`
-    +badgeHtml;
+    +badgeHtml
+    +storyHtml;
   pop.classList.remove('hide');
-  const rect=el.getBoundingClientRect(),pw=pop.offsetWidth||240,ph=pop.offsetHeight||110;
-  let left=Math.max(10,Math.min(window.innerWidth-pw-10,rect.left));
-  let top=rect.bottom+8;
-  if(top+ph>window.innerHeight-10)top=Math.max(10,rect.top-ph-8);
-  pop.style.left=left+'px';
-  pop.style.top=top+'px';
+  positionKjPop(el);
 }
 document.addEventListener('click',e=>{
   const chip=e.target.closest('.kj-chip');
