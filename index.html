@@ -220,7 +220,7 @@ input:focus,select:focus{outline:2px solid var(--ac);border-color:var(--ac)}
       <label for="stuNameIn" class="mu" style="display:block;margin-bottom:4px">Candidate Name (Certificate-er jonno)</label>
       <input id="stuNameIn" placeholder="Tomar nam lekho (e.g. Rahim Ahmed)">
     </div>
-    <button type="button" class="btn warn hide" id="mistakeBankBtn" style="align-self:flex-end">Mistake Bank Practice (<span id="mistakeCnt">0</span>)</button>
+    <button type="button" class="btn warn hide" id="mistakeBankBtn" style="align-self:flex-end">📓 Mistake Notebook (<span id="mistakeCnt">0</span>)</button>
   </div>
 
   <div class="stats-grid" id="homeStats">
@@ -232,7 +232,7 @@ input:focus,select:focus{outline:2px solid var(--ac);border-color:var(--ac)}
 
   <div class="filter-row" id="arenaSwitchRow" style="margin-bottom:8px">
     <button type="button" class="tab-btn sel" data-arena="main">📝 Full CBT Mocks (48)</button>
-    <button type="button" class="tab-btn" data-arena="reading">📖 Reading Bank Arena (15 Mocks · 360 Qs)</button>
+    <button type="button" class="tab-btn" data-arena="reading">📖 Reading Bank Arena (11 Mocks · 264 Qs)</button>
     <button type="button" class="tab-btn" data-arena="expression">💬 Expression Bank Arena (15 Mocks · 300 Qs)</button>
     <button type="button" class="tab-btn" data-arena="kanji">🈷️ Kanji Mocks (25 · 1,000 Qs)</button>
     <button type="button" class="tab-btn" data-arena="kanji_book">📚 Kanji Book-wise</button>
@@ -347,6 +347,24 @@ input:focus,select:focus{outline:2px solid var(--ac);border-color:var(--ac)}
       <button type="button" class="btn bad" id="clearDataBtn">Reset All Progress</button>
       <button type="button" class="btn sec" id="closeBackupBtn">Close</button>
     </div>
+  </div>
+</div>
+
+<!-- MISTAKE NOTEBOOK MODAL -->
+<div id="mistakeModal" class="modal-bg hide" role="dialog" aria-modal="true" aria-labelledby="mistakeTitle">
+  <div class="modal" style="max-width:600px;width:95%;max-height:85vh;display:flex;flex-direction:column;gap:10px">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+      <h3 id="mistakeTitle" style="margin:0">📓 Mistake Notebook & Weak Drill</h3>
+      <button type="button" class="btn sec" id="closeMistakeBtn" style="padding:4px 10px">✕</button>
+    </div>
+    <div class="mu" style="font-size:13px">Bhul kora prosno-gulo ekhane auto-save hoy. Weak Drill-e thik uttor dile auto-clear hobe!</div>
+    <div id="mistakeCatRow" class="filter-row" style="margin:0;gap:6px;flex-wrap:wrap"></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button type="button" class="btn" id="drill10Btn">⚡ Start 10-Q Weak Drill</button>
+      <button type="button" class="btn warn" id="drillAllBtn">🔥 Drill All (max 25)</button>
+      <button type="button" class="btn bad" id="clearMistakesBtn" style="margin-left:auto">🗑️ Clear Filter</button>
+    </div>
+    <div id="mistakeList" style="overflow-y:auto;max-height:42vh;display:flex;flex-direction:column;gap:8px;padding-right:4px"></div>
   </div>
 </div>
 
@@ -520,6 +538,8 @@ $('themeBtn').onclick=()=>{
 };
 
 const UNLOCK_ALL=false;
+const MEDIA_BASE=(window.JFT_MEDIA_BASE||'').replace(/\/+$/,'');
+function mediaUrl(p){if(!p)return'';if(/^https?:\/\//i.test(p))return p;const c=String(p).replace(/^\.\//,'');return MEDIA_BASE?`${MEDIA_BASE}/${c}`:c;}
 const FREE_MOCKS=new Set(['m05','m07','m18','m23','m32','m40']);
 const FREE_READING_MOCKS=new Set(['r01','r02','r03']);
 const FREE_EXPRESSION_MOCKS=new Set(['e01','e05','e15']);
@@ -715,18 +735,63 @@ async function launchMock(id,isPractice){
   }catch(e){toast('Mock load kora jayni: '+e.message)}
 }
 
-$('mistakeBankBtn').onclick=()=>{
-  const st=loadState(),items=Object.values(st.mistakes||{});
-  if(!items.length)return;
-  const pick=items.slice(0,25);
+let mistakeCatFilter='all';
+function getMistakeBucket(q){
+  const c=(q.cat||'').toLowerCase();
+  if(c.includes('kanji'))return'kanji';
+  if(c.includes('reading'))return'reading';
+  if(c.includes('listen')||q.audio)return'listening';
+  if(c.includes('expr')||String(q._mockId||'').startsWith('e'))return'expression';
+  return'grammar';
+}
+function renderMistakeModal(){
+  const st=loadState(),all=Object.values(st.mistakes||{});
+  const counts={all:all.length,kanji:0,grammar:0,reading:0,listening:0,expression:0};
+  all.forEach(q=>{counts[getMistakeBucket(q)]++;});
+  const labels={all:'All',kanji:'Kanji',grammar:'Grammar/Vocab',reading:'Reading',listening:'Listening',expression:'Expression'};
+  $('mistakeCatRow').innerHTML=Object.keys(labels).filter(k=>k==='all'||counts[k]>0).map(k=>
+    `<button type="button" class="tab-btn${mistakeCatFilter===k?' sel':''}" data-mcat="${k}">${labels[k]} (${counts[k]})</button>`
+  ).join('');
+  $('mistakeCatRow').querySelectorAll('button').forEach(b=>b.onclick=()=>{mistakeCatFilter=b.dataset.mcat;renderMistakeModal();});
+  const filtered=mistakeCatFilter==='all'?all:all.filter(q=>getMistakeBucket(q)===mistakeCatFilter);
+  $('drill10Btn').disabled=filtered.length===0;
+  $('drillAllBtn').disabled=filtered.length===0;
+  $('mistakeList').innerHTML=filtered.length?filtered.slice(0,60).map(q=>`
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);font-size:13px">
+      <div style="min-width:0;flex:1">
+        <span class="pill info" style="font-size:11px;margin-right:6px">${esc(q.cat||'JFT')}</span>
+        <span>${esc((q.jp||q.prompt||'').slice(0,85))}${(q.jp||'').length>85?'…':''}</span>
+      </div>
+      <button type="button" class="btn sec" data-delm="${esc(q.id)}" style="padding:3px 8px;font-size:12px">✕</button>
+    </div>`).join(''):'<div class="mu" style="padding:12px;text-align:center">Ei category-te kono mistake nei!</div>';
+  $('mistakeList').querySelectorAll('[data-delm]').forEach(b=>b.onclick=()=>{
+    const s2=loadState();if(s2.mistakes)delete s2.mistakes[b.dataset.delm];saveState(s2);renderMistakeModal();renderHome();
+  });
+}
+function startMistakeDrill(limit){
+  const st=loadState(),all=Object.values(st.mistakes||{});
+  const filtered=mistakeCatFilter==='all'?all:all.filter(q=>getMistakeBucket(q)===mistakeCatFilter);
+  if(!filtered.length)return;
+  const pick=filtered.slice(0,limit);
+  $('mistakeModal').classList.add('hide');
   curMock={
     id:'mistake_practice',
-    title:'Mistake Bank Practice',
+    title:'Mistake Notebook Drill',
     isPractice:true,
-    timeMin:25,
-    sections:[{name:'Weak Areas Review',timeMin:25,questions:pick}]
+    timeMin:Math.max(10,pick.length),
+    sections:[{name:'Weak Areas Review',timeMin:Math.max(10,pick.length),questions:pick}]
   };
   startExamSession();
+}
+$('mistakeBankBtn').onclick=()=>{mistakeCatFilter='all';renderMistakeModal();$('mistakeModal').classList.remove('hide');};
+$('closeMistakeBtn').onclick=()=>$('mistakeModal').classList.add('hide');
+$('drill10Btn').onclick=()=>startMistakeDrill(10);
+$('drillAllBtn').onclick=()=>startMistakeDrill(25);
+$('clearMistakesBtn').onclick=()=>{
+  const st=loadState();if(!st.mistakes)return;
+  if(mistakeCatFilter==='all')st.mistakes={};
+  else Object.keys(st.mistakes).forEach(id=>{if(getMistakeBucket(st.mistakes[id])===mistakeCatFilter)delete st.mistakes[id];});
+  saveState(st);renderMistakeModal();renderHome();
 };
 
 function startExamTimer(){
@@ -844,7 +909,8 @@ function renderSvg25D(raw){
 function renderStimulus(q,qKey,kanjiOn){
   let h='';
   if(q.img){
-    h+=`<div class="stim-box img-box"><div class="zoomable-wrap" data-zoom="${esc(q.img)}"><img src="${esc(q.img)}" alt="Question illustration" loading="lazy"><button type="button" class="zoom-pill" data-zoom="${esc(q.img)}" aria-label="Zoom image">⤢</button></div></div>`;
+    const imgSrc=mediaUrl(q.img);
+    h+=`<div class="stim-box img-box"><div class="zoomable-wrap" data-zoom="${esc(imgSrc)}"><img src="${esc(imgSrc)}" alt="Question illustration" loading="lazy"><button type="button" class="zoom-pill" data-zoom="${esc(imgSrc)}" aria-label="Zoom image">⤢</button></div></div>`;
   }
   if(q.svg&&SVGS[q.svg]){
     h+=`<div class="stim-box svg-box">${renderSvg25D(SVGS[q.svg])}</div>`;
@@ -945,7 +1011,7 @@ function renderQuestion(){
       const used=audioPlays[aKey]||0;
       if(used>=2)return;
       if(activeAudio&&!activeAudio.paused){return}
-      const aud=new Audio(q.audio);
+      const aud=new Audio(mediaUrl(q.audio));
       activeAudio=aud;
       audioPlays[aKey]=used+1;
       saveActiveExam();
@@ -1044,7 +1110,7 @@ function finishExam(){
       const k=`${si}_${qi}`,u=answers[k],isOk=u===q.ans,w=getDiffWeight(q.diff);
       totalW+=w;totQ++;
       if(isOk){earnedW+=w;totOk++;sOk++;if(curMock.isPractice&&q.id)delete st.mistakes[q.id]}
-      else if(q.id){st.mistakes[q.id]=q}
+      else if(q.id){st.mistakes[q.id]={...q,_mockId:q._mockId||curMock.id}}
       reviewItems.push({sec:sec.name,num:qi+1,q,u,isOk});
     });
     secRes.push({name:sec.name,ok:sOk,q:sQ,pct:sQ?Math.round(sOk*100/sQ):0});
@@ -1143,7 +1209,7 @@ function buildDetailedExp(q,u,isOk){
         ${optsBn.length?`<div style="margin-top:6px"><b>অপশনসমূহ:</b>${optsBn.map((ob,oi)=>`<div class="bn-opt-row"><b>${oi+1}.</b> ${esc(ob)}</div>`).join('')}</div>`:''}
       </div>`:''}
       ${hasFull?`<div class="exp-full-panel hide">
-        ${canAudio?`<div class="exp-audio-wrap"><audio controls preload="none" src="audio_explain/${esc(mid)}/${esc(q.id)}.mp3" onerror="this.parentElement.style.display='none'"></audio></div>`:''}
+        ${canAudio?`<div class="exp-audio-wrap"><audio controls preload="none" src="${esc(mediaUrl(`audio_explain/${q._mockId||mid}/${q.id}.mp3`))}" onerror="this.parentElement.style.display='none'"></audio></div>`:''}
         ${vc.formula?`<div class="exp-formula">📌 ${esc(vc.formula)}</div>`:''}
         ${(vc.trap_chips&&vc.trap_chips.length)?`<div>${vc.trap_chips.map(c=>`<span class="exp-chip">⚠️ ${esc(c)}</span>`).join('')}</div>`:''}
         ${e2.full_script?`<div style="margin-top:4px;line-height:1.65">${formatJp(e2.full_script,true)}</div>`:''}

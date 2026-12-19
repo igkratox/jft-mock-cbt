@@ -16,3 +16,4 @@ modal_parler_test.py
 modal_tts.py
 modal_tts_pilot*.py
 modal_voicevox_test.py
+dist/
