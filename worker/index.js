@@ -1,0 +1,420 @@
+/**
+ * JFT-Basic CBT — Payment Automation, Coupon & Telegram Bot Worker
+ * Required Secrets (set via `wrangler secret put`):
+ *   SUPABASE_URL
+ *   SUPABASE_SERVICE_ROLE_KEY
+ *   TELEGRAM_BOT_TOKEN
+ *   TELEGRAM_ADMIN_ID
+ *   SMS_WEBHOOK_SECRET
+ */
+
+const BASE_PRICE = 299;
+
+const corsHeaders = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+  "Access-Control-Allow-Headers": "Content-Type, Authorization, X-SMS-Secret",
+};
+
+function json(data, status = 200) {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: { "Content-Type": "application/json", ...corsHeaders },
+  });
+}
+
+async function sbFetch(env, path, opts = {}) {
+  const res = await fetch(`${env.SUPABASE_URL}/rest/v1/${path}`, {
+    ...opts,
+    headers: {
+      apikey: env.SUPABASE_SERVICE_ROLE_KEY,
+      Authorization: `Bearer ${env.SUPABASE_SERVICE_ROLE_KEY}`,
+      "Content-Type": "application/json",
+      Prefer: opts.prefer || "return=representation",
+      ...(opts.headers || {}),
+    },
+  });
+  const text = await res.text();
+  try {
+    return { ok: res.ok, status: res.status, data: text ? JSON.parse(text) : null };
+  } catch {
+    return { ok: res.ok, status: res.status, data: text };
+  }
+}
+
+async function sendTelegram(env, text, reply_markup = null) {
+  const body = { chat_id: env.TELEGRAM_ADMIN_ID, text, parse_mode: "HTML" };
+  if (reply_markup) body.reply_markup = reply_markup;
+  await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
+}
+
+function parseSms(raw) {
+  const trxMatch = raw.match(/(?:TrxID|TxnId|TRX\s*ID)[:\s]*([A-Z0-9]{6,20})/i);
+  const amtMatch = raw.match(/(?:Tk|BDT|Amount)[:\s]*([0-9,]+(?:\.[0-9]+)?)/i);
+  const method = /nagad/i.test(raw) ? "Nagad" : /rocket/i.test(raw) ? "Rocket" : "bKash";
+  if (!trxMatch || !amtMatch) return null;
+  return {
+    method,
+    trx_id: trxMatch[1].trim().toUpperCase(),
+    amount: Math.round(parseFloat(amtMatch[1].replace(/,/g, ""))),
+  };
+}
+
+async function activatePremium(env, userId) {
+  await sbFetch(env, "subscriptions", {
+    method: "POST",
+    prefer: "resolution=merge-duplicates,return=representation",
+    body: JSON.stringify({
+      user_id: userId,
+      plan: "lifetime",
+      status: "active",
+      expires_at: null,
+      updated_at: new Date().toISOString(),
+    }),
+  });
+}
+
+export default {
+  async fetch(request, env) {
+    if (request.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
+    const url = new URL(request.url);
+
+    // 1. Track visitor / mock_start
+    if (url.pathname === "/api/track" && request.method === "POST") {
+      const body = await request.json().catch(() => ({}));
+      if (!body.event_type) return json({ error: "Missing event_type" }, 400);
+      await sbFetch(env, "analytics_events", {
+        method: "POST",
+        body: JSON.stringify({
+          event_type: String(body.event_type).slice(0, 32),
+          mock_id: body.mock_id ? String(body.mock_id).slice(0, 64) : null,
+          user_id: body.user_id || null,
+        }),
+      });
+      return json({ ok: true });
+    }
+
+    // 2. SMS Forwarder Webhook (from your Android phone)
+    if (url.pathname === "/api/sms-webhook" && request.method === "POST") {
+      if (request.headers.get("X-SMS-Secret") !== env.SMS_WEBHOOK_SECRET) {
+        return json({ error: "Unauthorized" }, 401);
+      }
+      const body = await request.json().catch(() => ({}));
+      const raw = body.text || body.message || "";
+      const parsed = parseSms(raw);
+      if (!parsed) return json({ ok: false, reason: "Could not parse TrxID/Amount" });
+
+      await sbFetch(env, "sms_logs", {
+        method: "POST",
+        prefer: "resolution=ignore-duplicates",
+        body: JSON.stringify({ ...parsed, raw_text: raw }),
+      });
+
+      // Check if a pending payment_request already exists for this TrxID & Amount
+      const pending = await sbFetch(
+        env,
+        `payment_requests?trx_id=eq.${encodeURIComponent(parsed.trx_id)}&status=eq.pending&select=*`
+      );
+      if (pending.ok && pending.data?.length) {
+        const reqRow = pending.data[0];
+        if (reqRow.amount <= parsed.amount) {
+          await sbFetch(env, `payment_requests?id=eq.${reqRow.id}`, {
+            method: "PATCH",
+            body: JSON.stringify({ status: "approved" }),
+          });
+          await sbFetch(env, `sms_logs?trx_id=eq.${encodeURIComponent(parsed.trx_id)}`, {
+            method: "PATCH",
+            body: JSON.stringify({ used: true }),
+          });
+          await activatePremium(env, reqRow.user_id);
+          await sendTelegram(
+            env,
+            `✅ <b>Auto-Approved via SMS!</b>\n👤 ${reqRow.full_name} (${reqRow.email})\n💰 ${reqRow.amount} BDT (${reqRow.method})\n🧾 TrxID: <code>${reqRow.trx_id}</code>`,
+            { inline_keyboard: [[{ text: "🚫 Revoke Premium", callback_data: `revoke_${reqRow.id}` }]] }
+          );
+        }
+      }
+      return json({ ok: true, parsed });
+    }
+
+    // 3. User submits Payment Request
+    if (url.pathname === "/api/payment/submit" && request.method === "POST") {
+      const authHeader = request.headers.get("Authorization") || "";
+      const token = authHeader.replace("Bearer ", "").trim();
+      if (!token) return json({ error: "Login required" }, 401);
+
+      const userRes = await fetch(`${env.SUPABASE_URL}/auth/v1/user`, {
+        headers: { apikey: env.SUPABASE_SERVICE_ROLE_KEY, Authorization: `Bearer ${token}` },
+      });
+      if (!userRes.ok) return json({ error: "Invalid session" }, 401);
+      const user = await userRes.json();
+
+      const body = await request.json().catch(() => ({}));
+      const method = String(body.method || "bKash").trim();
+      const trx_id = String(body.trx_id || "").trim().toUpperCase();
+      const coupon_code = body.coupon_code ? String(body.coupon_code).trim().toUpperCase() : null;
+      const full_name = String(body.full_name || user.user_metadata?.full_name || "").trim();
+
+      if (!trx_id || trx_id.length < 6) return json({ error: "Valid TrxID required" }, 400);
+
+      let finalAmount = BASE_PRICE;
+      if (coupon_code) {
+        const cRes = await sbFetch(env, `coupons?code=eq.${encodeURIComponent(coupon_code)}&active=eq.true&select=*`);
+        const c = cRes.data?.[0];
+        if (!c || c.used_count >= c.max_uses) return json({ error: "Invalid or expired coupon" }, 400);
+        finalAmount = c.discount_type === "percent"
+          ? Math.max(0, Math.round(BASE_PRICE * (1 - c.discount_value / 100)))
+          : Math.max(0, BASE_PRICE - c.discount_value);
+      }
+
+      // Check if SMS already arrived
+      const smsRes = await sbFetch(
+        env,
+        `sms_logs?trx_id=eq.${encodeURIComponent(trx_id)}&used=eq.false&select=*`
+      );
+      const sms = smsRes.data?.[0];
+      const autoApproved = Boolean(sms && sms.amount >= finalAmount);
+
+      const insertRes = await sbFetch(env, "payment_requests", {
+        method: "POST",
+        body: JSON.stringify({
+          user_id: user.id,
+          email: user.email,
+          full_name,
+          method,
+          trx_id,
+          amount: finalAmount,
+          coupon_code,
+          status: autoApproved ? "approved" : "pending",
+        }),
+      });
+      if (!insertRes.ok) return json({ error: "TrxID already submitted or invalid" }, 400);
+      const reqRow = insertRes.data[0];
+
+      if (coupon_code) {
+        const cRes = await sbFetch(env, `coupons?code=eq.${encodeURIComponent(coupon_code)}&select=used_count`);
+        const used = (cRes.data?.[0]?.used_count || 0) + 1;
+        await sbFetch(env, `coupons?code=eq.${encodeURIComponent(coupon_code)}`, {
+          method: "PATCH",
+          body: JSON.stringify({ used_count: used }),
+        });
+      }
+
+      if (autoApproved) {
+        await sbFetch(env, `sms_logs?trx_id=eq.${encodeURIComponent(trx_id)}`, {
+          method: "PATCH",
+          body: JSON.stringify({ used: true }),
+        });
+        await activatePremium(env, user.id);
+        const pfRes = await sbFetch(env, `user_profiles?user_id=eq.${user.id}&select=username`);
+        const uname = pfRes.data?.[0]?.username ? `@${pfRes.data[0].username}` : "no_username";
+        await sendTelegram(
+          env,
+          `✅ <b>Auto-Approved Premium!</b>\n👤 ${full_name} (${uname})\n📧 ${user.email}\n💰 ${finalAmount} BDT (${method})${coupon_code ? `\n🎟️ Coupon: ${coupon_code}` : ""}\n🧾 TrxID: <code>${trx_id}</code>`,
+          { inline_keyboard: [[{ text: "🚫 Revoke Premium", callback_data: `revoke_${reqRow.id}` }]] }
+        );
+      } else {
+        const pfRes = await sbFetch(env, `user_profiles?user_id=eq.${user.id}&select=username`);
+        const uname = pfRes.data?.[0]?.username ? `@${pfRes.data[0].username}` : "no_username";
+        await sendTelegram(
+          env,
+          `⏳ <b>New Payment Request (Pending)</b>\n👤 ${full_name} (${uname})\n📧 ${user.email}\n💰 ${finalAmount} BDT (${method})${coupon_code ? `\n🎟️ Coupon: ${coupon_code}` : ""}\n🧾 TrxID: <code>${trx_id}</code>`,
+          {
+            inline_keyboard: [[
+              { text: "✅ Approve", callback_data: `approve_${reqRow.id}` },
+              { text: "❌ Reject", callback_data: `reject_${reqRow.id}` },
+            ]],
+          }
+        );
+      }
+
+      return json({ ok: true, status: reqRow.status, amount: finalAmount });
+    }
+
+    // 4. Telegram Bot Webhook (Buttons + /stats + /coupon + /check)
+    if (url.pathname === "/api/telegram-webhook" && request.method === "POST") {
+      const update = await request.json().catch(() => ({}));
+
+      if (update.callback_query) {
+        const cb = update.callback_query;
+        if (String(cb.from.id) !== String(env.TELEGRAM_ADMIN_ID)) return json({ ok: true });
+        const [action, reqId] = (cb.data || "").split("_");
+        const rRes = await sbFetch(env, `payment_requests?id=eq.${reqId}&select=*`);
+        const reqRow = rRes.data?.[0];
+        if (reqRow) {
+          if (action === "approve") {
+            await sbFetch(env, `payment_requests?id=eq.${reqId}`, { method: "PATCH", body: JSON.stringify({ status: "approved" }) });
+            await activatePremium(env, reqRow.user_id);
+            await sendTelegram(env, `✅ Approved: ${reqRow.email} (<code>${reqRow.trx_id}</code>)`);
+          } else if (action === "reject") {
+            await sbFetch(env, `payment_requests?id=eq.${reqId}`, { method: "PATCH", body: JSON.stringify({ status: "rejected" }) });
+            await sendTelegram(env, `❌ Rejected: ${reqRow.email} (<code>${reqRow.trx_id}</code>)`);
+          } else if (action === "revoke") {
+            await sbFetch(env, `payment_requests?id=eq.${reqId}`, { method: "PATCH", body: JSON.stringify({ status: "revoked" }) });
+            await sbFetch(env, `subscriptions?user_id=eq.${reqRow.user_id}`, { method: "PATCH", body: JSON.stringify({ status: "revoked" }) });
+            await sendTelegram(env, `🚫 Revoked Premium: ${reqRow.email}`);
+          }
+        }
+        return json({ ok: true });
+      }
+
+      const msg = update.message;
+      if (msg && String(msg.chat.id) === String(env.TELEGRAM_ADMIN_ID) && msg.text) {
+        const txt = msg.text.trim();
+        const parts = txt.split(/\s+/);
+        const cmd = parts[0].toLowerCase();
+
+        if (cmd === "/start" || cmd === "/menu") {
+          await sendTelegram(env, "🤖 <b>JFT Admin Bot Ready!</b>\nNicher button theke select koro:", {
+            keyboard: [
+              [{ text: "📊 Dashboard" }, { text: "⏳ Pending Payments" }],
+              [{ text: "💎 Grant / Revoke" }, { text: "🎟️ Coupons" }],
+              [{ text: "⚙️ Site Settings" }, { text: "🔍 Check User" }],
+            ],
+            resize_keyboard: true,
+          });
+        } else if (txt === "⏳ Pending Payments") {
+          const pRes = await sbFetch(env, "payment_requests?status=eq.pending&order=created_at.desc&limit=5");
+          if (!pRes.data?.length) {
+            await sendTelegram(env, "✅ Kono pending payment nai!");
+          } else {
+            for (const r of pRes.data) {
+              await sendTelegram(
+                env,
+                `⏳ <b>Pending</b>\n👤 ${r.full_name} (${r.email})\n💰 ${r.amount} BDT (${r.method})\n🧾 <code>${r.trx_id}</code>`,
+                { inline_keyboard: [[{ text: "✅ Approve", callback_data: `approve_${r.id}` }, { text: "❌ Reject", callback_data: `reject_${r.id}` }]] }
+              );
+            }
+          }
+        } else if (txt === "💎 Grant / Revoke") {
+          await sendTelegram(env, "💎 <b>Grant or Revoke Premium</b>\nReply dao:\n• <code>/grant email_or_username</code>\n• <code>/revoke email_or_username</code>");
+        } else if (txt === "🎟️ Coupons") {
+          const cRes = await sbFetch(env, "coupons?active=eq.true&order=created_at.desc&limit=10");
+          const list = (cRes.data || []).map((c) => `• <code>${c.code}</code> (${c.discount_value}${c.discount_type === "percent" ? "%" : " BDT"} off, ${c.used_count}/${c.max_uses})`).join("\n") || "None";
+          await sendTelegram(env, `🎟️ <b>Active Coupons:</b>\n${list}\n\nCreate: <code>/coupon CODE 50% 10</code>\nDisable: <code>/disable CODE</code>`);
+        } else if (txt === "⚙️ Site Settings") {
+          const sRes = await sbFetch(env, "site_config?id=eq.1&limit=1");
+          const sc = sRes.data?.[0] || {};
+          await sendTelegram(
+            env,
+            `⚙️ <b>Site Settings</b>\n💰 Price: <b>${sc.price || 299} BDT</b>\n📱 bKash: <code>${sc.bkash_number || ""}</code>\n📱 Nagad: <code>${sc.nagad_number || ""}</code>\n📢 Notice: ${sc.announcement || "None"}\n🛠️ Maintenance: <b>${sc.maintenance_mode ? "ON" : "OFF"}</b>\n\nUpdate korte:\n• <code>/setprice 199</code>\n• <code>/setbkash 017...</code>\n• <code>/setnagad 018...</code>\n• <code>/notice Offer text</code> (or <code>/notice off</code>)\n• <code>/maintenance on</code> (or <code>off</code>)`
+          );
+        } else if (txt === "🔍 Check User") {
+          await sendTelegram(env, "🔍 User check korte likho:\n<code>/check email_or_username</code>");
+        } else if (cmd === "/grant" && parts[1]) {
+          const q = parts[1].trim().toLowerCase();
+          const uRes = q.includes("@")
+            ? await sbFetch(env, `payment_requests?email=eq.${encodeURIComponent(q)}&limit=1`)
+            : await sbFetch(env, `user_profiles?username=eq.${encodeURIComponent(q)}&limit=1`);
+          const uid = uRes.data?.[0]?.user_id;
+          if (!uid) { await sendTelegram(env, `❌ User not found: <code>${q}</code>`); }
+          else { await activatePremium(env, uid); await sendTelegram(env, `🎁 Granted Lifetime Premium to <code>${q}</code>`); }
+        } else if (cmd === "/revoke" && parts[1]) {
+          const q = parts[1].trim().toLowerCase();
+          const uRes = q.includes("@")
+            ? await sbFetch(env, `payment_requests?email=eq.${encodeURIComponent(q)}&limit=1`)
+            : await sbFetch(env, `user_profiles?username=eq.${encodeURIComponent(q)}&limit=1`);
+          const uid = uRes.data?.[0]?.user_id;
+          if (!uid) { await sendTelegram(env, `❌ User not found: <code>${q}</code>`); }
+          else { await sbFetch(env, `subscriptions?user_id=eq.${uid}`, { method: "PATCH", body: JSON.stringify({ status: "revoked" }) }); await sendTelegram(env, `🚫 Revoked Premium for <code>${q}</code>`); }
+        } else if (cmd === "/disable" && parts[1]) {
+          await sbFetch(env, `coupons?code=eq.${encodeURIComponent(parts[1].toUpperCase())}`, { method: "PATCH", body: JSON.stringify({ active: false }) });
+          await sendTelegram(env, `🚫 Disabled coupon <code>${parts[1].toUpperCase()}</code>`);
+        } else if (cmd === "/setprice" && parts[1]) {
+          await sbFetch(env, "site_config?id=eq.1", { method: "PATCH", body: JSON.stringify({ price: parseInt(parts[1], 10) || 299 }) });
+          await sendTelegram(env, `✅ Price updated to <b>${parts[1]} BDT</b>`);
+        } else if (cmd === "/setbkash" && parts[1]) {
+          await sbFetch(env, "site_config?id=eq.1", { method: "PATCH", body: JSON.stringify({ bkash_number: parts[1] }) });
+          await sendTelegram(env, `✅ bKash updated to <code>${parts[1]}</code>`);
+        } else if (cmd === "/setnagad" && parts[1]) {
+          await sbFetch(env, "site_config?id=eq.1", { method: "PATCH", body: JSON.stringify({ nagad_number: parts[1] }) });
+          await sendTelegram(env, `✅ Nagad updated to <code>${parts[1]}</code>`);
+        } else if (cmd === "/notice") {
+          const n = parts.slice(1).join(" ");
+          const val = n.toLowerCase() === "off" ? "" : n;
+          await sbFetch(env, "site_config?id=eq.1", { method: "PATCH", body: JSON.stringify({ announcement: val }) });
+          await sendTelegram(env, val ? `📢 Notice updated: ${val}` : "📢 Notice cleared!");
+        } else if (cmd === "/maintenance" && parts[1]) {
+          const on = parts[1].toLowerCase() === "on";
+          await sbFetch(env, "site_config?id=eq.1", { method: "PATCH", body: JSON.stringify({ maintenance_mode: on }) });
+          await sendTelegram(env, `🛠️ Maintenance mode: <b>${on ? "ON" : "OFF"}</b>`);
+        } else if (cmd === "/stats" || txt === "📊 Dashboard") {
+          const today = new Date().toISOString().slice(0, 10);
+          const [vAll, vToday, mAll, mToday, uAll, pAll] = await Promise.all([
+            sbFetch(env, "analytics_events?event_type=eq.visit&select=id"),
+            sbFetch(env, `analytics_events?event_type=eq.visit&created_at=gte.${today}T00:00:00Z&select=id`),
+            sbFetch(env, "analytics_events?event_type=eq.mock_start&select=mock_id"),
+            sbFetch(env, `analytics_events?event_type=eq.mock_start&created_at=gte.${today}T00:00:00Z&select=id`),
+            sbFetch(env, "user_profiles?select=user_id"),
+            sbFetch(env, "subscriptions?status=eq.active&select=user_id"),
+          ]);
+          const mockCounts = {};
+          (mAll.data || []).forEach((r) => { if (r.mock_id) mockCounts[r.mock_id] = (mockCounts[r.mock_id] || 0) + 1; });
+          const topMocks = Object.entries(mockCounts).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([k, v]) => `• ${k}: ${v}`).join("\n") || "None yet";
+          await sendTelegram(
+            env,
+            `📊 <b>JFT Website Dashboard</b>\n🟢 Status: <b>Online</b>\n\n👀 Visits Today: <b>${vToday.data?.length || 0}</b>\n🌍 Total Visits: <b>${vAll.data?.length || 0}</b>\n\n📝 Tests Today: <b>${mToday.data?.length || 0}</b>\n📚 Total Tests: <b>${mAll.data?.length || 0}</b>\n\n👥 Total Users: <b>${uAll.data?.length || 0}</b>\n💎 Premium Users: <b>${pAll.data?.length || 0}</b>\n\n<b>Top Mocks:</b>\n${topMocks}`
+          );
+        } else if (txt === "💎 Premium Users") {
+          const pAll = await sbFetch(env, "subscriptions?status=eq.active&select=user_id");
+          await sendTelegram(env, `💎 Active Premium Users: <b>${pAll.data?.length || 0}</b>`);
+        } else if (txt === "🎟️ Coupon Help") {
+          await sendTelegram(env, "🎟️ Coupon banate likho:\n<code>/coupon SAVE50 50% 10</code>\n(mane 50% off, 10 jon use korte parbe)");
+        } else if (txt === "🔍 Check Help") {
+          await sendTelegram(env, "🔍 User check korte likho:\n<code>/check email@gmail.com</code>\nba\n<code>/check username</code>");
+        } else if (cmd === "/coupon" && parts.length >= 4) {
+          const code = parts[1].toUpperCase();
+          const rawDisc = parts[2];
+          const discount_type = rawDisc.endsWith("%") ? "percent" : "flat";
+          const discount_value = parseInt(rawDisc, 10);
+          const max_uses = parseInt(parts[3], 10) || 10;
+          await sbFetch(env, "coupons", {
+            method: "POST",
+            prefer: "resolution=merge-duplicates",
+            body: JSON.stringify({ code, discount_type, discount_value, max_uses, active: true }),
+          });
+          await sendTelegram(env, `🎟️ Coupon Created: <code>${code}</code> (${rawDisc} off, limit: ${max_uses})`);
+        } else if (cmd === "/check" && parts[1]) {
+          const q = parts[1].trim().toLowerCase();
+          let uid = null, prof = null, payRow = null;
+          if (q.includes("@")) {
+            const r = await sbFetch(env, `payment_requests?email=eq.${encodeURIComponent(q)}&order=created_at.desc&limit=1`);
+            payRow = r.data?.[0];
+            uid = payRow?.user_id || null;
+          } else {
+            const p = await sbFetch(env, `user_profiles?username=eq.${encodeURIComponent(q)}&limit=1`);
+            prof = p.data?.[0];
+            uid = prof?.user_id || null;
+          }
+          if (!uid) {
+            await sendTelegram(env, `🔍 No user found for <code>${q}</code>`);
+          } else {
+            const [pRes, sRes, progRes, mRes] = await Promise.all([
+              prof ? { data: [prof] } : sbFetch(env, `user_profiles?user_id=eq.${uid}&limit=1`),
+              sbFetch(env, `subscriptions?user_id=eq.${uid}&limit=1`),
+              sbFetch(env, `user_progress?user_id=eq.${uid}&limit=1`),
+              sbFetch(env, `analytics_events?user_id=eq.${uid}&event_type=eq.mock_start&select=id`),
+            ]);
+            const pf = pRes.data?.[0];
+            const sub = sRes.data?.[0];
+            const pd = progRes.data?.[0]?.progress_data || {};
+            const keysCount = Object.keys(pd).length;
+            const exploredPct = Math.min(100, Math.round((keysCount / 15) * 100));
+            const mocksTaken = mRes.data?.length || 0;
+            await sendTelegram(
+              env,
+              `🔍 <b>User Details</b>\n👤 ${pf?.full_name || "N/A"} (@${pf?.username || "no_username"})\n💎 Status: <b>${sub?.status || "free"}</b>\n📝 Mocks Taken: ${mocksTaken}\n📊 Content Explored: ~${exploredPct}% (${keysCount} modules)${payRow ? `\n🧾 Last TrxID: <code>${payRow.trx_id}</code> (${payRow.amount} BDT)` : ""}`
+            );
+          }
+        }
+      }
+      return json({ ok: true });
+    }
+
+    return json({ error: "Not found" }, 404);
+  },
+};

@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>JFT-Basic (A2) CBT Mock Test</title>
+<meta name="description" content="Practice JFT-Basic (A2) Japanese CBT mock tests with realistic listening, reading, kanji, and Bangla explanations.">
+<meta property="og:title" content="JFT-Basic (A2) CBT Mock Test">
+<meta property="og:description" content="Practice JFT-Basic (A2) Japanese CBT mock tests with realistic listening, reading, kanji, and Bangla explanations.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='26' fill='%23ffffff'%3EJFT%3C/text%3E%3C/svg%3E">
 <style>
 :root{
   --bg:#f1f5f9;--card:#ffffff;--tx:#0f172a;--mu:#475569;--bd:#cbd5e1;
@@ -29,7 +34,7 @@
   }
 }
 *{box-sizing:border-box}
-html,body{overflow-x:clip}
+html,body{overflow-x:clip;overscroll-behavior-y:contain}
 :focus-visible{outline:3px solid var(--ac);outline-offset:2px}
 body{margin:0;font-family:system-ui,-apple-system,"Hiragino Sans","Yu Gothic UI","Noto Sans JP","Noto Sans Bengali",sans-serif;background:var(--bg);color:var(--tx);line-height:1.5}
 button{font-family:inherit;cursor:pointer}
@@ -178,6 +183,22 @@ input:focus,select:focus{outline:2px solid var(--ac);border-color:var(--ac)}
 .zoom-bar button{background:transparent;color:#fff;border:none;font-size:15px;font-weight:800;padding:4px 9px;border-radius:999px;cursor:pointer}
 .zoom-bar button:hover{background:rgba(255,255,255,.15)}
 .zoom-bar .zoom-close{background:#dc2626;color:#fff}
+
+/* Image Kanji Hotspots & Guided Coupon/Reading Hub */
+.img-kj-spot{position:absolute;border:1.5px dashed rgba(37,99,235,.45);background:rgba(37,99,235,.06);border-radius:4px;cursor:pointer;padding:0;z-index:3;transition:background .15s,border-color .15s}
+.img-kj-spot:hover,.img-kj-spot:active{background:rgba(37,99,235,.22);border-color:#2563eb}
+.rg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin-top:10px}
+.rg-card{border:1px solid var(--bd);border-radius:12px;padding:12px;background:var(--bg);cursor:pointer;transition:transform .12s,border-color .15s;display:flex;flex-direction:column;gap:6px}
+.rg-card:hover{transform:translateY(-2px);border-color:var(--ac)}
+.rg-stage{display:flex;flex-direction:column;gap:12px;max-width:680px;margin:0 auto}
+.rg-img-wrap{position:relative;display:inline-block;width:100%;max-width:520px;margin:0 auto;border-radius:12px;overflow:hidden;border:1px solid var(--bd);background:#fff}
+.rg-img-wrap img{display:block;width:100%;height:auto}
+.rg-spotlight{position:absolute;border:3px solid #f59e0b;background:rgba(245,158,11,.18);box-shadow:0 0 0 9999px rgba(15,23,42,.38),0 0 14px rgba(245,158,11,.7);border-radius:6px;pointer-events:none;z-index:2;transition:all .25s ease;animation:rgPulse 1.6s infinite}
+@keyframes rgPulse{0%,100%{box-shadow:0 0 0 9999px rgba(15,23,42,.36),0 0 10px rgba(245,158,11,.65)}50%{box-shadow:0 0 0 9999px rgba(15,23,42,.44),0 0 22px rgba(245,158,11,.95)}}
+.rg-q-panel{border:1px solid var(--bd);border-radius:14px;padding:14px;background:var(--card)}
+.rg-teach-box{padding:10px 12px;border-radius:10px;background:rgba(245,158,11,.12);border-left:4px solid #f59e0b;font-size:13.5px;line-height:1.55;margin-bottom:10px}
+.rg-kw-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;margin-top:8px}
+.rg-kw-item{padding:8px 10px;border:1px solid var(--bd);border-radius:9px;background:var(--bg);font-size:12.5px;line-height:1.45}
 .zoom-stage{max-width:96vw;max-height:84vh;overflow:auto;display:flex;align-items:center;justify-content:center}
 .zoom-stage img{max-width:100%;max-height:82vh;border-radius:10px;transition:transform .15s ease;transform-origin:center center;background:#fff}
 .zoom-hint{position:fixed;bottom:14px;color:#cbd5e1;font-size:12px;background:rgba(15,23,42,.75);padding:5px 12px;border-radius:999px}
@@ -231,6 +252,8 @@ input:focus,select:focus{outline:2px solid var(--ac);border-color:var(--ac)}
     <div class="stat-box"><b id="stBest">—</b><span class="mu">Best Score</span></div>
   </div>
 
+  <div id="dailyHubBox" class="card" style="margin-bottom:14px"></div>
+
   <div class="filter-row" id="arenaSwitchRow" style="margin-bottom:8px">
     <button type="button" class="tab-btn sel" data-arena="main">📝 Full CBT Mocks (48)</button>
     <button type="button" class="tab-btn" data-arena="reading">📖 Reading Bank Arena (11 Mocks · 264 Qs)</button>
@@ -238,6 +261,7 @@ input:focus,select:focus{outline:2px solid var(--ac);border-color:var(--ac)}
     <button type="button" class="tab-btn" data-arena="listening">🎧 Listening Bank Arena (10 Mocks · 180 Qs)</button>
     <button type="button" class="tab-btn" data-arena="kanji">🈷️ Kanji Mocks (25 · 1,000 Qs)</button>
     <button type="button" class="tab-btn" data-arena="kanji_book">📚 Kanji Book-wise</button>
+    <button type="button" class="tab-btn" data-arena="reading_guide">🎯 Coupon & Reading Guide (20 Cards)</button>
   </div>
 
   <div class="filter-row" id="statusFilterRow">
@@ -257,6 +281,15 @@ input:focus,select:focus{outline:2px solid var(--ac);border-color:var(--ac)}
   </div>
 
   <div id="kanjiBookBox" class="card hide" style="margin-bottom:14px"></div>
+  <div id="vocabPracticeLaunch" class="card" style="margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+    <div>
+      <strong>📚 Free Vocab &amp; Kanji Practice</strong>
+      <div class="mu" style="font-size:12px">Book X, Y, Z, ZZ · Flashcards + Verify-on-Pass 4-Option Quiz (100% Free)</div>
+    </div>
+    <button type="button" class="btn" id="openVocabPracticeBtn">Open Practice</button>
+  </div>
+  <div id="readingGuideBox" class="card hide" style="margin-bottom:14px"></div>
+  <div id="vocabPracticeBox" class="card hide" style="margin-bottom:14px"></div>
   <div id="mockList" class="mock-grid"><div class="mu">Loading mocks...</div></div>
 </div>
 
@@ -272,6 +305,7 @@ input:focus,select:focus{outline:2px solid var(--ac);border-color:var(--ac)}
     </div>
     <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
       <div class="cbt-timer" id="exTimer">60:00</div>
+      <button type="button" class="btn sec" id="furiExamBtn" style="padding:7px 11px;font-size:13px">あ Furigana: OFF</button>
       <button type="button" class="btn sec" id="pauseBtn" style="padding:7px 11px;font-size:13px">⏸ Pause</button>
       <button type="button" class="btn warn" id="finishSecBtn" style="padding:7px 12px;font-size:13px">Finish Section</button>
     </div>
@@ -302,6 +336,7 @@ input:focus,select:focus{outline:2px solid var(--ac);border-color:var(--ac)}
 </div>
 
 <!-- RESULT VIEW -->
+<style>ruby rt{font-size:0.58em;color:#475569;font-weight:600;user-select:none}.img-furi-lbl{position:absolute;left:50%;top:-14px;transform:translateX(-50%);background:rgba(15,23,42,.88);color:#fde047;font-size:10px;font-weight:700;padding:1px 4px;border-radius:4px;white-space:nowrap;pointer-events:none;line-height:1.2;z-index:3}</style>
 <div id="resultView" class="wrap hide">
   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px" class="noprint">
     <h2 style="margin:0">Result & Score Report</h2>
@@ -316,7 +351,8 @@ input:focus,select:focus{outline:2px solid var(--ac);border-color:var(--ac)}
   <div class="card noprint">
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
       <h3 style="margin:0">Answer Review & Bangla Explanations</h3>
-      <div style="display:flex;gap:6px">
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <button type="button" class="tab-btn" id="furiRevBtn">あ Furigana: OFF</button>
         <button type="button" class="tab-btn sel" id="revAllBtn">All Questions</button>
         <button type="button" class="tab-btn" id="revWrongBtn">Wrong Only</button>
       </div>
@@ -392,6 +428,7 @@ const esc=s=>String(s||'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&
 const STORE_KEY='jft_cbt_state_v1';
 const THEME_KEY='jft_cbt_theme_v1';
 const ACTIVE_EXAM_KEY='jft_cbt_active_exam_v1';
+const ACTIVE_RESULT_KEY='jft_cbt_active_result_v1';
 
 // Built-in crisp SVG illustrations for JFT Script & Vocabulary
 const SVGS={
@@ -542,10 +579,21 @@ $('themeBtn').onclick=()=>{
 const UNLOCK_ALL=false;
 const MEDIA_BASE=(window.JFT_MEDIA_BASE||'').replace(/\/+$/,'');
 function mediaUrl(p){if(!p)return'';if(/^https?:\/\//i.test(p))return p;const c=String(p).replace(/^\.\//,'');return MEDIA_BASE?`${MEDIA_BASE}/${c}`:c;}
-const FREE_MOCKS=new Set(['m05','m07','m18','m23','m32','m40']);
+const FREE_MOCKS=new Set(['m08','m18','m23','m32','m35','m40']);
 const FREE_READING_MOCKS=new Set(['r01','r02','r03']);
-const FREE_EXPRESSION_MOCKS=new Set(['e01','e05','e15']);
+const FREE_EXPRESSION_MOCKS=new Set(['e05','e08','e15']);
 const FREE_LISTENING_MOCKS=new Set(['l01','l02','l03']);
+const FREE_KANJI_MOCKS=new Set(['k01','k02','k03']);
+const FREE_GUIDE_CARDS=new Set(['CPN_03','RD_047','RD_145']);
+function isBookLessonFree(bookId,lessonNum){
+  if(UNLOCK_ALL||bookId==='starter_a1')return true;
+  const nums=String(lessonNum).match(/\d+/);
+  const idx=nums?Number(nums[0]):99;
+  const bk=kanjiBooks.find(b=>b.id===bookId);
+  if(!bk)return idx<=2;
+  const sorted=Object.keys(bk.lessons).map(Number).sort((a,b)=>a-b);
+  return sorted.indexOf(idx)>=0&&sorted.indexOf(idx)<2;
+}
 let mockIndex=[],readingIndex=[],expressionIndex=[],listeningIndex=[],kanjiIndex=[],kanjiBooks=[],curBookId='starter_a1',bookTypeMode='both',kbSubTab='exam',kbStudyLesson='1',fcMode='k2h',fcIdx=0,fcDeck=[],fcPicked=null,curArena='main',curFilter='all',curTier='all',curMock=null,secIdx=0,qIdx=0,answers={},flags={},audioPlays={},examTimer=null,examRem=0,activeAudio=null,lastResult=null,isPaused=false;
 
 function saveActiveExam(){
@@ -563,6 +611,13 @@ function saveActiveExam(){
 function clearActiveExam(){
   try{localStorage.removeItem(ACTIVE_EXAM_KEY)}catch(e){}
 }
+function saveActiveResult(){
+  if(!lastResult)return;
+  try{localStorage.setItem(ACTIVE_RESULT_KEY,JSON.stringify({lastResult,savedAt:Date.now()}))}catch(e){}
+}
+function clearActiveResult(){
+  try{localStorage.removeItem(ACTIVE_RESULT_KEY)}catch(e){}
+}
 window.addEventListener('beforeunload',e=>{
   if(curMock&&!$('examView').classList.contains('hide')){
     saveActiveExam();
@@ -570,9 +625,19 @@ window.addEventListener('beforeunload',e=>{
     e.returnValue='';
   }
 });
+window.addEventListener('pagehide',saveActiveExam);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')saveActiveExam()});
+window.addEventListener('keydown',e=>{
+  if(curMock&&!$('examView').classList.contains('hide')&&(e.key==='F5'||((e.ctrlKey||e.metaKey)&&(e.key==='r'||e.key==='R')))){
+    e.preventDefault();
+    saveActiveExam();
+    toast('Exam cholar shomoy refresh lock kora ache! Exit korte Home/Submit use koro.');
+  }
+});
 
 function showView(id){
   ['homeView','examView','resultView'].forEach(v=>$(v).classList.toggle('hide',v!==id));
+  if(id==='homeView'||id==='examView')clearActiveResult();
   window.scrollTo(0,0);
 }
 function toast(m){
@@ -597,17 +662,21 @@ function renderHome(){
   const mCnt=Object.keys(mistakes).length;
   $('mistakeCnt').textContent=mCnt;
   $('mistakeBankBtn').classList.toggle('hide',mCnt===0);
+  renderDailyHub(st);
 
   const isBookArena=curArena==='kanji_book';
-  $('statusFilterRow').classList.toggle('hide',isBookArena);
-  $('tierFilterRow').classList.toggle('hide',isBookArena);
+  const isGuideArena=curArena==='reading_guide';
+  $('statusFilterRow').classList.toggle('hide',isBookArena||isGuideArena);
+  $('tierFilterRow').classList.toggle('hide',isBookArena||isGuideArena);
   $('kanjiBookBox').classList.toggle('hide',!isBookArena);
-  $('mockList').classList.toggle('hide',isBookArena);
+  $('readingGuideBox').classList.toggle('hide',!isGuideArena);
+  $('mockList').classList.toggle('hide',isBookArena||isGuideArena);
   if(isBookArena){renderKanjiBookArena();return;}
+  if(isGuideArena){renderReadingGuideArena();return;}
 
   const qStr=($('searchMockIn').value||'').trim().toLowerCase();
   const activeIndex=curArena==='reading'?readingIndex:(curArena==='expression'?expressionIndex:(curArena==='listening'?listeningIndex:(curArena==='kanji'?kanjiIndex:mockIndex)));
-  const activeFree=curArena==='reading'?FREE_READING_MOCKS:(curArena==='expression'?FREE_EXPRESSION_MOCKS:(curArena==='listening'?FREE_LISTENING_MOCKS:FREE_MOCKS));
+  const activeFree=curArena==='reading'?FREE_READING_MOCKS:(curArena==='expression'?FREE_EXPRESSION_MOCKS:(curArena==='listening'?FREE_LISTENING_MOCKS:(curArena==='kanji'?FREE_KANJI_MOCKS:FREE_MOCKS)));
   const list=activeIndex.filter(m=>{
     const r=resMap[m.id];
     if(curFilter==='todo'&&r)return false;
@@ -616,6 +685,10 @@ function renderHome(){
     if(curTier!=='all'&&(m.tier||'medium')!==curTier)return false;
     if(qStr&&!(`${m.title} ${m.subtitle||''} ${m.tier||''} ${m.id}`).toLowerCase().includes(qStr))return false;
     return true;
+  }).sort((a,b)=>{
+    const aFree=(UNLOCK_ALL||activeFree.has(a.id))?0:1;
+    const bFree=(UNLOCK_ALL||activeFree.has(b.id))?0:1;
+    return aFree-bFree;
   });
   if(!list.length){
     $('mockList').innerHTML='<div class="card mu">Kono mock test pawa jayni.</div>';
@@ -623,7 +696,7 @@ function renderHome(){
   }
   $('mockList').innerHTML=list.map(m=>{
     const r=resMap[m.id];
-    const isLocked=!UNLOCK_ALL&&curArena!=='kanji'&&!activeFree.has(m.id);
+    const isLocked=!UNLOCK_ALL&&!activeFree.has(m.id);
     const t=m.tier||'medium';
     const tCls=t==='hard'?'fail':(t==='easy'?'pass':'warn');
     const tLabel=t.charAt(0).toUpperCase()+t.slice(1);
@@ -682,7 +755,7 @@ $('searchMockIn').oninput=renderHome;
 $('randomMockBtn').onclick=()=>{
   const st=loadState(),resMap=st.results||{};
   const activeIndex=curArena==='reading'?readingIndex:(curArena==='expression'?expressionIndex:(curArena==='listening'?listeningIndex:(curArena==='kanji'?kanjiIndex:mockIndex)));
-  const activeFree=curArena==='reading'?FREE_READING_MOCKS:(curArena==='expression'?FREE_EXPRESSION_MOCKS:(curArena==='listening'?FREE_LISTENING_MOCKS:FREE_MOCKS));
+  const activeFree=curArena==='reading'?FREE_READING_MOCKS:(curArena==='expression'?FREE_EXPRESSION_MOCKS:(curArena==='listening'?FREE_LISTENING_MOCKS:(curArena==='kanji'?FREE_KANJI_MOCKS:FREE_MOCKS)));
   const unlocked=UNLOCK_ALL?activeIndex:activeIndex.filter(m=>activeFree.has(m.id));
   const base=curTier==='all'?unlocked:unlocked.filter(m=>(m.tier||'medium')===curTier);
   const todo=base.filter(m=>!resMap[m.id]);
@@ -711,6 +784,40 @@ async function loadKanjiStories(){
   }catch(e){}
   return kanjiStories||{};
 }
+let imageKanjiCache=null;
+async function loadImageKanji(){
+  if(imageKanjiCache)return imageKanjiCache;
+  try{
+    const r=await fetch('data/image_kanji.json?v='+Date.now());
+    if(r.ok)imageKanjiCache=await r.json();
+  }catch(e){}
+  return imageKanjiCache||{};
+}
+let furiganaOn=false;
+function updateFuriBtns(){
+  const lbl=`あ Furigana: ${furiganaOn?'ON':'OFF'}`;
+  if($('furiExamBtn')){$('furiExamBtn').textContent=lbl;$('furiExamBtn').classList.toggle('sel',furiganaOn);}
+  if($('furiRevBtn')){$('furiRevBtn').textContent=lbl;$('furiRevBtn').classList.toggle('sel',furiganaOn);}
+}
+async function toggleFurigana(){
+  furiganaOn=!furiganaOn;
+  if(furiganaOn)await loadKanjiDict();
+  updateFuriBtns();
+  if($('examView')&&!$('examView').classList.contains('hide')&&typeof renderQuestion==='function')renderQuestion();
+  if($('resultView')&&!$('resultView').classList.contains('hide'))renderResult($('revWrongBtn')?.classList.contains('sel'));
+}
+function renderImgKanjiSpots(relImg,kanjiOn){
+  if((!kanjiOn&&!furiganaOn)||!imageKanjiCache)return '';
+  const spots=imageKanjiCache[relImg];
+  if(!Array.isArray(spots)||!spots.length)return '';
+  return spots.map(sp=>{
+    if(!sp||!sp.word||!Array.isArray(sp.box)||sp.box.length!==4)return '';
+    const [x,y,w,h]=sp.box;
+    const st=`left:${(x*100).toFixed(2)}%;top:${(y*100).toFixed(2)}%;width:${(w*100).toFixed(2)}%;height:${(h*100).toFixed(2)}%`;
+    const furi=(furiganaOn&&kanjiDict&&kanjiDict[sp.word]&&kanjiDict[sp.word].r)?`<span class="img-furi-lbl">${esc(kanjiDict[sp.word].r)}</span>`:'';
+    return `<button type="button" class="img-kj-spot" style="${st}" title="${esc(sp.word)}" onclick="event.stopPropagation();showKjPop('${esc(sp.word)}',this)">${furi}</button>`;
+  }).join('');
+}
 async function loadExpMap(id){
   try{
     const r=await fetch(`data/exp/${id}.json?v=${Date.now()}`);
@@ -733,8 +840,8 @@ async function launchMock(id,isPractice){
   const isExpr=id.startsWith('e');
   const isListen=id.startsWith('l');
   const isKanji=id.startsWith('k');
-  const allowed=UNLOCK_ALL||isKanji||(isReading?FREE_READING_MOCKS.has(id):(isExpr?FREE_EXPRESSION_MOCKS.has(id):(isListen?FREE_LISTENING_MOCKS.has(id):FREE_MOCKS.has(id))));
-  if(!allowed){toast(isReading?'🔒 Ei Reading Bank mock ta locked ache! Shudhu 3ta best mock (r01, r05, r15) free.':(isExpr?'🔒 Ei Expression Bank mock ta locked ache! Shudhu 3ta mock (e01, e05, e15) free.':(isListen?'🔒 Ei Listening Bank mock ta locked ache! Shudhu 3ta mock (l01, l02, l03) free.':'🔒 Ei mock ta locked ache! Shudhu Mock #01–#06 free.')));return}
+  const allowed=UNLOCK_ALL||(isKanji?FREE_KANJI_MOCKS.has(id):(isReading?FREE_READING_MOCKS.has(id):(isExpr?FREE_EXPRESSION_MOCKS.has(id):(isListen?FREE_LISTENING_MOCKS.has(id):FREE_MOCKS.has(id)))));
+  if(!allowed){toast(isKanji?'🔒 Ei Kanji mock ta locked ache! Shudhu 3 ta hard Kanji mock (k01–k03) free.':(isReading?'🔒 Ei Reading Bank mock ta locked ache! Shudhu 3 ta mock (r01–r03) free.':(isExpr?'🔒 Ei Expression Bank mock ta locked ache! Shudhu 3 ta mock (e05, e08, e15) free.':(isListen?'🔒 Ei Listening Bank mock ta locked ache! Shudhu 3 ta mock (l01–l03) free.':'🔒 Ei mock ta locked ache! Shudhu 6 ta best mock free.'))));return}
   try{
     const [res,expMap]=await Promise.all([
       fetch(mockJsonUrl(id)),
@@ -744,7 +851,7 @@ async function launchMock(id,isPractice){
     curMock=await res.json();
     curMock.isPractice=!!isPractice;
     curExpMap=expMap;
-    if(curMock.isPractice)loadKanjiDict();
+    if(curMock.isPractice){loadKanjiDict();loadImageKanji().then(()=>{if(curMock&&curMock.isPractice)renderQ();});}
     startExamSession();
   }catch(e){toast('Mock load kora jayni: '+e.message)}
 }
@@ -901,8 +1008,13 @@ function updTimer(){
 
 function formatJp(text,kanjiOn){
   let s=esc(text).replace(/【([^】]+)】/g,'<span class="k-hl">$1</span>');
-  if(!kanjiOn)return s;
-  return s.replace(/(<[^>]+>)|([\u4e00-\u9fff々〆ヵヶ]+)/g,(m,tag,kj)=>tag?tag:`<span class="kj-chip" tabindex="0" data-kj="${kj}">${kj}</span>`);
+  if(!kanjiOn&&!furiganaOn)return s;
+  return s.replace(/(<[^>]+>)|([\u4e00-\u9fff々〆ヵヶ]+)/g,(m,tag,kj)=>{
+    if(tag)return tag;
+    const r=(furiganaOn&&kanjiDict&&kanjiDict[kj]&&kanjiDict[kj].r)?kanjiDict[kj].r:'';
+    const inner=r?`<ruby>${kj}<rt>${esc(r)}</rt></ruby>`:kj;
+    return kanjiOn?`<span class="kj-chip" tabindex="0" data-kj="${kj}">${inner}</span>`:inner;
+  });
 }
 
 function renderSvg25D(raw){
@@ -924,14 +1036,14 @@ function renderStimulus(q,qKey,kanjiOn){
   let h='';
   if(q.img){
     const imgSrc=mediaUrl(q.img);
-    h+=`<div class="stim-box img-box"><div class="zoomable-wrap" data-zoom="${esc(imgSrc)}"><img src="${esc(imgSrc)}" alt="Question illustration" loading="lazy"><button type="button" class="zoom-pill" data-zoom="${esc(imgSrc)}" aria-label="Zoom image">⤢</button></div></div>`;
+    h+=`<div class="stim-box img-box"><div class="zoomable-wrap" data-zoom="${esc(imgSrc)}"><img src="${esc(imgSrc)}" alt="Question illustration" loading="lazy">${renderImgKanjiSpots(q.img,kanjiOn)}<button type="button" class="zoom-pill" data-zoom="${esc(imgSrc)}" aria-label="Zoom image">⤢</button></div></div>`;
   }
   if(q.svg&&SVGS[q.svg]){
     h+=`<div class="stim-box svg-box">${renderSvg25D(SVGS[q.svg])}</div>`;
   }
   if(q.cardImg){
     const altTxt=(q.card&&(q.card.title||q.card.subject||q.card.author))||'Reading card';
-    h+=`<div class="stim-box img-box"><div class="zoomable-wrap" data-zoom="${esc(q.cardImg)}"><img src="${esc(q.cardImg)}" alt="${esc(altTxt)}" style="max-width:min(480px,100%);max-height:none;width:100%;height:auto;border-radius:10px;border:none"><button type="button" class="zoom-pill" data-zoom="${esc(q.cardImg)}" aria-label="Zoom card">⤢</button></div></div>`;
+    h+=`<div class="stim-box img-box"><div class="zoomable-wrap" data-zoom="${esc(q.cardImg)}"><img src="${esc(q.cardImg)}" alt="${esc(altTxt)}" style="max-width:min(480px,100%);max-height:none;width:100%;height:auto;border-radius:10px;border:none">${renderImgKanjiSpots(q.cardImg,kanjiOn)}<button type="button" class="zoom-pill" data-zoom="${esc(q.cardImg)}" aria-label="Zoom card">⤢</button></div></div>`;
   }else if(q.card){
     const c=q.card;
     if(c.type==='email'){
@@ -1142,10 +1254,12 @@ function finishExam(){
     const prevAtt=Array.isArray(prev.attempts)?prev.attempts:[];
     const attempts=[attempt,...prevAtt].slice(0,10);
     st.results[curMock.id]={...attempt,attempts};
+    recordHabitActivity(Math.max(10,Math.round((Number(attempt.totOk)||0)*5)));
   }
   saveState(st);
 
   lastResult={mockId:curMock.id,title:curMock.title,stuName,score,bandInfo,totOk,totQ,secRes,dateStr,reviewItems};
+  saveActiveResult();
   renderAttemptHistory(curMock.id,0);
   renderResult(false);
   showView('resultView');
@@ -1310,6 +1424,7 @@ async function viewMockHistory(id,attemptIdx){
       noSavedAnswers:!att.answers
     };
     renderAttemptHistory(id,attemptIdx);
+    saveActiveResult();
     renderResult(false);
     showView('resultView');
   }catch(e){toast('History load kora jayni: '+e.message)}
@@ -1363,6 +1478,228 @@ function renderResult(wrongOnly){
   }).join(''):'<div class="mu">Sob question-i thik hoyeche! 🎉</div>');
 }
 
+$('furiExamBtn').onclick=()=>toggleFurigana();
+$('furiRevBtn').onclick=()=>toggleFurigana();
+if($('openVocabPracticeBtn'))$('openVocabPracticeBtn').onclick=()=>openVocabPractice();
+
+let vpBooks=null,vpBook='X',vpLesson='',vpMode='vocab',vpIdx=0,vpFlipped=false,vpVerifyQueue=[],vpQuizState=null;
+async function loadVocabBooks(){
+  if(vpBooks)return vpBooks;
+  try{const r=await fetch('data/vocab_books.json?v='+Date.now());if(r.ok)vpBooks=await r.json();}catch(e){}
+  return vpBooks||{};
+}
+async function openVocabPractice(){
+  const box=$('vocabPracticeBox');if(!box)return;
+  box.classList.remove('hide');
+  box.innerHTML='<div class="mu">Loading Books &amp; Kanji...</div>';
+  await Promise.all([loadVocabBooks(),loadKanjiDict(),loadKanjiStories()]);
+  const books=Object.keys(vpBooks||{});
+  if(!books.length){box.innerHTML='<div class="mu">No vocab books found.</div>';return;}
+  if(!vpBooks[vpBook])vpBook=books[0];
+  const lessons=Object.keys(vpBooks[vpBook].lessons||{});
+  if(!vpLesson||!vpBooks[vpBook].lessons[vpLesson])vpLesson=lessons[0]||'';
+  renderVocabPractice();
+  box.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function vpGetWords(){
+  if(!vpBooks||!vpBooks[vpBook])return [];
+  return (vpBooks[vpBook].lessons&&vpBooks[vpBook].lessons[vpLesson])||[];
+}
+function vpGetKanjiWords(){
+  const st=loadState(),known=st.knownKanji||{};
+  return vpGetWords().filter(x=>/[\u4e00-\u9fff]/.test(x.w)&&!known[x.w]);
+}
+function vpSpeak(txt){
+  try{if(window.speechSynthesis){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang='ja-JP';u.rate=0.9;speechSynthesis.speak(u);}}catch(e){}
+}
+function renderVocabPractice(){
+  const box=$('vocabPracticeBox');if(!box||!vpBooks)return;
+  const books=Object.keys(vpBooks);
+  const lessons=Object.keys(vpBooks[vpBook].lessons||{});
+  const words=vpGetWords();
+  const kjWords=vpGetKanjiWords();
+
+  let html=`<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px">
+    <h3 style="margin:0">📚 Free Vocab &amp; Kanji Practice</h3>
+    <button type="button" class="btn sec" style="padding:5px 10px;font-size:12px" onclick="$('vocabPracticeBox').classList.add('hide')">✕ Close</button>
+  </div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+    <select id="vpBookSel" class="inp" style="width:auto;min-width:160px">${books.map(b=>`<option value="${b}" ${b===vpBook?'selected':''}>${esc(vpBooks[b].title||b)}</option>`).join('')}</select>
+    <select id="vpLessonSel" class="inp" style="width:auto;min-width:130px">${lessons.map(l=>`<option value="${esc(l)}" ${l===vpLesson?'selected':''}>${esc(l)} (${(vpBooks[vpBook].lessons[l]||[]).length})</option>`).join('')}</select>
+  </div>
+  <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px">
+    <button type="button" class="tab-btn ${vpMode==='vocab'?'sel':''}" onclick="vpMode='vocab';renderVocabPractice()">📖 Vocab List (${words.length})</button>
+    <button type="button" class="tab-btn ${vpMode==='flash'?'sel':''}" onclick="vpMode='flash';vpIdx=0;vpFlipped=false;renderVocabPractice()">🃏 Kanji Flashcards (${kjWords.length})</button>
+    <button type="button" class="tab-btn ${vpMode==='quiz'?'sel':''}" onclick="vpMode='quiz';vpStartQuiz(words)">📝 4-Option Quiz</button>
+    ${vpVerifyQueue.length>=20?`<button type="button" class="btn warn" style="padding:5px 12px;font-size:12px;font-weight:700" onclick="vpStartVerifyQuiz()">✓ Check Your Learned Kanji (${vpVerifyQueue.length})</button>`:''}
+  </div>`;
+
+  if(vpMode==='vocab'){
+    html+=`<div style="max-height:420px;overflow-y:auto;display:grid;gap:8px">`+words.slice(0,120).map(x=>{
+      const kd=kanjiDict&&kanjiDict[x.w];
+      const r=kd&&kd.r?kd.r:'';
+      const m=(kd&&kd.m)?kd.m:x.m;
+      return `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--bd,#cbd5e1);border-radius:8px">
+        <div>
+          <div style="font-size:16px;font-weight:700">${esc(x.w)} ${r?`<span class="mu" style="font-size:13px;font-weight:500">(${esc(r)})</span>`:''}</div>
+          <div style="font-size:13px;color:var(--mu)">${esc(m)}</div>
+        </div>
+        <button type="button" class="btn sec" style="padding:4px 9px;font-size:12px" onclick="vpSpeak('${esc(x.w)}')">🔊</button>
+      </div>`;
+    }).join('')+(words.length>120?`<div class="mu" style="font-size:12px;text-align:center">Showing first 120 of ${words.length} words</div>`:'')+`</div>`;
+  }else if(vpMode==='flash'){
+    if(!kjWords.length){
+      html+=`<div class="pill pass">Ei lesson-er shob Kanji mastered! 🎉</div>`;
+    }else{
+      if(vpIdx>=kjWords.length)vpIdx=0;
+      const cur=kjWords[vpIdx];
+      const kd=(kanjiDict&&kanjiDict[cur.w])||{};
+      const ks=(kanjiStories&&kanjiStories[cur.w])||'';
+      const r=kd.r||'';
+      const m=kd.m||cur.m;
+      html+=`<div style="text-align:center;padding:22px 16px;border:2px solid var(--bd,#cbd5e1);border-radius:14px;cursor:pointer;margin-bottom:12px" onclick="vpFlipped=!vpFlipped;renderVocabPractice()">
+        <div class="mu" style="font-size:12px;margin-bottom:6px">Card ${vpIdx+1} / ${kjWords.length} · Tap to ${vpFlipped?'hide':'flip'}</div>
+        <div style="font-size:38px;font-weight:800;margin-bottom:8px">${esc(cur.w)}</div>
+        ${vpFlipped?`<div style="margin-top:10px;padding-top:10px;border-top:1px dashed var(--bd,#cbd5e1)">
+          ${r?`<div style="font-size:18px;font-weight:700;color:#2563eb">${esc(r)}</div>`:''}
+          <div style="font-size:15px;font-weight:600;margin-top:4px">${esc(m)}</div>
+          ${ks?`<div class="mu" style="font-size:12px;margin-top:6px">💡 ${esc(ks)}</div>`:''}
+        </div>`:''}
+      </div>
+      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+        <button type="button" class="btn sec" onclick="vpSpeak('${esc(cur.w)}')">🔊 Listen</button>
+        <button type="button" class="btn sec" onclick="vpIdx=(vpIdx+1)%${kjWords.length};vpFlipped=false;renderVocabPractice()">🔁 আবার দেখবো (Again)</button>
+        <button type="button" class="btn" onclick="vpMarkGotIt('${esc(cur.w)}')">✓ Got It ${vpVerifyQueue.length?`<span style="background:#facc15;color:#0f172a;border-radius:99px;padding:1px 7px;font-size:12px;font-weight:800;margin-left:4px">${vpVerifyQueue.length}</span>`:''}</button>
+      </div>`;
+    }
+  }else if(vpMode==='quiz'&&vpQuizState){
+    const qs=vpQuizState;
+    if(qs.done){
+      html+=`<div style="text-align:center;padding:16px">
+        <div style="font-size:20px;font-weight:800;margin-bottom:6px">${qs.isVerify?'Verification Complete!':'Quiz Complete!'}</div>
+        <div style="font-size:15px;margin-bottom:10px">Score: <b>${qs.ok} / ${qs.items.length}</b>${qs.isVerify?` · <b>${qs.passed.length}</b> Kanji saved as Mastered!`:''}</div>
+        <button type="button" class="btn" onclick="vpMode='flash';vpFlipped=false;renderVocabPractice()">Back to Flashcards</button>
+      </div>`;
+    }else{
+      const q=qs.items[qs.i];
+      const kd=(kanjiDict&&kanjiDict[q.w])||{};
+      const ks=(kanjiStories&&kanjiStories[q.w])||'';
+      const locked=qs.picked!==null&&qs.picked!==undefined;
+      html+=`<div style="padding:14px;border:1px solid var(--bd,#cbd5e1);border-radius:12px">
+        <div class="mu" style="font-size:12px;margin-bottom:6px">${qs.isVerify?'✓ Check Your Learned Kanji':'📝 Quick Quiz'} · Q${qs.i+1}/${qs.items.length}</div>
+        <div style="font-size:30px;font-weight:800;margin-bottom:10px;text-align:center">${esc(q.w)}</div>
+        ${locked&&qs.picked!==q.ans?`<div style="margin:0 auto 12px;padding:10px 12px;background:#fef2f2;border:1px solid #fca5a5;border-radius:10px;text-align:center">
+          <div style="font-size:16px;font-weight:700;color:#15803d">${esc(kd.r||'')}</div>
+          <div style="font-size:14px;font-weight:600;color:#0f172a;margin-top:2px">${esc(kd.m||'')}</div>
+          ${ks?`<div style="font-size:12px;color:#475569;margin-top:4px">💡 ${esc(ks)}</div>`:''}
+        </div>`:''}
+        <div style="display:grid;gap:8px">
+          ${q.opts.map((o,oi)=>{
+            let st='text-align:left;justify-content:flex-start;';
+            if(locked){
+              if(oi===q.ans)st+='background:#16a34a;color:#fff;border-color:#15803d;';
+              else if(oi===qs.picked)st+='background:#dc2626;color:#fff;border-color:#b91c1c;';
+            }
+            return `<button type="button" class="btn sec" style="${st}" ${locked?'disabled':''} onclick="vpAnswerQuiz(${oi})">${esc(o)}</button>`;
+          }).join('')}
+        </div>
+        ${locked?`<div style="margin-top:12px;text-align:right"><button type="button" class="btn" onclick="vpNextQuiz()">Next ›</button></div>`:''}
+      </div>`;
+    }
+  }
+  box.innerHTML=html;
+  if($('vpBookSel'))$('vpBookSel').onchange=e=>{vpBook=e.target.value;vpLesson=Object.keys(vpBooks[vpBook].lessons||{})[0]||'';vpIdx=0;vpFlipped=false;renderVocabPractice();};
+  if($('vpLessonSel'))$('vpLessonSel').onchange=e=>{vpLesson=e.target.value;vpIdx=0;vpFlipped=false;renderVocabPractice();};
+}
+function vpMarkGotIt(word){
+  if(!vpVerifyQueue.includes(word))vpVerifyQueue.push(word);
+  const kjWords=vpGetKanjiWords();
+  vpIdx=(vpIdx+1)%(kjWords.length||1);
+  vpFlipped=false;
+  renderVocabPractice();
+}
+function vpMutateKana(r){
+  if(!r||r.length<2)return '';
+  const swaps=[['か','が'],['が','か'],['き','ぎ'],['く','ぐ'],['け','げ'],['こ','ご'],['さ','ざ'],['し','じ'],['す','ず'],['せ','ぜ'],['そ','ぞ'],['た','だ'],['て','で'],['と','ど'],['は','ば'],['ば','ぱ'],['ひ','び'],['ふ','ぶ'],['へ','べ'],['ほ','ぼ'],['つ','っ'],['や','ゃ'],['ゆ','ゅ'],['よ','ょ']];
+  for(const [a,b] of swaps){if(r.includes(a))return r.replace(a,b);}
+  return r.endsWith('う')?r.slice(0,-1):r+'う';
+}
+function vpBuildQuizItems(targetWords,pool,isVerify){
+  const dictKeys=kanjiDict?Object.keys(kanjiDict):[];
+  return targetWords.map(w=>{
+    const kd=(kanjiDict&&kanjiDict[w])||{};
+    const found=pool.find(x=>x.w===w);
+    const ansR=kd.r||'';
+    const ansM=kd.m||(found?found.m:'');
+    const ansText=(ansR?ansR+' — ':'')+ansM;
+    const distSet=new Set();
+    // 1. Similar-looking kanji/words (sharing a kanji character)
+    const chars=[...w].filter(c=>/[\u4e00-\u9fff]/.test(c));
+    if(chars.length&&dictKeys.length){
+      for(const k of dictKeys){
+        if(k!==w&&chars.some(c=>k.includes(c))&&kanjiDict[k].r){
+          const txt=kanjiDict[k].r+' — '+(kanjiDict[k].m||'');
+          if(txt!==ansText)distSet.add(txt);
+          if(distSet.size>=2)break;
+        }
+      }
+    }
+    // 2. Spelling-mistake hiragana distractor
+    if(ansR){
+      const mut=vpMutateKana(ansR);
+      if(mut&&mut!==ansR)distSet.add(mut+' — '+ansM);
+    }
+    // 3. Fill remaining from pool
+    for(const x of [...pool].sort(()=>Math.random()-0.5)){
+      if(distSet.size>=3)break;
+      if(x.w===w)continue;
+      const d=(kanjiDict&&kanjiDict[x.w])||{};
+      const txt=(d.r?d.r+' — ':'')+(d.m||x.m);
+      if(txt!==ansText)distSet.add(txt);
+    }
+    const opts=[ansText,...[...distSet].slice(0,3)].sort(()=>Math.random()-0.5);
+    return {w,opts,ans:opts.indexOf(ansText)};
+  });
+}
+function vpStartVerifyQuiz(){
+  const pool=vpGetWords();
+  const items=vpBuildQuizItems([...vpVerifyQueue],pool,true);
+  vpVerifyQueue=[];
+  vpQuizState={isVerify:true,items,i:0,ok:0,passed:[],picked:null,done:false};
+  vpMode='quiz';
+  renderVocabPractice();
+}
+function vpStartQuiz(words){
+  const sample=[...words].sort(()=>Math.random()-0.5).slice(0,10);
+  const items=vpBuildQuizItems(sample.map(x=>x.w),words,false);
+  vpQuizState={isVerify:false,items,i:0,ok:0,passed:[],picked:null,done:false};
+  renderVocabPractice();
+}
+function vpAnswerQuiz(oi){
+  const qs=vpQuizState;if(!qs||qs.done||qs.picked!==null)return;
+  const q=qs.items[qs.i];
+  if(oi===q.ans){
+    qs.ok++;qs.passed.push(q.w);
+    vpNextQuiz();
+  }else{
+    qs.picked=oi;
+    renderVocabPractice();
+  }
+}
+function vpNextQuiz(){
+  const qs=vpQuizState;if(!qs||qs.done)return;
+  qs.picked=null;
+  qs.i++;
+  if(qs.i>=qs.items.length){
+    qs.done=true;
+    if(qs.isVerify&&qs.passed.length){
+      const st=loadState();st.knownKanji=st.knownKanji||{};
+      qs.passed.forEach(w=>{st.knownKanji[w]=1;});
+      saveState(st);
+    }
+  }
+  renderVocabPractice();
+}
 $('revAllBtn').onclick=()=>{$('revAllBtn').classList.add('sel');$('revWrongBtn').classList.remove('sel');renderResult(false)};
 $('revWrongBtn').onclick=()=>{$('revWrongBtn').classList.add('sel');$('revAllBtn').classList.remove('sel');renderResult(true)};
 $('resHomeBtn').onclick=()=>{showView('homeView');renderHome()};
@@ -1569,6 +1906,164 @@ async function showKjPop(el){
   pop.classList.remove('hide');
   positionKjPop(el);
 }
+/* Coupon & Reading Guided Learning Hub */
+let rgDataCache=null,rgCurCardId=null,rgStepIdx=0,rgExamMode=false,rgShowSpot=true,rgShowBn=false,rgAnsMap={},rgCurAudio=null;
+function loadRgProgress(){try{return JSON.parse(localStorage.getItem('jft_rg_done_v1')||'{}')}catch{return{}}}
+function saveRgProgress(p){try{localStorage.setItem('jft_rg_done_v1',JSON.stringify(p))}catch{}}
+async function loadReadingGuide(){
+  if(rgDataCache)return rgDataCache;
+  try{const r=await fetch('data/reading_guide.json?v='+Date.now());rgDataCache=await r.json();}
+  catch(e){rgDataCache={cards:[]};}
+  return rgDataCache;
+}
+function rgStopAudio(){if(rgCurAudio){try{rgCurAudio.pause();rgCurAudio.currentTime=0;}catch{}rgCurAudio=null;}}
+function rgPlayAudio(src,fallbackText){
+  rgStopAudio();
+  const a=new Audio(mediaUrl(src));
+  rgCurAudio=a;
+  a.play().catch(()=>{
+    if(fallbackText&&'speechSynthesis' in window){
+      try{window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(fallbackText);u.lang='bn-BD';window.speechSynthesis.speak(u);}catch{}
+    }
+  });
+}
+async function renderReadingGuideArena(){
+  const box=$('readingGuideBox');
+  box.innerHTML='<div class="mu">Loading Coupon & Reading Guide...</div>';
+  const [data]=await Promise.all([loadReadingGuide(),loadKanjiDict(),loadImageKanji()]);
+  const cards=data.cards||[];
+  if(!cards.length){box.innerHTML='<div class="mu">Reading guide data not found.</div>';return;}
+  if(rgCurCardId){renderReadingGuideCard(cards.find(c=>c.id===rgCurCardId)||cards[0]);return;}
+  const sortedCards=[...cards].sort((a,b)=>((UNLOCK_ALL||FREE_GUIDE_CARDS.has(a.id))?0:1)-((UNLOCK_ALL||FREE_GUIDE_CARDS.has(b.id))?0:1));
+  const prog=loadRgProgress();
+  box.innerHTML=`
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
+      <div>
+        <div style="font-size:16px;font-weight:800">🎯 Coupon & Reading Guided Hub (20 Cards)</div>
+        <div class="mu" style="font-size:12.5px">Prottekta card e 5–7 ta question + Spotlight Box + Bangla Voice + Image Kanji Tap (3 Best Cards Free)</div>
+      </div>
+    </div>
+    <div class="rg-grid">
+      ${sortedCards.map(c=>{
+        const locked=!UNLOCK_ALL&&!FREE_GUIDE_CARDS.has(c.id);
+        const stCount=(c.steps||[]).length;
+        const doneMap=prog[c.id]||{};
+        const okCount=Object.values(doneMap).filter(x=>x==='ok').length;
+        return `<div class="rg-card" onclick="${locked?`toast('🔒 Ei Guided Card ta Premium! Prothom 3 ta best card free.')`:`rgCurCardId='${esc(c.id)}';rgStepIdx=0;rgAnsMap={};rgShowBn=false;rgShowSpot=true;renderReadingGuideArena()`}">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+            <span class="badge warn">${esc(c.category)}</span>
+            <span class="mu" style="font-size:11.5px;font-weight:700">${locked?'🔒 Locked':`${okCount}/${stCount} Mastered`}</span>
+          </div>
+          <div style="font-weight:800;font-size:14px">${esc(c.title)}</div>
+          <div class="mu" style="font-size:12.5px">${esc(c.title_bn||'')}</div>
+          <div style="font-size:11.5px;color:${locked?'var(--bad)':'var(--ac)'};font-weight:700;margin-top:auto">${locked?'🔒 Premium Only':`▶ Open Guided Lesson (${stCount} Qs)`}</div>
+        </div>`;
+      }).join('')}
+    </div>`;
+}
+function renderReadingGuideCard(card){
+  const box=$('readingGuideBox');
+  const steps=card.steps||[];
+  const st=steps[rgStepIdx]||steps[0];
+  const ansVal=rgAnsMap[st.id];
+  const isAnswered=typeof ansVal==='number';
+  let spotHtml='';
+  if(!rgExamMode&&rgShowSpot&&Array.isArray(st.box)&&st.box.length===4){
+    const [x,y,w,h]=st.box;
+    spotHtml=`<div class="rg-spotlight" style="left:${(x*100).toFixed(2)}%;top:${(y*100).toFixed(2)}%;width:${(w*100).toFixed(2)}%;height:${(h*100).toFixed(2)}%"></div>`;
+  }
+  const spots=(card.kanji_hotspots||[]).map(sp=>{
+    if(!sp||!sp.word||!Array.isArray(sp.box)||sp.box.length!==4)return '';
+    const [x,y,w,h]=sp.box;
+    return `<button type="button" class="img-kj-spot" style="left:${(x*100).toFixed(2)}%;top:${(y*100).toFixed(2)}%;width:${(w*100).toFixed(2)}%;height:${(h*100).toFixed(2)}%" title="${esc(sp.word)}" onclick="event.stopPropagation();showKjPop('${esc(sp.word)}',this)"></button>`;
+  }).join('');
+
+  box.innerHTML=`
+  <div class="rg-stage">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+      <button type="button" class="btn sec" style="padding:6px 11px;font-size:13px" onclick="rgStopAudio();rgCurCardId=null;renderReadingGuideArena()">← All 20 Cards</button>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <button type="button" class="tab-btn${!rgExamMode?' sel':''}" onclick="rgExamMode=false;rgShowSpot=true;renderReadingGuideCard(rgDataCache.cards.find(x=>x.id==='${esc(card.id)}'))">🎓 Guided Mode</button>
+        <button type="button" class="tab-btn${rgExamMode?' sel':''}" onclick="rgStopAudio();rgExamMode=true;renderReadingGuideCard(rgDataCache.cards.find(x=>x.id==='${esc(card.id)}'))">⚡ Exam Challenge</button>
+      </div>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">
+      <div>
+        <div style="font-weight:800;font-size:15.5px">${esc(card.title)} <span class="badge warn">${esc(card.category)}</span></div>
+        <div class="mu" style="font-size:12.5px">${esc(card.intro_bn||'')}</div>
+      </div>
+      ${!rgExamMode?`<button type="button" class="btn sec" style="padding:5px 10px;font-size:12px" onclick="rgPlayAudio('audio_guide/${esc(card.id)}/intro.mp3',\`${esc(card.intro_bn||'')}\`)">🔊 Intro Voice</button>`:''}
+    </div>
+
+    <div class="rg-img-wrap">
+      <img src="${esc(mediaUrl(card.img))}" alt="${esc(card.title)}">
+      ${spotHtml}
+      ${spots}
+      <button type="button" class="zoom-pill" data-zoom="${esc(mediaUrl(card.img))}" aria-label="Zoom card">⤢</button>
+    </div>
+    <div class="mu" style="font-size:11.5px;text-align:center">💡 Image er vitorer blue-dashed Kanji te tap korle Bangla ortho + Stroke animation khulbe</div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">
+      <div style="display:flex;gap:5px;flex-wrap:wrap">
+        ${steps.map((s,idx)=>{
+          const a=rgAnsMap[s.id];
+          const cls=idx===rgStepIdx?' sel':(typeof a==='number'?(a===s.ans?' pass':' fail'):'');
+          return `<button type="button" class="tab-btn${cls}" style="padding:5px 10px;font-size:12px" onclick="rgStopAudio();rgStepIdx=${idx};rgShowBn=false;rgShowSpot=true;renderReadingGuideCard(rgDataCache.cards.find(x=>x.id==='${esc(card.id)}'))">Q${idx+1}</button>`;
+        }).join('')}
+      </div>
+      ${!rgExamMode?`<div style="display:flex;gap:6px">
+        <button type="button" class="exp-tier-btn" onclick="rgShowSpot=!rgShowSpot;renderReadingGuideCard(rgDataCache.cards.find(x=>x.id==='${esc(card.id)}'))">${rgShowSpot?'👁 Hide Box':'🎯 Show Box'}</button>
+        <button type="button" class="exp-tier-btn" onclick="rgPlayAudio('audio_guide/${esc(card.id)}/${esc(st.id)}_teach.mp3',\`${esc(st.teach_bn||'')}\`)">🔊 Teacher Hint</button>
+      </div>`:''}
+    </div>
+
+    <div class="rg-q-panel">
+      ${!rgExamMode&&st.teach_bn?`<div class="rg-teach-box"><b>🎯 ${esc(st.label_bn||'Hint')}:</b> ${esc(st.teach_bn)}</div>`:''}
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:10px">
+        <div style="font-size:16px;font-weight:700;line-height:1.55">${formatJp(st.jp,true)}</div>
+        ${st.q_bn?`<button type="button" class="exp-tier-btn" onclick="rgShowBn=!rgShowBn;renderReadingGuideCard(rgDataCache.cards.find(x=>x.id==='${esc(card.id)}'))">${rgShowBn?'🙈 Hide বাংলা':'🇧🇩 বাংলা অনুবাদ'}</button>`:''}
+      </div>
+      ${rgShowBn&&st.q_bn?`<div class="mu" style="font-size:13px;margin-bottom:10px;padding:6px 10px;border-radius:8px;background:var(--bg)">${esc(st.q_bn)}</div>`:''}
+      <div style="display:flex;flex-direction:column;gap:8px">
+        ${(st.opts||[]).map((o,i)=>{
+          let cls='';
+          if(isAnswered){
+            if(i===st.ans)cls=' prac-ok';
+            else if(i===ansVal)cls=' prac-bad';
+          }
+          return `<button type="button" class="opt-btn${cls}" onclick="rgAnsMap['${esc(st.id)}']=${i};const p=loadRgProgress();p['${esc(card.id)}']=p['${esc(card.id)}']||{};p['${esc(card.id)}']['${esc(st.id)}']=(${i}===${st.ans}?'ok':'bad');saveRgProgress(p);renderReadingGuideCard(rgDataCache.cards.find(x=>x.id==='${esc(card.id)}'))">
+            <span class="opt-num">${i+1}</span><span>${formatJp(o,true)}</span>
+          </button>`;
+        }).join('')}
+      </div>
+      ${isAnswered?`<div style="margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--bg);border:1px solid var(--bd);font-size:13.5px;line-height:1.55">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px">
+          <b style="color:${ansVal===st.ans?'var(--ok)':'var(--bad)'}">${ansVal===st.ans?'✅ সঠিক উত্তর!':'❌ ভুল হয়েছে — সঠিক উত্তর অপশন '+(st.ans+1)}</b>
+          ${!rgExamMode?`<button type="button" class="exp-tier-btn" onclick="rgPlayAudio('audio_guide/${esc(card.id)}/${esc(st.id)}_exp.mp3',\`${esc(st.exp_bn||'')}\`)">🔊 ব্যাখ্যা শুনুন</button>`:''}
+        </div>
+        <div>${esc(st.exp_bn||'')}</div>
+        <div style="margin-top:10px;display:flex;justify-content:flex-end">
+          ${rgStepIdx<steps.length-1
+            ?`<button type="button" class="btn" style="padding:7px 14px;font-size:13px" onclick="rgStopAudio();rgStepIdx++;rgShowBn=false;rgShowSpot=true;const c=rgDataCache.cards.find(x=>x.id==='${esc(card.id)}');renderReadingGuideCard(c);if(!rgExamMode)rgPlayAudio('audio_guide/${esc(card.id)}/'+c.steps[rgStepIdx].id+'_teach.mp3',c.steps[rgStepIdx].teach_bn||'')">Next Info →</button>`
+            :`<span class="badge pass">🎉 Card Complete!</span>`}
+        </div>
+      </div>`:''}
+    </div>
+
+    ${(card.keywords&&card.keywords.length)?`<details style="border:1px solid var(--bd);border-radius:12px;padding:10px 12px;background:var(--bg)">
+      <summary style="font-weight:800;font-size:13.5px;cursor:pointer">🔑 JFT Trap Keywords (${card.keywords.length})</summary>
+      <div class="rg-kw-grid">
+        ${card.keywords.map(k=>`<div class="rg-kw-item">
+          <div><b>${formatJp(k.jp,true)}</b> <span class="mu">(${esc(k.r)} · ${esc(k.p)})</span></div>
+          <div><b>অর্থ:</b> ${esc(k.m)}</div>
+          <div class="mu" style="margin-top:2px">⚠️ ${esc(k.trap)}</div>
+        </div>`).join('')}
+      </div>
+    </details>`:''}
+  </div>`;
+}
+
 document.addEventListener('click',e=>{
   const chip=e.target.closest('.kj-chip');
   if(chip){e.stopPropagation();e.preventDefault();showKjPop(chip);return;}
@@ -1618,14 +2113,14 @@ async function renderKanjiBookArena(){
     </div>
     <div style="font-size:12px;font-weight:700;color:var(--mu);margin-bottom:6px">Or tap any single lesson to start Practice right away:</div>
     <div style="display:flex;gap:6px;flex-wrap:wrap">
-      ${lNums.map(n=>`<button type="button" class="tab-btn" onclick="$('kbFrom').value=${n};$('kbTo').value=${n};startBookKanjiExam(true)">L${n} (${book.lessons[String(n)].length})</button>`).join('')}
+      ${lNums.map(n=>{const fr=isBookLessonFree(book.id,n);return `<button type="button" class="tab-btn" onclick="${fr?`$('kbFrom').value=${n};$('kbTo').value=${n};startBookKanjiExam(true)`:`toast('🔒 Ei lesson ta locked! ${book.id==='starter_a1'?'':'Prothom 2 ta lesson free.'}')`}">${fr?'':'🔒 '}L${n} (${book.lessons[String(n)].length})</button>`;}).join('')}
     </div>`;
   }else if(kbSubTab==='study'){
     const stories=await loadKanjiStories();
     const items=book.lessons[String(kbStudyLesson)]||[];
     bodyHtml=`
     <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px">
-      ${lNums.map(n=>`<button type="button" class="tab-btn${String(n)===String(kbStudyLesson)?' sel':''}" onclick="kbStudyLesson='${n}';renderKanjiBookArena()">L${n} (${book.lessons[String(n)].length})</button>`).join('')}
+      ${lNums.map(n=>{const fr=isBookLessonFree(book.id,n);return `<button type="button" class="tab-btn${String(n)===String(kbStudyLesson)?' sel':''}" onclick="${fr?`kbStudyLesson='${n}';renderKanjiBookArena()`:`toast('🔒 Ei lesson ta locked! Prothom 2 ta lesson free.')`}">${fr?'':'🔒 '}L${n} (${book.lessons[String(n)].length})</button>`;}).join('')}
     </div>
     <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px">
       ${items.map(it=>{
@@ -1771,7 +2266,7 @@ async function startMarkedKanjiExam(isPractice){
     }
   })));
   // 2. Collect from k01-k25 + free/unlocked m01-m48 sample
-  const extraIds=[...kanjiIndex.slice(0,10).map(x=>x.id),...Array.from(FREE_MOCKS)];
+  const extraIds=[...Array.from(FREE_KANJI_MOCKS),...Array.from(FREE_MOCKS)];
   const fetched=await Promise.all(extraIds.map(id=>fetch(mockJsonUrl(id)).then(r=>r.ok?r.json():null).catch(()=>null)));
   fetched.forEach(m=>{
     if(!m||!m.sections)return;
@@ -1803,8 +2298,10 @@ function startBookKanjiExam(isPractice){
   let f=Number($('kbFrom').value),t=Number($('kbTo').value);
   if(f>t){const tmp=f;f=t;t=tmp;}
   const pool=[];
+  let lockedSkipped=0;
   Object.keys(book.lessons).map(Number).sort((a,b)=>a-b).forEach(n=>{
     if(n>=f&&n<=t){
+      if(!isBookLessonFree(book.id,n)){lockedSkipped++;return;}
       book.lessons[String(n)].forEach((it,idx)=>{
         if(bookTypeMode==='reading')pool.push(it.q_read);
         else if(bookTypeMode==='usage')pool.push(it.q_use);
@@ -1812,7 +2309,7 @@ function startBookKanjiExam(isPractice){
       });
     }
   });
-  if(!pool.length){toast('Ei lesson range-e kono kanji pawa jayni.');return;}
+  if(!pool.length){toast(lockedSkipped?'🔒 Ei lesson range ta locked! Prothom 2 ta lesson free.':'Ei lesson range-e kono kanji pawa jayni.');return;}
   // Shuffle deterministically-friendly for fresh order
   for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}
   const timeMin=Math.max(5,Math.ceil(pool.length*0.5));
@@ -1880,8 +2377,484 @@ function startBookKanjiExam(isPractice){
           toast('Refresh-er ager exam session restore hoyeche!');
         }else{clearActiveExam()}
       }
+    }else{
+      const resRaw=localStorage.getItem(ACTIVE_RESULT_KEY);
+      if(resRaw){
+        const savedRes=JSON.parse(resRaw);
+        if(savedRes&&savedRes.lastResult&&Array.isArray(savedRes.lastResult.reviewItems)){
+          lastResult=savedRes.lastResult;
+          if(lastResult.mockId)renderAttemptHistory(lastResult.mockId,0);
+          renderResult(false);
+          showView('resultView');
+        }else{clearActiveResult()}
+      }
     }
   }catch(e){console.warn('Restore skipped:',e)}
+})();
+/* Daily Hub: Today's 20, Readiness Meter, Streak+Repair, 10-a-Day Kanji */
+const HABIT_KEY='jft_habit_v1';
+function todayStr(offsetDays=0){const d=new Date(Date.now()+offsetDays*86400000);return d.toISOString().slice(0,10);}
+function loadHabit(){
+  try{return JSON.parse(localStorage.getItem(HABIT_KEY)||'{"streak":0,"xp":0,"lastDate":"","todayDate":"","todayCount":0,"canRepair":false,"kanjiBox":{}}')}
+  catch{return{streak:0,xp:0,lastDate:'',todayDate:'',todayCount:0,canRepair:false,kanjiBox:{}}}
+}
+function saveHabit(h){try{localStorage.setItem(HABIT_KEY,JSON.stringify(h))}catch{}}
+function recordHabitActivity(xpAdd=20,isRepair=false){
+  const h=loadHabit(),td=todayStr(0),yd=todayStr(-1),y2=todayStr(-2);
+  if(h.lastDate!==td){
+    if(h.lastDate===yd)h.streak=(h.streak||0)+1;
+    else if(h.lastDate===y2&&isRepair)h.streak=(h.streak||0)+1;
+    else if(!h.lastDate)h.streak=1;
+    else{h.canRepair=(h.lastDate===y2);h.streak=isRepair?(h.streak||1):1;}
+    h.lastDate=td;
+  }
+  if(isRepair)h.canRepair=false;
+  if(h.todayDate!==td){h.todayDate=td;h.todayCount=0;}
+  h.todayCount=(h.todayCount||0)+1;
+  h.xp=(h.xp||0)+xpAdd;
+  saveHabit(h);
+}
+function computeReadiness(st){
+  const res=Object.values(st.results||{});
+  const secTotals={0:[0,0],1:[0,0],2:[0,0],3:[0,0]};
+  res.forEach(r=>{
+    if(Array.isArray(r.secs)){
+      r.secs.forEach((s,i)=>{if(secTotals[i]&&s.tot){secTotals[i][0]+=Number(s.ok)||0;secTotals[i][1]+=Number(s.tot)||0;}});
+    }
+  });
+  const labels=['Script & Kanji','Conversation','Listening','Reading'];
+  const pcts=labels.map((lb,i)=>{
+    const [ok,tot]=secTotals[i];
+    return {idx:i,label:lb,pct:tot?Math.round(ok*100/tot):null,tot};
+  });
+  const valid=pcts.filter(p=>p.pct!==null);
+  const est=valid.length?Math.round(10+(valid.reduce((s,p)=>s+p.pct,0)/valid.length)*2.4):null;
+  const weakest=valid.length?valid.reduce((a,b)=>b.pct<a.pct?b:a):null;
+  return{est,pcts,weakest};
+}
+function renderDailyHub(st){
+  const box=$('dailyHubBox');if(!box)return;
+  const h=loadHabit(),td=todayStr(0),yd=todayStr(-1),y2=todayStr(-2);
+  const streakActive=(h.lastDate===td||h.lastDate===yd)?(h.streak||0):0;
+  const needsRepair=(h.lastDate===y2&&(h.streak||0)>0);
+  const todayDone=(h.todayDate===td)?(h.todayCount||0):0;
+  const rd=computeReadiness(st);
+  const estTxt=rd.est!==null?`${rd.est} / 250`:'— / 250';
+  const estColor=rd.est===null?'var(--mu)':(rd.est>=200?'var(--ok)':'var(--warn)');
+  box.innerHTML=`
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <span class="badge warn" style="font-size:13px">🔥 ${streakActive} Day Streak</span>
+        <span class="badge pass" style="font-size:13px">⚡ ${h.xp||0} XP</span>
+        <span class="mu" style="font-size:12.5px">Today: <b>${todayDone}</b> session${todayDone===1?'':'s'}</span>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        ${needsRepair?`<button type="button" class="btn warn" style="padding:5px 10px;font-size:12px" onclick="startDailyKanji10(true)">🛠️ Repair Streak (5 Qs)</button>`:''}
+        <button type="button" class="btn sec" style="padding:5px 10px;font-size:12px" onclick="shareProgressCard()">📲 Share</button>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px">
+      <div style="padding:10px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--bg)">
+        <div style="font-weight:800;font-size:14px">🎯 Today's 20 (Daily Mix)</div>
+        <div class="mu" style="font-size:12px;margin:4px 0 8px">Unlocked pool theke 20 ta mixed JFT question (Kanji + Expr + Listen + Read)</div>
+        <button type="button" class="btn" style="width:100%;padding:7px 10px;font-size:13px" onclick="startTodays20()">▶ Start Today's 20</button>
+      </div>
+      <div style="padding:10px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--bg)">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <span style="font-weight:800;font-size:14px">📊 Test Readiness</span>
+          <b style="color:${estColor};font-size:14px">${estTxt}</b>
+        </div>
+        <div class="mu" style="font-size:11.5px;margin:4px 0 8px">${rd.pcts.map(p=>`${p.label.split(' ')[0]}: <b>${p.pct!==null?p.pct+'%':'—'}</b>`).join(' · ')}</div>
+        <button type="button" class="btn sec" style="width:100%;padding:7px 10px;font-size:12.5px" onclick="startWeakMicroDrill()">⚡ Fix Weakest (${rd.weakest?rd.weakest.label.split(' ')[0]:'Mixed'} · 10 Qs)</button>
+      </div>
+      <div style="padding:10px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--bg)">
+        <div style="font-weight:800;font-size:14px">🈷️ 10-a-Day Kanji + Trap</div>
+        <div class="mu" style="font-size:12px;margin:4px 0 8px">Daily 10 ta Must-Learn Kanji (SRS) + Fake Kanji trap drill</div>
+        <button type="button" class="btn sec" style="width:100%;padding:7px 10px;font-size:13px" onclick="startDailyKanji10(false)">▶ Start 10-a-Day</button>
+      </div>
+    </div>`;
+}
+function shareProgressCard(){
+  const st=loadState(),h=loadHabit(),rd=computeReadiness(st);
+  const txt=`🇯🇵 JFT-Basic (A2) Progress\n🔥 Streak: ${h.streak||0} days | ⚡ ${h.xp||0} XP\n📊 Readiness: ${rd.est!==null?rd.est+'/250':'Starting out!'}\nPractice free: ${location.href.split('#')[0]}`;
+  if(navigator.clipboard)navigator.clipboard.writeText(txt).catch(()=>{});
+  window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank');
+}
+async function fetchUnlockedQuestionPool(){
+  const pool=[];
+  const freeIds=UNLOCK_ALL?[...mockIndex.map(x=>x.id)]:[...Array.from(FREE_MOCKS),...Array.from(FREE_READING_MOCKS),...Array.from(FREE_EXPRESSION_MOCKS),...Array.from(FREE_KANJI_MOCKS)];
+  const pick=freeIds.slice(0,6);
+  await Promise.all(pick.map(async id=>{
+    try{const r=await fetch(mockJsonUrl(id));if(r.ok){const d=await r.json();(d.sections||[]).forEach((s,si)=>(s.questions||[]).forEach(q=>pool.push({...q,_secIdx:si})));}}catch{}
+  }));
+  return pool;
+}
+async function startTodays20(){
+  toast("Today's 20 ready hochhe...");
+  const pool=await fetchUnlockedQuestionPool();
+  if(!pool.length){toast('Mock load hoyni!');return;}
+  for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}
+  const chosen=pool.slice(0,20);
+  curMock={id:'daily_20_'+todayStr(0),title:"Today's 20 · Daily JFT Mix",isPractice:true,timeMin:15,sections:[{name:"Today's 20 Mix",timeMin:15,questions:chosen}]};
+  curExpMap={};loadKanjiDict();loadImageKanji();startExamSession();
+}
+async function startWeakMicroDrill(){
+  const st=loadState(),rd=computeReadiness(st);
+  const wIdx=rd.weakest?rd.weakest.idx:0;
+  const wName=rd.weakest?rd.weakest.label:'Mixed';
+  toast(`Weakest (${wName}) 10-Q drill ready hochhe...`);
+  const pool=await fetchUnlockedQuestionPool();
+  let filtered=pool.filter(q=>q._secIdx===wIdx);
+  if(filtered.length<10)filtered=pool;
+  for(let i=filtered.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[filtered[i],filtered[j]]=[filtered[j],filtered[i]];}
+  curMock={id:'weak_drill_'+wIdx,title:`Weak Skill Drill · ${wName} (10 Qs)`,isPractice:true,timeMin:8,sections:[{name:wName,timeMin:8,questions:filtered.slice(0,10)}]};
+  curExpMap={};loadKanjiDict();loadImageKanji();startExamSession();
+}
+async function startDailyKanji10(isRepair=false){
+  const dict=await loadKanjiDict();
+  const reals=Object.entries(dict).filter(([,v])=>v&&v.a2===1&&v.fake!==1&&v.r&&v.m);
+  const fakes=Object.entries(dict).filter(([,v])=>v&&v.fake===1);
+  if(reals.length<12){toast('Kanji dictionary load hoyni!');return;}
+  for(let i=reals.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[reals[i],reals[j]]=[reals[j],reals[i]];}
+  const need=isRepair?5:9;
+  const qs=reals.slice(0,need).map(([w,v],idx)=>{
+    const d1=reals[(idx+15)%reals.length][1].r,d2=reals[(idx+30)%reals.length][1].r;
+    const opts=[v.r,d1,d2];
+    return{id:`dk_${idx}`,cat:'Kanji Reading',prompt:'How is the underlined kanji read?',jp:`「${w}」の よみかたは どれですか。`,opts,ans:0,exp:`${w} (${v.r}) মানে ${v.m}।`};
+  });
+  if(fakes.length){
+    const [fw]=fakes[Math.floor(Math.random()*fakes.length)];
+    const [rw,rv]=reals[need+1];
+    const [rw2]=reals[need+2];
+    qs.push({id:'dk_fake',cat:'Kanji Usage',prompt:'Choose the REAL Japanese kanji (avoid the fake kanji trap!):',jp:`正しい 日本語の 漢字は どれですか。`,opts:[fw,rw,rw2],ans:1,exp:`${fw} হলো একটি ভুয়া/নকল কাঞ্জি! আসল শব্দ হলো ${rw} (${rv.r}) — ${rv.m}।`});
+  }
+  curMock={id:(isRepair?'repair_':'daily_kanji_')+todayStr(0),title:isRepair?'🛠️ Streak Repair (5 Kanji)':'🈷️ 10-a-Day Kanji + Fake Trap',isPractice:true,timeMin:5,sections:[{name:'Daily Kanji SRS',timeMin:5,questions:qs}]};
+  curExpMap={};startExamSession();
+  if(isRepair)recordHabitActivity(15,true);
+}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function(){
+  const SUPABASE_URL='https://opmccbmknclttftfzpnx.supabase.co';
+  const SUPABASE_ANON_KEY='sb_publishable_DfODd8F2utUc2nC3QbaJkg_ZOm0cuXw';
+  const WORKER_URL=''; // Set your Cloudflare Worker URL here when deployed
+  if(!window.supabase)return;
+  const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+  window.jftSupabase=sb;
+
+  const style=document.createElement('style');
+  style.textContent=`
+    #jft-auth-btn{position:fixed;bottom:16px;right:16px;z-index:9990;background:var(--ac,#0f766e);color:#fff;border:none;border-radius:999px;padding:10px 16px;font-weight:700;font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.22);display:flex;align-items:center;gap:7px;cursor:pointer}
+    #jft-auth-btn:hover{filter:brightness(1.08)}
+    #jft-auth-modal{position:fixed;inset:0;z-index:9999;background:rgba(2,6,23,.65);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:16px}
+    #jft-auth-modal.open{display:flex}
+    .jft-auth-card{background:var(--card,#fff);color:var(--tx,#0f172a);border:1px solid var(--bd,#cbd5e1);border-radius:16px;max-width:380px;width:100%;padding:22px;box-shadow:0 20px 50px rgba(0,0,0,.25);position:relative}
+    .jft-auth-close{position:absolute;top:12px;right:14px;background:none;border:none;font-size:20px;color:var(--mu,#64748b);cursor:pointer}
+    .jft-auth-tabs{display:flex;gap:8px;margin:14px 0}
+    .jft-auth-tab{flex:1;padding:8px;border-radius:8px;border:1px solid var(--bd,#cbd5e1);background:transparent;color:var(--tx,#0f172a);font-weight:600;cursor:pointer}
+    .jft-auth-tab.active{background:var(--ac,#0f766e);color:#fff;border-color:var(--ac,#0f766e)}
+    .jft-auth-inp{width:100%;padding:10px 12px;border-radius:8px;border:1px solid var(--bd,#cbd5e1);background:var(--bg,#f8fafc);color:var(--tx,#0f172a);margin-bottom:10px;font-size:14px}
+    .jft-auth-submit{width:100%;padding:11px;border-radius:10px;border:none;background:var(--ac,#0f766e);color:#fff;font-weight:700;font-size:14px;cursor:pointer}
+    .jft-auth-google{width:100%;padding:10px;border-radius:10px;border:1px solid var(--bd,#cbd5e1);background:var(--card,#fff);color:var(--tx,#0f172a);font-weight:600;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:12px}
+    .jft-auth-msg{font-size:12px;margin-top:8px;min-height:16px;color:var(--bad,#dc2626)}
+    .jft-auth-msg.ok{color:var(--ok,#15803d)}
+  `;
+  document.head.appendChild(style);
+
+  const btn=document.createElement('button');
+  btn.id='jft-auth-btn';
+  btn.innerHTML='👤 Login / Sync';
+  document.body.appendChild(btn);
+
+  const modal=document.createElement('div');
+  modal.id='jft-auth-modal';
+  modal.innerHTML=`
+    <div class="jft-auth-card">
+      <button class="jft-auth-close" aria-label="Close">&times;</button>
+      <h3 style="margin:0 0 4px;font-size:18px">☁️ JFT Cloud Account</h3>
+      <p style="margin:0;font-size:12px;color:var(--mu,#64748b)">Save mock scores, kanji mastery &amp; streak across devices.</p>
+      <div id="jft-auth-logged-out">
+        <div class="jft-auth-tabs">
+          <button class="jft-auth-tab active" data-mode="signin">Sign In</button>
+          <button class="jft-auth-tab" data-mode="signup">Create Account</button>
+        </div>
+        <button class="jft-auth-google" id="jft-google-btn">🔵 Continue with Google</button>
+        <div style="text-align:center;font-size:11px;color:var(--mu,#64748b);margin-bottom:10px">OR</div>
+        <input class="jft-auth-inp" id="jft-email" type="email" placeholder="Email address" autocomplete="email">
+        <input class="jft-auth-inp" id="jft-pass" type="password" placeholder="Password (min 6 chars)" autocomplete="current-password">
+        <button class="jft-auth-submit" id="jft-email-submit">Sign In</button>
+        <div class="jft-auth-msg" id="jft-auth-msg"></div>
+      </div>
+      <div id="jft-auth-logged-in" style="display:none;margin-top:14px">
+        <div style="display:flex;align-items:center;gap:12px;padding:12px;border-radius:10px;background:var(--ac-soft,rgba(15,118,110,.1));margin-bottom:12px;font-size:13px">
+          <img id="jft-prof-img" src="" alt="" style="width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid var(--ac,#0f766e);display:none">
+          <div style="min-width:0;flex:1">
+            <div style="font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" id="jft-prof-name-disp">Student</div>
+            <div style="font-size:11px;color:var(--mu,#64748b);white-space:nowrap;overflow:hidden;text-overflow:ellipsis" id="jft-user-email"></div>
+            <div style="margin-top:2px;color:var(--ok,#15803d);font-weight:600;font-size:11px" id="jft-sync-status">☁️ Cloud Sync Active</div>
+          </div>
+        </div>
+        <div id="jft-prof-form" style="margin-bottom:12px;padding:12px;border:1px solid var(--bd,#cbd5e1);border-radius:10px">
+          <div style="font-size:12px;font-weight:700;margin-bottom:8px">🎓 Certificate Profile</div>
+          <input class="jft-auth-inp" id="jft-prof-name" type="text" placeholder="Full Name (for Certificate)">
+          <input class="jft-auth-inp" id="jft-prof-username" type="text" placeholder="Username (e.g. rahim_jft)">
+          <input class="jft-auth-inp" id="jft-prof-avatar" type="url" placeholder="Photo URL (auto from Google, or paste link)">
+          <label style="display:inline-block;font-size:12px;color:var(--ac,#0f766e);font-weight:600;cursor:pointer;margin-bottom:8px">
+            📷 Upload Photo <input id="jft-prof-file" type="file" accept="image/*" style="display:none">
+          </label>
+          <button class="jft-auth-submit" id="jft-prof-save">Save Profile</button>
+          <div class="jft-auth-msg" id="jft-prof-msg"></div>
+        </div>
+        <button class="jft-auth-submit" id="jft-sync-now" style="margin-bottom:8px">🔄 Sync Progress Now</button>
+        <button class="jft-auth-submit" id="jft-open-pay" style="margin-bottom:8px;background:#d97706">💎 Upgrade to Premium (299 BDT)</button>
+        <div id="jft-pay-box" style="display:none;margin-bottom:10px;padding:12px;border:1px solid var(--bd,#cbd5e1);border-radius:10px">
+          <div style="font-size:13px;font-weight:700;margin-bottom:6px">💎 Lifetime Premium — <span id="jft-pay-price">299</span> BDT</div>
+          <div style="font-size:11px;color:var(--mu,#64748b);margin-bottom:8px">Send Money to bKash/Nagad Personal, then enter TrxID below:</div>
+          <select class="jft-auth-inp" id="jft-pay-method">
+            <option value="bKash">bKash</option>
+            <option value="Nagad">Nagad</option>
+          </select>
+          <div style="display:flex;gap:6px;margin-bottom:10px">
+            <input class="jft-auth-inp" id="jft-pay-coupon" type="text" placeholder="Coupon code (optional)" style="margin-bottom:0;flex:1">
+            <button class="jft-auth-tab" id="jft-apply-coupon" style="flex:0 0 auto;padding:0 12px">Apply</button>
+          </div>
+          <input class="jft-auth-inp" id="jft-pay-trx" type="text" placeholder="Enter TrxID (e.g. 9A7B6C5D4E)">
+          <button class="jft-auth-submit" id="jft-pay-submit" style="background:#15803d">Submit Payment</button>
+          <div class="jft-auth-msg" id="jft-pay-msg"></div>
+        </div>
+        <button class="jft-auth-google" id="jft-logout-btn" style="margin-bottom:0;color:var(--bad,#dc2626)">Sign Out</button>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(modal);
+
+  let mode='signin', curUser=null, syncTimer=null;
+  const msgEl=modal.querySelector('#jft-auth-msg');
+  const setMsg=(t,ok)=>{msgEl.textContent=t||'';msgEl.className='jft-auth-msg'+(ok?' ok':'');};
+
+  btn.onclick=()=>modal.classList.add('open');
+  modal.querySelector('.jft-auth-close').onclick=()=>modal.classList.remove('open');
+  modal.onclick=(e)=>{if(e.target===modal)modal.classList.remove('open');};
+
+  modal.querySelectorAll('.jft-auth-tab').forEach(t=>{
+    t.onclick=()=>{
+      modal.querySelectorAll('.jft-auth-tab').forEach(x=>x.classList.remove('active'));
+      t.classList.add('active');
+      mode=t.dataset.mode;
+      modal.querySelector('#jft-email-submit').textContent=mode==='signin'?'Sign In':'Create Account';
+      setMsg('');
+    };
+  });
+
+  modal.querySelector('#jft-google-btn').onclick=async()=>{
+    setMsg('Redirecting to Google...',true);
+    const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.href.split('#')[0]}});
+    if(error)setMsg(error.message);
+  };
+
+  modal.querySelector('#jft-email-submit').onclick=async()=>{
+    const email=modal.querySelector('#jft-email').value.trim();
+    const password=modal.querySelector('#jft-pass').value;
+    if(!email||password.length<6)return setMsg('Enter valid email & password (6+ chars).');
+    setMsg('Please wait...',true);
+    const res=mode==='signin'
+      ? await sb.auth.signInWithPassword({email,password})
+      : await sb.auth.signUp({email,password});
+    if(res.error)return setMsg(res.error.message);
+    if(mode==='signup'&&!res.data.session)return setMsg('Check your email to confirm your account!',true);
+    setMsg('Success!',true);
+  };
+
+  modal.querySelector('#jft-logout-btn').onclick=async()=>{
+    await sb.auth.signOut();
+    modal.classList.remove('open');
+  };
+
+  function collectLocalProgress(){
+    const data={};
+    for(let i=0;i<localStorage.length;i++){
+      const k=localStorage.key(i);
+      if(k&&k.startsWith('jft_'))data[k]=localStorage.getItem(k);
+    }
+    return data;
+  }
+
+  async function pushProgress(){
+    if(!curUser)return;
+    const statusEl=modal.querySelector('#jft-sync-status');
+    if(statusEl)statusEl.textContent='⏳ Syncing...';
+    const {error}=await sb.from('user_progress').upsert({
+      user_id:curUser.id,
+      progress_data:collectLocalProgress(),
+      updated_at:new Date().toISOString()
+    });
+    if(statusEl)statusEl.textContent=error?'⚠️ Sync failed':'☁️ Cloud Synced';
+  }
+
+  async function pullProgress(){
+    if(!curUser)return;
+    const {data}=await sb.from('user_progress').select('progress_data').eq('user_id',curUser.id).maybeSingle();
+    if(data&&data.progress_data){
+      Object.entries(data.progress_data).forEach(([k,v])=>{
+        if(typeof v==='string'&&!localStorage.getItem(k))localStorage.setItem(k,v);
+      });
+    }
+    await pushProgress();
+  }
+
+  const origSetItem=localStorage.setItem.bind(localStorage);
+  localStorage.setItem=function(k,v){
+    origSetItem(k,v);
+    if(curUser&&k&&k.startsWith('jft_')){
+      clearTimeout(syncTimer);
+      syncTimer=setTimeout(pushProgress,1200);
+    }
+  };
+
+  modal.querySelector('#jft-sync-now').onclick=pushProgress;
+
+  const payBox=modal.querySelector('#jft-pay-box');
+  const payMsg=modal.querySelector('#jft-pay-msg');
+  let appliedCoupon=null;
+
+  modal.querySelector('#jft-open-pay').onclick=()=>{
+    payBox.style.display=payBox.style.display==='none'?'block':'none';
+  };
+
+  modal.querySelector('#jft-apply-coupon').onclick=async()=>{
+    const code=modal.querySelector('#jft-pay-coupon').value.trim().toUpperCase();
+    if(!code){appliedCoupon=null;modal.querySelector('#jft-pay-price').textContent='299';payMsg.textContent='';return;}
+    const {data}=await sb.from('coupons').select('*').eq('code',code).eq('active',true).maybeSingle();
+    if(!data||data.used_count>=data.max_uses){
+      appliedCoupon=null;modal.querySelector('#jft-pay-price').textContent='299';
+      payMsg.textContent='Invalid or expired coupon.';payMsg.className='jft-auth-msg';return;
+    }
+    appliedCoupon=data.code;
+    const price=data.discount_type==='percent'
+      ? Math.max(0,Math.round(299*(1-data.discount_value/100)))
+      : Math.max(0,299-data.discount_value);
+    modal.querySelector('#jft-pay-price').textContent=String(price);
+    payMsg.textContent=`✅ Coupon ${code} applied!`;payMsg.className='jft-auth-msg ok';
+  };
+
+  modal.querySelector('#jft-pay-submit').onclick=async()=>{
+    if(!curUser)return;
+    const trx_id=modal.querySelector('#jft-pay-trx').value.trim().toUpperCase();
+    const method=modal.querySelector('#jft-pay-method').value;
+    if(trx_id.length<6){payMsg.textContent='Enter a valid TrxID.';payMsg.className='jft-auth-msg';return;}
+    if(!WORKER_URL){payMsg.textContent='Worker URL not configured yet.';payMsg.className='jft-auth-msg';return;}
+    payMsg.textContent='Submitting...';payMsg.className='jft-auth-msg ok';
+    const {data:{session}}=await sb.auth.getSession();
+    const res=await fetch(WORKER_URL+'/api/payment/submit',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','Authorization':'Bearer '+(session?.access_token||'')},
+      body:JSON.stringify({method,trx_id,coupon_code:appliedCoupon,full_name:window.jftProfile?.name||''})
+    });
+    const out=await res.json().catch(()=>({}));
+    if(!res.ok){payMsg.textContent=out.error||'Submission failed';payMsg.className='jft-auth-msg';return;}
+    payMsg.textContent=out.status==='approved'?'🎉 Premium Activated!':'⏳ Submitted! Waiting for verification.';
+    payMsg.className='jft-auth-msg ok';
+    await checkSubscription(curUser.id);
+  };
+
+  async function checkSubscription(uid){
+    const {data}=await sb.from('subscriptions').select('status,plan').eq('user_id',uid).maybeSingle();
+    const isPro=data&&data.status==='active';
+    window.jftIsPremium=Boolean(isPro);
+    const openBtn=modal.querySelector('#jft-open-pay');
+    if(isPro){
+      openBtn.textContent='💎 Lifetime Premium Active';
+      openBtn.style.background='#15803d';
+      payBox.style.display='none';
+    }
+  }
+
+  if(WORKER_URL&&!sessionStorage.getItem('jft_visited')){
+    sessionStorage.setItem('jft_visited','1');
+    fetch(WORKER_URL+'/api/track',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({event_type:'visit'})}).catch(()=>{});
+  }
+
+  function renderProfileUI(name,avatar,username){
+    const img=modal.querySelector('#jft-prof-img');
+    const nameDisp=modal.querySelector('#jft-prof-name-disp');
+    modal.querySelector('#jft-prof-name').value=name||'';
+    modal.querySelector('#jft-prof-username').value=username||'';
+    modal.querySelector('#jft-prof-avatar').value=avatar||'';
+    nameDisp.textContent=name||'Complete your profile';
+    if(avatar){img.src=avatar;img.style.display='block';}else{img.style.display='none';}
+    window.jftProfile={name:name||'',username:username||'',avatar:avatar||''};
+  }
+
+  modal.querySelector('#jft-prof-file').onchange=(e)=>{
+    const f=e.target.files&&e.target.files[0];
+    if(!f)return;
+    const r=new FileReader();
+    r.onload=()=>{
+      const im=new Image();
+      im.onload=()=>{
+        const c=document.createElement('canvas');
+        const s=160;c.width=s;c.height=s;
+        const ctx=c.getContext('2d');
+        const m=Math.min(im.width,im.height);
+        ctx.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,s,s);
+        const url=c.toDataURL('image/jpeg',0.82);
+        modal.querySelector('#jft-prof-avatar').value=url;
+        renderProfileUI(modal.querySelector('#jft-prof-name').value.trim(),url);
+      };
+      im.src=r.result;
+    };
+    r.readAsDataURL(f);
+  };
+
+  modal.querySelector('#jft-prof-save').onclick=async()=>{
+    if(!curUser)return;
+    const name=modal.querySelector('#jft-prof-name').value.trim();
+    const username=modal.querySelector('#jft-prof-username').value.trim().toLowerCase().replace(/[^a-z0-9_]/g,'');
+    const avatar=modal.querySelector('#jft-prof-avatar').value.trim();
+    const pMsg=modal.querySelector('#jft-prof-msg');
+    if(!name){pMsg.textContent='Please enter your Full Name.';pMsg.className='jft-auth-msg';return;}
+    pMsg.textContent='Saving...';pMsg.className='jft-auth-msg ok';
+    const {error}=await sb.from('user_profiles').upsert({
+      user_id:curUser.id,full_name:name,username:username||null,avatar_url:avatar,updated_at:new Date().toISOString()
+    });
+    if(error){pMsg.textContent=error.message;pMsg.className='jft-auth-msg';return;}
+    renderProfileUI(name,avatar,username);
+    pMsg.textContent='✅ Profile saved!';pMsg.className='jft-auth-msg ok';
+  };
+
+  async function loadProfile(user){
+    const meta=user.user_metadata||{};
+    const defName=meta.full_name||meta.name||'';
+    const defAvatar=meta.avatar_url||meta.picture||'';
+    const {data}=await sb.from('user_profiles').select('full_name,username,avatar_url').eq('user_id',user.id).maybeSingle();
+    if(data&&data.full_name){
+      renderProfileUI(data.full_name,data.avatar_url||defAvatar,data.username||'');
+    }else{
+      renderProfileUI(defName,defAvatar,'');
+      modal.classList.add('open');
+    }
+  }
+
+  sb.auth.onAuthStateChange(async(_event,session)=>{
+    curUser=session?.user||null;
+    const outEl=modal.querySelector('#jft-auth-logged-out');
+    const inEl=modal.querySelector('#jft-auth-logged-in');
+    if(curUser){
+      btn.innerHTML='☁️ '+(curUser.email?curUser.email.split('@')[0]:'Account');
+      outEl.style.display='none';
+      inEl.style.display='block';
+      modal.querySelector('#jft-user-email').textContent=curUser.email||'User';
+      await loadProfile(curUser);
+      await checkSubscription(curUser.id);
+      await pullProgress();
+    }else{
+      btn.innerHTML='👤 Login / Sync';
+      outEl.style.display='block';
+      inEl.style.display='none';
+      window.jftProfile=null;
+    }
+  });
 })();
 </script>
 </body>
