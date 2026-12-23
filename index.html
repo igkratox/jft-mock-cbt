@@ -286,6 +286,16 @@ input:focus,select:focus{outline:2px solid var(--ac);border-color:var(--ac)}
   </div>
 
   <div id="kanjiBookBox" class="card hide" style="margin-bottom:14px"></div>
+  <div id="resumeExamBanner" class="card hide" style="margin-bottom:14px;border:2px solid var(--ac);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+    <div>
+      <strong>⏸ Paused Exam Found</strong>
+      <div class="mu" style="font-size:12px" id="resumeExamMeta">Resume your saved mock exam</div>
+    </div>
+    <div style="display:flex;gap:8px">
+      <button type="button" class="btn" id="resumeSavedExamBtn">▶ Resume Exam</button>
+      <button type="button" class="btn sec" id="discardSavedExamBtn">✕ Discard</button>
+    </div>
+  </div>
   <div id="vocabPracticeLaunch" class="card" style="margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
     <div>
       <strong>📚 Free Vocab &amp; Kanji Practice</strong>
@@ -627,11 +637,9 @@ function saveActiveResult(){
 function clearActiveResult(){
   try{localStorage.removeItem(ACTIVE_RESULT_KEY)}catch(e){}
 }
-window.addEventListener('beforeunload',e=>{
+window.addEventListener('beforeunload',()=>{
   if(curMock&&!$('examView').classList.contains('hide')){
     saveActiveExam();
-    e.preventDefault();
-    e.returnValue='';
   }
 });
 window.addEventListener('pagehide',saveActiveExam);
@@ -2371,13 +2379,27 @@ function startBookKanjiExam(isPractice){
           flags=saved.flags||{};
           audioPlays=saved.audioPlays||{};
           examRem=typeof saved.examRem==='number'?saved.examRem:((curMock.timeMin||60)*60);
-          isPaused=!!saved.isPaused;
-          showView('examView');
-          if($('exTestName'))$('exTestName').textContent=curMock?curMock.title:'JFT-Basic Mock';
-  if($('exCandName'))$('exCandName').textContent=($('stuName')&&$('stuName').value.trim())||'Student';
-  $('exTitle').textContent=curMock.title;
-          updTimer();
-          startSection(secIdx,true);
+          isPaused=true;
+          const ban=$('resumeExamBanner');
+          if(ban){
+            ban.classList.remove('hide');
+            if($('resumeExamMeta'))$('resumeExamMeta').textContent=`${curMock.title} · Section ${secIdx+1}, Q${qIdx+1}`;
+            if($('resumeSavedExamBtn'))$('resumeSavedExamBtn').onclick=()=>{
+              ban.classList.add('hide');
+              isPaused=false;
+              showView('examView');
+              if($('exTestName'))$('exTestName').textContent=curMock?curMock.title:'JFT-Basic Mock';
+              if($('exCandName'))$('exCandName').textContent=($('stuName')&&$('stuName').value.trim())||'Student';
+              $('exTitle').textContent=curMock.title;
+              updTimer();
+              startSection(secIdx,true);
+            };
+            if($('discardSavedExamBtn'))$('discardSavedExamBtn').onclick=()=>{
+              clearActiveExam();
+              curMock=null;
+              ban.classList.add('hide');
+            };
+          }
           if(isPaused){
             $('examView').classList.add('exam-blur');
             $('pauseTimeLbl').textContent=$('exTimer').textContent;
