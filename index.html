@@ -973,16 +973,43 @@ function confirmExitToHome(){
     ()=>{
       clearInterval(examTimer);
       stopActiveAudio();
-      clearActiveExam();
-      isPaused=false;
+      clearInterval(examTimer);
+      saveActiveExam();
+      isPaused=true;
       $('examView').classList.remove('exam-blur');
       $('pauseOverlay').classList.add('hide');
-      curMock=null;
       showView('homeView');
       renderHome();
+      const ban=$('resumeExamBanner');
+      if(ban&&curMock){
+        ban.classList.remove('hide');
+        if($('resumeExamMeta'))$('resumeExamMeta').textContent=`${curMock.title} · Section ${secIdx+1}, Q${qIdx+1}`;
+        if($('resumeSavedExamBtn'))$('resumeSavedExamBtn').onclick=()=>{
+          ban.classList.add('hide');
+          isPaused=false;
+          showView('examView');
+          if($('exTestName'))$('exTestName').textContent=curMock?curMock.title:'JFT-Basic Mock';
+          if($('exCandName'))$('exCandName').textContent=($('stuName')&&$('stuName').value.trim())||'Student';
+          $('exTitle').textContent=curMock.title;
+          updTimer();
+          if(!curMock.isPractice)startExamTimer();
+          startSection(secIdx,true);
+        };
+        if($('discardSavedExamBtn'))$('discardSavedExamBtn').onclick=()=>{
+          clearActiveExam();
+          curMock=null;
+          ban.classList.add('hide');
+        };
+      }
     }
   );
 }
+window.addEventListener('popstate',()=>{
+  if(curMock&&!$('examView').classList.contains('hide')){
+    history.pushState({exam:true},'');
+    confirmExitToHome();
+  }
+});
 $('exHomeBtn').onclick=confirmExitToHome;
 $('pauseHomeBtn').onclick=confirmExitToHome;
 
@@ -994,6 +1021,7 @@ function startExamSession(){
   $('pauseOverlay').classList.add('hide');
   secIdx=0;qIdx=0;answers={};flags={};audioPlays={};
   showView('examView');
+  try{history.pushState({exam:true},'');}catch(e){}
   $('exTitle').innerHTML=esc(curMock.title)+(curMock.isPractice?' <span class="pill info" style="margin-left:6px">Practice Mode</span>':'');
   examRem=(curMock.timeMin||60)*60;
   updTimer();
@@ -2388,6 +2416,7 @@ function startBookKanjiExam(isPractice){
               ban.classList.add('hide');
               isPaused=false;
               showView('examView');
+  try{history.pushState({exam:true},'');}catch(e){}
               if($('exTestName'))$('exTestName').textContent=curMock?curMock.title:'JFT-Basic Mock';
               if($('exCandName'))$('exCandName').textContent=($('stuName')&&$('stuName').value.trim())||'Student';
               $('exTitle').textContent=curMock.title;
