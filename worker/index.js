@@ -42,14 +42,23 @@ async function sbFetch(env, path, opts = {}) {
   }
 }
 
-async function sendTelegram(env, text, reply_markup = null) {
-  const body = { chat_id: env.TELEGRAM_ADMIN_ID, text, parse_mode: "HTML" };
-  if (reply_markup) body.reply_markup = reply_markup;
-  await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(body),
-  });
+async function sendTelegram(env, text,
+    reply_markup = null) {
+      const body = { chat_id:
+      env.TELEGRAM_ADMIN_ID, text,
+      parse_mode: "HTML" };
+      if (reply_markup) body.reply_markup =
+      reply_markup;
+      const r = await
+      fetch(`https://api.telegram.org/bot${en
+      v.TELEGRAM_BOT_TOKEN}/sendMessage`, {
+        method: "POST",
+        headers: { "Content-Type":
+        "application/json" },
+        body: JSON.stringify(body),
+      });
+      console.log("TG:", r.status, await
+      r.text());
 }
 
 function parseSms(raw) {
