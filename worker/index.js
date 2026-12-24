@@ -287,6 +287,9 @@ export default {
     // 4. Telegram Bot Webhook (Buttons + /stats + /coupon + /check)
     if (url.pathname === "/api/telegram-webhook" && request.method === "POST") {
       const update = await request.json().catch(() => ({}));
+      console.log("WH:",
+    update.message?.chat?.id,
+    env.TELEGRAM_ADMIN_ID);
 
       if (update.callback_query) {
         const cb = update.callback_query;
