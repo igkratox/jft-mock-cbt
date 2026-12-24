@@ -222,7 +222,308 @@ input:focus,select:focus{outline:2px solid var(--ac);border-color:var(--ac)}
 .bn-opt-row{margin-top:4px;padding:4px 8px;border-radius:6px;background:var(--card);border:1px solid var(--bd)}
 @media print{.noprint{display:none!important}body{background:#fff;color:#000}}
 </style>
-<link rel="stylesheet" href="torago.css">
+<style>
+:root{
+ --bg:#edf3fb;--tx:#1e3a5f;--mu:#526683;--bd:#d0ddef;--ac:#2455b5;--ac-soft:#e5eeff;
+ --sh:0 4px 14px #17366408;--sun:#f97316;--edge:#163f91;--sub:#fff;--tint:#f6faff
+}
+:root[data-theme=dark]{--bg:#101d32;--tx:#f2f6ff;--mu:#b9c7dc;--bd:#354a69;--ac:#98bbff;--ac-soft:#283f66;--acx:#10203c;--tint:#21344e;--edge:#5e87cd}
+@media(prefers-color-scheme:dark){
+ :root:not([data-theme=light]){--bg:#101d32;--tx:#f2f6ff;--mu:#b9c7dc;--bd:#354a69;--ac:#98bbff;--ac-soft:#283f66;--acx:#10203c;--tint:#21344e;--edge:#5e87cd}
+}
+body{font-family:Inter,"Hind Siliguri","Noto Sans Bengali","Noto Sans JP",sans-serif}
+[hidden]{display:none!important}
+#homeView{max-width:1080px;padding:0 24px calc(112px + env(safe-area-inset-bottom))}
+.tg-bar,.tg-actions,.rankRow,.tg-metrics{display:flex;gap:12px;align-items:center;justify-content:space-between}
+.tg-bar{min-height:88px;margin-bottom:18px;border-bottom:1px solid var(--bd)}
+#brand,#dock button,.tg-links button,#tora,.heat button{background:none;border:0;color:inherit;padding:0}
+.tg-actions{justify-content:flex-start;flex-wrap:wrap;margin-block:16px}
+.tg-bar .tg-actions{margin:0}
+.tg-panel h2,dialog h2{font-size:clamp(22px,3vw,32px);margin:16px 0}
+.tg-hero{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:24px;padding:clamp(12px,4vw,60px) 2%}
+.tg-hero h1{font-size:clamp(38px,4.6vw,66px);line-height:1.07;letter-spacing:-.04em;margin:0;overflow-wrap:anywhere;text-wrap:balance}
+.tg-hero p{color:var(--mu);font-size:clamp(16px,1.5vw,19px);line-height:1.6;max-width:43ch;text-wrap:pretty;margin:20px 0 26px}
+.tg-hero .btn{padding:14px 24px;font-size:16px}
+#homeView .btn,.tab-btn,button.jft-auth-google,button.jft-auth-submit,.jft-auth-tab{min-height:44px;border-radius:12px}
+#homeView .btn:not(.sec,.warn,.bad){box-shadow:0 3px var(--edge)}
+.tg-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-radius:20px;background:var(--card);padding:16px 0;margin:12px 0 22px;box-shadow:var(--sh)}
+.tg-links button{display:flex;align-items:center;text-align:left;gap:14px;padding:12px 20px;font-size:17px;font-weight:700}
+.tg-links b{display:grid;place-items:center;color:var(--ac);background:var(--ac-soft);border-radius:14px;min-width:48px;height:48px;font-size:22px}
+.tg-links small,.tg-metrics small{display:block;color:var(--mu);font-size:13px;font-weight:500;margin-top:4px}
+#dock{position:fixed;z-index:30;bottom:0;left:50%;transform:translateX(-50%);display:flex;max-width:720px;width:100%;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:var(--card);box-shadow:0 -6px 26px #1430520d;border:1px solid var(--bd);border-radius:22px 22px 0 0}
+#dock button{flex:1;display:grid;place-items:center;gap:4px;color:var(--mu);font-weight:600;font-size:13px;padding:7px 0;border-radius:15px}
+#dock button[aria-current]{background:var(--ac-soft);color:var(--ac)}
+#dock svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+#dock [aria-current] svg{animation:pop .3s ease-out}
+#scene{position:relative;aspect-ratio:1.4;isolation:isolate}
+#scene:has(.moving),#scene:has(.flying){z-index:42}
+.land{width:100%;display:block}
+#tora{position:absolute;bottom:10%;left:21%;width:58%;touch-action:none;user-select:none;cursor:grab;-webkit-touch-callout:none}
+#cub{overflow:visible;display:block;width:100%;pointer-events:none}
+#cub g,#smile{transform-box:fill-box;transform-origin:center}
+#head{animation:breathe 3s ease-in-out infinite}
+#cub #tail{transform-origin:left center;animation:flick 3.4s ease-in-out infinite}
+#eyes{animation:blink 5s infinite}
+#ears{animation:twitch 7s infinite}
+#smile,#tongue,#specs,#brush,.happy #eyes,.groom #eyes{display:none}
+.happy #smile,.happy #tongue,.groom #smile,.groom #tongue,.wise #specs,.repair #brush{display:block}
+.lit #tail{filter:drop-shadow(0 0 6px #ffb426)}
+.sleepy #cub #eyes{animation:none;transform:scaleY(.3)}
+.groom #cub #paw{animation:lick 2.35s ease-in-out}
+.groom #head{animation:wash 2.35s ease-in-out}
+.happy #cub{animation:jump .52s ease-in-out 2}
+.moving #coat{transform:translateY(15px) scaleX(.84)}
+.moving #cub #tail{animation:none;transform:rotate(52deg) scale(.64)}
+.moving #cub #eyes{animation:none;transform:scale(1.25)}
+.moving #feet{transform:translateY(9px) scaleX(.68)}
+.moving #wave,.moving #paw{transform:translateY(12px)}
+.moving #cub{animation:swing .6s infinite alternate;transform-origin:top}
+#snack{position:absolute;left:50%;bottom:0;translate:-50% 0;background:var(--card);border:1px solid var(--bd);padding:8px 14px;border-radius:14px;box-shadow:var(--sh);width:max-content;max-width:100%;text-align:center;font-weight:700;pointer-events:none}
+#resultCub{display:flex;justify-content:center;align-items:center;gap:12px;margin-bottom:10px;font-weight:700}
+#resultCub svg,dialog #cub{width:92px;margin-inline:0}
+#resultCub:not(.happy) #head{animation:nod 1s 2}
+#streakBox{display:grid;gap:14px}
+.tg-metrics{flex-wrap:wrap;font-size:19px}
+.week,.heat{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.week span,.heat button{background:var(--bg);border-radius:9px;text-align:center;padding:10px 0;font-size:13px}
+.week .done,.heat .done{background:var(--ac);color:var(--acx)}
+.week .now{outline:2px solid var(--sun);animation:pulse 2s infinite}
+.heat{grid-template-columns:repeat(10,1fr);margin-top:10px}
+.heat button{min-height:40px}
+.rankRow{background:var(--card);padding:12px;border-bottom:1px solid var(--bd);font-size:14px}
+.rankRow img{width:32px;height:32px;border-radius:50%;object-fit:cover}
+.rankRow strong{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#myRank{position:sticky;bottom:calc(88px + env(safe-area-inset-bottom));border:2px solid var(--ac);background:var(--card);padding:10px;border-radius:12px}
+dialog{color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:22px;padding:24px;width:min(94%,410px)}
+dialog::backdrop{background:#09193399}
+#reward{text-align:center}
+.fire{font-size:64px;animation:pulse 1.3s infinite;filter:drop-shadow(0 4px 12px #ff972666)}
+#ask{margin:auto 0 0 auto;max-height:88dvh}
+textarea{background:var(--bg);color:inherit;width:100%;font:inherit;padding:12px;border:1px solid var(--bd);border-radius:12px;resize:vertical;margin:10px 0}
+#reply{white-space:pre-wrap;overflow-wrap:anywhere}
+body .jft-auth-card,.modal{max-height:92dvh;overflow:auto;overscroll-behavior:contain}
+body #jft-auth-modal :is(.jft-auth-submit,.jft-auth-tab.active){color:var(--acx)}
+#captcha{margin-bottom:10px;font-size:13px}
+#jft-auth-modal label{font-size:14px}
+button,.btn,.tab-btn,.card,.mock-card,.rg-card,.kj-chip,.opt{transition:transform .16s ease-out,background-color .18s,color .18s,border-color .18s,box-shadow .2s,opacity .16s}
+button:active:not(:disabled,#tora){transform:scale(.965)}
+@media(hover:hover){.mock-card:hover,.rg-card:hover,.tg-links button:hover{color:var(--ac);transform:translateY(-2px)}.card:hover,.mock-card:hover{box-shadow:0 6px 18px #14305210}}
+:root:not(.motion-ready) .tg-panel,.card,.mock-card,.rg-card,.kj-pop,.modal,.jft-auth-card,.rev-item,dialog[open],#snack,.tab-btn.sel,.rankRow{animation:enter .22s ease-out}
+@keyframes enter{from{opacity:0;translate:0 6px}}
+@keyframes pop{50%{transform:scale(1.14)}}
+@keyframes pulse{50%{outline-offset:3px;scale:1.04}}
+@keyframes breathe{50%{transform:translateY(3px) scale(1.014)}}
+@keyframes flick{45%,75%{transform:rotate(-14deg)}60%{transform:rotate(6deg)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+@keyframes twitch{48%,54%{transform:rotate(0)}51%{transform:rotate(4deg)}}
+@keyframes lick{
+  0%,100%{transform:none}
+  18%,50%,82%{transform:translate(29px,-42px) rotate(24deg)}
+  33%,66%{transform:translate(42px,-56px) rotate(38deg)}
+}
+@keyframes wash{0%,100%{transform:none}33%,66%{transform:translate(-7px,5px) rotate(-8deg)}50%{transform:translate(-4px,1px) rotate(-3deg)}}
+@keyframes nod{50%{transform:rotate(-7deg) translateY(5px)}}
+@keyframes jump{50%{transform:translateY(-15px) rotate(4deg)}}
+@keyframes swing{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+@media(max-width:740px){
+ #homeView{padding-inline:16px}
+ .tg-bar{min-height:68px;margin-bottom:8px;gap:5px}
+ .tg-bar .btn{padding:7px 10px;font-size:12px}
+ .tg-bar .tg-actions{gap:6px}
+ .tg-hero{grid-template-columns:1fr;text-align:center;gap:8px;padding:0}
+ #scene{grid-row:1;margin:auto}
+ .tg-hero h1{font-size:clamp(32px,9vw,42px)}
+ .tg-hero p{margin:14px auto}
+ .tg-hero .tg-actions{justify-content:center}
+ .tg-hero .btn{padding:12px 16px;font-size:15px}
+ #dock button{font-size:11px}
+ .tg-metrics{font-size:16px;gap:6px}
+ .tg-metrics small{font-size:11px}
+ .heat{grid-template-columns:repeat(6,1fr)}
+ .rankRow{gap:7px;font-size:12px}
+ .tg-panel,.tg-panel>*{min-width:0;overflow-wrap:anywhere}
+ body .jft-auth-card{padding:16px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media print{#resultCub,#dock,#scene{display:none!important}}
+summary{cursor:pointer;font-weight:600}
+#filters{margin-block:12px 20px}
+#filters summary{padding:12px 0;color:var(--ac)}
+#filters:has(#statusFilterRow.hide){display:none}
+#arenaSwitchRow{gap:6px}
+#arenaSwitchRow button{font-size:13px;padding:8px 11px}
+.cbt-subbar>*{min-width:0;overflow-wrap:anywhere}
+#exTestName,#exCandName{overflow-wrap:anywhere}
+#streakBox .tg-metrics{padding-inline:6px}
+button.jft-auth-close{min-width:40px;min-height:40px}
+#jft-auth-modal .jft-auth-inp{font-size:16px}
+.cbt-subbar{color:var(--acx)}
+body:has(#jft-auth-modal.open,dialog[open]){overflow:hidden}
+#reward #cub{margin:auto}
+#scene:has(#tora[style*="px"]){z-index:20}
+@media(max-width:740px){#dailyHubBox>div:first-child{gap:8px!important}}
+#cub #coat,#cub #feet,#cub #paw,#cub #wave{transition:transform .22s ease-out}
+.moving #cub #head{animation:none;transform:translateY(-4px) rotate(-4deg)}
+#tora.groom #head{transform-origin:bottom}
+#tora.groom #cub{overflow:visible}
+#tora.groom #tongue{transform:translateX(-6px)}
+@media(prefers-reduced-motion:reduce){#cub g{transition:none!important}}
+#reward[open] .fire::after{content:"";position:absolute;inset:5px;margin:auto;width:78px;height:78px;border:3px solid var(--sun);border-radius:50%;animation:ring 1.2s ease-out both}
+@keyframes ring{from{scale:.65;opacity:.9}to{scale:1.55;opacity:0}}
+
+#homeView :focus-visible{scroll-margin-block:16px calc(105px + env(safe-area-inset-bottom))}
+#cubShadow{transition:opacity .2s}
+#scene.relocated #cubShadow,#scene:has(.flying,.moving) #cubShadow{opacity:0}
+.greeting #wave{animation:hello 1.45s ease-in-out}
+@keyframes hello{
+  0%,100%{transform:none}
+  25%,58%{transform:translate(31px,-39px) rotate(-24deg)}
+  41%,75%{transform:translate(40px,-33px) rotate(8deg)}
+}
+.stretch #cub #head{animation:headTilt 2.35s ease-in-out}
+.stretch #cub #coat{transform-origin:bottom;animation:stretchUp 2.35s ease-in-out}
+.stretch #cub #paw{animation:reach 2.35s ease-in-out}
+@keyframes headTilt{45%,62%{transform:translateY(-9px) rotate(6deg)}}
+@keyframes stretchUp{45%,62%{transform:scale(.94,1.12)}}
+@keyframes reach{45%,62%{transform:translate(-26px,-36px) rotate(42deg)}}
+#hub.member .tg-hero{padding-block:12px}
+#hub.member #scene{max-width:330px;justify-self:center;width:100%}
+#hub.member h1{font-size:clamp(32px,4vw,48px)}
+#homeStats{grid-template-columns:repeat(4,minmax(0,1fr));gap:0;background:var(--card);border:1px solid var(--bd);border-radius:16px;padding-block:14px}
+#homeStats .stat-box{border:none;box-shadow:none;padding:4px;border-radius:0}
+#homeStats .stat-box+.stat-box{border-left:1px solid var(--bd)}
+#homeStats b,.tg-metrics b,.section-scores b{font-variant-numeric:tabular-nums}
+.study-heading,.section-scores>div{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.section-scores{display:grid;grid-template-columns:1fr 1fr;gap:16px 32px;font-size:14px;margin-top:20px}
+.section-scores progress{width:100%;height:9px;accent-color:var(--ac);border:none;border-radius:6px;overflow:hidden}
+.section-scores progress::-webkit-progress-bar{background:var(--bg)}
+.section-scores progress::-webkit-progress-value{background:var(--ac)}
+#dailyHubBox .study-heading:last-child{padding-top:12px;border-top:1px solid var(--bd)}
+@media(max-width:740px){
+ #hub.member .tg-hero{grid-template-columns:minmax(0,1fr) 37%;text-align:left;gap:6px;padding-block:14px}
+ #hub.member #scene{grid-column:2;grid-row:1}
+ #welcome{grid-column:1;grid-row:1;min-width:0}
+ #hub.member h1{font-size:26px}
+ #hub.member p{font-size:14px;line-height:1.4;margin:10px 0}
+ #hub.member .btn{padding:10px 12px;font-size:14px}
+ #hub.member #snack{font-size:12px;bottom:-26px;padding:4px}
+ #homeStats .mu{font-size:11px}
+ .section-scores{grid-template-columns:1fr}
+ #dailyHubBox .tg-actions button{flex:1;font-size:13px;padding:8px}
+}
+
+/* Header and study navigation */
+#brand{display:block;position:relative;width:132px;flex:none}
+#brand img{display:block;width:100%;height:auto;transform-origin:60% 72%}
+#tora-seal{position:absolute;inset:57% 4% 10% 77%;pointer-events:none}
+#brand.bitten img{animation:nibble .64s ease-in-out}
+#brand.bitten #tora-seal{background:var(--sun);border-radius:50%;animation:crumb .62s ease-out}
+@keyframes nibble{25%{transform:rotate(-6deg) scale(.9)}70%{transform:rotate(3deg) scale(1.05)}}
+@keyframes crumb{0%,100%{opacity:0}45%{opacity:1;transform:translate(12px,-15px) scale(.4)}}
+.tg-bar{padding-block:6px;margin-bottom:8px}
+#dock{background:#162f55;color:#fff;border:none;gap:4px;box-shadow:0 -4px 22px #102c521c}
+#dock button{color:#d5e5ff;border:0;box-shadow:none}
+#dock button[aria-current]{color:white;background:#3165cf}
+#dock button:focus-visible{outline-color:#ffb678}
+.tg-links{background:transparent;box-shadow:none;gap:12px;padding:0}
+.tg-links button{color:#153766;background:#d7e7ff;border-radius:18px;padding:18px}
+.tg-links button:nth-child(2){background:#ffe5c7;color:#673514}
+.tg-links button:nth-child(3){background:#ccefe8;color:#105249}
+.tg-links b{color:inherit;background:transparent;min-width:36px}
+.tg-links small{color:inherit}
+#scene .land{pointer-events:none}
+#tora{z-index:2;animation:floatCub 4s ease-in-out infinite}
+#tora:is(.moving,.flying,.groom,.stretch),.relocated #tora{animation:none}
+@keyframes floatCub{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+#askBtn{position:absolute;right:0;bottom:-3%;gap:7px;padding:6px 13px 6px 8px;border-radius:26px;font-size:14px;z-index:3}
+#askBtn svg{width:36px;height:30px;pointer-events:none}
+#scene #snack{bottom:76%;z-index:4}
+#hub.member #snack{bottom:82%}
+#reward .sparkles{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.fire{position:relative;display:grid;place-items:center;margin:0 auto 12px}
+.fire svg{width:76px;animation:flame .85s ease-in-out alternate infinite;transform-origin:50% 90%}
+@keyframes flame{to{transform:scale(.94,1.09) rotate(4deg)}}
+#reward{overflow:hidden}
+#reward h2{font-variant-numeric:tabular-nums}
+#rankLogin,.identity,#vocabPracticeLaunch{background:var(--card);padding:24px;border:1px solid var(--bd);border-radius:18px}
+#rankLogin{text-align:center;margin:24px auto;max-width:540px}
+#rankLogin h3{margin-top:0}
+.identity{display:flex;align-items:center;gap:16px;overflow-wrap:anywhere}
+.identity img,#profileLetter,.book-mark{display:grid;place-items:center;flex:none;width:60px;height:60px;border-radius:50%;background:var(--ac-soft);color:var(--ac);font-size:28px;font-weight:700;object-fit:cover}
+.identity strong,#vocabPracticeLaunch strong{font-size:19px}
+.identity small{display:block;color:var(--mu);margin-top:5px}
+.book-mark{float:left;border-radius:16px;margin-right:16px}
+#practice .tg-actions,#profile .tg-actions{gap:10px}
+#vocabPracticeBox{scroll-margin-top:12px}
+#vocabPracticeBox select{max-width:100%;flex:1}
+#vocabPracticeBox:has(.flash-face) .flash-face{background:var(--tint);color:var(--tx)}
+#vocabPracticeBox [data-say]{min-width:44px;flex:none}
+#rank .tg-actions{display:inline-flex;gap:4px;background:var(--ac-soft);border-radius:14px;padding:4px;margin:0}
+#rank .tab-btn:not(.sel){border-color:transparent;background:transparent;color:var(--tx)}
+#leaders:not(:empty){border:1px solid var(--bd);border-radius:16px;overflow:hidden;background:var(--card)}
+#leaders .rankRow:nth-child(-n+3){background:var(--tint)}
+.rankRow>b{color:var(--ac);min-width:34px}
+.rankRow{font-variant-numeric:tabular-nums}
+#filters{padding-inline:12px;border:1px solid var(--bd);border-radius:14px;background:var(--tint)}
+#filters[open]{padding-bottom:10px}
+#filters[open] summary{margin-bottom:4px}
+#arenaSwitchRow .tab-btn:not(.sel){background:transparent;color:var(--tx)}
+.mock-card{border-radius:18px;gap:12px;padding:18px}
+.mock-card strong{line-height:1.4}
+#resultView{max-width:1000px;padding-bottom:56px}
+#resultCub{justify-content:center;background:var(--ac-soft);border-radius:22px;padding:10px;margin:0 0 18px}
+.result-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:16px 0}
+.cert-card{border:1px solid var(--bd);border-radius:22px;box-shadow:var(--sh)}
+.cert-circle{background:var(--tint);animation:scoreIn .55s cubic-bezier(.17,.9,.29,1.3)}
+@keyframes scoreIn{from{scale:.8;opacity:.2}}
+.rev-item{overflow-wrap:anywhere}
+.kj-pop:not(.hide),.flash-face,.modal,.jft-auth-card{animation:springIn .32s cubic-bezier(.17,.92,.3,1.32)}
+@keyframes springIn{from{scale:.94;opacity:.2;translate:0 8px}}
+:where(body) :is(button,.btn,.tab-btn,.card,.mock-card,.rev-item,.rankRow,.rg-card,.kj-pop,.kj-chip,.flash-face,.cert-card,.identity):not(#tora){
+ transition:scale .32s cubic-bezier(.2,1.6,.38,1),translate .32s cubic-bezier(.2,1.45,.4,1),background-color .18s,border-color .18s,color .18s,box-shadow .2s,filter .2s
+}
+@media(hover:hover){
+ body :is(button,.btn,.tab-btn,.kj-chip):not(:disabled,#tora):hover{scale:1.028}
+ :is(.card,.mock-card,.rg-card,.rankRow,.flash-face,.cert-card,.rev-item,.identity,.kj-pop):hover{translate:0 -2px}
+}
+body button:not(:disabled,#tora):active,.flash-face:active,.kj-chip:active{scale:.955;transform:none;transition-duration:.09s}
+@media(max-width:740px){
+ #brand{width:104px}
+ .tg-links{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:0}
+ .tg-links button{flex-direction:column;gap:3px;text-align:center;padding:10px 2px;font-size:13px}
+ .tg-links b{height:32px;font-size:19px}
+ .tg-links small{display:none}
+ #scene{width:min(95%,342px);margin-bottom:13px}
+ #askBtn{right:-2%;bottom:-4%;padding:4px 9px;font-size:12px;gap:4px}
+ #askBtn svg{width:29px}
+ #hub.member #scene{margin:0 0 46px}
+ #hub.member #askBtn{right:50%;translate:50% 0;white-space:nowrap}
+ #hub.member #tora{width:78%;left:11%;bottom:3%}
+ #vocabPracticeLaunch,#rankLogin,.identity{padding:16px}
+ #openVocabPracticeBtn{width:100%}
+ #vocabPracticeLaunch .mu{font-size:12px}
+ .book-mark{width:46px;height:46px;margin-right:10px}
+ #vocabPracticeBox .tab-btn{font-size:12px;padding-inline:9px}
+ .mock-card{padding:14px}
+ .result-actions>div{display:grid!important;width:100%;grid-template-columns:1fr 1fr}
+ #dlCertBtn{grid-column:1/-1}
+ #resultView .card{padding:12px}
+ .rev-item{padding:10px}
+}
+#vocabPracticeLaunch>div{display:grid;grid-template-columns:auto 1fr;align-items:center}
+#vocabPracticeLaunch .book-mark{grid-row:span 2}
+.practice-paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:18px}
+.practice-paths button{display:grid;justify-items:start;align-content:start;gap:8px;background:var(--ac-soft);color:var(--tx);border-radius:16px;border:1px solid var(--bd);padding:18px;text-align:left;font-size:16px;font-weight:700}
+.practice-paths svg{width:28px;height:28px;stroke:var(--ac);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.practice-paths small{font-weight:500;font-size:13px;color:var(--mu);line-height:1.5}
+#vocabPracticeBox:has(.tab-btn) [data-say]{color:var(--ac)}
+#hub.member #askBtn{bottom:-6%}
+@media(max-width:740px){
+ #hub.member #askBtn{bottom:-48px}
+ .practice-paths button{padding:14px}
+}
+
+</style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap">
 <meta name="turnstile-site-key" content="1x00000000000000000000AA">
 <meta name="tora-worker" content="">
@@ -237,22 +538,7 @@ input:focus,select:focus{outline:2px solid var(--ac);border-color:var(--ac)}
 <!-- HOME VIEW -->
 <div id="homeView" class="wrap">
   <header class="tg-bar">
-    <button id="brand" aria-label="ToraGo Home" data-page="hub"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 48" width="200" height="48" role="img" aria-label="ToraGo 語">
-<title>ToraGo 語</title>
-<g fill="none" stroke="#1e3a5f" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round">
-<path d="M5 10H29M17 10V38"/>
-<circle cx="39" cy="28" r="10"/>
-<path d="M60 18V38M60 27Q62 18 70 18M96 18V38"/>
-<circle cx="86" cy="28" r="10"/>
-<g stroke="#f97316">
-<path d="M128 13C120 5 105 10 105 24S120 42 130 35V25H121"/>
-<circle cx="148" cy="28" r="10"/>
-</g></g>
-<g id="tora-seal" transform="rotate(-5 182 24)">
-<rect x="166" y="8" width="32" height="32" rx="7" fill="#1e3a5f"/>
-<path d="M172 14H178M170.5 18H179M172 22H178M172 26H178M172 35V30H178V35ZM181 14H193M186 14L184 24M181.5 19H191V24M180.5 24H194M182 35V28H192V35Z" stroke="white" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
-</g></svg>
-</button>
+    <button id="brand" aria-label="ToraGo Home" data-page="hub"><img src="images/torago-logo.png" width="1536" height="1024" alt="ToraGo" fetchpriority="high" draggable="false"><span id="tora-seal" aria-hidden="true"></span></button>
     <div class="tg-actions"><button id="themeBtn" class="btn sec">Theme</button><button class="btn" id="account" data-auth="signin">Login</button></div>
   </header>
     <div id="resumeExamBanner" class="card hide" style="margin-bottom:14px;border:2px solid var(--ac);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
@@ -316,6 +602,7 @@ input:focus,select:focus{outline:2px solid var(--ac);border-color:var(--ac)}
 <g id="brush" transform="rotate(-23 65 180)"><path stroke="#7f4b2a" stroke-width="8" d="M64 202v-54"/><path fill="#182f50" d="M64 151q-15-8 0-29 15 24 0 29"/></g>
 </svg>
 </button>
+        <button id="askBtn" class="btn"><svg viewBox="20 8 200 158" aria-hidden="true" stroke="#182f50" stroke-width="4" fill="#ff9337" stroke-linejoin="round" stroke-linecap="round"><use href="#head"/></svg>Ask Tora</button>
         <output id="snack" hidden></output>
       </div>
     </div>
@@ -338,9 +625,9 @@ input:focus,select:focus{outline:2px solid var(--ac);border-color:var(--ac)}
 
 
     </div>
-    <div class="tg-actions tg-help"><button id="askBtn" class="btn sec">Ask Tora</button><button class="btn sec" id="resetCub" hidden>Reset Tora</button></div>
   </section>
   <section id="profile" class="tg-panel" hidden><h2>Profile &amp; settings</h2>
+    <div class="identity"><img id="profilePhoto" alt="" hidden><span id="profileLetter" aria-hidden="true">語</span><div><strong id="profileName">Guest learner</strong><small id="profileHandle">Login to sync your practice</small></div></div>
     <div class="tg-actions"><button class="btn" id="editProfile" data-auth="signin">Login / Sign up</button><button class="btn sec" id="backupBtn">Backup / Restore</button></div>
       <div class="card" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
     <div style="flex:1;min-width:200px">
@@ -355,19 +642,23 @@ input:focus,select:focus{outline:2px solid var(--ac);border-color:var(--ac)}
   <section id="practice" class="tg-panel" hidden><h2>Free practice</h2>
       <div id="vocabPracticeLaunch" class="card" style="margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
     <div>
-      <strong>📚 Free Vocab &amp; Kanji Practice</strong>
-      <div class="mu" style="font-size:12px">Book X, Y, Z, ZZ · Flashcards + Verify-on-Pass 4-Option Quiz (100% Free)</div>
+      <span class="book-mark" lang="ja">あ</span><strong>Vocab &amp; Kanji</strong>
+      <div class="mu" style="font-size:12px">Books X, Y, Z &amp; ZZ • Flashcards and quizzes</div>
     </div>
     <button type="button" class="btn" id="openVocabPracticeBtn">Open Practice</button>
   </div>
 
-    <div class="tg-actions"><button class="btn sec" onclick="startDailyKanji10()">Daily Kanji</button><button class="btn sec" data-guide>Reading guide</button></div>
+    <div class="practice-paths">
+      <button onclick="startDailyKanji10()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v17H4zM8 2v4m8-4v4M4 9h16M9 15l2 2 4-5"/></svg>Daily Kanji<small>10 questions • Reading and usage</small></button>
+      <button data-guide><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q8 3 2 5v15q6-2 10 1 4-3 10-1V5q-6-2-10 1v15"/></svg>Reading guide<small>Coupons and notices • Step by step</small></button>
+    </div>
     <div id="vocabPracticeBox" class="card hide"></div>
   </section>
   <section id="rank" class="tg-panel" hidden>
     <h2>Top 50 learners</h2>
     <div class="tg-actions"><button class="tab-btn sel" data-period="weekly">Weekly</button><button class="tab-btn" data-period="all">All-time</button></div>
     <p class="mu">Streak first, then XP. Weekly ranking starts on Monday.</p>
+    <div id="rankLogin" hidden><h3>Find your rank</h3><p>Login kore nijer streak ar XP compare koro.</p><button class="btn" data-auth="signin">Login</button></div>
     <div id="leaders" aria-live="polite"></div><div id="myRank" hidden></div>
   </section>
   <section id="mocks" class="tg-panel" hidden><h2>Mock tests</h2>
@@ -410,7 +701,7 @@ input:focus,select:focus{outline:2px solid var(--ac);border-color:var(--ac)}
 
   </nav>
 </div>
-<dialog id="reward"><div class="fire">🔥</div><h2 id="rewardTitle"></h2><p>Kal abar practice koro!</p><button class="btn" onclick="this.closest('dialog').close()">Continue</button></dialog>
+<dialog id="reward"><div class="fire" aria-hidden="true"><svg viewBox="0 0 80 96"><path fill="#ff7818" d="M42 2C46 28 70 29 66 52Q73 49 74 38C91 84 51 104 21 90Q-6 77 8 39Q10 53 19 54C12 28 38 24 42 2Z"/><path fill="#ffcf38" d="M42 37C44 52 68 63 54 83C39 104 13 80 27 62Q28 68 33 68C29 52 40 50 42 37Z"/></svg></div><h2 id="rewardTitle"></h2><p>Kal abar practice koro!</p><button class="btn" onclick="this.closest('dialog').close()">Continue</button></dialog>
 <dialog id="ask"><button class="btn sec" style="float:right" onclick="this.closest('dialog').close()" aria-label="Close">×</button><h2>Ask Tora</h2><p class="mu">JFT-Basic, Kanji, は vs が, te-form</p><form id="askForm"><label for="askText">Tomar proshno</label><textarea id="askText" required maxlength="480" rows="4"></textarea><button class="btn">Ask</button></form><p aria-live="polite" id="reply" aria-live="polite"></p></dialog>
 
 <!-- EXAM VIEW -->
@@ -463,8 +754,8 @@ input:focus,select:focus{outline:2px solid var(--ac);border-color:var(--ac)}
 <style>ruby rt{font-size:0.58em;color:#475569;font-weight:600;user-select:none}.img-furi-lbl{position:absolute;left:50%;top:-14px;transform:translateX(-50%);background:rgba(15,23,42,.88);color:#fde047;font-size:10px;font-weight:700;padding:1px 4px;border-radius:4px;white-space:nowrap;pointer-events:none;line-height:1.2;z-index:3}</style>
 <div id="resultView" class="wrap hide">
   <div id="resultCub" class="noprint"><span id="resultMessage">Review your answers</span></div>
-  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px" class="noprint">
-    <h2 style="margin:0">Result & Score Report</h2>
+  <div class="result-actions noprint">
+    <h2 style="margin:0">Your results</h2>
     <div style="display:flex;gap:8px;flex-wrap:wrap">
       <button type="button" class="btn" id="dlCertBtn">Download Certificate PNG</button>
       <button type="button" class="btn sec" id="retakeBtn">Retake Mock</button>
@@ -850,7 +1141,7 @@ function renderHome(){
       </div>
       <div style="margin-top:auto;padding-top:6px;display:flex;gap:6px;flex-wrap:wrap">
         ${isLocked
-          ? `<button type="button" class="btn sec" disabled style="flex:1;opacity:.7;cursor:not-allowed">🔒 Locked</button>`
+          ? `<button type="button" class="btn sec" onclick="window.openToraAuth('signin')" style="flex:1">View premium</button>`
           : `${r?`<button type="button" class="btn sec view-hist-btn" data-id="${esc(m.id)}">Review</button>`:''}
         <button type="button" class="btn sec prac-mock-btn" data-id="${esc(m.id)}" style="flex:1">Practice</button>
         <button type="button" class="btn start-mock-btn" data-id="${esc(m.id)}" style="flex:1">${r?'Retake':'Start Mock'}</button>`}
@@ -1682,17 +1973,17 @@ function renderVocabPractice(){
   const kjWords=vpGetKanjiWords();
 
   let html=`<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px">
-    <h3 style="margin:0">📚 Free Vocab &amp; Kanji Practice</h3>
+    <h3 style="margin:0">Vocab &amp; Kanji</h3>
     <button type="button" class="btn sec" style="padding:5px 10px;font-size:12px" onclick="$('vocabPracticeBox').classList.add('hide')">✕ Close</button>
   </div>
   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
-    <select id="vpBookSel" class="inp" style="width:auto;min-width:160px">${books.map(b=>`<option value="${b}" ${b===vpBook?'selected':''}>${esc(vpBooks[b].title||b)}</option>`).join('')}</select>
-    <select id="vpLessonSel" class="inp" style="width:auto;min-width:130px">${lessons.map(l=>`<option value="${esc(l)}" ${l===vpLesson?'selected':''}>${esc(l)} (${(vpBooks[vpBook].lessons[l]||[]).length})</option>`).join('')}</select>
+    <select aria-label="Book" id="vpBookSel" class="inp" style="width:auto;min-width:160px">${books.map(b=>`<option value="${b}" ${b===vpBook?'selected':''}>${esc(vpBooks[b].title||b)}</option>`).join('')}</select>
+    <select aria-label="Lesson" id="vpLessonSel" class="inp" style="width:auto;min-width:130px">${lessons.map(l=>`<option value="${esc(l)}" ${l===vpLesson?'selected':''}>${esc(l)} (${(vpBooks[vpBook].lessons[l]||[]).length})</option>`).join('')}</select>
   </div>
   <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px">
-    <button type="button" class="tab-btn ${vpMode==='vocab'?'sel':''}" onclick="vpMode='vocab';renderVocabPractice()">📖 Vocab List (${words.length})</button>
-    <button type="button" class="tab-btn ${vpMode==='flash'?'sel':''}" onclick="vpMode='flash';vpIdx=0;vpFlipped=false;renderVocabPractice()">🃏 Kanji Flashcards (${kjWords.length})</button>
-    <button type="button" class="tab-btn ${vpMode==='quiz'?'sel':''}" onclick="vpMode='quiz';vpStartQuiz(words)">📝 4-Option Quiz</button>
+    <button type="button" class="tab-btn ${vpMode==='vocab'?'sel':''}" onclick="vpMode='vocab';renderVocabPractice()">Vocab list (${words.length})</button>
+    <button type="button" class="tab-btn ${vpMode==='flash'?'sel':''}" onclick="vpMode='flash';vpIdx=0;vpFlipped=false;renderVocabPractice()">Flashcards (${kjWords.length})</button>
+    <button type="button" class="tab-btn ${vpMode==='quiz'?'sel':''}" onclick="vpStartQuiz()">4-option quiz</button>
     ${vpVerifyQueue.length>=20?`<button type="button" class="btn warn" style="padding:5px 12px;font-size:12px;font-weight:700" onclick="vpStartVerifyQuiz()">✓ Check Your Learned Kanji (${vpVerifyQueue.length})</button>`:''}
   </div>`;
 
@@ -1706,7 +1997,7 @@ function renderVocabPractice(){
           <div style="font-size:16px;font-weight:700">${esc(x.w)} ${r?`<span class="mu" style="font-size:13px;font-weight:500">(${esc(r)})</span>`:''}</div>
           <div style="font-size:13px;color:var(--mu)">${esc(m)}</div>
         </div>
-        <button type="button" class="btn sec" style="padding:4px 9px;font-size:12px" onclick="vpSpeak('${esc(x.w)}')">🔊</button>
+        <button type="button" class="btn sec" style="padding:4px 9px;font-size:12px" aria-label="Listen" data-say="${esc(x.w)}" onclick="vpSpeak(this.dataset.say)">🔊</button>
       </div>`;
     }).join('')+(words.length>120?`<div class="mu" style="font-size:12px;text-align:center">Showing first 120 of ${words.length} words</div>`:'')+`</div>`;
   }else if(vpMode==='flash'){
@@ -1719,7 +2010,7 @@ function renderVocabPractice(){
       const ks=(kanjiStories&&kanjiStories[cur.w])||'';
       const r=kd.r||'';
       const m=kd.m||cur.m;
-      html+=`<div style="text-align:center;padding:22px 16px;border:2px solid var(--bd,#cbd5e1);border-radius:14px;cursor:pointer;margin-bottom:12px" onclick="vpFlipped=!vpFlipped;renderVocabPractice()">
+      html+=`<div class="flash-face" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" style="text-align:center;padding:22px 16px;border:2px solid var(--bd,#cbd5e1);border-radius:14px;cursor:pointer;margin-bottom:12px" onclick="vpFlipped=!vpFlipped;renderVocabPractice()">
         <div class="mu" style="font-size:12px;margin-bottom:6px">Card ${vpIdx+1} / ${kjWords.length} · Tap to ${vpFlipped?'hide':'flip'}</div>
         <div style="font-size:38px;font-weight:800;margin-bottom:8px">${esc(cur.w)}</div>
         ${vpFlipped?`<div style="margin-top:10px;padding-top:10px;border-top:1px dashed var(--bd,#cbd5e1)">
@@ -1729,9 +2020,9 @@ function renderVocabPractice(){
         </div>`:''}
       </div>
       <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
-        <button type="button" class="btn sec" onclick="vpSpeak('${esc(cur.w)}')">🔊 Listen</button>
+        <button type="button" class="btn sec" data-say="${esc(cur.w)}" onclick="vpSpeak(this.dataset.say)">🔊 Listen</button>
         <button type="button" class="btn sec" onclick="vpIdx=(vpIdx+1)%${kjWords.length};vpFlipped=false;renderVocabPractice()">🔁 আবার দেখবো (Again)</button>
-        <button type="button" class="btn" onclick="vpMarkGotIt('${esc(cur.w)}')">✓ Got It ${vpVerifyQueue.length?`<span style="background:#facc15;color:#0f172a;border-radius:99px;padding:1px 7px;font-size:12px;font-weight:800;margin-left:4px">${vpVerifyQueue.length}</span>`:''}</button>
+        <button type="button" class="btn" data-word="${esc(cur.w)}" onclick="vpMarkGotIt(this.dataset.word)">✓ Got It ${vpVerifyQueue.length?`<span style="background:#facc15;color:#0f172a;border-radius:99px;padding:1px 7px;font-size:12px;font-weight:800;margin-left:4px">${vpVerifyQueue.length}</span>`:''}</button>
       </div>`;
     }
   }else if(vpMode==='quiz'&&vpQuizState){
@@ -1770,8 +2061,8 @@ function renderVocabPractice(){
     }
   }
   box.innerHTML=html;
-  if($('vpBookSel'))$('vpBookSel').onchange=e=>{vpBook=e.target.value;vpLesson=Object.keys(vpBooks[vpBook].lessons||{})[0]||'';vpIdx=0;vpFlipped=false;renderVocabPractice();};
-  if($('vpLessonSel'))$('vpLessonSel').onchange=e=>{vpLesson=e.target.value;vpIdx=0;vpFlipped=false;renderVocabPractice();};
+  if($('vpBookSel'))$('vpBookSel').onchange=e=>{vpBook=e.target.value;vpLesson=Object.keys(vpBooks[vpBook].lessons||{})[0]||'';vpIdx=0;vpFlipped=false;vpMode='vocab';vpQuizState=null;renderVocabPractice();};
+  if($('vpLessonSel'))$('vpLessonSel').onchange=e=>{vpLesson=e.target.value;vpIdx=0;vpFlipped=false;vpMode='vocab';vpQuizState=null;renderVocabPractice();};
 }
 function vpMarkGotIt(word){
   if(!vpVerifyQueue.includes(word))vpVerifyQueue.push(word);
@@ -1824,14 +2115,18 @@ function vpBuildQuizItems(targetWords,pool,isVerify){
   });
 }
 function vpStartVerifyQuiz(){
-  const pool=vpGetWords();
+  if(vpVerifyQueue.length<20)return;
+  const pool=Object.values(vpBooks).flatMap(book=>Object.values(book.lessons).flat());
   const items=vpBuildQuizItems([...vpVerifyQueue],pool,true);
   vpVerifyQueue=[];
   vpQuizState={isVerify:true,items,i:0,ok:0,passed:[],picked:null,done:false};
   vpMode='quiz';
   renderVocabPractice();
 }
-function vpStartQuiz(words){
+function vpStartQuiz(){
+  const words=vpGetWords();
+  if(!words.length){toast('Choose a lesson with words.');return}
+  vpMode='quiz';
   const sample=[...words].sort(()=>Math.random()-0.5).slice(0,10);
   const items=vpBuildQuizItems(sample.map(x=>x.w),words,false);
   vpQuizState={isVerify:false,items,i:0,ok:0,passed:[],picked:null,done:false};
@@ -1865,7 +2160,7 @@ function vpNextQuiz(){
 }
 $('revAllBtn').onclick=()=>{$('revAllBtn').classList.add('sel');$('revWrongBtn').classList.remove('sel');renderResult(false)};
 $('revWrongBtn').onclick=()=>{$('revWrongBtn').classList.add('sel');$('revAllBtn').classList.remove('sel');renderResult(true)};
-$('resHomeBtn').onclick=()=>{showView('homeView');renderHome()};
+$('resHomeBtn').onclick=()=>{showView('homeView');choosePage('hub')};
 $('retakeBtn').onclick=()=>startExamSession();
 
 $('dlCertBtn').onclick=()=>{
@@ -2292,7 +2587,7 @@ async function renderKanjiBookArena(){
         const stTxt=sc.filter(c=>stories[c]).map(c=>`<div><b>${esc(c)}</b> (${esc(stories[c].c)}): ${esc(stories[c].s)}</div>`).join('');
         return `<div style="padding:12px;border:1px solid var(--bd);border-radius:12px;background:var(--bg);display:flex;flex-direction:column;gap:6px">
           <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px">
-            <span class="kj-chip" data-kj="${esc(it.w)}" style="font-size:24px;font-weight:800;cursor:pointer">${esc(it.w)}</span>
+            <span class="kj-chip" role="button" tabindex="0" data-kj="${esc(it.w)}" style="font-size:24px;font-weight:800;cursor:pointer">${esc(it.w)}</span>
             <span style="font-size:15px;font-weight:700;color:var(--ac)">${esc(it.r)}</span>
           </div>
           <div style="font-size:13px">🗣️ <b>${esc(it.p)}</b> · ${esc(it.m)}</div>
@@ -2670,7 +2965,476 @@ async function startDailyKanji10(isRepair=false){
 
 }
 </script>
-<script src="torago.js"></script>
+<script>
+// Bangladesh calendar dates. A repair saves yesterday, and today counts once.
+function todayStr(offset=0){
+  return new Date(Date.now()+21600000+offset*86400000).toISOString().slice(0,10);
+}
+function weekStart(day){
+  const d=new Date(day);
+  d.setUTCDate(d.getUTCDate()-(d.getUTCDay()+6)%7);
+  return d.toISOString().slice(0,10);
+}
+function habitKey(){return window.toraUid?HABIT_KEY+'_'+window.toraUid:HABIT_KEY}
+function loadHabit(){
+  let h;
+  try{h=JSON.parse(localStorage.getItem(habitKey()))}catch{}
+  if(!h||typeof h!=='object')h={};
+  for(const k of ['streak','xp','best','todayCount','broken'])h[k]=Math.max(0,Number(h[k])||0);
+  h.days=h.days||{};
+  h.best=Math.max(h.streak,h.best);
+  h.canRepair=false;
+  if(h.streak&&h.lastDate<todayStr(-1)){
+    const missed=todayStr(-1);
+    h.canRepair=h.lastDate===todayStr(-2)&&h.missedWeek!==weekStart(missed);
+    if(!h.canRepair){h.broken=h.streak;h.streak=0}
+  }
+  return h;
+}
+function saveHabit(h){
+  h.updated=Date.now();
+  try{localStorage.setItem(habitKey(),JSON.stringify(h))}catch{toast('Progress save hoyni. Device storage check koro.')}
+  window.scheduleProgress?.();
+}
+function recordHabitActivity(points,repair=false,kanji=0){
+  const h=loadHabit(),day=todayStr(),fresh=h.lastDate!==day;
+  if(repair&&!h.canRepair)return;
+  if(fresh){
+    if(h.canRepair){
+      if(repair)h.days[todayStr(-1)]={xp:0,repair:true};
+      else{h.broken=h.streak;h.streak=0}
+      h.missedWeek=weekStart(todayStr(-1));
+    }
+    h.streak++;
+    h.best=Math.max(h.best,h.streak);
+    h.canRepair=false;
+    h.lastDate=day;
+    h.todayCount=0;
+  }
+  h.todayDate=day;h.todayCount++;h.xp+=points;
+  const log=h.days[day]??={xp:0};
+  log.xp+=points;log.kanji=(log.kanji||0)+kanji;
+  saveHabit(h);
+  renderStreak();
+  if(fresh)requestAnimationFrame(()=>celebrate(h.streak));
+}
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const cubButton=$('tora'),cub=$('cub');
+let page='hub',view='homeView',smooth,hearts=null,period='weekly',rankingRequest=0;
+function renderStreak(){
+  const h=loadHabit(),td=todayStr(),start=weekStart(td);
+  const member=!!window.toraUid;
+  $('hub').classList.toggle('member',member);
+  const profile=window.jftProfile;
+  $('profileName').textContent=member?(profile?.name||'Your account'):'Guest learner';
+  $('profileHandle').textContent=member?(profile?.username?'@'+profile.username:'Set your username'):'Login to sync your practice';
+  const photo=$('profilePhoto'),hasPhoto=!!(member&&profile?.avatar);
+  photo.hidden=!hasPhoto;
+  $('profileLetter').hidden=hasPhoto;
+  photo.onerror=()=>{photo.hidden=true;$('profileLetter').hidden=false};
+  if(hasPhoto&&photo.getAttribute('src')!==profile.avatar)photo.src=profile.avatar;
+  if(!hasPhoto)photo.removeAttribute('src');
+  $('intro').hidden=member;$('welcome').hidden=!member;
+  $('progressPanel').hidden=!member&&!h.xp&&!h.streak&&!h.broken;
+  $('streakBox').hidden=$('progressPanel').hidden;
+  $('hello').textContent=window.jftProfile?.name?'Cholo, '+window.jftProfile.name.split(' ')[0]+'!':'Ajker practice';
+  $('tip').textContent=h.canRepair?'5 ta Kanji korlei streak bachbe!':h.lastDate===td?'Ajker streak complete! Ebar kon section practice korbe?':'20 ta mixed question diye ajker practice shuru koro.';
+  $('dailyAction').textContent=h.canRepair?'Repair with 5 Kanji':"Start Today's 20";
+  $('dailyAction').onclick=()=>h.canRepair?startDailyKanji10(true):startTodays20();
+  $('account').textContent=member?'Profile':'Login';
+  $('editProfile').textContent=member?'Edit profile & subscription':'Login / Sign up';
+  cubButton.classList.toggle('lit',h.lastDate===td);
+  cubButton.classList.toggle('sleepy',!!h.lastDate&&h.lastDate<todayStr(-1));
+  cubButton.classList.toggle('repair',h.canRepair);
+  cubButton.classList.toggle('wise',h.best>=7);
+  const monday=(Date.parse(start)-Date.parse(td))/86400000;
+  const expanded=$('streakBox').querySelector('details')?.open;
+  $('streakBox').innerHTML=`<div class="tg-metrics"><b>🔥 ${h.streak}<small>${h.canRepair?'At risk':'Streak'}</small></b><b>🏆 ${h.best}<small>Best</small></b><b>⚡ ${h.xp}<small>Total XP</small></b><b>💛 ${hearts??'–'}<small>Hearts</small></b></div>
+    <div class="week">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map((label,i)=>{
+      const d=todayStr(monday+i),done=h.days[d]||h.lastDate===d;
+      return `<span class="${done?'done':''} ${d===td?'now':''}">${label}<br>${done?'✓':d<td?'×':'–'}</span>`;
+    }).join('')}</div>
+    ${h.broken?`<div>Lost streak: ${h.broken} days. <button id="restore" class="btn sec" ${hearts>0?'':'disabled'}>Restore for 1 💛</button></div>`:''}
+    <details ${expanded?'open':''}><summary>Last 30 days</summary><div class="heat">${Array.from({length:30},(_,i)=>{
+      const d=todayStr(i-29),x=h.days[d];
+      return `<button data-day="${d}" aria-label="${d}" class="${x?'done':''}" style="opacity:${x?Math.min(1,.78+x.xp/500):1}">${d.slice(-2)}</button>`;
+    }).join('')}</div><output id="dayInfo">Pick a date to see XP and Kanji</output></details>`;
+  $('streakBox').querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>{
+    const d=b.dataset.day,x=h.days[d];
+    $('dayInfo').textContent=d+' • '+(x?.xp||0)+' XP • '+(x?.kanji||0)+' Kanji';
+  });
+  if($('restore'))$('restore').onclick=()=>heartBalance(true);
+}
+async function heartBalance(spend=false){
+  const uid=window.toraUid;
+  if(!uid)return;
+  if(spend&&(!loadHabit().broken||!hearts||$('restore')?.disabled))return;
+  if(spend&&$('restore'))$('restore').disabled=true;
+  const {data,error}=await window.jftSupabase.rpc('tora_hearts',{spend});
+  if(uid!==window.toraUid)return;
+  if(error){if(spend)toast('Heart restore hoyni. Sync kore abar try koro.');renderStreak();return}
+  hearts=data;
+  if(spend){
+    const h=loadHabit();
+    h.streak+=h.broken;h.broken=0;h.best=Math.max(h.best,h.streak);
+    if(h.lastDate!==todayStr())h.lastDate=todayStr(-1);
+    saveHabit(h);celebrate(h.streak);
+  }
+  renderHome();
+}
+function burst(count=70,origin={x:.5,y:.55}){
+  if(!reduced.matches&&view!=='examView')window.confetti?.({particleCount:count,origin,spread:75,colors:['#f97316','#f5b841','#ed87ab','#2455b5'],disableForReducedMotion:true,zIndex:10010});
+}
+function celebrate(n){
+  if(view==='examView')return;
+  stopFlight();
+  const title=$('rewardTitle');
+  $('reward').insertBefore(cub,$('reward').firstChild);
+  $('reward').classList.add('happy');
+  $('reward').showModal();
+  const draw=k=>title.textContent=k+' day'+(k===1?'':'s')+' in a row!';
+  draw(n);
+  if(!reduced.matches&&window.confetti){
+    const canvas=document.createElement('canvas');
+    canvas.className='sparkles';
+    $('reward').append(canvas);
+    const fire=confetti.create(canvas,{resize:true});
+    fire({particleCount:52,spread:105,startVelocity:24,origin:{y:.57},disableForReducedMotion:true});
+    $('reward').addEventListener('close',()=>{fire.reset();canvas.remove()},{once:true});
+  }
+  if(!reduced.matches&&window.gsap){
+    const state={days:Math.max(0,n-1)};
+    gsap.to(state,{days:n,duration:.72,onUpdate:()=>draw(Math.round(state.days))});
+  }
+  burst();
+}
+function moveCub(){
+  const host=view==='resultView'?$('resultCub'):cubButton;
+  host.prepend(cub);
+}
+$('reward').onclose=moveCub;
+function toraResult(pass){
+  $('resultCub').classList.toggle('happy',pass);
+  $('resultMessage').textContent=pass?'Yatta! Darun korecho!':'Bhul-gulo dekhe abar try koro.';
+  if(pass)burst(110);
+}
+function toraView(id){
+  view=id;
+  if(id==='examView'){
+    document.querySelectorAll('dialog[open]').forEach(el=>el.close());
+    $('jft-auth-modal')?.classList.remove('open');
+    window.confetti?.reset();
+    stopFlight();
+    $('snack').hidden=true;
+  }
+  moveCub();
+  if(id==='resultView'){
+    $('resultCub').classList.toggle('happy',lastResult?.score>=200);
+    $('resultMessage').textContent='Review your answers';
+  }
+  if(id==='examView'){rgStopAudio();hideKjPop();document.querySelectorAll('.toast').forEach(el=>el.remove())}
+  if(id==='homeView')requestAnimationFrame(placeCub);
+  requestAnimationFrame(refreshReveals);
+  setScroll();
+}
+function setScroll(){
+  smooth?.destroy();smooth=null;
+  if(view==='homeView'&&!reduced.matches&&window.Lenis){
+    smooth=new Lenis({autoRaf:true,anchors:true,prevent:node=>!!node.closest?.('dialog,.modal-bg,#jft-auth-modal,.kj-pop,textarea,select')});
+    if(window.ScrollTrigger)smooth.on('scroll',ScrollTrigger.update);
+  }
+}
+function choosePage(next){
+  if(next!==page){rgStopAudio();hideKjPop();$('snack').hidden=true}
+  page=next;
+  document.querySelectorAll('.tg-panel').forEach(p=>p.hidden=p.id!==page);
+  document.querySelectorAll('#dock button').forEach(b=>{
+    if(page===b.dataset.page)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
+  });
+  if(next==='rank')showRanks();
+  if(next==='hub'){renderHome();requestAnimationFrame(placeCub)}
+  if(next!=='hub')stopFlight();
+  if(next==='mocks'&&matchMedia('(min-width:741px)').matches)$('filters').open=true;
+  if(!reduced.matches&&window.Motion?.animate){
+    Motion.animate($(page),{opacity:[.65,1],y:[5,0]},{duration:.21});
+  }
+  smooth?.scrollTo(0,{immediate:true});window.scrollTo(0,0);
+  requestAnimationFrame(refreshReveals);
+}
+document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>choosePage(b.dataset.page));
+document.querySelector('[data-guide]').onclick=()=>{choosePage('mocks');document.querySelector('[data-arena="reading_guide"]').click()};
+document.querySelectorAll('[data-auth]').forEach(b=>b.onclick=()=>window.openToraAuth?.(b.dataset.auth));
+document.querySelectorAll('[data-period]').forEach(b=>b.onclick=()=>{
+  period=b.dataset.period;
+  document.querySelectorAll('[data-period]').forEach(t=>t.classList.toggle('sel',t===b));
+  showRanks();
+});
+async function showRanks(){
+  const req=++rankingRequest,box=$('leaders'),mine=$('myRank');
+  mine.hidden=true;
+  $('rankLogin').hidden=!!window.toraUid;
+  if(!window.toraUid){box.textContent='';return}
+  box.textContent='Loading scores…';
+  const {data,error}=await window.jftSupabase.rpc('tora_leaders',{weekly:period==='weekly'});
+  if(req!==rankingRequest)return;
+  if(error){box.textContent='Leaderboard load hoyni. Pore abar try koro.';return}
+  box.textContent='';
+  mine.hidden=false;mine.textContent='Your rank • Complete a session to join';
+  for(const entry of data||[]){
+    if(entry.mine)mine.textContent='Your rank #'+entry.pos+' • '+entry.streak+' days • '+entry.xp+' XP';
+    if(entry.pos>50)continue;
+    const row=document.createElement('div');row.className='rankRow';
+    row.innerHTML='<b></b><strong></strong><span></span>';
+    row.firstChild.textContent='#'+entry.pos;
+    row.children[1].textContent=entry.learner||'Learner';
+    row.lastChild.textContent='🔥 '+entry.streak+'   ⚡ '+entry.xp;
+    const img=new Image();img.alt='';img.loading='lazy';img.referrerPolicy='no-referrer';
+    if(/^https:\/\/|^data:image\/jpeg;base64,/.test(entry.avatar||'')){
+      img.src=entry.avatar;row.firstChild.after(img);
+    }
+    box.append(row);
+  }
+  if(!box.children.length)box.textContent='No scores yet.';
+}
+
+// Tora stays inside the Home panel, even when moved over the viewport.
+let gesture,flight,snackTimer,petTimer;
+// Read geometry once per gesture. Pointer events only queue a transform.
+function cubBounds(){
+  const r=cubButton.getBoundingClientRect();
+  const [dx,dy]=cubButton.style.translate.split(' ').map(parseFloat);
+  return {left:r.left-(dx||0),top:r.top-(dy||0),width:r.width,height:r.height};
+}
+function positionCub(x,y,base=cubBounds()){
+  const clamp=(v,max)=>Math.min(Math.max(0,v),Math.max(0,max));
+  const left=clamp(x,innerWidth-base.width),top=clamp(y,innerHeight-base.height-$('dock').offsetHeight);
+  if(!base.width||!base.height)return;
+  cubButton.style.translate=(left-base.left)+'px '+(top-base.top)+'px';
+  $('scene').classList.add('relocated');
+}
+function saveCubPosition(){
+  const r=cubButton.getBoundingClientRect();
+  if(!r.width)return;
+  localStorage.setItem('toraPosition',JSON.stringify({x:r.left/innerWidth,y:r.top/innerHeight}));
+}
+cubButton.onkeydown=e=>{
+  const delta={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];
+  if(!delta||gesture)return;
+  e.preventDefault();
+  stopFlight();
+  const r=cubButton.getBoundingClientRect();
+  positionCub(r.left+delta[0]*24,r.top+delta[1]*24);
+  saveCubPosition();
+};
+function placeCub(){
+  if(!cubButton.offsetWidth||gesture||flight)return;
+  try{
+    const p=JSON.parse(localStorage.getItem('toraPosition'));
+    if(p&&Number.isFinite(p.x)&&Number.isFinite(p.y)&&p.x>=0&&p.y>=0&&p.x<1&&p.y<1){
+      positionCub(p.x*innerWidth,p.y*innerHeight);
+    }
+  }catch{}
+}
+addEventListener('resize',placeCub);
+cubButton.oncontextmenu=e=>e.preventDefault();
+cubButton.onpointerdown=e=>{
+  if(!e.isPrimary||e.button!==0)return;
+  stopFlight();
+  cubButton.setPointerCapture(e.pointerId);
+  const r=cubButton.getBoundingClientRect();
+  const g=gesture={x:e.clientX,y:e.clientY,dx:e.clientX-r.left,dy:e.clientY-r.top,last:e.timeStamp,total:0};
+  g.timer=setTimeout(()=>{g.drag=true;g.base=cubBounds();cubButton.classList.add('moving')},480);
+};
+cubButton.onpointermove=e=>{
+  const g=gesture;
+  if(!g||!e.isPrimary)return;
+  if(g.drag){
+    g.x=e.clientX;g.y=e.clientY;
+    if(!g.frame)g.frame=requestAnimationFrame(()=>{
+      g.frame=0;
+      positionCub(g.x-g.dx,g.y-g.dy,g.base);
+    });
+    return;
+  }
+  if(Math.hypot(e.clientX-g.x,e.clientY-g.y)<4)return;
+  clearTimeout(g.timer);
+  const elapsed=e.timeStamp-g.last;
+  g.total=elapsed>350?0:g.total+elapsed;
+  g.last=e.timeStamp;g.x=e.clientX;g.y=e.clientY;
+  if(g.total>=3000&&!g.pet){g.pet=true;petCub()}
+};
+cubButton.onlostpointercapture=()=>{
+  if(!gesture)return;
+  clearTimeout(gesture.timer);
+  if(gesture.drag){
+    const g=gesture;
+    cancelAnimationFrame(g.frame);
+    positionCub(g.x-g.dx,g.y-g.dy,g.base);
+    saveCubPosition();
+    cubButton.classList.remove('moving');
+    if(!reduced.matches)cub.animate([{scale:'1 .9'},{scale:'1'}],{duration:250});
+  }
+  gesture=null;
+};
+cubButton.onclick=e=>{
+  if(!e.detail||reduced.matches)petCub();
+  else if(!cubButton.classList.contains('happy'))hint('Swipe 3s to pet • Hold to move',2600);
+};
+function hint(msg,duration){
+  clearTimeout(snackTimer);$('snack').textContent=msg;$('snack').hidden=false;
+  snackTimer=setTimeout(()=>$('snack').hidden=true,duration);
+}
+async function petCub(){
+  cubButton.classList.remove('groom','stretch','greeting');
+  cubButton.classList.add('happy');
+  clearTimeout(petTimer);petTimer=setTimeout(()=>cubButton.classList.remove('happy'),1700);
+  const r=cubButton.getBoundingClientRect();
+  if(!reduced.matches){
+    for(let i=0;i<8;i++){
+      const el=document.createElement('span');el.textContent=i%2?'🌸':'❤️';
+      el.style.cssText='position:fixed;pointer-events:none;z-index:45;top:'+r.top+'px;left:'+(r.left+r.width/2)+'px';
+      $('hub').append(el);
+      el.animate([{transform:'translateY(36px)'},{transform:'translate('+(i-4)*22+'px,-76px)',opacity:0}],{duration:1050,delay:i*45,fill:'both'}).onfinish=()=>el.remove();
+    }
+  }
+  try{
+    const bank=await (await fetch('data/kanji_bank/k01.json')).json();
+    const qs=bank.sections.flatMap(s=>s.questions).filter(q=>q.word&&q.cat==='Kanji Reading');
+    const q=qs[Math.floor(Math.random()*qs.length)];
+    if(view==='homeView')hint(q.word+' • '+q.opts[q.ans],10000);
+  }catch{hint('Ganbatte!',2400)}
+}
+function stopFlight(){
+  flight?.kill();flight=null;
+  cubButton.classList.remove('flying','groom','happy','stretch','greeting');
+  $('brand').classList.remove('bitten');
+  if(window.gsap)gsap.set(cubButton,{clearProps:'transform'});
+}
+function biteLogo(){
+  if(flight||!window.gsap||reduced.matches||gesture||view!=='homeView'||page!=='hub'||scrollY>10)return;
+  const a=cubButton.getBoundingClientRect(),b=$('tora-seal').getBoundingClientRect();
+  cubButton.classList.add('flying');
+  flight=gsap.timeline({onComplete:stopFlight})
+    .to(cubButton,{x:b.left+b.width/2-a.left-a.width*.50,y:b.top+b.height/2-a.top-a.height*.50,scale:.46,duration:.65,ease:'power2.inOut'})
+    .call(()=>{$('brand').classList.add('bitten');cubButton.classList.add('happy')})
+    .to(cubButton,{rotation:-12,yoyo:true,repeat:3,duration:.16})
+    .call(()=>{$('brand').classList.remove('bitten');cubButton.classList.remove('happy')})
+    .to(cubButton,{x:0,y:0,rotation:0,scale:1,duration:.7,ease:'power2.inOut'});
+}
+setInterval(()=>{
+  if(reduced.matches||document.hidden||gesture||flight||cubButton.classList.contains('happy')||!cubButton.offsetWidth||document.querySelector('dialog[open],.open,.modal-bg:not(.hide)'))return;
+  if(Math.random()<.13)biteLogo();
+  else{
+    const pose=Math.random()<.6?'groom':'stretch';
+    cubButton.classList.add(pose);
+    setTimeout(()=>cubButton.classList.remove(pose),2400);
+  }
+},15500);
+reduced.onchange=()=>{
+  stopFlight();setScroll();refreshReveals();
+  if(reduced.matches){
+    window.confetti?.reset();
+    $('hub').getAnimations({subtree:true}).forEach(a=>{if(a.playState==='running'&&a.effect?.getTiming().iterations===1)a.finish()});
+  }
+};
+document.addEventListener('DOMContentLoaded',()=>{
+  setScroll();placeCub();
+  document.documentElement.classList.toggle('motion-ready',!!window.Motion);
+  if(!reduced.matches&&window.gsap&&view==='homeView'){
+    if(window.ScrollTrigger)gsap.registerPlugin(ScrollTrigger);
+    cubButton.classList.add('greeting');
+    setTimeout(()=>cubButton.classList.remove('greeting'),1500);
+    gsap.from('#scene',{opacity:.65,y:16,duration:.48,clearProps:'transform,opacity'});
+  }
+});
+window.openToraAuth=()=>toast('Account service load hoyni. Internet check kore reload koro.');
+window.toraSession=uid=>{
+  window.toraUid=uid;hearts=null;rankingRequest++;
+  $('leaders').replaceChildren();$('myRank').hidden=true;
+  renderHome();
+  if(page==='rank')showRanks();
+};
+$('askBtn').onclick=()=>{
+  $('askText').value='';$('reply').textContent='';$('ask').showModal();
+};
+function whyTora(i){
+  const {q,u}=lastResult.reviewItems[i];
+  $('askBtn').click();
+  $('askText').value=[q.jp||q.prompt,'Amar answer: '+(q.opts[u]??'skip'),'Correct: '+q.opts[q.ans]].join('\n').slice(0,480);
+  $('reply').textContent=q.exp||'Nicher review-te explanation dekho.';
+}
+const faq=[
+  [/pass|score|mark/i,'JFT-Basic mock-e 250 er moddhe 200 pele pass.'],
+  [/time|section|minute/i,'Full mock 60 minute. Script, conversation, listening ar reading mile 4 ta section.'],
+  [/(?:は.*が|が.*は|^[はが]$)/,'は topic dekhay. が subject ba notun information e focus kore. 私は学生です。誰が来ますか。'],
+  [/て形|te[ -]?form/i,'Group 2 verb-er る bad diye て lagao. 食べる → 食べて. Irregular する → して, 来る → 来て.'],
+  [/^(?:kanji|漢字)(?: tips?| kivabe (?:shikhbo|mone rakhbo))?[?.! ]*$/i,'Word-er sathe reading mone rakho. 毎日 (まいにち) mane protidin. Practice tab theke flashcard try koro.']
+];
+let pendingAsk;
+$('ask').addEventListener('close',()=>pendingAsk?.abort());
+$('askForm').onsubmit=async e=>{
+  e.preventDefault();
+  pendingAsk?.abort();
+  const q=$('askText').value.trim(),reply=$('reply');
+  if(!q){reply.textContent='Proshno likho.';return}
+  const match=faq.find(([re])=>re.test(q));
+  if(match){reply.textContent=match[1];return}
+  const topics='Local FAQ-te pass score, timing, Kanji tips, は vs が ba te-form niye jiggesh koro.';
+  if(!window.toraUid){reply.textContent='Aro proshner jonno login koro. '+topics;return}
+  // A blank Worker origin uses the same site's /api/ask route.
+  const base=document.querySelector('[name=tora-worker]').content.trim().replace(/\/+$/,'');
+  const request=pendingAsk=new AbortController();
+  const timer=setTimeout(()=>request.abort('timeout'),15000);
+  reply.textContent='Tora bhabchhe…';
+  try{
+    const {data:{session}}=await window.jftSupabase.auth.getSession();
+    if(!session?.access_token)throw Error();
+    const res=await fetch(base+'/api/ask',{method:'POST',signal:request.signal,redirect:'error',
+      headers:{Authorization:'Bearer '+session.access_token,'Content-Type':'application/json'},
+      body:JSON.stringify({question:q})});
+    if(request.signal.aborted)return;
+    if(res.status===429){reply.textContent='Daily limit ekhon available nei. '+topics;return}
+    if(!res.ok)throw Error();
+    const {answer}=await res.json();
+    if(typeof answer!=='string'||!answer.trim())throw Error();
+    if(!request.signal.aborted)reply.textContent=answer;
+  }catch{
+    if(!request.signal.aborted||request.signal.reason==='timeout')reply.textContent='Online answer ekhon pawa jacche na. '+topics;
+  }finally{
+    clearTimeout(timer);
+    if(pendingAsk===request)pendingAsk=null;
+  }
+};
+choosePage('hub');
+
+// Keep content visible if the animation CDN is offline. Rebuild only the active view.
+let revealTriggers=[],revealFrame;
+function refreshReveals(){
+  cancelAnimationFrame(revealFrame);
+  revealFrame=requestAnimationFrame(()=>{
+    revealTriggers.forEach(trigger=>trigger.kill());
+    revealTriggers=[];
+    if(reduced.matches||view==='examView'||!window.gsap||!window.ScrollTrigger)return;
+    const panel=view==='resultView'?$('resultView'):$(page);
+    const items=[...panel.querySelectorAll('.tg-links button,.mock-card,.card,.identity,.cert-card,.rev-item,.rankRow,.rg-card,#rankLogin')].filter(el=>el.offsetWidth&&!el.hasAttribute('data-revealed'));
+    if(!items.length)return;
+    revealTriggers=ScrollTrigger.batch(items,{
+      start:'top 98%',once:true,interval:.06,batchMax:6,
+      onEnter:batch=>{
+        if(reduced.matches||view==='examView')return;
+        batch.forEach(el=>el.dataset.revealed='');
+        gsap.fromTo(batch,{y:14,opacity:.72},{y:0,opacity:1,duration:.42,ease:'power3.out',stagger:.045,overwrite:'auto',clearProps:'opacity,transform'});
+      }
+    });
+  });
+}
+const revealObserver=new MutationObserver(refreshReveals);
+for(const id of ['mockList','readingGuideBox','reviewList','leaders','vocabPracticeBox','kanjiBookBox']){
+  revealObserver.observe($(id),{childList:true});
+}
+document.addEventListener('DOMContentLoaded',refreshReveals);
+
+</script>
 <script>initToraGo()</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
 <script>
