@@ -1,8 +1,11 @@
 {
-  "name": "jft-mock-cbt",
-  "main": "worker/index.js",
-  "compatibility_date": "2026-12-19",
-  "assets": {
-    "directory": "./dist"
-  }
-}
+      "name": "jft-mock-cbt",
+      "main": "worker/index.js",
+      "compatibility_date": "2026-12-19",
+      "vars": {
+        "TELEGRAM_ADMIN_ID": "6576668830"
+      },
+      "assets": {
+        "directory": "./dist"
+      }
+    }
