@@ -50,8 +50,7 @@ async function sendTelegram(env, text,
       if (reply_markup) body.reply_markup =
       reply_markup;
       const r = await
-      fetch(`https://api.telegram.org/bot${en
-      v.TELEGRAM_BOT_TOKEN}/sendMessage`, {
+      fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
         method: "POST",
         headers: { "Content-Type":
         "application/json" },
