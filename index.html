@@ -221,6 +221,7 @@ input:focus,select:focus{outline:2px solid var(--ac);border-color:var(--ac)}
 .bn-trans-panel{margin-top:8px;padding:10px 12px;border-radius:10px;background:var(--bg);border:1px solid var(--bd);font-size:13px;line-height:1.6;text-wrap:pretty}
 .bn-opt-row{margin-top:4px;padding:4px 8px;border-radius:6px;background:var(--card);border:1px solid var(--bd)}
 @media print{.noprint{display:none!important}body{background:#fff;color:#000}}
+
 </style>
 <style>
 :root{
@@ -256,9 +257,7 @@ body{font-family:Inter,"Hind Siliguri","Noto Sans Bengali","Noto Sans JP",sans-s
 #dock svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 #dock [aria-current] svg{animation:pop .3s ease-out}
 #scene{position:relative;aspect-ratio:1.4;isolation:isolate}
-#scene:has(.moving),#scene:has(.flying){z-index:42}
 .land{width:100%;display:block}
-#tora{position:absolute;bottom:10%;left:21%;width:58%;touch-action:none;user-select:none;cursor:grab;-webkit-touch-callout:none}
 #cub{overflow:visible;display:block;width:100%;pointer-events:none}
 #cub g,#smile{transform-box:fill-box;transform-origin:center}
 #head{animation:breathe 3s ease-in-out infinite}
@@ -280,7 +279,7 @@ body{font-family:Inter,"Hind Siliguri","Noto Sans Bengali","Noto Sans JP",sans-s
 .moving #cub{animation:swing .6s infinite alternate;transform-origin:top}
 #snack{position:absolute;left:50%;bottom:0;translate:-50% 0;background:var(--card);border:1px solid var(--bd);padding:8px 14px;border-radius:14px;box-shadow:var(--sh);width:max-content;max-width:100%;text-align:center;font-weight:700;pointer-events:none}
 #resultCub{display:flex;justify-content:center;align-items:center;gap:12px;margin-bottom:10px;font-weight:700}
-#resultCub svg,dialog #cub{width:92px;margin-inline:0}
+
 #resultCub:not(.happy) #head{animation:nod 1s 2}
 #streakBox{display:grid;gap:14px}
 .tg-metrics{flex-wrap:wrap;font-size:19px}
@@ -359,8 +358,6 @@ button.jft-auth-close{min-width:40px;min-height:40px}
 #jft-auth-modal .jft-auth-inp{font-size:16px}
 .cbt-subbar{color:var(--acx)}
 body:has(#jft-auth-modal.open,dialog[open]){overflow:hidden}
-#reward #cub{margin:auto}
-#scene:has(#tora[style*="px"]){z-index:20}
 @media(max-width:740px){#dailyHubBox>div:first-child{gap:8px!important}}
 #cub #coat,#cub #feet,#cub #paw,#cub #wave{transition:transform .22s ease-out}
 .moving #cub #head{animation:none;transform:translateY(-4px) rotate(-4deg)}
@@ -372,8 +369,6 @@ body:has(#jft-auth-modal.open,dialog[open]){overflow:hidden}
 @keyframes ring{from{scale:.65;opacity:.9}to{scale:1.55;opacity:0}}
 
 #homeView :focus-visible{scroll-margin-block:16px calc(105px + env(safe-area-inset-bottom))}
-#cubShadow{transition:opacity .2s}
-#scene.relocated #cubShadow,#scene:has(.flying,.moving) #cubShadow{opacity:0}
 .greeting #wave{animation:hello 1.45s ease-in-out}
 @keyframes hello{
   0%,100%{transform:none}
@@ -406,7 +401,6 @@ body:has(#jft-auth-modal.open,dialog[open]){overflow:hidden}
  #hub.member h1{font-size:26px}
  #hub.member p{font-size:14px;line-height:1.4;margin:10px 0}
  #hub.member .btn{padding:10px 12px;font-size:14px}
- #hub.member #snack{font-size:12px;bottom:-26px;padding:4px}
  #homeStats .mu{font-size:11px}
  .section-scores{grid-template-columns:1fr}
  #dailyHubBox .tg-actions button{flex:1;font-size:13px;padding:8px}
@@ -432,13 +426,6 @@ body:has(#jft-auth-modal.open,dialog[open]){overflow:hidden}
 .tg-links b{color:inherit;background:transparent;min-width:36px}
 .tg-links small{color:inherit}
 #scene .land{pointer-events:none}
-#tora{z-index:2;animation:floatCub 4s ease-in-out infinite}
-#tora:is(.moving,.flying,.groom,.stretch),.relocated #tora{animation:none}
-@keyframes floatCub{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-#askBtn{position:absolute;right:0;bottom:-3%;gap:7px;padding:6px 13px 6px 8px;border-radius:26px;font-size:14px;z-index:3}
-#askBtn svg{width:36px;height:30px;pointer-events:none}
-#scene #snack{bottom:76%;z-index:4}
-#hub.member #snack{bottom:82%}
 #reward .sparkles{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .fire{position:relative;display:grid;place-items:center;margin:0 auto 12px}
 .fire svg{width:76px;animation:flame .85s ease-in-out alternate infinite;transform-origin:50% 90%}
@@ -494,11 +481,6 @@ body button:not(:disabled,#tora):active,.flash-face:active,.kj-chip:active{scale
  .tg-links b{height:32px;font-size:19px}
  .tg-links small{display:none}
  #scene{width:min(95%,342px);margin-bottom:13px}
- #askBtn{right:-2%;bottom:-4%;padding:4px 9px;font-size:12px;gap:4px}
- #askBtn svg{width:29px}
- #hub.member #scene{margin:0 0 46px}
- #hub.member #askBtn{right:50%;translate:50% 0;white-space:nowrap}
- #hub.member #tora{width:78%;left:11%;bottom:3%}
  #vocabPracticeLaunch,#rankLogin,.identity{padding:16px}
  #openVocabPracticeBtn{width:100%}
  #vocabPracticeLaunch .mu{font-size:12px}
@@ -517,18 +499,65 @@ body button:not(:disabled,#tora):active,.flash-face:active,.kj-chip:active{scale
 .practice-paths svg{width:28px;height:28px;stroke:var(--ac);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none}
 .practice-paths small{font-weight:500;font-size:13px;color:var(--mu);line-height:1.5}
 #vocabPracticeBox:has(.tab-btn) [data-say]{color:var(--ac)}
-#hub.member #askBtn{bottom:-6%}
 @media(max-width:740px){
- #hub.member #askBtn{bottom:-48px}
  .practice-paths button{padding:14px}
 }
 
+/* Floating controls are siblings of the transformed page panels. */
+#companion{--edge-gap:clamp(.55rem,1.6vw,2rem);--base:calc(5.6rem + env(safe-area-inset-bottom));--ask:clamp(5.25rem,8vw,6.6rem)}
+#tora,#askBtn{position:fixed;z-index:34;right:var(--edge-gap)}
+#askBtn{bottom:var(--base);width:var(--ask);height:2.4rem;padding:0;border-radius:2rem;font-size:clamp(.78rem,1vw,.9rem);box-shadow:0 .25rem .8rem #162f5530}
+#tora{--size:min(38vw,40vh,calc(clamp(4.1rem,6vw,5.6rem) * var(--zoom,1)));
+  width:var(--size);aspect-ratio:240/236;right:max(0rem,calc(var(--edge-gap) + (var(--ask) - var(--size))/2));
+  bottom:calc(var(--base) + 2.22rem);touch-action:none;user-select:none;cursor:grab;-webkit-touch-callout:none;transition:none}
+#tora.moving{cursor:grabbing}
+#snack{position:fixed;bottom:var(--base);max-width:90vw;z-index:36}
+#homeView,#resultView{padding-bottom:calc(17rem + env(safe-area-inset-bottom))}
+@media(min-width:73rem){#companion{--base:1.5rem}#homeView,#resultView{padding-bottom:8rem}}
+#homeView{width:100%;max-width:70rem;padding-inline:clamp(1rem,3vw,2rem)}
+#brand{width:clamp(6rem,10vw,9rem)}
+.tg-bar{border:0}
+.tg-hero{background:linear-gradient(120deg,var(--card),var(--ac-soft));border:1px solid var(--bd);border-radius:clamp(1.3rem,3vw,2.2rem);padding:clamp(1rem,3.4vw,3.5rem);margin-bottom:clamp(1rem,2vw,2rem);gap:1rem}
+.tg-hero h1 span{color:var(--ac)}
+.studyBadge{display:inline-flex;align-items:center;gap:.5rem;padding:.4rem .8rem;background:#ffdfac;color:#663508;border-radius:2rem;font-weight:800;font-size:.78rem;letter-spacing:.04em;margin-bottom:1rem}
+.studyBadge:before{content:"";background:#d64435;width:.6rem;aspect-ratio:1;border-radius:50%}
+#intro .tg-actions{gap:.55rem;margin-bottom:.65rem}
+#intro .btn{padding:.85rem clamp(.75rem,1.6vw,1.6rem)}
+#studyMenu form{display:flex;align-items:center;justify-content:space-between;flex-direction:row-reverse}
+#studyMenu nav{display:grid;gap:.4rem}
+#studyMenu nav button{display:flex;justify-content:space-between;border:0;border-radius:.8rem;color:var(--tx);background:var(--tint);padding:1rem;font:inherit;font-weight:600}
+#studyMenu nav button:is(:hover,[aria-current]){color:var(--ac);background:var(--ac-soft)}
+.mockHeading,#mockPager{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+#mockTotal,#matches,#pageCount{font-size:clamp(.78rem,1vw,.9rem)}
+#mockProgress{display:block;width:100%;height:.6rem;accent-color:var(--ac);margin-bottom:1.25rem}
+#matches{margin-bottom:.65rem;scroll-margin-top:1rem}
+#mockList{grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:clamp(.75rem,1.4vw,1.2rem)}
+.mockTitle{display:grid;gap:.6rem;font-size:1.06rem}
+.mockTitle>div{justify-content:flex-start!important}
+#mockPager{max-width:23rem;margin:1.25rem auto}
+#mockPager button:disabled{opacity:.5;cursor:default}
+@keyframes riseIn{from{opacity:.55;translate:0 .8rem}to{opacity:1;translate:0 0}}
+@media(prefers-reduced-motion:no-preference){
+ #homeView .revealed,#resultView .revealed,.studyBadge{animation:riseIn .38s ease-out}
+ .stat-box b,.pill,.tg-links b{display:inline-block;transition:scale .2s,color .2s}
+ .tg-links b{display:grid}
+ .stat-box:hover b,.mock-card:hover .pill,.tg-links button:hover b{scale:1.06}
+}
+@media(max-width:740px){
+ #hub:not(.member) #scene{width:min(55vw,14rem);margin:0 auto}
+ #hub.member .tg-hero{padding-inline:1rem}
+ #intro h1{font-size:clamp(1.75rem,8vw,2.5rem)}
+ #intro .btn{font-size:clamp(.8rem,3.5vw,.95rem)}
+ #intro p{font-size:.96rem;margin:.7rem auto}
+ #intro .studyBadge{margin-bottom:.65rem}
+ .tg-hero{gap:.5rem}
+}
+@media print{#companion{display:none}}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap">
 <meta name="turnstile-site-key" content="1x00000000000000000000AA">
 <meta name="tora-worker" content="">
 <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/motion@12.23.12/dist/motion.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.4/dist/confetti.browser.min.js"></script>
@@ -539,7 +568,7 @@ body button:not(:disabled,#tora):active,.flash-face:active,.kj-chip:active{scale
 <div id="homeView" class="wrap">
   <header class="tg-bar">
     <button id="brand" aria-label="ToraGo Home" data-page="hub"><img src="images/torago-logo.png" width="1536" height="1024" alt="ToraGo" fetchpriority="high" draggable="false"><span id="tora-seal" aria-hidden="true"></span></button>
-    <div class="tg-actions"><button id="themeBtn" class="btn sec">Theme</button><button class="btn" id="account" data-auth="signin">Login</button></div>
+    <div class="tg-actions"><button id="menuBtn" class="btn sec" aria-haspopup="dialog" aria-controls="studyMenu">☰ Menu</button><button class="btn" id="account" data-auth="signin">Login</button></div>
   </header>
     <div id="resumeExamBanner" class="card hide" style="margin-bottom:14px;border:2px solid var(--ac);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
     <div>
@@ -555,11 +584,13 @@ body button:not(:disabled,#tora):active,.flash-face:active,.kj-chip:active{scale
   <section id="hub" class="tg-panel">
     <div class="tg-hero">
       <div id="intro">
-        <h1>Japan-er pothe,<br>Tora-r sathe!</h1>
-        <p>48 ta JFT-Basic mock theke practice koro. Bangla explanation diye bhul bujho, ar roj ektu kore Kanji shekho.</p>
-        <div class="tg-actions"><button class="btn" data-auth="signup">Sign up free</button><button class="btn sec" data-page="mocks">Try a mock</button></div>
+        <span class="studyBadge">JFT-Basic · A2</span>
+        <h1>Japan-er pothe,<br><span>Tora-r sathe!</span></h1>
+        <p>48 ta mock test diye exam-er prostuti nao. Protita bhul bujho Bangla explanation diye.</p>
+        <div class="tg-actions"><button class="btn" data-auth="signup">Sign up free</button><button class="btn sec" data-page="mocks">Try a mock →</button></div>
+        <small class="mu">Login charai free mock dite paro.</small>
       </div>
-      <div id="welcome" hidden><h1 id="hello">Ajker practice</h1><p id="tip"></p><button class="btn" id="dailyAction">Start Today's 20</button></div>
+      <div id="welcome" hidden><span class="studyBadge">Daily practice</span><h1 id="hello">Ajker practice</h1><p id="tip"></p><button class="btn" id="dailyAction">Start Today's 20</button></div>
       <div id="scene">
         <svg class="land" viewBox="0 0 420 300" aria-hidden="true">
           <circle cx="210" cy="150" r="142" fill="#d5e6ff"/>
@@ -569,10 +600,122 @@ body button:not(:disabled,#tora):active,.flash-face:active,.kj-chip:active{scale
           <path fill="#739fdd" d="M199 263q106-122 221-57l-5 48z"/>
           <path fill="#4574bf" d="M12 247q76-75 213-13t178 3l-7 27H13z"/>
           <ellipse cx="210" cy="262" rx="198" ry="17" fill="#bed5f7"/>
-          <ellipse id="cubShadow" cx="210" cy="264" rx="100" ry="10" fill="#8aafe2"/>
+          <path d="M74 269Q206 249 336 269" fill="#85ade5"/>
+          <g fill="#e54d39" stroke="#193858" stroke-width="4" stroke-linejoin="round">
+            <path d="M154 113h17l-5 149h-21zm95 0h17l9 149h-21z"/>
+            <path d="M131 141h158v12H131zM201 108h18v33h-18z"/>
+            <path d="M110 94Q210 114 310 94l-9 18q-91 16-182 0z"/>
+            <path fill="#193858" d="M99 84q111 22 222 0l-9 12q-102 21-204 0zm44 161h25v19h-25zm109 0h25v19h-25z"/>
+          </g>
+          <path d="M175 55q8-3 14 4 4-10 13-10m18 24q6-3 11 1 2-7 9-9" fill="none" stroke="#355582" stroke-width="3" stroke-linecap="round"/>
+          <path d="M190 261h40m-35-11h30m-24-11h18" stroke="white" stroke-width="5" stroke-linecap="round"/>
           <g stroke="white" stroke-width="8" stroke-linecap="round"><path d="M35 85h58m-35-13h42m215 42h57m-16-14h26"/></g>
         </svg>
-        <button id="tora" aria-label="Pet Tora. Press Enter to pet or use arrow keys to move." title="Swipe 3 seconds to pet, hold to drag, or use arrow keys"><svg viewBox="0 0 240 236" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" id="cub" stroke="#182f50" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="#ff9337">
+      </div>
+    </div>
+    <div id="streakBox" class="card" hidden></div>
+    <div class="tg-links">
+      <button data-page="practice"><b lang="ja">語</b><span>Free practice<small>Vocab &amp; Kanji flashcards</small></span></button>
+      <button data-page="mocks"><b>48</b><span>CBT mocks<small>Listening, reading &amp; more</small></span></button>
+      <button data-page="rank"><b><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M6 3h12v6a6 6 0 0 1-12 0ZM6 5H2q0 7 5 7m11-7h4q0 7-5 7m-5 3v6m-5 0h10"/></svg></b><span>Top 50<small>Daily streak &amp; XP ranking</small></span></button>
+    </div>
+    <div id="progressPanel" hidden>
+    <h2>Mock progress</h2>
+      <div class="stats-grid" id="homeStats">
+    <div class="stat-box"><b id="stDone">0</b><span class="mu">Completed</span></div>
+    <div class="stat-box"><b id="stPass">0</b><span class="mu">Passed (200+)</span></div>
+    <div class="stat-box"><b id="stAvg">—</b><span class="mu">Avg Score</span></div>
+    <div class="stat-box"><b id="stBest">—</b><span class="mu">Best Score</span></div>
+  </div>
+
+  <div id="dailyHubBox" class="card" style="margin-bottom:14px"></div>
+
+
+    </div>
+  </section>
+  <section id="profile" class="tg-panel" hidden><h2>Profile &amp; settings</h2>
+    <div class="identity"><img id="profilePhoto" alt="" hidden><span id="profileLetter" aria-hidden="true">語</span><div><strong id="profileName">Guest learner</strong><small id="profileHandle">Login to sync your practice</small></div></div>
+    <div class="tg-actions"><button class="btn" id="editProfile" data-auth="signin">Login / Sign up</button><button id="themeBtn" class="btn sec">Theme</button><button class="btn sec" id="backupBtn">Backup / Restore</button></div>
+      <div class="card" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+    <div style="flex:1;min-width:200px">
+      <label for="stuNameIn" class="mu" style="display:block;margin-bottom:4px">Candidate Name (Certificate-er jonno)</label>
+      <input id="stuNameIn" placeholder="Tomar nam lekho (e.g. Rahim Ahmed)">
+    </div>
+    <button type="button" class="btn warn hide" id="mistakeBankBtn" style="align-self:flex-end">📓 Mistake Notebook (<span id="mistakeCnt">0</span>)</button>
+  </div>
+
+
+    <div class="tg-actions"><button class="btn sec" id="resetCub">Reset Tora size &amp; position</button></div>
+  </section>
+  <section id="practice" class="tg-panel" hidden><h2>Free practice</h2>
+      <div id="vocabPracticeLaunch" class="card" style="margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+    <div>
+      <span class="book-mark" lang="ja">あ</span><strong>Vocab &amp; Kanji</strong>
+      <div class="mu" style="font-size:12px">Books X, Y, Z &amp; ZZ • Flashcards and quizzes</div>
+    </div>
+    <button type="button" class="btn" id="openVocabPracticeBtn">Open Practice</button>
+  </div>
+
+    <div class="practice-paths">
+      <button onclick="startDailyKanji10()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v17H4zM8 2v4m8-4v4M4 9h16M9 15l2 2 4-5"/></svg>Daily Kanji<small>10 questions • Reading and usage</small></button>
+      <button data-guide><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q8 3 2 5v15q6-2 10 1 4-3 10-1V5q-6-2-10 1v15"/></svg>Reading guide<small>Coupons and notices • Step by step</small></button>
+    </div>
+    <div id="vocabPracticeBox" class="card hide"></div>
+  </section>
+  <section id="rank" class="tg-panel" hidden>
+    <h2>Top 50 learners</h2>
+    <div class="tg-actions"><button class="tab-btn sel" data-period="weekly">Weekly</button><button class="tab-btn" data-period="all">All-time</button></div>
+    <p class="mu">Streak first, then XP. Weekly ranking starts on Monday.</p>
+    <div id="rankLogin" hidden><h3>Find your rank</h3><p>Login kore nijer streak ar XP compare koro.</p><button class="btn" data-auth="signin">Login</button></div>
+    <div id="leaders" aria-live="polite"></div><div id="myRank" hidden></div>
+  </section>
+  <section id="mocks" class="tg-panel" hidden><div class="mockHeading"><h2>Mock tests</h2><strong id="mockTotal"></strong></div>
+    <progress id="mockProgress" aria-label="Full CBT mocks completed" max="48" value="0"></progress>
+      <div class="filter-row" id="arenaSwitchRow" style="margin-bottom:8px">
+    <button type="button" class="tab-btn sel" data-arena="main">Full CBT</button>
+    <button type="button" class="tab-btn" data-arena="reading">Reading</button>
+    <button type="button" class="tab-btn" data-arena="expression">Expression</button>
+    <button type="button" class="tab-btn" data-arena="listening">Listening</button>
+    <button type="button" class="tab-btn" data-arena="kanji">Kanji</button>
+    <button type="button" class="tab-btn" data-arena="kanji_book">Kanji books</button>
+    <button type="button" class="tab-btn" data-arena="reading_guide">Reading guide</button>
+  </div>
+
+  <details id="filters"><summary>Search &amp; filters</summary><div class="filter-row" id="statusFilterRow">
+    <button type="button" class="tab-btn sel" data-f="all">All Mocks</button>
+    <button type="button" class="tab-btn" data-f="todo">Unattempted</button>
+    <button type="button" class="tab-btn" data-f="done">Completed</button>
+    <button type="button" class="tab-btn" data-f="pass">Passed</button>
+    <button type="button" class="btn" id="randomMockBtn" style="padding:7px 13px;font-size:13px">🎲 Random Mock</button>
+    <input id="searchMockIn" aria-label="Search mock tests" placeholder="Search mock (e.g. Mock, 25, 48)..." style="flex:1;min-width:170px;padding:7px 12px">
+  </div>
+  <div class="filter-row" id="tierFilterRow" style="margin-top:-4px">
+    <span class="mu" style="font-size:12px;font-weight:700">Difficulty Tier:</span>
+    <button type="button" class="tab-btn sel" data-t="all">All Tiers</button>
+    <button type="button" class="tab-btn" data-t="easy">🟢 Easy</button>
+    <button type="button" class="tab-btn" data-t="medium">🟡 Medium</button>
+    <button type="button" class="tab-btn" data-t="hard">🔴 Hard</button>
+  </div>
+
+  </details><div id="kanjiBookBox" class="card hide" style="margin-bottom:14px"></div>
+  <div id="readingGuideBox" class="card hide" style="margin-bottom:14px"></div>
+  <div id="matches" class="mu" aria-live="polite"></div>
+  <div id="mockList" class="mock-grid"><div class="mu">Loading mocks...</div></div>
+  <nav id="mockPager" aria-label="Mock pages" hidden>
+    <button class="btn sec" id="prevMocks">‹ Prev</button><strong id="pageCount"></strong><button class="btn sec" id="nextMocks">Next ›</button>
+  </nav>
+  </section>
+  <nav id="dock" aria-label="Study">
+    <button data-page="hub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 3l9 7v11h-6v-7H9v7H3Z"/></svg>Home</button>
+<button data-page="practice"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q8 3 2 5v15q6-2 10 1 4-3 10-1V5q-6-2-10 1v15"/></svg>Practice</button>
+<button data-page="mocks"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4H4v18h16V4h-3M8 2h8v5H8ZM8 12l3 3 5-5"/></svg>Mocks</button>
+<button data-page="rank"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h5v12H4ZM9 3h6v18H9ZM15 13h5v8h-5Z"/></svg>Top 50</button>
+<button data-page="profile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21a8 7 0 0 1 16 0Z"/></svg>Profile</button>
+
+  </nav>
+</div>
+<aside id="companion" aria-label="Tora">
+        <button id="tora" aria-label="Pet Tora. Press Enter to pet or use arrow keys to move." title="Swipe 1.5 seconds to pet, hold to drag, pinch to resize, or use arrow keys"><svg viewBox="0 0 240 236" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" id="cub" stroke="#182f50" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="#ff9337">
 <g id="tail"><path d="M167 193Q216 223 220 163Q217 146 208 159Q209 194 172 177Z"/><path d="M206 179l12 6m-21 3 5 12m8-40 8 2" stroke-width="6"/></g>
 <g id="coat">
 <g id="feet"><ellipse cx="83" cy="210" rx="23" ry="15"/><ellipse cx="157" cy="210" rx="23" ry="15"/><path d="M74 222v-6m10 8v-7m72 7v-7m10 5v-6"/></g>
@@ -602,106 +745,20 @@ body button:not(:disabled,#tora):active,.flash-face:active,.kj-chip:active{scale
 <g id="brush" transform="rotate(-23 65 180)"><path stroke="#7f4b2a" stroke-width="8" d="M64 202v-54"/><path fill="#182f50" d="M64 151q-15-8 0-29 15 24 0 29"/></g>
 </svg>
 </button>
-        <button id="askBtn" class="btn"><svg viewBox="20 8 200 158" aria-hidden="true" stroke="#182f50" stroke-width="4" fill="#ff9337" stroke-linejoin="round" stroke-linecap="round"><use href="#head"/></svg>Ask Tora</button>
+        <button id="askBtn" class="btn">Ask Tora</button>
         <output id="snack" hidden></output>
-      </div>
-    </div>
-    <div id="streakBox" class="card" hidden></div>
-    <div class="tg-links">
-      <button data-page="practice"><b lang="ja">語</b><span>Free practice<small>Vocab &amp; Kanji flashcards</small></span></button>
-      <button data-page="mocks"><b>48</b><span>CBT mocks<small>Listening, reading &amp; more</small></span></button>
-      <button data-page="rank"><b><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M6 3h12v6a6 6 0 0 1-12 0ZM6 5H2q0 7 5 7m11-7h4q0 7-5 7m-5 3v6m-5 0h10"/></svg></b><span>Top 50<small>Daily streak &amp; XP ranking</small></span></button>
-    </div>
-    <div id="progressPanel" hidden>
-    <h2>Mock progress</h2>
-      <div class="stats-grid" id="homeStats">
-    <div class="stat-box"><b id="stDone">0</b><span class="mu">Completed</span></div>
-    <div class="stat-box"><b id="stPass">0</b><span class="mu">Passed (200+)</span></div>
-    <div class="stat-box"><b id="stAvg">—</b><span class="mu">Avg Score</span></div>
-    <div class="stat-box"><b id="stBest">—</b><span class="mu">Best Score</span></div>
-  </div>
-
-  <div id="dailyHubBox" class="card" style="margin-bottom:14px"></div>
-
-
-    </div>
-  </section>
-  <section id="profile" class="tg-panel" hidden><h2>Profile &amp; settings</h2>
-    <div class="identity"><img id="profilePhoto" alt="" hidden><span id="profileLetter" aria-hidden="true">語</span><div><strong id="profileName">Guest learner</strong><small id="profileHandle">Login to sync your practice</small></div></div>
-    <div class="tg-actions"><button class="btn" id="editProfile" data-auth="signin">Login / Sign up</button><button class="btn sec" id="backupBtn">Backup / Restore</button></div>
-      <div class="card" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
-    <div style="flex:1;min-width:200px">
-      <label for="stuNameIn" class="mu" style="display:block;margin-bottom:4px">Candidate Name (Certificate-er jonno)</label>
-      <input id="stuNameIn" placeholder="Tomar nam lekho (e.g. Rahim Ahmed)">
-    </div>
-    <button type="button" class="btn warn hide" id="mistakeBankBtn" style="align-self:flex-end">📓 Mistake Notebook (<span id="mistakeCnt">0</span>)</button>
-  </div>
-
-
-  </section>
-  <section id="practice" class="tg-panel" hidden><h2>Free practice</h2>
-      <div id="vocabPracticeLaunch" class="card" style="margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
-    <div>
-      <span class="book-mark" lang="ja">あ</span><strong>Vocab &amp; Kanji</strong>
-      <div class="mu" style="font-size:12px">Books X, Y, Z &amp; ZZ • Flashcards and quizzes</div>
-    </div>
-    <button type="button" class="btn" id="openVocabPracticeBtn">Open Practice</button>
-  </div>
-
-    <div class="practice-paths">
-      <button onclick="startDailyKanji10()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v17H4zM8 2v4m8-4v4M4 9h16M9 15l2 2 4-5"/></svg>Daily Kanji<small>10 questions • Reading and usage</small></button>
-      <button data-guide><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q8 3 2 5v15q6-2 10 1 4-3 10-1V5q-6-2-10 1v15"/></svg>Reading guide<small>Coupons and notices • Step by step</small></button>
-    </div>
-    <div id="vocabPracticeBox" class="card hide"></div>
-  </section>
-  <section id="rank" class="tg-panel" hidden>
-    <h2>Top 50 learners</h2>
-    <div class="tg-actions"><button class="tab-btn sel" data-period="weekly">Weekly</button><button class="tab-btn" data-period="all">All-time</button></div>
-    <p class="mu">Streak first, then XP. Weekly ranking starts on Monday.</p>
-    <div id="rankLogin" hidden><h3>Find your rank</h3><p>Login kore nijer streak ar XP compare koro.</p><button class="btn" data-auth="signin">Login</button></div>
-    <div id="leaders" aria-live="polite"></div><div id="myRank" hidden></div>
-  </section>
-  <section id="mocks" class="tg-panel" hidden><h2>Mock tests</h2>
-      <div class="filter-row" id="arenaSwitchRow" style="margin-bottom:8px">
-    <button type="button" class="tab-btn sel" data-arena="main">Full CBT</button>
-    <button type="button" class="tab-btn" data-arena="reading">Reading</button>
-    <button type="button" class="tab-btn" data-arena="expression">Expression</button>
-    <button type="button" class="tab-btn" data-arena="listening">Listening</button>
-    <button type="button" class="tab-btn" data-arena="kanji">Kanji</button>
-    <button type="button" class="tab-btn" data-arena="kanji_book">Kanji books</button>
-    <button type="button" class="tab-btn" data-arena="reading_guide">Reading guide</button>
-  </div>
-
-  <details id="filters"><summary>Search &amp; filters</summary><div class="filter-row" id="statusFilterRow">
-    <button type="button" class="tab-btn sel" data-f="all">All Mocks</button>
-    <button type="button" class="tab-btn" data-f="todo">Unattempted</button>
-    <button type="button" class="tab-btn" data-f="done">Completed</button>
-    <button type="button" class="tab-btn" data-f="pass">Passed</button>
-    <button type="button" class="btn" id="randomMockBtn" style="padding:7px 13px;font-size:13px">🎲 Random Mock</button>
-    <input id="searchMockIn" aria-label="Search mock tests" placeholder="Search mock (e.g. Mock 1, 25, 50)..." style="flex:1;min-width:170px;padding:7px 12px">
-  </div>
-  <div class="filter-row" id="tierFilterRow" style="margin-top:-4px">
-    <span class="mu" style="font-size:12px;font-weight:700">Difficulty Tier:</span>
-    <button type="button" class="tab-btn sel" data-t="all">All Tiers</button>
-    <button type="button" class="tab-btn" data-t="easy">🟢 Easy</button>
-    <button type="button" class="tab-btn" data-t="medium">🟡 Medium</button>
-    <button type="button" class="tab-btn" data-t="hard">🔴 Hard</button>
-  </div>
-
-  </details><div id="kanjiBookBox" class="card hide" style="margin-bottom:14px"></div>
-  <div id="readingGuideBox" class="card hide" style="margin-bottom:14px"></div>
-  <div id="mockList" class="mock-grid"><div class="mu">Loading mocks...</div></div>
-  </section>
-  <nav id="dock" aria-label="Study">
-    <button data-page="hub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 3l9 7v11h-6v-7H9v7H3Z"/></svg>Home</button>
-<button data-page="practice"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q8 3 2 5v15q6-2 10 1 4-3 10-1V5q-6-2-10 1v15"/></svg>Practice</button>
-<button data-page="mocks"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4H4v18h16V4h-3M8 2h8v5H8ZM8 12l3 3 5-5"/></svg>Mocks</button>
-<button data-page="rank"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h5v12H4ZM9 3h6v18H9ZM15 13h5v8h-5Z"/></svg>Top 50</button>
-<button data-page="profile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21a8 7 0 0 1 16 0Z"/></svg>Profile</button>
-
+</aside>
+<dialog id="studyMenu" aria-labelledby="menuHeading">
+  <form method="dialog"><button class="btn sec" aria-label="Close menu">×</button><h2 id="menuHeading">Menu</h2></form>
+  <nav aria-label="Main sections">
+    <button data-page="hub">Home</button>
+    <button data-page="practice">Free practice</button>
+    <button data-page="mocks">Mock tests <small>48 CBT</small></button>
+    <button data-page="rank">Top 50</button>
+    <button data-page="profile">Profile &amp; Settings</button>
   </nav>
-</div>
-<dialog id="reward"><div class="fire" aria-hidden="true"><svg viewBox="0 0 80 96"><path fill="#ff7818" d="M42 2C46 28 70 29 66 52Q73 49 74 38C91 84 51 104 21 90Q-6 77 8 39Q10 53 19 54C12 28 38 24 42 2Z"/><path fill="#ffcf38" d="M42 37C44 52 68 63 54 83C39 104 13 80 27 62Q28 68 33 68C29 52 40 50 42 37Z"/></svg></div><h2 id="rewardTitle"></h2><p>Kal abar practice koro!</p><button class="btn" onclick="this.closest('dialog').close()">Continue</button></dialog>
+</dialog>
+<dialog id="reward"><svg viewBox="0 0 240 236" width="92" aria-hidden="true"><use href="#cub"/></svg><div class="fire" aria-hidden="true"><svg viewBox="0 0 80 96"><path fill="#ff7818" d="M42 2C46 28 70 29 66 52Q73 49 74 38C91 84 51 104 21 90Q-6 77 8 39Q10 53 19 54C12 28 38 24 42 2Z"/><path fill="#ffcf38" d="M42 37C44 52 68 63 54 83C39 104 13 80 27 62Q28 68 33 68C29 52 40 50 42 37Z"/></svg></div><h2 id="rewardTitle"></h2><p>Kal abar practice koro!</p><button class="btn" onclick="this.closest('dialog').close()">Continue</button></dialog>
 <dialog id="ask"><button class="btn sec" style="float:right" onclick="this.closest('dialog').close()" aria-label="Close">×</button><h2>Ask Tora</h2><p class="mu">JFT-Basic, Kanji, は vs が, te-form</p><form id="askForm"><label for="askText">Tomar proshno</label><textarea id="askText" required maxlength="480" rows="4"></textarea><button class="btn">Ask</button></form><p aria-live="polite" id="reply" aria-live="polite"></p></dialog>
 
 <!-- EXAM VIEW -->
@@ -1064,6 +1121,15 @@ function toast(m){
 
 function isMainMockId(id){return /^m\d+/.test(String(id||''));}
 
+let mockPage=0, lastQuery='';
+const pageSize=6;
+function turnPage(step){
+  mockPage+=step;
+  renderHome();
+  $('matches').scrollIntoView({block:'start',behavior:'instant'});
+}
+$('prevMocks').onclick=()=>turnPage(-1);
+$('nextMocks').onclick=()=>turnPage(1);
 function renderHome(){
   const st=loadState(),resMap=st.results||{},mistakes=st.mistakes||{};
   $('stuNameIn').value=st.name||'';
@@ -1088,6 +1154,12 @@ function renderHome(){
   $('kanjiBookBox').classList.toggle('hide',!isBookArena);
   $('readingGuideBox').classList.toggle('hide',!isGuideArena);
   $('mockList').classList.toggle('hide',isBookArena||isGuideArena);
+  const completed=mockIndex.filter(m=>resMap[m.id]).length;
+  $('mockTotal').textContent=completed+' / '+(mockIndex.length||48)+' CBT completed';
+  $('mockProgress').max=mockIndex.length||48;
+  $('mockProgress').value=completed;
+  $('mockPager').hidden=true;
+  $('matches').hidden=isBookArena||isGuideArena;
   if(isBookArena){renderKanjiBookArena();return;}
   if(isGuideArena){renderReadingGuideArena();return;}
 
@@ -1107,11 +1179,21 @@ function renderHome(){
     const bFree=(UNLOCK_ALL||activeFree.has(b.id))?0:1;
     return aFree-bFree;
   });
+  const query=JSON.stringify([curArena,curFilter,curTier,qStr]);
+  if(query!==lastQuery){mockPage=0;lastQuery=query}
+  const pages=Math.ceil(list.length/pageSize);
+  mockPage=Math.max(0,Math.min(mockPage,pages-1));
+  const first=mockPage*pageSize;
+  $('matches').textContent=list.length?'Showing '+(first+1)+'–'+Math.min(first+pageSize,list.length)+' of '+list.length:'';
+  $('mockPager').hidden=pages<=1;
+  $('prevMocks').disabled=mockPage===0;
+  $('nextMocks').disabled=mockPage>=pages-1;
+  $('pageCount').textContent='Page '+(mockPage+1)+' of '+pages;
   if(!list.length){
     $('mockList').innerHTML='<div class="card mu">Kono mock test pawa jayni.</div>';
     return;
   }
-  $('mockList').innerHTML=list.map(m=>{
+  $('mockList').innerHTML=list.slice(first,first+pageSize).map(m=>{
     const r=resMap[m.id];
     const isLocked=!UNLOCK_ALL&&!activeFree.has(m.id);
     const t=m.tier||'medium';
@@ -1128,8 +1210,8 @@ function renderHome(){
           ? `<span>🈷️ Mixed Reading+Usage</span><span>📝 ${m.totalQ} Qs</span><span>⏱ ${m.timeMin||20} min</span>`
           : `<span>📝 ${m.totalQ} Qs</span><span>⏱ ${m.timeMin||60} min</span><span>🎧 ${m.listenQ||12} Audio Qs</span>`));
     return `<div class="mock-card${r?' done':''}"${isLocked?' style="opacity:.68"':''}>
-      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
-        <strong style="font-size:16px">${esc(m.title)}</strong>
+      <div class="mockTitle">
+        <strong>${esc(m.title)}</strong>
         <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">
           <span class="pill ${tCls}">${esc(tLabel)}</span>
           ${badge}
@@ -3019,7 +3101,7 @@ function recordHabitActivity(points,repair=false,kanji=0){
   if(fresh)requestAnimationFrame(()=>celebrate(h.streak));
 }
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-const cubButton=$('tora'),cub=$('cub');
+const cubButton=$('tora');
 let page='hub',view='homeView',smooth,hearts=null,period='weekly',rankingRequest=0;
 function renderStreak(){
   const h=loadHabit(),td=todayStr(),start=weekStart(td);
@@ -3089,7 +3171,7 @@ function celebrate(n){
   if(view==='examView')return;
   stopFlight();
   const title=$('rewardTitle');
-  $('reward').insertBefore(cub,$('reward').firstChild);
+
   $('reward').classList.add('happy');
   $('reward').showModal();
   const draw=k=>title.textContent=k+' day'+(k===1?'':'s')+' in a row!';
@@ -3108,11 +3190,6 @@ function celebrate(n){
   }
   burst();
 }
-function moveCub(){
-  const host=view==='resultView'?$('resultCub'):cubButton;
-  host.prepend(cub);
-}
-$('reward').onclose=moveCub;
 function toraResult(pass){
   $('resultCub').classList.toggle('happy',pass);
   $('resultMessage').textContent=pass?'Yatta! Darun korecho!':'Bhul-gulo dekhe abar try koro.';
@@ -3127,13 +3204,14 @@ function toraView(id){
     stopFlight();
     $('snack').hidden=true;
   }
-  moveCub();
+  $('companion').hidden=id==='examView';
+  if(id!=='examView')requestAnimationFrame(placeCub);
   if(id==='resultView'){
     $('resultCub').classList.toggle('happy',lastResult?.score>=200);
     $('resultMessage').textContent='Review your answers';
   }
   if(id==='examView'){rgStopAudio();hideKjPop();document.querySelectorAll('.toast').forEach(el=>el.remove())}
-  if(id==='homeView')requestAnimationFrame(placeCub);
+
   requestAnimationFrame(refreshReveals);
   setScroll();
 }
@@ -3141,20 +3219,21 @@ function setScroll(){
   smooth?.destroy();smooth=null;
   if(view==='homeView'&&!reduced.matches&&window.Lenis){
     smooth=new Lenis({autoRaf:true,anchors:true,prevent:node=>!!node.closest?.('dialog,.modal-bg,#jft-auth-modal,.kj-pop,textarea,select')});
-    if(window.ScrollTrigger)smooth.on('scroll',ScrollTrigger.update);
   }
 }
+$('menuBtn').onclick=()=>$('studyMenu').showModal();
 function choosePage(next){
+  if($('studyMenu').open)$('studyMenu').close();
   if(next!==page){rgStopAudio();hideKjPop();$('snack').hidden=true}
   page=next;
   document.querySelectorAll('.tg-panel').forEach(p=>p.hidden=p.id!==page);
-  document.querySelectorAll('#dock button').forEach(b=>{
+  document.querySelectorAll('#dock button,#studyMenu [data-page]').forEach(b=>{
     if(page===b.dataset.page)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
   });
   if(next==='rank')showRanks();
   if(next==='hub'){renderHome();requestAnimationFrame(placeCub)}
   if(next!=='hub')stopFlight();
-  if(next==='mocks'&&matchMedia('(min-width:741px)').matches)$('filters').open=true;
+
   if(!reduced.matches&&window.Motion?.animate){
     Motion.animate($(page),{opacity:[.65,1],y:[5,0]},{duration:.21});
   }
@@ -3197,88 +3276,96 @@ async function showRanks(){
   if(!box.children.length)box.textContent='No scores yet.';
 }
 
-// Tora stays inside the Home panel, even when moved over the viewport.
-let gesture,flight,snackTimer,petTimer;
-// Read geometry once per gesture. Pointer events only queue a transform.
-function cubBounds(){
-  const r=cubButton.getBoundingClientRect();
-  const [dx,dy]=cubButton.style.translate.split(' ').map(parseFloat);
-  return {left:r.left-(dx||0),top:r.top-(dy||0),width:r.width,height:r.height};
-}
-function positionCub(x,y,base=cubBounds()){
-  const clamp=(v,max)=>Math.min(Math.max(0,v),Math.max(0,max));
-  const left=clamp(x,innerWidth-base.width),top=clamp(y,innerHeight-base.height-$('dock').offsetHeight);
-  if(!base.width||!base.height)return;
-  cubButton.style.translate=(left-base.left)+'px '+(top-base.top)+'px';
-  $('scene').classList.add('relocated');
+// Coordinates are relative to the viewport, independent of the scrolling panels.
+let gesture,flight,snackTimer,petTimer,scale=1,placed=null;
+const fingers=new Map();
+const clamp=(v,max)=>Math.max(0,Math.min(v,max));
+try{
+  const p=JSON.parse(localStorage.getItem('toraPosition'));
+  if(p&&Number.isFinite(p.x)&&Number.isFinite(p.y))placed=p;
+  if(Number.isFinite(p?.scale))scale=Math.max(.75,Math.min(2,p.scale));
+}catch{}
+function positionCub(x,y){
+  const left=clamp(x,innerWidth-cubButton.offsetWidth);
+  const top=clamp(y,innerHeight-cubButton.offsetHeight-$('dock').offsetHeight);
+  cubButton.style.left=left+'px';
+  cubButton.style.top=top+'px';
+  placed={x:left/innerWidth,y:top/innerHeight};
 }
 function saveCubPosition(){
-  const r=cubButton.getBoundingClientRect();
-  if(!r.width)return;
-  localStorage.setItem('toraPosition',JSON.stringify({x:r.left/innerWidth,y:r.top/innerHeight}));
+  localStorage.setItem('toraPosition',JSON.stringify({...placed,scale}));
 }
+function placeCub(){
+  if(gesture)return;
+  if(flight)stopFlight();
+  cubButton.style.setProperty('--zoom',scale);
+  if(placed&&cubButton.offsetWidth)positionCub(placed.x*innerWidth,placed.y*innerHeight);
+  else{
+    cubButton.style.removeProperty('left');
+    cubButton.style.removeProperty('top');
+  }
+}
+$('resetCub').onclick=()=>{
+  placed=null;scale=1;localStorage.removeItem('toraPosition');placeCub();
+};
+addEventListener('resize',placeCub);
 cubButton.onkeydown=e=>{
   const delta={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];
   if(!delta||gesture)return;
-  e.preventDefault();
-  stopFlight();
+  e.preventDefault();stopFlight();
   const r=cubButton.getBoundingClientRect();
   positionCub(r.left+delta[0]*24,r.top+delta[1]*24);
   saveCubPosition();
 };
-function placeCub(){
-  if(!cubButton.offsetWidth||gesture||flight)return;
-  try{
-    const p=JSON.parse(localStorage.getItem('toraPosition'));
-    if(p&&Number.isFinite(p.x)&&Number.isFinite(p.y)&&p.x>=0&&p.y>=0&&p.x<1&&p.y<1){
-      positionCub(p.x*innerWidth,p.y*innerHeight);
-    }
-  }catch{}
+function span(){
+  const [a,b]=fingers.values();
+  return Math.max(1,Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY));
 }
-addEventListener('resize',placeCub);
 cubButton.oncontextmenu=e=>e.preventDefault();
 cubButton.onpointerdown=e=>{
-  if(!e.isPrimary||e.button!==0)return;
+  if(e.button!==0||fingers.size>=2)return;
   stopFlight();
   cubButton.setPointerCapture(e.pointerId);
+  fingers.set(e.pointerId,e);
   const r=cubButton.getBoundingClientRect();
+  if(fingers.size===2){
+    clearTimeout(gesture.timer);
+    cubButton.classList.remove('moving');
+    gesture={pinch:true,start:span(),scale,x:r.left+r.width/2,y:r.top+r.height/2};
+    return;
+  }
   const g=gesture={x:e.clientX,y:e.clientY,dx:e.clientX-r.left,dy:e.clientY-r.top,last:e.timeStamp,total:0};
-  g.timer=setTimeout(()=>{g.drag=true;g.base=cubBounds();cubButton.classList.add('moving')},480);
+  g.timer=setTimeout(()=>{g.drag=true;cubButton.classList.add('moving')},420);
 };
 cubButton.onpointermove=e=>{
   const g=gesture;
-  if(!g||!e.isPrimary)return;
-  if(g.drag){
-    g.x=e.clientX;g.y=e.clientY;
-    if(!g.frame)g.frame=requestAnimationFrame(()=>{
-      g.frame=0;
-      positionCub(g.x-g.dx,g.y-g.dy,g.base);
-    });
+  if(!g||!fingers.has(e.pointerId))return;
+  fingers.set(e.pointerId,e);
+  if(g.pinch){
+    if(fingers.size!==2)return;
+    scale=Math.max(.75,Math.min(2,g.scale*span()/g.start));
+    cubButton.style.setProperty('--zoom',scale);
+    if(placed)positionCub(g.x-cubButton.offsetWidth/2,g.y-cubButton.offsetHeight/2);
     return;
   }
+  if(g.drag){positionCub(e.clientX-g.dx,e.clientY-g.dy);return}
   if(Math.hypot(e.clientX-g.x,e.clientY-g.y)<4)return;
   clearTimeout(g.timer);
   const elapsed=e.timeStamp-g.last;
   g.total=elapsed>350?0:g.total+elapsed;
   g.last=e.timeStamp;g.x=e.clientX;g.y=e.clientY;
-  if(g.total>=3000&&!g.pet){g.pet=true;petCub()}
+  if(g.total>=1500&&!g.pet){g.pet=true;petCub()}
 };
-cubButton.onlostpointercapture=()=>{
-  if(!gesture)return;
+cubButton.onlostpointercapture=e=>{
+  if(!fingers.delete(e.pointerId)||fingers.size)return;
   clearTimeout(gesture.timer);
-  if(gesture.drag){
-    const g=gesture;
-    cancelAnimationFrame(g.frame);
-    positionCub(g.x-g.dx,g.y-g.dy,g.base);
-    saveCubPosition();
-    cubButton.classList.remove('moving');
-    if(!reduced.matches)cub.animate([{scale:'1 .9'},{scale:'1'}],{duration:250});
-  }
+  if(gesture.drag||gesture.pinch)saveCubPosition();
+  cubButton.classList.remove('moving');
   gesture=null;
 };
 cubButton.onclick=e=>{
   if(!e.detail||reduced.matches)petCub();
-  else if(!cubButton.classList.contains('happy'))hint('Swipe 3s to pet • Hold to move',2600);
+  else if(!cubButton.classList.contains('happy'))hint('Swipe 1.5s to pet • Hold to move • Pinch to resize',2600);
 };
 function hint(msg,duration){
   clearTimeout(snackTimer);$('snack').textContent=msg;$('snack').hidden=false;
@@ -3287,13 +3374,13 @@ function hint(msg,duration){
 async function petCub(){
   cubButton.classList.remove('groom','stretch','greeting');
   cubButton.classList.add('happy');
-  clearTimeout(petTimer);petTimer=setTimeout(()=>cubButton.classList.remove('happy'),1700);
+  clearTimeout(petTimer);petTimer=setTimeout(()=>cubButton.classList.remove('happy'),1500);
   const r=cubButton.getBoundingClientRect();
   if(!reduced.matches){
     for(let i=0;i<8;i++){
       const el=document.createElement('span');el.textContent=i%2?'🌸':'❤️';
       el.style.cssText='position:fixed;pointer-events:none;z-index:45;top:'+r.top+'px;left:'+(r.left+r.width/2)+'px';
-      $('hub').append(el);
+      $('companion').append(el);
       el.animate([{transform:'translateY(36px)'},{transform:'translate('+(i-4)*22+'px,-76px)',opacity:0}],{duration:1050,delay:i*45,fill:'both'}).onfinish=()=>el.remove();
     }
   }
@@ -3301,7 +3388,7 @@ async function petCub(){
     const bank=await (await fetch('data/kanji_bank/k01.json')).json();
     const qs=bank.sections.flatMap(s=>s.questions).filter(q=>q.word&&q.cat==='Kanji Reading');
     const q=qs[Math.floor(Math.random()*qs.length)];
-    if(view==='homeView')hint(q.word+' • '+q.opts[q.ans],10000);
+    if(view!=='examView')hint(q.word+' • '+q.opts[q.ans],10000);
   }catch{hint('Ganbatte!',2400)}
 }
 function stopFlight(){
@@ -3311,7 +3398,7 @@ function stopFlight(){
   if(window.gsap)gsap.set(cubButton,{clearProps:'transform'});
 }
 function biteLogo(){
-  if(flight||!window.gsap||reduced.matches||gesture||view!=='homeView'||page!=='hub'||scrollY>10)return;
+  if(placed||flight||!window.gsap||reduced.matches||gesture||view!=='homeView'||page!=='hub'||scrollY>10)return;
   const a=cubButton.getBoundingClientRect(),b=$('tora-seal').getBoundingClientRect();
   cubButton.classList.add('flying');
   flight=gsap.timeline({onComplete:stopFlight})
@@ -3341,7 +3428,6 @@ document.addEventListener('DOMContentLoaded',()=>{
   setScroll();placeCub();
   document.documentElement.classList.toggle('motion-ready',!!window.Motion);
   if(!reduced.matches&&window.gsap&&view==='homeView'){
-    if(window.ScrollTrigger)gsap.registerPlugin(ScrollTrigger);
     cubButton.classList.add('greeting');
     setTimeout(()=>cubButton.classList.remove('greeting'),1500);
     gsap.from('#scene',{opacity:.65,y:16,duration:.48,clearProps:'transform,opacity'});
@@ -3407,25 +3493,24 @@ $('askForm').onsubmit=async e=>{
 };
 choosePage('hub');
 
-// Keep content visible if the animation CDN is offline. Rebuild only the active view.
-let revealTriggers=[],revealFrame;
+// Only animate visible cards once. Content remains readable without JS animation support.
+const reveals='IntersectionObserver' in window?new IntersectionObserver(entries=>{
+  for(const {target,isIntersecting} of entries){
+    if(!isIntersecting)continue;
+    reveals.unobserve(target);
+    if(!reduced.matches)target.classList.add('revealed');
+  }
+},{rootMargin:'0px 0px -3%'}):null;
+let revealFrame;
 function refreshReveals(){
   cancelAnimationFrame(revealFrame);
   revealFrame=requestAnimationFrame(()=>{
-    revealTriggers.forEach(trigger=>trigger.kill());
-    revealTriggers=[];
-    if(reduced.matches||view==='examView'||!window.gsap||!window.ScrollTrigger)return;
+    reveals?.disconnect();
+    if(!reveals||reduced.matches||view==='examView')return;
     const panel=view==='resultView'?$('resultView'):$(page);
-    const items=[...panel.querySelectorAll('.tg-links button,.mock-card,.card,.identity,.cert-card,.rev-item,.rankRow,.rg-card,#rankLogin')].filter(el=>el.offsetWidth&&!el.hasAttribute('data-revealed'));
-    if(!items.length)return;
-    revealTriggers=ScrollTrigger.batch(items,{
-      start:'top 98%',once:true,interval:.06,batchMax:6,
-      onEnter:batch=>{
-        if(reduced.matches||view==='examView')return;
-        batch.forEach(el=>el.dataset.revealed='');
-        gsap.fromTo(batch,{y:14,opacity:.72},{y:0,opacity:1,duration:.42,ease:'power3.out',stagger:.045,overwrite:'auto',clearProps:'opacity,transform'});
-      }
-    });
+    for(const item of panel.querySelectorAll('.tg-links button,.mock-card,.card,.identity,.cert-card,.rev-item,.rankRow,.rg-card,#rankLogin,.stat-box,.practice-paths button')){
+      if(!item.classList.contains('revealed'))reveals.observe(item);
+    }
   });
 }
 const revealObserver=new MutationObserver(refreshReveals);
