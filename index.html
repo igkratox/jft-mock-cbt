@@ -8,6 +8,9 @@
 <meta property="og:title" content="ToraGo — JFT-Basic Mock &amp; Japanese">
 <meta property="og:description" content="Practice JFT-Basic (A2) Japanese CBT mock tests with realistic listening, reading, kanji, and Bangla explanations.">
 <meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ToraGo — JFT-Basic Mock &amp; Japanese">
+<meta name="twitter:description" content="Practice JFT-Basic (A2) Japanese CBT mock tests with realistic listening, reading, kanji, and Bangla explanations.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='26' fill='%23ffffff'%3EJFT%3C/text%3E%3C/svg%3E">
 <style>
 :root{
@@ -3896,7 +3899,7 @@ document.addEventListener('DOMContentLoaded',refreshReveals);
 (function(){
   const SUPABASE_URL='https://opmccbmknclttftfzpnx.supabase.co';
   const SUPABASE_ANON_KEY='sb_publishable_DfODd8F2utUc2nC3QbaJkg_ZOm0cuXw';
-  const WORKER_URL=document.querySelector('[name=tora-worker]').content; // Set your Cloudflare Worker URL here when deployed
+  const WORKER_URL=document.querySelector('[name=tora-worker]').content.trim().replace(/\/+$/,''); // Blank uses same-origin Worker routes
   if(!window.supabase)return;
   const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
   window.jftSupabase=sb;
@@ -4251,7 +4254,6 @@ document.addEventListener('DOMContentLoaded',refreshReveals);
     const trx_id=modal.querySelector('#jft-pay-trx').value.trim().toUpperCase();
     const method=modal.querySelector('#jft-pay-method').value;
     if(trx_id.length<6){payMsg.textContent='Enter a valid TrxID.';payMsg.className='jft-auth-msg';return;}
-    if(!WORKER_URL){payMsg.textContent='Worker URL not configured yet.';payMsg.className='jft-auth-msg';return;}
     payMsg.textContent='Submitting...';payMsg.className='jft-auth-msg ok';
     const {data:{session}}=await sb.auth.getSession();
     const res=await fetch(WORKER_URL+'/api/payment/submit',{
@@ -4282,7 +4284,7 @@ document.addEventListener('DOMContentLoaded',refreshReveals);
     }
   }
 
-  if(WORKER_URL&&!sessionStorage.getItem('jft_visited')){
+  if(!sessionStorage.getItem('jft_visited')){
     sessionStorage.setItem('jft_visited','1');
     fetch(WORKER_URL+'/api/track',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({event_type:'visit'})}).catch(()=>{});
   }
