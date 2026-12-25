@@ -4314,7 +4314,7 @@ document.addEventListener('DOMContentLoaded',refreshReveals);
   `;
   document.body.appendChild(modal);
 
-  let mode='signin', curUser=null, syncTimer=null;
+  let mode='signin', curUser=null, syncTimer=null, payPoll=null;
   const msgEl=modal.querySelector('#jft-auth-msg');
   const setMsg=(t,ok)=>{msgEl.textContent=t||'';msgEl.className='jft-auth-msg'+(ok?' ok':'');};
 
@@ -4437,7 +4437,7 @@ document.addEventListener('DOMContentLoaded',refreshReveals);
   };
 
   modal.querySelector('#jft-logout-btn').onclick=async()=>{
-    clearTimeout(syncTimer);await pushProgress();await sb.auth.signOut();
+    clearTimeout(syncTimer);clearInterval(payPoll);payPoll=null;await pushProgress();await sb.auth.signOut();
     modal.classList.remove('open');
   };
 
@@ -4530,6 +4530,15 @@ document.addEventListener('DOMContentLoaded',refreshReveals);
     payMsg.textContent=out.status==='approved'?'🎉 Premium Activated!':'⏳ Submitted! Waiting for verification.';
     payMsg.className='jft-auth-msg ok';
     await checkSubscription(curUser.id);
+    clearInterval(payPoll);
+    if(out.status!=='approved'&&!UNLOCK_ALL){
+      let tries=0;const uid=curUser.id;
+      payPoll=setInterval(async()=>{
+        if(curUser?.id!==uid||UNLOCK_ALL||++tries>30){clearInterval(payPoll);payPoll=null;return;}
+        await checkSubscription(uid);
+        if(UNLOCK_ALL){clearInterval(payPoll);payPoll=null;payMsg.textContent='🎉 Premium Activated!';toast('🎉 Lifetime Premium Activated!');}
+      },4000);
+    }
   };
 
   async function checkSubscription(uid){
@@ -4702,7 +4711,7 @@ document.addEventListener('DOMContentLoaded',refreshReveals);
     payBox.style.display='none';appliedCoupon=null;payMsg.textContent='';
     $('jft-pay-price').textContent='299';
     $('jft-open-pay').style.background='#d97706';
-    clearTimeout(syncTimer);
+    clearTimeout(syncTimer);clearInterval(payPoll);payPoll=null;
     curUser=next;
     UNLOCK_ALL=false;window.jftIsPremium=false;window.jftProfile=null;
     modal.classList.remove('open');clearPassword();
