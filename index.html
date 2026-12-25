@@ -2144,114 +2144,8 @@ function renderResult(wrongOnly){
   const pct=r.totQ?Math.round((Number(r.totOk)||0)*100/Number(r.totQ)):0;
   const passed=isMain?r.bandInfo.pass:(pct>=80);
   if(isMain){
-    const meta=getCertMeta();
-    const score=Math.max(10,Math.min(250,Number(r.score)||10));
-    const scorePos=((score-10)/240)*100;
-    const bandTxt=score>=200?'A2.2 (A2)':(score>=175?'A2.1':(score>=145?'A1':'Below A1'));
-    const sexVal=window.toraUid&&meta.sex?meta.sex:'--';
-    const mockLabel=(r.mockId||'').match(/^m0*(\d+)$/i)?`Mock ${RegExp.$1}`:r.title;
-    const dobVal=window.toraUid&&meta.dob?meta.dob:'--';
-    const natVal=window.toraUid&&meta.nationality?meta.nationality:'Bangladesh';
-    const avatar=window.toraUid?window.jftProfile?.avatar:'';
-    const photoHtml=avatar?`<img src="${esc(avatar)}" alt="Face Photo">`:fbAvatarSvg(sexVal);
-    const secLabels=[
-      ['文字と語彙','Script and Vocabulary'],
-      ['会話と表現','Conversation and Expression'],
-      ['聴解','Listening Comprehension'],
-      ['読解','Reading Comprehension']
-    ];
-    $('certContainer').innerHTML=`<div class="jft-sheet">
-      <div class="jft-sheet-head">
-        <div>
-          <div style="font-size:19px;font-weight:900;letter-spacing:.4px;color:#111827">JFT-Basic <span style="font-size:10px;font-weight:700;color:#0f766e;background:#ccfbf1;padding:2px 6px;border-radius:4px;vertical-align:middle">MOCK CBT</span></div>
-          <div style="font-size:9.5px;color:#4b5563">日本語基礎テスト 模擬試験</div>
-        </div>
-        <img src="images/torago-logo.png" alt="ToraGo" style="height:40px;width:auto;display:block">
-      </div>
-      <div class="jft-sheet-title">
-        <div style="font-size:17px;font-weight:800;color:#111827">日本語基礎テスト 判定結果通知書</div>
-        <div style="font-size:12px;color:#374151;margin-top:2px">Notification of Assessment Results · ${esc(r.title)}</div>
-      </div>
-      <div class="jft-sheet-box">
-        <h4>受験者情報 / Examinee information</h4>
-        <div class="jft-sheet-grid">
-          <div>
-            <div class="jft-sheet-lbl">・顔写真<br>Face Photo</div>
-            <div class="jft-sheet-photo">${photoHtml}</div>
-          </div>
-          <div>
-            <div class="jft-sheet-lbl">・受験番号<br>Registration Number</div>
-            <div class="jft-sheet-val">${esc(meta.regNo)}</div>
-          </div>
-          <div>
-            <div class="jft-sheet-lbl">・氏名<br>Name</div>
-            <div class="jft-sheet-val">${esc(r.stuName)}</div>
-          </div>
-          <div>
-            <div class="jft-sheet-lbl">・国籍<br>Nationality</div>
-            <div class="jft-sheet-val">${esc(natVal)}</div>
-          </div>
-          <div>
-            <div class="jft-sheet-lbl">・生年月日<br>Date of Birth</div>
-            <div class="jft-sheet-val">${esc(dobVal)}</div>
-          </div>
-          <div>
-            <div class="jft-sheet-lbl">・性別<br>Sex</div>
-            <div class="jft-sheet-val">${esc(sexVal)}</div>
-          </div>
-        </div>
-      </div>
-      <div class="jft-sheet-box">
-        <h4>受験情報 / Test information</h4>
-        <div class="jft-sheet-grid">
-          <div>
-            <div class="jft-sheet-lbl">・受験地<br>Test Location</div>
-            <div class="jft-sheet-val">ToraGo Online CBT</div>
-          </div>
-          <div>
-            <div class="jft-sheet-lbl">・模擬試験<br>Mock Test</div>
-            <div class="jft-sheet-val">${esc(mockLabel)}</div>
-          </div>
-          <div>
-            <div class="jft-sheet-lbl">・受験日<br>Test Date</div>
-            <div class="jft-sheet-val">${esc(r.dateStr)}</div>
-          </div>
-        </div>
-      </div>
-      <div class="jft-sheet-score">
-        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
-          <div>
-            <div style="font-size:15px;font-weight:800">総合得点： <span style="font-size:20px;margin-left:10px">${score}</span></div>
-            <div style="font-size:11px;color:#4b5563">Total Score</div>
-            <div style="font-size:15px;font-weight:800;margin-top:8px">判定結果： <span style="font-size:18px;margin-left:10px;color:${score>=200?'#15803d':'#dc2626'}">${esc(bandTxt)}</span></div>
-            <div style="font-size:11px;color:#4b5563">Assessment Results</div>
-          </div>
-          <div style="font-size:12px;color:#374151;line-height:1.45">
-            <div>得点範囲：10-250<br><span style="font-size:11px;color:#6b7280">Range of Scores</span></div>
-            <div style="margin-top:6px">判定基準点 A1 : 145, A2.1 : 175, A2.2 (A2) : 200<br><span style="font-size:11px;color:#6b7280">Passing Score</span></div>
-          </div>
-        </div>
-        <div class="jft-bar-track">
-          <div class="jft-bar-tick" style="left:0%"><span>10</span></div>
-          <div class="jft-bar-tick" style="left:56.25%"><span>145<br>A1</span></div>
-          <div class="jft-bar-tick" style="left:68.75%"><span>175<br>A2.1</span></div>
-          <div class="jft-bar-tick" style="left:79.17%"><span>200<br>A2.2</span></div>
-          <div class="jft-bar-tick" style="left:100%"><span>250</span></div>
-          <div class="jft-dot" style="left:${scorePos.toFixed(2)}%"><span class="jft-dot-val">${score}</span></div>
-        </div>
-        <div style="margin-top:26px;font-size:13px;font-weight:800">セクション毎の正答率：</div>
-        <div style="font-size:11px;color:#4b5563;margin-bottom:8px">The percentage of correct answers for each section</div>
-        ${r.secRes.map((s,i)=>{
-          const jp=secLabels[i]?.[0]||s.name;
-          const en=secLabels[i]?.[1]||s.name;
-          const p=Math.max(0,Math.min(100,Number(s.pct)||0));
-          return `<div class="jft-sec-row">
-            <div><div style="font-size:12px;font-weight:700">${esc(jp)}</div><div style="font-size:11px;color:#4b5563">${esc(en)} <span style="color:#6b7280">(${Number(s.ok)||0}/${Number(s.q)||0})</span></div></div>
-            <div class="jft-sec-bar"><div class="jft-dot" style="left:${p}%"><span class="jft-dot-val">${p}%</span></div></div>
-          </div>`;
-        }).join('')}
-      </div>
-    </div>`;
+    $('certContainer').innerHTML=`<img id="jftSheetImg" alt="JFT-Basic Result Sheet" style="width:100%;max-width:740px;display:block;margin:0 auto 14px;border-radius:8px;box-shadow:var(--sh);background:#fff">`;
+    buildOfficialSheetCanvas(r).then(c=>{const im=$('jftSheetImg');if(im&&lastResult===r)im.src=c.toDataURL('image/png');});
   }else{
     $('certContainer').innerHTML=`<div class="cert-card">
       <div class="mu" style="letter-spacing:1.5px;font-weight:700;text-transform:uppercase;font-size:11px">Practice & Bank Score Report</div>
@@ -2530,80 +2424,86 @@ $('revWrongBtn').onclick=()=>{$('revWrongBtn').classList.add('sel');$('revAllBtn
 $('resHomeBtn').onclick=()=>{showView('homeView');choosePage('hub')};
 $('retakeBtn').onclick=()=>startExamSession();
 
+async function buildOfficialSheetCanvas(r){
+  const meta=getCertMeta();
+  const score=Math.max(10,Math.min(250,Number(r.score)||10));
+  const bandTxt=score>=200?'A2.2 (A2)':(score>=175?'A2.1':(score>=145?'A1':'Below A1'));
+  const sexVal=window.toraUid&&meta.sex?meta.sex:'--';
+  const mockLabel=(r.mockId||'').match(/^m0*(\d+)$/i)?`Mock ${RegExp.$1}`:r.title;
+  const dobVal=window.toraUid&&meta.dob?meta.dob:'--';
+  const natVal=window.toraUid&&meta.nationality?meta.nationality:'Bangladesh';
+  const avatar=window.toraUid?window.jftProfile?.avatar:'';
+  const W=820,H=1040,dpr=2,c=document.createElement('canvas');c.width=W*dpr;c.height=H*dpr;
+  const ctx=c.getContext('2d');ctx.scale(dpr,dpr);
+  ctx.fillStyle='#ffffff';ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle='#94a3b8';ctx.lineWidth=4;ctx.strokeRect(12,12,W-24,H-24);
+  ctx.fillStyle='#111827';ctx.font='bold 28px system-ui,sans-serif';ctx.fillText('JFT-Basic',40,62);
+  ctx.fillStyle='#0f766e';ctx.font='bold 13px system-ui,sans-serif';ctx.fillText('MOCK CBT',190,59);
+  try{const lg=new Image();lg.src='images/torago-logo.png';await lg.decode();const lh=56,lw=Math.round(lh*(lg.width/lg.height));ctx.drawImage(lg,W-36-lw,22,lw,lh);}catch{ctx.fillStyle='#111827';ctx.font='bold 24px system-ui,sans-serif';ctx.fillText('ToraGo',W-140,58);}
+  ctx.strokeStyle='#cbd5e1';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(36,88);ctx.lineTo(W-36,88);ctx.stroke();
+  ctx.textAlign='center';ctx.fillStyle='#111827';ctx.font='bold 22px system-ui,sans-serif';
+  ctx.fillText('日本語基礎テスト 判定結果通知書',W/2,124);
+  ctx.font='14px system-ui,sans-serif';ctx.fillStyle='#374151';
+  ctx.fillText(`Notification of Assessment Results · ${r.title}`,W/2,148);
+  ctx.textAlign='left';
+  ctx.fillStyle='#e5e7eb';ctx.fillRect(60,172,W-120,175);
+  ctx.fillStyle='#111827';ctx.font='bold 15px system-ui,sans-serif';ctx.fillText('Examinee information',80,198);
+  ctx.fillStyle='#f3f4f6';ctx.fillRect(80,224,74,90);ctx.strokeStyle='#9ca3af';ctx.strokeRect(80,224,74,90);
+  const imgSrc=avatar||('data:image/svg+xml;utf8,'+encodeURIComponent(fbAvatarSvg(sexVal)));
+  try{const im=new Image();im.src=imgSrc;await im.decode();ctx.drawImage(im,80,224,74,90);}catch{}
+  const cols=[[200,226,'Registration Number',meta.regNo],[480,226,'Name',r.stuName],[200,288,'Nationality',natVal],[480,288,'Date of Birth',dobVal],[640,288,'Sex',sexVal]];
+  for(const [x,y,lbl,val] of cols){
+    ctx.fillStyle='#4b5563';ctx.font='12px system-ui,sans-serif';ctx.fillText(lbl,x,y);
+    ctx.fillStyle='#0f172a';ctx.font='bold 15px system-ui,sans-serif';ctx.fillText(String(val),x,y+20,150);
+  }
+  ctx.fillStyle='#e5e7eb';ctx.fillRect(60,362,W-120,98);
+  ctx.fillStyle='#111827';ctx.font='bold 15px system-ui,sans-serif';ctx.fillText('Test information',80,388);
+  ctx.fillStyle='#4b5563';ctx.font='12px system-ui,sans-serif';
+  ctx.fillText('Test Location',80,414);ctx.fillText('Mock Test',320,414);ctx.fillText('Test Date',490,414);
+  ctx.fillStyle='#0f172a';ctx.font='bold 15px system-ui,sans-serif';
+  ctx.fillText('ToraGo Online CBT',80,436);ctx.fillText(mockLabel,320,436);ctx.fillText(r.dateStr,490,436);
+  ctx.strokeStyle='#6b7280';ctx.lineWidth=2;ctx.strokeRect(42,480,W-84,520);
+  ctx.fillStyle='#111827';ctx.font='bold 18px system-ui,sans-serif';ctx.fillText(`Total Score :   ${score}`,68,520);
+  ctx.fillText('Assessment Results :',68,554);
+  ctx.fillStyle=score>=200?'#15803d':'#dc2626';ctx.fillText(bandTxt,260,554);
+  ctx.fillStyle='#374151';ctx.font='13px system-ui,sans-serif';
+  ctx.fillText('Range of Scores : 10-250',370,516);
+  ctx.fillText('Passing Score : A1: 145, A2.1: 175, A2.2 (A2): 200',370,542);
+  const bx=70,bw=W-140,by=618;
+  const grad=ctx.createLinearGradient(bx,0,bx+bw,0);
+  grad.addColorStop(0,'#f9d5e5');grad.addColorStop(.5625,'#ec4899');grad.addColorStop(.6875,'#f59e0b');grad.addColorStop(.7917,'#eab308');grad.addColorStop(1,'#84cc16');
+  ctx.fillStyle=grad;ctx.fillRect(bx,by,bw,14);
+  for(const [v,lbl] of [[10,'10'],[145,'145 (A1)'],[175,'175 (A2.1)'],[200,'200 (A2.2)'],[250,'250']]){
+    const tx=bx+((v-10)/240)*bw;
+    ctx.fillStyle='#111827';ctx.fillRect(tx-1.5,by-5,3,24);
+    ctx.textAlign='center';ctx.font='bold 11px system-ui,sans-serif';ctx.fillText(lbl,tx,by+36);
+  }
+  const sx=bx+((score-10)/240)*bw;
+  ctx.fillStyle='#111827';ctx.font='bold 13px system-ui,sans-serif';ctx.fillText(String(score),sx,by-12);
+  ctx.beginPath();ctx.arc(sx,by+7,9,0,Math.PI*2);ctx.fillStyle='#fff';ctx.fill();ctx.lineWidth=2.5;ctx.strokeStyle='#6b7280';ctx.stroke();
+  ctx.beginPath();ctx.arc(sx,by+7,4.5,0,Math.PI*2);ctx.fillStyle='#f97316';ctx.fill();
+  ctx.textAlign='left';ctx.fillStyle='#111827';ctx.font='bold 14px system-ui,sans-serif';
+  ctx.fillText('The percentage of correct answers for each section:',68,710);
+  const secNames=['Script and Vocabulary','Conversation and Expression','Listening Comprehension','Reading Comprehension'];
+  r.secRes.forEach((s,i)=>{
+    const y=760+i*58,p=Math.max(0,Math.min(100,Number(s.pct)||0));
+    ctx.fillStyle='#111827';ctx.font='bold 13px system-ui,sans-serif';ctx.fillText(`${secNames[i]||s.name} (${Number(s.ok)||0}/${Number(s.q)||0})`,68,y+10);
+    const sbx=310,sbw=W-380;
+    ctx.fillStyle='#d1d5db';ctx.fillRect(sbx,y,sbw,12);
+    const dx=sbx+(p/100)*sbw;
+    ctx.textAlign='center';ctx.fillStyle='#111827';ctx.font='bold 12px system-ui,sans-serif';ctx.fillText(`${p}%`,dx,y-8);
+    ctx.beginPath();ctx.arc(dx,y+6,8,0,Math.PI*2);ctx.fillStyle='#fff';ctx.fill();ctx.lineWidth=2.5;ctx.strokeStyle='#6b7280';ctx.stroke();
+    ctx.beginPath();ctx.arc(dx,y+6,4,0,Math.PI*2);ctx.fillStyle='#f97316';ctx.fill();
+    ctx.textAlign='left';
+  });
+  return c;
+}
+
 $('dlCertBtn').onclick=async()=>{
   const r=lastResult;if(!r)return;
   if(isMainMockId(r.mockId)){
     const meta=getCertMeta();
-    const score=Math.max(10,Math.min(250,Number(r.score)||10));
-    const bandTxt=score>=200?'A2.2 (A2)':(score>=175?'A2.1':(score>=145?'A1':'Below A1'));
-    const sexVal=window.toraUid&&meta.sex?meta.sex:'--';
-    const mockLabel=(r.mockId||'').match(/^m0*(\d+)$/i)?`Mock ${RegExp.$1}`:r.title;
-    const dobVal=window.toraUid&&meta.dob?meta.dob:'--';
-    const natVal=window.toraUid&&meta.nationality?meta.nationality:'Bangladesh';
-    const avatar=window.toraUid?window.jftProfile?.avatar:'';
-    const W=820,H=1040,dpr=2,c=document.createElement('canvas');c.width=W*dpr;c.height=H*dpr;
-    const ctx=c.getContext('2d');ctx.scale(dpr,dpr);
-    ctx.fillStyle='#ffffff';ctx.fillRect(0,0,W,H);
-    ctx.strokeStyle='#94a3b8';ctx.lineWidth=4;ctx.strokeRect(12,12,W-24,H-24);
-    ctx.fillStyle='#111827';ctx.font='bold 28px system-ui,sans-serif';ctx.fillText('JFT-Basic',40,62);
-    ctx.fillStyle='#0f766e';ctx.font='bold 13px system-ui,sans-serif';ctx.fillText('MOCK CBT',190,59);
-    try{const lg=new Image();lg.src='images/torago-logo.png';await lg.decode();const lh=56,lw=Math.round(lh*(lg.width/lg.height));ctx.drawImage(lg,W-36-lw,22,lw,lh);}catch{ctx.fillStyle='#111827';ctx.font='bold 24px system-ui,sans-serif';ctx.fillText('ToraGo',W-140,58);}
-    ctx.strokeStyle='#cbd5e1';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(36,88);ctx.lineTo(W-36,88);ctx.stroke();
-    ctx.textAlign='center';ctx.fillStyle='#111827';ctx.font='bold 22px system-ui,sans-serif';
-    ctx.fillText('日本語基礎テスト 判定結果通知書',W/2,124);
-    ctx.font='14px system-ui,sans-serif';ctx.fillStyle='#374151';
-    ctx.fillText(`Notification of Assessment Results · ${r.title}`,W/2,148);
-    ctx.textAlign='left';
-    ctx.fillStyle='#e5e7eb';ctx.fillRect(60,172,W-120,175);
-    ctx.fillStyle='#111827';ctx.font='bold 15px system-ui,sans-serif';ctx.fillText('Examinee information',80,198);
-    ctx.fillStyle='#f3f4f6';ctx.fillRect(80,224,74,90);ctx.strokeStyle='#9ca3af';ctx.strokeRect(80,224,74,90);
-    const imgSrc=avatar||('data:image/svg+xml;utf8,'+encodeURIComponent(fbAvatarSvg(sexVal)));
-    try{const im=new Image();im.src=imgSrc;await im.decode();ctx.drawImage(im,80,224,74,90);}catch{}
-    const cols=[[200,226,'Registration Number',meta.regNo],[480,226,'Name',r.stuName],[200,288,'Nationality',natVal],[480,288,'Date of Birth',dobVal],[640,288,'Sex',sexVal]];
-    for(const [x,y,lbl,val] of cols){
-      ctx.fillStyle='#4b5563';ctx.font='12px system-ui,sans-serif';ctx.fillText(lbl,x,y);
-      ctx.fillStyle='#0f172a';ctx.font='bold 15px system-ui,sans-serif';ctx.fillText(String(val),x,y+20,150);
-    }
-    ctx.fillStyle='#e5e7eb';ctx.fillRect(60,362,W-120,98);
-    ctx.fillStyle='#111827';ctx.font='bold 15px system-ui,sans-serif';ctx.fillText('Test information',80,388);
-    ctx.fillStyle='#4b5563';ctx.font='12px system-ui,sans-serif';
-    ctx.fillText('Test Location',80,414);ctx.fillText('Mock Test',320,414);ctx.fillText('Test Date',490,414);
-    ctx.fillStyle='#0f172a';ctx.font='bold 15px system-ui,sans-serif';
-    ctx.fillText('ToraGo Online CBT',80,436);ctx.fillText(mockLabel,320,436);ctx.fillText(r.dateStr,490,436);
-    ctx.strokeStyle='#6b7280';ctx.lineWidth=2;ctx.strokeRect(42,480,W-84,520);
-    ctx.fillStyle='#111827';ctx.font='bold 18px system-ui,sans-serif';ctx.fillText(`Total Score :   ${score}`,68,520);
-    ctx.fillText('Assessment Results :',68,554);
-    ctx.fillStyle=score>=200?'#15803d':'#dc2626';ctx.fillText(bandTxt,260,554);
-    ctx.fillStyle='#374151';ctx.font='13px system-ui,sans-serif';
-    ctx.fillText('Range of Scores : 10-250',370,516);
-    ctx.fillText('Passing Score : A1: 145, A2.1: 175, A2.2 (A2): 200',370,542);
-    const bx=70,bw=W-140,by=618;
-    const grad=ctx.createLinearGradient(bx,0,bx+bw,0);
-    grad.addColorStop(0,'#f9d5e5');grad.addColorStop(.5625,'#ec4899');grad.addColorStop(.6875,'#f59e0b');grad.addColorStop(.7917,'#eab308');grad.addColorStop(1,'#84cc16');
-    ctx.fillStyle=grad;ctx.fillRect(bx,by,bw,14);
-    for(const [v,lbl] of [[10,'10'],[145,'145 (A1)'],[175,'175 (A2.1)'],[200,'200 (A2.2)'],[250,'250']]){
-      const tx=bx+((v-10)/240)*bw;
-      ctx.fillStyle='#111827';ctx.fillRect(tx-1.5,by-5,3,24);
-      ctx.textAlign='center';ctx.font='bold 11px system-ui,sans-serif';ctx.fillText(lbl,tx,by+36);
-    }
-    const sx=bx+((score-10)/240)*bw;
-    ctx.fillStyle='#111827';ctx.font='bold 13px system-ui,sans-serif';ctx.fillText(String(score),sx,by-12);
-    ctx.beginPath();ctx.arc(sx,by+7,9,0,Math.PI*2);ctx.fillStyle='#fff';ctx.fill();ctx.lineWidth=2.5;ctx.strokeStyle='#6b7280';ctx.stroke();
-    ctx.beginPath();ctx.arc(sx,by+7,4.5,0,Math.PI*2);ctx.fillStyle='#f97316';ctx.fill();
-    ctx.textAlign='left';ctx.fillStyle='#111827';ctx.font='bold 14px system-ui,sans-serif';
-    ctx.fillText('The percentage of correct answers for each section:',68,710);
-    const secNames=['Script and Vocabulary','Conversation and Expression','Listening Comprehension','Reading Comprehension'];
-    r.secRes.forEach((s,i)=>{
-      const y=760+i*58,p=Math.max(0,Math.min(100,Number(s.pct)||0));
-      ctx.fillStyle='#111827';ctx.font='bold 13px system-ui,sans-serif';ctx.fillText(`${secNames[i]||s.name} (${Number(s.ok)||0}/${Number(s.q)||0})`,68,y+10);
-      const sbx=310,sbw=W-380;
-      ctx.fillStyle='#d1d5db';ctx.fillRect(sbx,y,sbw,12);
-      const dx=sbx+(p/100)*sbw;
-      ctx.textAlign='center';ctx.fillStyle='#111827';ctx.font='bold 12px system-ui,sans-serif';ctx.fillText(`${p}%`,dx,y-8);
-      ctx.beginPath();ctx.arc(dx,y+6,8,0,Math.PI*2);ctx.fillStyle='#fff';ctx.fill();ctx.lineWidth=2.5;ctx.strokeStyle='#6b7280';ctx.stroke();
-      ctx.beginPath();ctx.arc(dx,y+6,4,0,Math.PI*2);ctx.fillStyle='#f97316';ctx.fill();
-      ctx.textAlign='left';
-    });
+    const c=await buildOfficialSheetCanvas(r);
     c.toBlob(blob=>{
       if(!blob)return;
       const a=document.createElement('a');a.href=URL.createObjectURL(blob);
