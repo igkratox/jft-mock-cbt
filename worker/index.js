@@ -204,7 +204,7 @@ export default {
       );
       if (pending.ok && pending.data?.length) {
         const reqRow = pending.data[0];
-        if (reqRow.amount <= parsed.amount) {
+        if (parsed.amount >= Math.max(0, reqRow.amount - 5)) {
           await sbFetch(env, `payment_requests?id=eq.${reqRow.id}`, {
             method: "PATCH",
             body: JSON.stringify({ status: "approved" }),
@@ -260,7 +260,7 @@ export default {
         `sms_logs?trx_id=eq.${encodeURIComponent(trx_id)}&used=eq.false&select=*`
       );
       const sms = smsRes.data?.[0];
-      const autoApproved = Boolean(sms && sms.amount >= finalAmount);
+      const autoApproved = Boolean(sms && sms.amount >= Math.max(0, finalAmount - 5));
 
       const insertRes = await sbFetch(env, "payment_requests", {
         method: "POST",
