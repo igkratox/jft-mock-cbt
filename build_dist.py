@@ -28,6 +28,11 @@ def main():
 
     shutil.copytree(ROOT / "data", DIST / "data")
 
+    for static_name in ("404.html", "robots.txt", "sitemap.xml", "privacy.html", "terms.html", "favicon.png"):
+        src = ROOT / static_name
+        if src.exists():
+            shutil.copy2(src, DIST / static_name)
+
     files = [p for p in DIST.rglob("*") if p.is_file()]
     total_mb = sum(p.stat().st_size for p in files) / 1e6
     print(f"Built {DIST} -> {len(files)} files, {total_mb:.2f} MB (media_base={media_base or 'relative'})")
