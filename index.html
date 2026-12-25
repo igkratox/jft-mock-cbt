@@ -5153,14 +5153,15 @@ document.addEventListener('DOMContentLoaded',refreshReveals);
     clearInterval(resChalTimer);await renderBoard();resChalTimer=setInterval(renderBoard,3000);
   };
 
-  let subWatch=null, subPollBg=null;
-  const stopSubWatch=()=>{clearInterval(subPollBg);subPollBg=null;if(subWatch){try{sb.removeChannel(subWatch);}catch{}subWatch=null;}};
+  let subPollBg=null;
+  const stopSubWatch=()=>{clearInterval(subPollBg);subPollBg=null;};
   const doPing=()=>{
     if(!curUser||document.hidden)return;
     sb.rpc('tora_ping').catch(()=>{});
     if(!UNLOCK_ALL&&view==='homeView')checkSubscription(curUser.id).catch(()=>{});
   };
   document.addEventListener('visibilitychange',doPing);
+  window.addEventListener('focus',doPing);
 
   sb.auth.onAuthStateChange((_event,session)=>{
     const next=session?.user||null;
@@ -5191,10 +5192,7 @@ document.addEventListener('DOMContentLoaded',refreshReveals);
       const {data:lk}=await sb.from('user_profiles').select('is_locked').eq('user_id',next.id).maybeSingle();
       if(curUser?.id===next.id){myLocked=!!lk?.is_locked;updLockBtn();}
       doPing();pingTimer=setInterval(doPing,60000);
-      if(!UNLOCK_ALL){
-        try{subWatch=sb.channel('sub-'+next.id).on('postgres_changes',{event:'*',schema:'public',table:'subscriptions',filter:'user_id=eq.'+next.id},()=>checkSubscription(next.id)).subscribe();}catch{}
-        subPollBg=setInterval(()=>{if(curUser?.id===next.id&&!UNLOCK_ALL&&view==='homeView'&&!document.hidden)checkSubscription(next.id).catch(()=>{});},10000);
-      }
+      subPollBg=setInterval(()=>{if(curUser?.id===next.id&&!UNLOCK_ALL&&view==='homeView'&&!document.hidden)checkSubscription(next.id).catch(()=>{});},5000);
       if(pendingChal){const c=pendingChal;pendingChal='';openChallengeLobby(c);}
       if(page==='profile')window.loadFriends?.();
       if(curUser?.id===next.id)renderHome();
