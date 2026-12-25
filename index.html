@@ -3456,6 +3456,7 @@ function renderStreak(){
   const profile=window.jftProfile;
   const vTick='<span class="v-tick" title="Premium Verified" aria-label="Verified"><svg viewBox="0 0 12 12"><path d="M2.5 6.3 5 8.8 9.6 3.5"/></svg></span>';
   $('profileName').textContent=member?(profile?.name||'Your account'):'Guest learner';
+  $('profileName').classList.toggle('pro-name',!!(member&&UNLOCK_ALL));
   if(member&&UNLOCK_ALL)$('profileName').insertAdjacentHTML('beforeend',vTick);
   $('profileHandle').textContent=member?(profile?.username?'@'+profile.username:'Set your username'):'Login to sync your practice';
   const photo=$('profilePhoto'),hasPhoto=!!(member&&profile?.avatar);
@@ -3789,7 +3790,7 @@ async function showRanks(){
     row.innerHTML='<b></b><strong></strong><span></span>';
     row.firstChild.textContent='#'+entry.pos;
     row.children[1].textContent=entry.learner||'Learner';
-    if(entry.is_pro)row.children[1].insertAdjacentHTML('beforeend',vTick);
+    if(entry.is_pro){row.children[1].classList.add('pro-name');row.children[1].insertAdjacentHTML('beforeend',vTick);}
     row.lastChild.textContent='🔥 '+entry.streak+'   ⚡ '+entry.xp;
     const img=new Image();img.alt='';img.loading='lazy';img.referrerPolicy='no-referrer';
     if(/^https:\/\/|^data:image\/jpeg;base64,/.test(entry.avatar||'')){
@@ -4259,6 +4260,10 @@ document.addEventListener('DOMContentLoaded',refreshReveals);
     .tora-peek .eye{transform-box:fill-box;transform-origin:center;animation:toraBlink 3.4s 1s infinite}
     @keyframes toraPeek{from{transform:translateY(26px) scale(.85);opacity:0}to{transform:translateY(0) scale(1);opacity:1}}
     @keyframes toraBlink{0%,90%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+    .pro-name{display:inline-block;background:linear-gradient(115deg,var(--tx,#f1f5f9) 0%,var(--tx,#f1f5f9) 34%,#ffffff 40%,var(--tx,#f1f5f9) 45%,var(--tx,#f1f5f9) 49%,#bae6fd 54%,var(--tx,#f1f5f9) 60%,var(--tx,#f1f5f9) 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:proSweep 3.2s linear infinite;filter:drop-shadow(0 0 1px rgba(56,189,248,.35))}
+    @keyframes proSweep{0%{background-position:120% 0}100%{background-position:-140% 0}}
+    .pro-spot-bg{position:fixed;inset:0;z-index:9990;background:rgba(2,6,23,.72);backdrop-filter:blur(6px);transition:opacity .45s ease;pointer-events:none}
+    .pro-spot-fg{position:relative;z-index:9995;background:var(--card,#1e293b);padding:6px 12px;border-radius:12px;box-shadow:0 0 30px rgba(56,189,248,.35)}
     .friend-row{display:flex;align-items:center;gap:10px;padding:9px 10px;border:1px solid var(--bd,#cbd5e1);border-radius:11px;background:var(--bg,#f8fafc);cursor:pointer}
     .friend-row img,.uc-av{width:38px;height:38px;border-radius:50%;object-fit:cover;flex:none;background:var(--ac-soft);display:grid;place-items:center;font-weight:700}
     .on-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#22c55e;margin-right:4px;box-shadow:0 0 0 2px rgba(34,197,94,.25)}
@@ -4883,6 +4888,8 @@ document.addEventListener('DOMContentLoaded',refreshReveals);
     const pn=$('profileName');if(!pn)return;
     const old=pn.querySelector('.v-tick');if(old)old.remove();
     if(reduced.matches){pn.insertAdjacentHTML('beforeend',vTickSvg);return;}
+    const spot=document.createElement('div');spot.className='pro-spot-bg';document.body.appendChild(spot);
+    const wrap=pn.parentElement;if(wrap)wrap.classList.add('pro-spot-fg');
     const cv=document.createElement('canvas');cv.width=cv.height=24;
     cv.style.cssText='width:20px;height:20px;margin-left:5px;vertical-align:middle;transform:translateY(-1px)';
     pn.appendChild(cv);
@@ -4895,14 +4902,19 @@ document.addEventListener('DOMContentLoaded',refreshReveals);
     oc.strokeStyle='#fff';oc.lineWidth=2.6;oc.lineCap='round';oc.lineJoin='round';
     oc.beginPath();oc.moveTo(7,12.5);oc.lineTo(10.5,16);oc.lineTo(17.5,8.5);oc.stroke();
     const tiles=[];
-    for(let y=0;y<24;y+=2)for(let x=0;x<24;x+=2)tiles.push({x,y,d:(22-y)*18+Math.random()*140,dx:(Math.random()-.5)*18,dy:8+Math.random()*16});
+    for(let y=0;y<24;y+=2)for(let x=0;x<24;x+=2)tiles.push({x,y,d:(22-y)*58+Math.random()*420,dx:(Math.random()-.5)*28,dy:12+Math.random()*22});
     const st=performance.now();
     (function draw(now){
       const el=now-st;
-      if(el>=950){cv.replaceWith(Object.assign(document.createElement('span'),{innerHTML:vTickSvg}).firstChild);return;}
+      if(el>=2500){
+        cv.replaceWith(Object.assign(document.createElement('span'),{innerHTML:vTickSvg}).firstChild);
+        spot.style.opacity='0';
+        setTimeout(()=>{spot.remove();if(wrap)wrap.classList.remove('pro-spot-fg');},450);
+        return;
+      }
       ctx.clearRect(0,0,24,24);
       for(const t of tiles){
-        const p=Math.min(1,(el-t.d)/380);if(p<=0)continue;
+        const p=Math.min(1,(el-t.d)/800);if(p<=0)continue;
         const o=(1-p)**3;ctx.globalAlpha=p;ctx.drawImage(off,t.x,t.y,2,2,t.x+t.dx*o,t.y+t.dy*o,2,2);
       }
       requestAnimationFrame(draw);
@@ -4933,7 +4945,7 @@ document.addEventListener('DOMContentLoaded',refreshReveals);
       </svg>
     `;
     userModal.classList.add('open');
-    setTimeout(()=>{userModal.classList.remove('open');userModal.querySelector('#ucClose').hidden=false;choosePage('profile');setTimeout(assembleTickOnProfile,200);},2200);
+    setTimeout(()=>{userModal.classList.remove('open');userModal.querySelector('#ucClose').hidden=false;choosePage('profile');setTimeout(assembleTickOnProfile,200);},3500);
   };
 
   window.openUserMenu=async(targetUid,uname,av,isPro)=>{
@@ -4995,7 +5007,7 @@ document.addEventListener('DOMContentLoaded',refreshReveals);
         </div>`;
     body.innerHTML=`
       ${avHtml}
-      <div style="font-weight:800;font-size:17px">${esc(u.full_name||u.username||'Learner')}${u.is_pro?vTickSvg:''}</div>
+      <div style="font-weight:800;font-size:17px"><span class="${u.is_pro?'pro-name':''}">${esc(u.full_name||u.username||'Learner')}</span>${u.is_pro?vTickSvg:''}</div>
       <div style="font-size:12.5px;color:var(--mu);margin:2px 0 10px">@${esc(u.username||'user')} · ${statusDot}</div>
       ${detailsHtml}
       ${actHtml}
@@ -5021,7 +5033,7 @@ document.addEventListener('DOMContentLoaded',refreshReveals);
       const safeAv=/^https:\/\/|^data:image\/jpeg;base64,/.test(f.avatar||'')?f.avatar:'';
       const av=safeAv?`<img src="${esc(safeAv)}" alt="">`:`<div class="uc-av">${esc((f.username||'U')[0].toUpperCase())}</div>`;
       const st=f.status==='pending'?(f.is_incoming?'<span style="color:var(--ac);font-weight:700">Incoming request</span>':'<span>Request sent</span>'):(f.online?'<span class="on-dot"></span>Online':'<span class="off-dot"></span>Offline');
-      row.innerHTML=`${av}<div style="min-width:0;flex:1"><div style="font-weight:700;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(f.full_name||f.username)}${f.is_pro?vTickSvg:''}</div><div style="font-size:11.5px;color:var(--mu)">@${esc(f.username)} · ${st}</div></div><div style="font-size:12px;font-weight:700;white-space:nowrap">🔥 ${f.streak} · ⚡ ${f.xp}</div>`;
+      row.innerHTML=`${av}<div style="min-width:0;flex:1"><div style="font-weight:700;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"><span class="${f.is_pro?'pro-name':''}">${esc(f.full_name||f.username)}</span>${f.is_pro?vTickSvg:''}</div><div style="font-size:11.5px;color:var(--mu)">@${esc(f.username)} · ${st}</div></div><div style="font-size:12px;font-weight:700;white-space:nowrap">🔥 ${f.streak} · ⚡ ${f.xp}</div>`;
       row.onclick=()=>window.openUserMenu?.(f.fid,f.username,f.avatar,f.is_pro);
       list.appendChild(row);
     }
