@@ -146,8 +146,28 @@ input:focus,select:focus{outline:2px solid var(--ac);border-color:var(--ac)}
 .cbt-foot{position:fixed;bottom:0;left:0;right:0;z-index:20;background:var(--card);border-top:1px solid var(--bd);padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
 .cbt-foot-in{max-width:860px;width:100%;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px}
 
-/* Certificate & Report */
+/* Certificate & Official-Style Mark Sheet */
 .cert-card{border:2px solid var(--bd);border-radius:16px;padding:22px 16px;text-align:center;background:var(--card);box-shadow:var(--sh);margin-bottom:14px}
+.jft-sheet{background:#fff;color:#0f172a;border:2px solid #94a3b8;border-radius:8px;padding:18px 16px;max-width:740px;margin:0 auto 14px;text-align:left;box-shadow:var(--sh);font-family:system-ui,-apple-system,"Noto Sans JP",sans-serif}
+.jft-sheet-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding-bottom:10px;border-bottom:1px solid #cbd5e1}
+.jft-sheet-title{text-align:center;margin:12px 0 14px}
+.jft-sheet-box{background:#e5e7eb;border-radius:4px;padding:12px 14px;margin-bottom:10px;box-shadow:0 2px 4px rgba(0,0,0,.08)}
+.jft-sheet-box h4{margin:0 0 8px;font-size:13px;font-weight:800;color:#111827}
+.jft-sheet-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.jft-sheet-lbl{font-size:11px;color:#374151;line-height:1.25}
+.jft-sheet-val{font-size:13px;font-weight:700;color:#0f172a;margin-top:3px;word-break:break-word}
+.jft-sheet-photo{width:54px;height:64px;border-radius:4px;border:1px solid #9ca3af;background:#f3f4f6;overflow:hidden;display:flex;align-items:center;justify-content:center;margin-top:4px}
+.jft-sheet-photo img,.jft-sheet-photo svg{width:100%;height:100%;object-fit:cover;display:block}
+.jft-sheet-score{border:2px solid #6b7280;padding:14px;margin-top:12px;background:#fff}
+.jft-bar-track{position:relative;height:14px;border-radius:3px;margin:28px 10px 36px;background:linear-gradient(90deg,#f9d5e5 0%,#ec4899 56.25%,#f59e0b 68.75%,#eab308 79.17%,#84cc16 100%);border:1px solid #d1d5db}
+.jft-bar-tick{position:absolute;top:-5px;width:3px;height:24px;background:#111827;transform:translateX(-50%)}
+.jft-bar-tick span{position:absolute;top:26px;left:50%;transform:translateX(-50%);font-size:11px;font-weight:700;white-space:nowrap;text-align:center;color:#111827;line-height:1.2}
+.jft-dot{position:absolute;top:50%;width:18px;height:18px;border-radius:50%;background:#fff;border:2.5px solid #6b7280;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.jft-dot::after{content:"";width:9px;height:9px;border-radius:50%;background:#f97316}
+.jft-dot-val{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);font-size:12px;font-weight:800;color:#111827;white-space:nowrap}
+.jft-sec-row{display:grid;grid-template-columns:190px 1fr;align-items:center;gap:12px;margin-top:14px}
+.jft-sec-bar{position:relative;height:12px;background:#d1d5db;border-radius:2px}
+@media(max-width:600px){.jft-sheet-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.jft-sec-row{grid-template-columns:1fr;gap:4px}}
 .cert-circle{width:154px;height:154px;border-radius:50%;margin:14px auto;display:flex;flex-direction:column;align-items:center;justify-content:center;border:7px solid var(--ok);background:var(--bg)}
 .cert-circle.fail{border-color:var(--bad)}
 .sec-res-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;text-align:left;margin-top:12px}
@@ -1852,6 +1872,35 @@ function advanceSection(){
   else{clearInterval(examTimer);finishExam()}
 }
 
+function getGuestName(){
+  let g=localStorage.getItem('jft_guest_name_v1');
+  if(!g){g='ToraGo_User'+Math.floor(10+Math.random()*90);localStorage.setItem('jft_guest_name_v1',g);}
+  return g;
+}
+function getCertMeta(){
+  const k=typeof scopedKey==='function'?scopedKey('jft_cert_meta_v1'):'jft_cert_meta_v1';
+  let m={};
+  try{m=JSON.parse(localStorage.getItem(k)||localStorage.getItem('jft_cert_meta_v1')||'{}')||{};}catch{m={};}
+  let dirty=false;
+  if(!m.regNo){m.regNo='2026'+Math.floor(100000+Math.random()*900000);dirty=true;}
+  if(!m.nationality){m.nationality='Bangladesh';dirty=true;}
+  if(dirty){
+    try{localStorage.setItem(k,JSON.stringify(m));localStorage.setItem('jft_cert_meta_v1',JSON.stringify(m));}catch{}
+  }
+  return{regNo:String(m.regNo),nationality:String(m.nationality||'Bangladesh'),dob:String(m.dob||''),sex:String(m.sex||'')};
+}
+function saveCertMeta(patch){
+  const cur=getCertMeta();
+  const next={...cur,...patch};
+  const k=typeof scopedKey==='function'?scopedKey('jft_cert_meta_v1'):'jft_cert_meta_v1';
+  try{localStorage.setItem(k,JSON.stringify(next));localStorage.setItem('jft_cert_meta_v1',JSON.stringify(next));}catch{}
+  return next;
+}
+window.jftCertMeta=getCertMeta;window.jftSaveCertMeta=saveCertMeta;
+function fbAvatarSvg(sex){
+  if(sex==='Female')return `<svg viewBox="0 0 64 76" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="76" fill="#e5e7eb"/><path d="M18 32c0-11 6-18 14-18s14 7 14 18v11c0 3-2 5-4 5H22c-2 0-4-2-4-5V32z" fill="#9ca3af"/><circle cx="32" cy="29" r="10.5" fill="#cbd5e1"/><path d="M12 76c1-15 10-22 20-22s19 7 20 22H12z" fill="#9ca3af"/></svg>`;
+  return `<svg viewBox="0 0 64 76" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="76" fill="#e5e7eb"/><circle cx="32" cy="27" r="12" fill="#9ca3af"/><path d="M11 76c1-16 10-23 21-23s20 7 21 23H11z" fill="#9ca3af"/></svg>`;
+}
 function getDiffWeight(d){return d==='hard'?1.5:(d==='medium'?1.25:1.0)}
 function getBand(score){
   if(score>=200)return{band:'A2.2',pass:true,label:'PASS (A2.2)'};
@@ -1885,7 +1934,7 @@ function finishExam(){
 
   const score=totalW?Math.round(10+(earnedW/totalW)*240):10;
   const bandInfo=getBand(score);
-  const stuName=(window.toraUid?window.jftProfile?.name:$('stuNameIn').value.trim()||st.name)||'Candidate';
+  const stuName=(window.toraUid?window.jftProfile?.name:$('stuNameIn').value.trim()||st.name)||getGuestName();
   const dateStr=new Date().toLocaleDateString('en-GB',{year:'numeric',month:'short',day:'numeric'});
   const timeStr=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
 
@@ -2054,7 +2103,7 @@ async function viewMockHistory(id,attemptIdx){
       secRes.push({name:sec.name,ok:sOk,q:sQ,pct:sQ?Math.round(sOk*100/sQ):0});
     });
     const finalSecRes=(att.secRes&&att.secRes.length)?att.secRes:secRes;
-    const stuName=(window.toraUid?window.jftProfile?.name:$('stuNameIn').value.trim()||st.name)||'Candidate';
+    const stuName=(window.toraUid?window.jftProfile?.name:$('stuNameIn').value.trim()||st.name)||getGuestName();
     lastResult={
       mockId:id,
       title:curMock.title,
@@ -2080,21 +2129,133 @@ function renderResult(wrongOnly){
   const isMain=isMainMockId(r.mockId);
   const pct=r.totQ?Math.round((Number(r.totOk)||0)*100/Number(r.totQ)):0;
   const passed=isMain?r.bandInfo.pass:(pct>=80);
-  $('certContainer').innerHTML=`<div class="cert-card">
-    <div class="mu" style="letter-spacing:1.5px;font-weight:700;text-transform:uppercase;font-size:11px">${isMain?'JFT-Basic (A2) CBT Score Report':'Practice & Bank Score Report'}</div>
-    <h2 style="margin:6px 0 2px;font-size:20px">${esc(r.title)}</h2>
-    <div style="font-weight:700;font-size:16px">${esc(r.stuName)}</div>
-    <div class="mu">${esc(r.dateStr)}</div>
-    <div class="cert-circle ${passed?'':'fail'}">
-      <div style="font-size:13px;font-weight:800;color:${passed?'var(--ok)':'var(--bad)'}">${isMain?esc(r.bandInfo.band):`${pct}%`}</div>
-      <div style="font-size:32px;font-weight:800;line-height:1.1">${isMain?`${Number(r.score)||0}<span style="font-size:15px;color:var(--mu)">/250</span>`:`${Number(r.totOk)||0}<span style="font-size:15px;color:var(--mu)">/${Number(r.totQ)||0}</span>`}</div>
-      <div style="font-size:12px;color:var(--mu)">${isMain?`${Number(r.totOk)||0}/${Number(r.totQ)||0} Correct`:'Correct'}</div>
-    </div>
-    <div style="margin-bottom:10px"><span class="pill ${passed?'pass':'fail'}" style="font-size:14px;padding:5px 14px">${isMain?`${esc(r.bandInfo.label)} · Pass: 200`:`${passed?'PASS':'SCORE'} · ${Number(r.totOk)||0}/${Number(r.totQ)||0} (${pct}%)`}</span></div>
-    <div class="sec-res-grid">
-      ${r.secRes.map(s=>`<div class="sec-res-item"><div class="mu" style="font-size:12px">${esc(s.name)}</div><div style="font-size:16px;font-weight:800;margin-top:2px">${Number(s.pct)||0}% <span class="mu" style="font-weight:500">(${Number(s.ok)||0}/${Number(s.q)||0})</span></div></div>`).join('')}
-    </div>
-  </div>`;
+  if(isMain){
+    const meta=getCertMeta();
+    const score=Math.max(10,Math.min(250,Number(r.score)||10));
+    const scorePos=((score-10)/240)*100;
+    const bandTxt=score>=200?'A2.2 (A2)':(score>=175?'A2.1':(score>=145?'A1':'Below A1'));
+    const sexVal=window.toraUid&&meta.sex?meta.sex:'--';
+    const dobVal=window.toraUid&&meta.dob?meta.dob:'--';
+    const natVal=window.toraUid&&meta.nationality?meta.nationality:'Bangladesh';
+    const avatar=window.toraUid?window.jftProfile?.avatar:'';
+    const photoHtml=avatar?`<img src="${esc(avatar)}" alt="Face Photo">`:fbAvatarSvg(sexVal);
+    const secLabels=[
+      ['文字と語彙','Script and Vocabulary'],
+      ['会話と表現','Conversation and Expression'],
+      ['聴解','Listening Comprehension'],
+      ['読解','Reading Comprehension']
+    ];
+    $('certContainer').innerHTML=`<div class="jft-sheet">
+      <div class="jft-sheet-head">
+        <div>
+          <div style="font-size:21px;font-weight:900;letter-spacing:.5px;color:#111827">JFT-Basic <span style="font-size:11px;font-weight:700;color:#0f766e;background:#ccfbf1;padding:2px 7px;border-radius:4px;vertical-align:middle">MOCK CBT</span></div>
+          <div style="font-size:10px;color:#4b5563">日本語基礎テスト 模擬試験</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#ff9337"/><circle cx="22" cy="26" r="5" fill="#182f50"/><circle cx="42" cy="26" r="5" fill="#182f50"/><path d="M20 41q12 9 24 0" fill="none" stroke="#182f50" stroke-width="4" stroke-linecap="round"/><path d="M14 18l8-8 6 7M50 18l-8-8-6 7" fill="#ff9337" stroke="#182f50" stroke-width="3" stroke-linejoin="round"/></svg>
+          <div>
+            <div style="font-size:18px;font-weight:900;letter-spacing:.4px;color:#111827;line-height:1">ToraGo</div>
+            <div style="font-size:10px;color:#4b5563">JFT-Basic Practice</div>
+          </div>
+        </div>
+      </div>
+      <div class="jft-sheet-title">
+        <div style="font-size:17px;font-weight:800;color:#111827">日本語基礎テスト 判定結果通知書</div>
+        <div style="font-size:12px;color:#374151;margin-top:2px">Notification of Assessment Results · ${esc(r.title)}</div>
+      </div>
+      <div class="jft-sheet-box">
+        <h4>受験者情報 / Examinee information</h4>
+        <div class="jft-sheet-grid">
+          <div>
+            <div class="jft-sheet-lbl">・顔写真<br>Face Photo</div>
+            <div class="jft-sheet-photo">${photoHtml}</div>
+          </div>
+          <div>
+            <div class="jft-sheet-lbl">・受験番号<br>Registration Number</div>
+            <div class="jft-sheet-val">${esc(meta.regNo)}</div>
+          </div>
+          <div>
+            <div class="jft-sheet-lbl">・氏名<br>Name</div>
+            <div class="jft-sheet-val">${esc(r.stuName)}</div>
+          </div>
+          <div>
+            <div class="jft-sheet-lbl">・国籍<br>Nationality</div>
+            <div class="jft-sheet-val">${esc(natVal)}</div>
+          </div>
+          <div>
+            <div class="jft-sheet-lbl">・生年月日<br>Date of Birth</div>
+            <div class="jft-sheet-val">${esc(dobVal)}</div>
+          </div>
+          <div>
+            <div class="jft-sheet-lbl">・性別<br>Sex</div>
+            <div class="jft-sheet-val">${esc(sexVal)}</div>
+          </div>
+        </div>
+      </div>
+      <div class="jft-sheet-box">
+        <h4>受験情報 / Test information</h4>
+        <div class="jft-sheet-grid">
+          <div>
+            <div class="jft-sheet-lbl">・受験地<br>Test Location</div>
+            <div class="jft-sheet-val">ToraGo Online CBT</div>
+          </div>
+          <div style="grid-column:span 2">
+            <div class="jft-sheet-lbl">・受験日<br>Test Date</div>
+            <div class="jft-sheet-val">${esc(r.dateStr)}</div>
+          </div>
+        </div>
+      </div>
+      <div class="jft-sheet-score">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
+          <div>
+            <div style="font-size:15px;font-weight:800">総合得点： <span style="font-size:20px;margin-left:10px">${score}</span></div>
+            <div style="font-size:11px;color:#4b5563">Total Score</div>
+            <div style="font-size:15px;font-weight:800;margin-top:8px">判定結果： <span style="font-size:18px;margin-left:10px;color:${score>=200?'#15803d':'#dc2626'}">${esc(bandTxt)}</span></div>
+            <div style="font-size:11px;color:#4b5563">Assessment Results</div>
+          </div>
+          <div style="font-size:12px;color:#374151;line-height:1.45">
+            <div>得点範囲：10-250<br><span style="font-size:11px;color:#6b7280">Range of Scores</span></div>
+            <div style="margin-top:6px">判定基準点 A1 : 145, A2.1 : 175, A2.2 (A2) : 200<br><span style="font-size:11px;color:#6b7280">Passing Score</span></div>
+          </div>
+        </div>
+        <div class="jft-bar-track">
+          <div class="jft-bar-tick" style="left:0%"><span>10</span></div>
+          <div class="jft-bar-tick" style="left:56.25%"><span>145<br>A1</span></div>
+          <div class="jft-bar-tick" style="left:68.75%"><span>175<br>A2.1</span></div>
+          <div class="jft-bar-tick" style="left:79.17%"><span>200<br>A2.2 (A2)</span></div>
+          <div class="jft-bar-tick" style="left:100%"><span>250</span></div>
+          <div class="jft-dot" style="left:${scorePos.toFixed(2)}%"><span class="jft-dot-val">${score}</span></div>
+        </div>
+        <div style="margin-top:26px;font-size:13px;font-weight:800">セクション毎の正答率：</div>
+        <div style="font-size:11px;color:#4b5563;margin-bottom:8px">The percentage of correct answers for each section</div>
+        ${r.secRes.map((s,i)=>{
+          const jp=secLabels[i]?.[0]||s.name;
+          const en=secLabels[i]?.[1]||s.name;
+          const p=Math.max(0,Math.min(100,Number(s.pct)||0));
+          return `<div class="jft-sec-row">
+            <div><div style="font-size:12px;font-weight:700">${esc(jp)}</div><div style="font-size:11px;color:#4b5563">${esc(en)}</div></div>
+            <div class="jft-sec-bar"><div class="jft-dot" style="left:${p}%"><span class="jft-dot-val">${p}%</span></div></div>
+          </div>`;
+        }).join('')}
+      </div>
+    </div>`;
+  }else{
+    $('certContainer').innerHTML=`<div class="cert-card">
+      <div class="mu" style="letter-spacing:1.5px;font-weight:700;text-transform:uppercase;font-size:11px">Practice & Bank Score Report</div>
+      <h2 style="margin:6px 0 2px;font-size:20px">${esc(r.title)}</h2>
+      <div style="font-weight:700;font-size:16px">${esc(r.stuName)}</div>
+      <div class="mu">${esc(r.dateStr)}</div>
+      <div class="cert-circle ${passed?'':'fail'}">
+        <div style="font-size:13px;font-weight:800;color:${passed?'var(--ok)':'var(--bad)'}">${pct}%</div>
+        <div style="font-size:32px;font-weight:800;line-height:1.1">${Number(r.totOk)||0}<span style="font-size:15px;color:var(--mu)">/${Number(r.totQ)||0}</span></div>
+        <div style="font-size:12px;color:var(--mu)">Correct</div>
+      </div>
+      <div style="margin-bottom:10px"><span class="pill ${passed?'pass':'fail'}" style="font-size:14px;padding:5px 14px">${passed?'PASS':'SCORE'} · ${Number(r.totOk)||0}/${Number(r.totQ)||0} (${pct}%)</span></div>
+      <div class="sec-res-grid">
+        ${r.secRes.map(s=>`<div class="sec-res-item"><div class="mu" style="font-size:12px">${esc(s.name)}</div><div style="font-size:16px;font-weight:800;margin-top:2px">${Number(s.pct)||0}% <span class="mu" style="font-weight:500">(${Number(s.ok)||0}/${Number(s.q)||0})</span></div></div>`).join('')}
+      </div>
+    </div>`;
+  }
 
   loadKanjiDict();
   const items=wrongOnly?r.reviewItems.filter(x=>!x.isOk):r.reviewItems;
@@ -2356,8 +2517,88 @@ $('revWrongBtn').onclick=()=>{$('revWrongBtn').classList.add('sel');$('revAllBtn
 $('resHomeBtn').onclick=()=>{showView('homeView');choosePage('hub')};
 $('retakeBtn').onclick=()=>startExamSession();
 
-$('dlCertBtn').onclick=()=>{
+$('dlCertBtn').onclick=async()=>{
   const r=lastResult;if(!r)return;
+  if(isMainMockId(r.mockId)){
+    const meta=getCertMeta();
+    const score=Math.max(10,Math.min(250,Number(r.score)||10));
+    const bandTxt=score>=200?'A2.2 (A2)':(score>=175?'A2.1':(score>=145?'A1':'Below A1'));
+    const sexVal=window.toraUid&&meta.sex?meta.sex:'--';
+    const dobVal=window.toraUid&&meta.dob?meta.dob:'--';
+    const natVal=window.toraUid&&meta.nationality?meta.nationality:'Bangladesh';
+    const avatar=window.toraUid?window.jftProfile?.avatar:'';
+    const W=820,H=1040,dpr=2,c=document.createElement('canvas');c.width=W*dpr;c.height=H*dpr;
+    const ctx=c.getContext('2d');ctx.scale(dpr,dpr);
+    ctx.fillStyle='#ffffff';ctx.fillRect(0,0,W,H);
+    ctx.strokeStyle='#94a3b8';ctx.lineWidth=4;ctx.strokeRect(12,12,W-24,H-24);
+    ctx.fillStyle='#111827';ctx.font='bold 28px system-ui,sans-serif';ctx.fillText('JFT-Basic',40,62);
+    ctx.fillStyle='#0f766e';ctx.font='bold 13px system-ui,sans-serif';ctx.fillText('MOCK CBT',190,59);
+    ctx.fillStyle='#ff9337';ctx.beginPath();ctx.roundRect(W-215,32,38,38,9);ctx.fill();
+    ctx.fillStyle='#182f50';ctx.beginPath();ctx.arc(W-202,48,3,0,Math.PI*2);ctx.arc(W-190,48,3,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle='#111827';ctx.font='bold 24px system-ui,sans-serif';ctx.fillText('ToraGo',W-168,57);
+    ctx.fillStyle='#4b5563';ctx.font='12px system-ui,sans-serif';ctx.fillText('JFT-Basic Practice',W-168,74);
+    ctx.strokeStyle='#cbd5e1';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(36,88);ctx.lineTo(W-36,88);ctx.stroke();
+    ctx.textAlign='center';ctx.fillStyle='#111827';ctx.font='bold 22px system-ui,sans-serif';
+    ctx.fillText('日本語基礎テスト 判定結果通知書',W/2,124);
+    ctx.font='14px system-ui,sans-serif';ctx.fillStyle='#374151';
+    ctx.fillText(`Notification of Assessment Results · ${r.title}`,W/2,148);
+    ctx.textAlign='left';
+    ctx.fillStyle='#e5e7eb';ctx.fillRect(60,172,W-120,175);
+    ctx.fillStyle='#111827';ctx.font='bold 15px system-ui,sans-serif';ctx.fillText('Examinee information',80,198);
+    ctx.fillStyle='#f3f4f6';ctx.fillRect(80,224,74,90);ctx.strokeStyle='#9ca3af';ctx.strokeRect(80,224,74,90);
+    const imgSrc=avatar||('data:image/svg+xml;utf8,'+encodeURIComponent(fbAvatarSvg(sexVal)));
+    try{const im=new Image();im.src=imgSrc;await im.decode();ctx.drawImage(im,80,224,74,90);}catch{}
+    const cols=[[200,226,'Registration Number',meta.regNo],[480,226,'Name',r.stuName],[200,288,'Nationality',natVal],[480,288,'Date of Birth',dobVal],[640,288,'Sex',sexVal]];
+    for(const [x,y,lbl,val] of cols){
+      ctx.fillStyle='#4b5563';ctx.font='12px system-ui,sans-serif';ctx.fillText(lbl,x,y);
+      ctx.fillStyle='#0f172a';ctx.font='bold 15px system-ui,sans-serif';ctx.fillText(String(val),x,y+20,150);
+    }
+    ctx.fillStyle='#e5e7eb';ctx.fillRect(60,362,W-120,98);
+    ctx.fillStyle='#111827';ctx.font='bold 15px system-ui,sans-serif';ctx.fillText('Test information',80,388);
+    ctx.fillStyle='#4b5563';ctx.font='12px system-ui,sans-serif';ctx.fillText('Test Location',80,414);ctx.fillText('Test Date',330,414);
+    ctx.fillStyle='#0f172a';ctx.font='bold 15px system-ui,sans-serif';ctx.fillText('ToraGo Online CBT',80,436);ctx.fillText(r.dateStr,330,436);
+    ctx.strokeStyle='#6b7280';ctx.lineWidth=2;ctx.strokeRect(42,480,W-84,520);
+    ctx.fillStyle='#111827';ctx.font='bold 18px system-ui,sans-serif';ctx.fillText(`Total Score :   ${score}`,68,520);
+    ctx.fillText('Assessment Results :',68,554);
+    ctx.fillStyle=score>=200?'#15803d':'#dc2626';ctx.fillText(bandTxt,260,554);
+    ctx.fillStyle='#374151';ctx.font='13px system-ui,sans-serif';
+    ctx.fillText('Range of Scores : 10-250',370,516);
+    ctx.fillText('Passing Score : A1: 145, A2.1: 175, A2.2 (A2): 200',370,542);
+    const bx=70,bw=W-140,by=618;
+    const grad=ctx.createLinearGradient(bx,0,bx+bw,0);
+    grad.addColorStop(0,'#f9d5e5');grad.addColorStop(.5625,'#ec4899');grad.addColorStop(.6875,'#f59e0b');grad.addColorStop(.7917,'#eab308');grad.addColorStop(1,'#84cc16');
+    ctx.fillStyle=grad;ctx.fillRect(bx,by,bw,14);
+    for(const [v,lbl] of [[10,'10'],[145,'145 (A1)'],[175,'175 (A2.1)'],[200,'200 (A2.2)'],[250,'250']]){
+      const tx=bx+((v-10)/240)*bw;
+      ctx.fillStyle='#111827';ctx.fillRect(tx-1.5,by-5,3,24);
+      ctx.textAlign='center';ctx.font='bold 11px system-ui,sans-serif';ctx.fillText(lbl,tx,by+36);
+    }
+    const sx=bx+((score-10)/240)*bw;
+    ctx.fillStyle='#111827';ctx.font='bold 13px system-ui,sans-serif';ctx.fillText(String(score),sx,by-12);
+    ctx.beginPath();ctx.arc(sx,by+7,9,0,Math.PI*2);ctx.fillStyle='#fff';ctx.fill();ctx.lineWidth=2.5;ctx.strokeStyle='#6b7280';ctx.stroke();
+    ctx.beginPath();ctx.arc(sx,by+7,4.5,0,Math.PI*2);ctx.fillStyle='#f97316';ctx.fill();
+    ctx.textAlign='left';ctx.fillStyle='#111827';ctx.font='bold 14px system-ui,sans-serif';
+    ctx.fillText('The percentage of correct answers for each section:',68,710);
+    const secNames=['Script and Vocabulary','Conversation and Expression','Listening Comprehension','Reading Comprehension'];
+    r.secRes.forEach((s,i)=>{
+      const y=760+i*58,p=Math.max(0,Math.min(100,Number(s.pct)||0));
+      ctx.fillStyle='#111827';ctx.font='bold 13px system-ui,sans-serif';ctx.fillText(secNames[i]||s.name,68,y+10);
+      const sbx=310,sbw=W-380;
+      ctx.fillStyle='#d1d5db';ctx.fillRect(sbx,y,sbw,12);
+      const dx=sbx+(p/100)*sbw;
+      ctx.textAlign='center';ctx.fillStyle='#111827';ctx.font='bold 12px system-ui,sans-serif';ctx.fillText(`${p}%`,dx,y-8);
+      ctx.beginPath();ctx.arc(dx,y+6,8,0,Math.PI*2);ctx.fillStyle='#fff';ctx.fill();ctx.lineWidth=2.5;ctx.strokeStyle='#6b7280';ctx.stroke();
+      ctx.beginPath();ctx.arc(dx,y+6,4,0,Math.PI*2);ctx.fillStyle='#f97316';ctx.fill();
+      ctx.textAlign='left';
+    });
+    c.toBlob(blob=>{
+      if(!blob)return;
+      const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+      a.download=`JFT_Result_${r.mockId}_${meta.regNo}.png`;a.click();
+      setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+    },'image/png');
+    return;
+  }
   const W=900,H=500,dpr=2,c=document.createElement('canvas');c.width=W*dpr;c.height=H*dpr;
   const ctx=c.getContext('2d');ctx.scale(dpr,dpr);
   ctx.fillStyle='#f1f5f9';ctx.fillRect(0,0,W,H);
@@ -4021,6 +4262,22 @@ document.addEventListener('DOMContentLoaded',refreshReveals);
           <input class="jft-auth-inp" aria-label="Certificate name" id="jft-prof-name" type="text" placeholder="Full Name (for Certificate)">
           <label for="jft-prof-username">Public username</label>
           <input class="jft-auth-inp" id="jft-prof-username" type="text" placeholder="Username (e.g. rahim_jft)">
+          <label for="jft-prof-nat">Nationality</label>
+          <input class="jft-auth-inp" id="jft-prof-nat" type="text" placeholder="Bangladesh">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+            <div>
+              <label for="jft-prof-dob">Date of Birth (optional)</label>
+              <input class="jft-auth-inp" id="jft-prof-dob" type="date">
+            </div>
+            <div>
+              <label for="jft-prof-sex">Sex (optional)</label>
+              <select class="jft-auth-inp" id="jft-prof-sex">
+                <option value="">--</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+              </select>
+            </div>
+          </div>
           <label id="photoDrop">
             <span class="preview" aria-hidden="true">＋<img id="dropAvatar" alt="" hidden><canvas id="photoDust" width="160" height="160" hidden></canvas></span>
             <span><strong>Upload photo</strong><small>Tap or drop a photo here<br>JPG, PNG or WebP · Up to 5 MB</small></span>
@@ -4179,7 +4436,7 @@ document.addEventListener('DOMContentLoaded',refreshReveals);
 
   function collectLocalProgress(){
     const data={};
-    for(const k of [STORE_KEY,HABIT_KEY,'jft_rg_done_v1',THEME_KEY]){
+    for(const k of [STORE_KEY,HABIT_KEY,'jft_rg_done_v1','jft_cert_meta_v1',THEME_KEY]){
       const value=localStorage.getItem(k===THEME_KEY?k:scopedKey(k));
       if(value!==null)data[k]=value;
     }
@@ -4207,11 +4464,11 @@ document.addEventListener('DOMContentLoaded',refreshReveals);
       if(typeof v!=='string'||!k.startsWith('jft_'))continue;
       if(k===HABIT_KEY){
         try{if(!localStorage.getItem(habitKey())||JSON.parse(v).updated>loadHabit().updated)localStorage.setItem(habitKey(),v)}catch{}
-      }else if([STORE_KEY,'jft_rg_done_v1'].includes(k)&&!localStorage.getItem(scopedKey(k)))localStorage.setItem(scopedKey(k),v);
+      }else if([STORE_KEY,'jft_rg_done_v1','jft_cert_meta_v1'].includes(k)&&!localStorage.getItem(scopedKey(k)))localStorage.setItem(scopedKey(k),v);
       else if(k===THEME_KEY&&!localStorage.getItem(k))applyTheme(v);
     }
     if(!localStorage.getItem('toraImported')){
-      for(const key of [HABIT_KEY,STORE_KEY,'jft_rg_done_v1']){
+      for(const key of [HABIT_KEY,STORE_KEY,'jft_rg_done_v1','jft_cert_meta_v1']){
         if(!localStorage.getItem(scopedKey(key))&&localStorage.getItem(key))localStorage.setItem(scopedKey(key),localStorage.getItem(key));
       }
       localStorage.setItem('toraImported','1');
@@ -4303,6 +4560,10 @@ document.addEventListener('DOMContentLoaded',refreshReveals);
     const nameDisp=modal.querySelector('#jft-prof-name-disp');
     modal.querySelector('#jft-prof-name').value=name||'';
     modal.querySelector('#jft-prof-username').value=username||'';
+    const cMeta=window.jftCertMeta?window.jftCertMeta():{nationality:'Bangladesh',dob:'',sex:''};
+    modal.querySelector('#jft-prof-nat').value=cMeta.nationality||'Bangladesh';
+    modal.querySelector('#jft-prof-dob').value=cMeta.dob||'';
+    modal.querySelector('#jft-prof-sex').value=cMeta.sex||'';
     draftPhoto=avatar||'';showPhoto(draftPhoto);
     nameDisp.textContent=name||'Complete your profile';
     if(avatar){img.src=avatar;img.style.display='block';}else{img.style.display='none';}
@@ -4389,6 +4650,14 @@ document.addEventListener('DOMContentLoaded',refreshReveals);
     finally{if(owner===curUser?.id)save.disabled=false}
     if(owner!==curUser?.id)return;
     if(error){pMsg.textContent=error.code==='23505'?'Username already taken. Choose another.':error.message;pMsg.className='jft-auth-msg';if(view!=='examView')window.openToraAuth();return;}
+    if(window.jftSaveCertMeta){
+      window.jftSaveCertMeta({
+        nationality:modal.querySelector('#jft-prof-nat').value.trim()||'Bangladesh',
+        dob:modal.querySelector('#jft-prof-dob').value||'',
+        sex:modal.querySelector('#jft-prof-sex').value||''
+      });
+      window.scheduleProgress?.();
+    }
     renderProfileUI(name,avatar,username);renderStreak();
     pMsg.textContent='';
     if(manual&&view==='homeView'&&modal.classList.contains('open')){
@@ -4415,7 +4684,7 @@ document.addEventListener('DOMContentLoaded',refreshReveals);
     const next=session?.user||null;
     if(next?.id===curUser?.id)return;
     photoJob++;draftPhoto='';showPhoto('');save.disabled=false;
-    for(const id of ['jft-prof-name','jft-prof-username','jft-prof-file','jft-email','jft-pay-trx','jft-pay-coupon','signupName','signupUser'])$(id).value='';
+    for(const id of ['jft-prof-name','jft-prof-username','jft-prof-nat','jft-prof-dob','jft-prof-sex','jft-prof-file','jft-email','jft-pay-trx','jft-pay-coupon','signupName','signupUser'])$(id).value='';
     $('jft-prof-img').removeAttribute('src');
     $('jft-prof-img').style.display='none';
     $('jft-prof-name-disp').textContent='Student';
