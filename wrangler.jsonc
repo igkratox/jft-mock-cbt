@@ -10,6 +10,7 @@
   },
   "vars": {
     "TELEGRAM_ADMIN_ID": "6576668830",
-    "TORA_MODEL": "@cf/meta/llama-3.1-8b-instruct"
+    "TORA_MODEL": "@cf/meta/llama-3.1-8b-instruct",
+    "SUPABASE_URL": "https://opmccbmknclttftfzpnx.supabase.co"
   }
 }
