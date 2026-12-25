@@ -301,6 +301,23 @@ export default {
           }).catch(() => {});
         }
         if (String(cb.from.id) !== String(env.TELEGRAM_ADMIN_ID)) return json({ ok: true });
+        if (cb.data === "cpn_no") {
+          await sendTelegram(env, "❌ Coupon creation cancelled.");
+          return json({ ok: true });
+        }
+        if (cb.data?.startsWith("cpn_ok_")) {
+          const [code, discount_type, rawVal] = cb.data.slice(7).split(":");
+          const discount_value = parseInt(rawVal, 10);
+          if (code && discount_value > 0) {
+            await sbFetch(env, "coupons", {
+              method: "POST",
+              prefer: "resolution=merge-duplicates",
+              body: JSON.stringify({ code, discount_type, discount_value, max_uses: 999999, active: true }),
+            });
+            await sendTelegram(env, `🎟️ Unlimited Coupon Created: <code>${code}</code> (${discount_value}${discount_type === "percent" ? "%" : " BDT"} off, limit: ∞)`);
+          }
+          return json({ ok: true });
+        }
         const [action, reqId] = (cb.data || "").split("_");
         const rRes = await sbFetch(env, `payment_requests?id=eq.${reqId}&select=*`);
         const reqRow = rRes.data?.[0];
@@ -353,8 +370,8 @@ export default {
           await sendTelegram(env, "💎 <b>Grant or Revoke Premium</b>\nReply dao:\n• <code>/grant email_or_username</code>\n• <code>/revoke email_or_username</code>");
         } else if (txt === "🎟️ Coupons") {
           const cRes = await sbFetch(env, "coupons?active=eq.true&order=created_at.desc&limit=10");
-          const list = (cRes.data || []).map((c) => `• <code>${c.code}</code> (${c.discount_value}${c.discount_type === "percent" ? "%" : " BDT"} off, ${c.used_count}/${c.max_uses})`).join("\n") || "None";
-          await sendTelegram(env, `🎟️ <b>Active Coupons:</b>\n${list}\n\nCreate: <code>/coupon CODE 50% 10</code>\nDisable: <code>/disable CODE</code>`);
+          const list = (cRes.data || []).map((c) => `• <code>${c.code}</code> (${c.discount_value}${c.discount_type === "percent" ? "%" : " BDT"} off, ${c.used_count}/${c.max_uses >= 999999 ? "∞" : c.max_uses})`).join("\n") || "None";
+          await sendTelegram(env, `🎟️ <b>Active Coupons:</b>\n${list}\n\nCreate: <code>/coupon CODE 50% 10</code>\nUnlimited: <code>/coupon CODE 50%</code>\nDisable: <code>/disable CODE</code>`);
         } else if (txt === "⚙️ Site Settings") {
           const sRes = await sbFetch(env, "site_config?id=eq.1&limit=1");
           const sc = sRes.data?.[0] || {};
@@ -425,18 +442,33 @@ export default {
           await sendTelegram(env, "🎟️ Coupon banate likho:\n<code>/coupon SAVE50 50% 10</code>\n(mane 50% off, 10 jon use korte parbe)");
         } else if (txt === "🔍 Check Help") {
           await sendTelegram(env, "🔍 User check korte likho:\n<code>/check email@gmail.com</code>\nba\n<code>/check username</code>");
-        } else if (cmd === "/coupon" && parts.length >= 4) {
-          const code = parts[1].toUpperCase();
+        } else if (cmd === "/coupon" && parts.length >= 3) {
+          const code = parts[1].toUpperCase().replace(/[^A-Z0-9_-]/g, "");
           const rawDisc = parts[2];
           const discount_type = rawDisc.endsWith("%") ? "percent" : "flat";
           const discount_value = parseInt(rawDisc, 10);
-          const max_uses = parseInt(parts[3], 10) || 10;
-          await sbFetch(env, "coupons", {
-            method: "POST",
-            prefer: "resolution=merge-duplicates",
-            body: JSON.stringify({ code, discount_type, discount_value, max_uses, active: true }),
-          });
-          await sendTelegram(env, `🎟️ Coupon Created: <code>${code}</code> (${rawDisc} off, limit: ${max_uses})`);
+          if (!code || !Number.isFinite(discount_value) || discount_value <= 0) {
+            await sendTelegram(env, "⚠️ Format: <code>/coupon SAVE50 50% 10</code> or <code>/coupon SAVE50 50%</code>");
+          } else if (parts.length === 3) {
+            await sendTelegram(
+              env,
+              `⚠️ <b>Limit dewa hoy nai!</b>\nCoupon: <code>${code}</code> (${rawDisc} off)\nLimit: <b>Unlimited (∞)</b>\n\nSave korbo?`,
+              {
+                inline_keyboard: [[
+                  { text: "✅ Confirm Unlimited", callback_data: `cpn_ok_${code.slice(0, 32)}:${discount_type}:${discount_value}` },
+                  { text: "❌ Cancel", callback_data: "cpn_no" },
+                ]],
+              }
+            );
+          } else {
+            const max_uses = parseInt(parts[3], 10) || 10;
+            await sbFetch(env, "coupons", {
+              method: "POST",
+              prefer: "resolution=merge-duplicates",
+              body: JSON.stringify({ code, discount_type, discount_value, max_uses, active: true }),
+            });
+            await sendTelegram(env, `🎟️ Coupon Created: <code>${code}</code> (${rawDisc} off, limit: ${max_uses})`);
+          }
         } else if (cmd === "/check" && parts[1]) {
           const q = parts[1].trim().toLowerCase();
           let uid = null, prof = null, payRow = null;
