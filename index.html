@@ -5155,10 +5155,10 @@ document.addEventListener('DOMContentLoaded',refreshReveals);
 
   let subWatch=null;
   const stopSubWatch=()=>{if(subWatch){try{sb.removeChannel(subWatch);}catch{}subWatch=null;}};
-  const doPing=()=>{
+  const doPing=async()=>{
     if(!curUser||document.hidden)return;
-    sb.rpc('tora_ping').catch(()=>{});
-    if(!UNLOCK_ALL&&view==='homeView')checkSubscription(curUser.id).catch(()=>{});
+    try{await sb.rpc('tora_ping');}catch{}
+    if(!UNLOCK_ALL&&view==='homeView')try{await checkSubscription(curUser.id);}catch{}
   };
   document.addEventListener('visibilitychange',doPing);
   window.addEventListener('focus',doPing);
