@@ -330,7 +330,7 @@ dialog::backdrop{background:#09193399}
 textarea{background:var(--bg);color:inherit;width:100%;font:inherit;padding:12px;border:1px solid var(--bd);border-radius:12px;resize:vertical;margin:10px 0}
 #reply{white-space:pre-wrap;overflow-wrap:anywhere}
 body .jft-auth-card,.modal{max-height:92dvh;overflow:auto;overscroll-behavior:contain}
-body :is(#jft-auth-modal,#jft-sub-modal) :is(.jft-auth-submit,.jft-auth-tab.active){color:var(--acx)}
+body :is(#jft-auth-modal,#jft-sub-modal,#jft-user-modal) :is(.jft-auth-submit,.jft-auth-tab.active){color:var(--acx)}
 #captcha{margin-bottom:10px;font-size:13px}
 #jft-auth-modal label{font-size:14px}
 button,.btn,.tab-btn,.card,.mock-card,.rg-card,.kj-chip,.opt{transition:transform .16s ease-out,background-color .18s,color .18s,border-color .18s,box-shadow .2s,opacity .16s}
@@ -382,9 +382,9 @@ summary{cursor:pointer;font-weight:600}
 #exTestName,#exCandName{overflow-wrap:anywhere}
 #streakBox .tg-metrics{padding-inline:6px}
 button.jft-auth-close{min-width:40px;min-height:40px}
-:is(#jft-auth-modal,#jft-sub-modal) .jft-auth-inp{font-size:16px}
+:is(#jft-auth-modal,#jft-sub-modal,#jft-user-modal) .jft-auth-inp{font-size:16px}
 .cbt-subbar{color:var(--acx)}
-body:has(#jft-auth-modal.open,#jft-sub-modal.open,dialog[open]){overflow:hidden}
+body:has(#jft-auth-modal.open,#jft-sub-modal.open,#jft-user-modal.open,dialog[open]){overflow:hidden}
 @media(max-width:740px){#dailyHubBox>div:first-child{gap:8px!important}}
 #cub #coat,#cub #feet,#cub #paw,#cub #wave{transition:transform .22s ease-out}
 .moving #cub #head{animation:none;transform:translateY(-4px) rotate(-4deg)}
@@ -815,6 +815,20 @@ SOFTWARE.
 
 
     <div class="tg-actions"><button class="btn sec" id="resetCub">Reset Tora size &amp; position</button></div>
+    <div id="friendsCard" class="card" style="margin-top:14px">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+        <h3 style="margin:0;font-size:16px">👥 Friends</h3>
+        <button type="button" class="btn sec" id="refreshFriendsBtn" style="padding:5px 10px;font-size:12px;min-height:32px">Refresh</button>
+      </div>
+      <div id="friendsGuest" class="mu" style="font-size:13px">Login kore @username diye friends add koro ar ke online ache dekho.</div>
+      <div id="friendsLoggedIn" hidden>
+        <div style="display:flex;gap:6px;margin-bottom:10px">
+          <input id="friendSearchIn" placeholder="Search @username..." style="flex:1;min-width:0;padding:8px 10px;border-radius:9px;border:1px solid var(--bd);background:var(--bg);color:var(--tx)">
+          <button type="button" class="btn" id="friendFindBtn" style="padding:8px 14px;min-height:38px">Find</button>
+        </div>
+        <div id="friendsList" style="display:grid;gap:7px"></div>
+      </div>
+    </div>
   </section>
   <section id="practice" class="tg-panel" hidden><div id="practiceIndex">
       <h2>Free practice</h2>
@@ -828,8 +842,8 @@ SOFTWARE.
   </section>
   <section id="rank" class="tg-panel" hidden>
     <h2>Top 50 learners</h2>
-    <div class="tg-actions"><button class="tab-btn sel" data-period="weekly">Weekly</button><button class="tab-btn" data-period="all">All-time</button></div>
-    <p class="mu">Streak first, then XP. Weekly ranking starts on Monday.</p>
+    <div class="tg-actions"><button class="tab-btn sel" data-period="monthly">Monthly</button><button class="tab-btn" data-period="friends">Friends</button></div>
+    <p class="mu">Streak first, then XP. Monthly ranking resets on the 1st of every month.</p>
     <div id="rankLogin" hidden><h3>Find your rank</h3><p>Login kore nijer streak ar XP compare koro.</p><button class="btn" data-auth="signin">Login</button></div>
     <div id="leaders" aria-live="polite"></div><div id="myRank" hidden></div>
   </section>
@@ -3429,13 +3443,15 @@ function recordHabitActivity(points,repair=false,kanji=0){
 }
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const cubButton=$('tora');
-let page='hub',view='homeView',smooth,hearts=null,period='weekly',rankingRequest=0;
+let page='hub',view='homeView',smooth,hearts=null,period='monthly',rankingRequest=0;
 function renderStreak(){
   const h=loadHabit(),td=todayStr(),start=weekStart(td);
   const member=!!window.toraUid;
   $('hub').classList.toggle('member',member);
   const profile=window.jftProfile;
+  const vTick='<span class="v-tick" title="Premium Verified" aria-label="Verified"><svg viewBox="0 0 12 12"><path d="M2.5 6.3 5 8.8 9.6 3.5"/></svg></span>';
   $('profileName').textContent=member?(profile?.name||'Your account'):'Guest learner';
+  if(member&&UNLOCK_ALL)$('profileName').insertAdjacentHTML('beforeend',vTick);
   $('profileHandle').textContent=member?(profile?.username?'@'+profile.username:'Set your username'):'Login to sync your practice';
   const photo=$('profilePhoto'),hasPhoto=!!(member&&profile?.avatar);
   photo.hidden=!hasPhoto;
@@ -3451,7 +3467,7 @@ function renderStreak(){
   $('dailyAction').textContent=h.canRepair?'Repair with 5 Kanji':"Start Today's 20";
   $('dailyAction').onclick=()=>h.canRepair?startDailyKanji10(true):startTodays20();
   $('account').textContent=member?'Profile':'Login';
-  $('editProfile').textContent=member?'Edit profile & subscription':'Login / Sign up';
+  $('editProfile').textContent=member?'Edit profile':'Login / Sign up';
   cubButton.classList.toggle('lit',h.lastDate===td);
   cubButton.classList.toggle('sleepy',!!h.lastDate&&h.lastDate<todayStr(-1));
   cubButton.classList.toggle('repair',h.canRepair);
@@ -3699,6 +3715,7 @@ function choosePage(next,bank,fromPop){
     if(page===b.dataset.page)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
   });
   if(next==='rank')showRanks();
+  if(next==='profile')window.loadFriends?.();
   if(next==='hub'){$('scene').style.removeProperty('--drift');curArena='main';renderHome();requestAnimationFrame(placeCub)}
   if(next!=='hub')stopFlight();
 
@@ -3738,31 +3755,38 @@ async function showRanks(){
   box.innerHTML='<div class="rankNotice">Loading scores…</div>';
   let rows;
   try{
-    const {data,error}=await window.jftSupabase.rpc('tora_leaders',{weekly:period==='weekly'});
+    const {data,error}=await window.jftSupabase.rpc('tora_leaders_v2',{mode:period});
     if(!error&&Array.isArray(data))rows=data;
   }catch{}
   if(req!==rankingRequest)return;
   if(!rows||!rows.length){
+    const emptyMsg=period==='friends'
+      ? '<div class="rankNotice"><strong>👥 No friends ranked yet</strong><small>Profile tab theke @username diye friend add koro.</small><button class="btn">Find Friends</button></div>'
+      : '<div class="rankNotice"><strong>🏆 Be the first on the leaderboard!</strong><small>Ekta practice session complete kore XP earn koro.</small><button class="btn">Start practice</button></div>';
     box.innerHTML=rows
-      ? '<div class="rankNotice"><strong>🏆 Be the first on the leaderboard!</strong><small>Ekta practice session complete kore XP earn koro.</small><button class="btn">Start practice</button></div>'
+      ? emptyMsg
       : '<div class="rankNotice"><strong>🏆 Aim for the top!</strong><small>Score ekhon dekha jacche na.</small><button class="btn sec">Retry</button></div>';
-    box.querySelector('button').onclick=rows?()=>choosePage('practice'):showRanks;
+    box.querySelector('button').onclick=rows?()=>choosePage(period==='friends'?'profile':'practice'):showRanks;
     return;
   }
   box.replaceChildren();
   mine.hidden=false;mine.textContent='Your rank • Complete a session to join';
+  const vTick='<span class="v-tick" title="Premium Verified" aria-label="Verified"><svg viewBox="0 0 12 12"><path d="M2.5 6.3 5 8.8 9.6 3.5"/></svg></span>';
   for(const entry of rows){
     if(entry.mine)mine.textContent='Your rank #'+entry.pos+' • '+entry.streak+' days • '+entry.xp+' XP';
     if(entry.pos>50)continue;
     const row=document.createElement('div');row.className='rankRow';
+    row.style.cursor='pointer';
     row.innerHTML='<b></b><strong></strong><span></span>';
     row.firstChild.textContent='#'+entry.pos;
     row.children[1].textContent=entry.learner||'Learner';
+    if(entry.is_pro)row.children[1].insertAdjacentHTML('beforeend',vTick);
     row.lastChild.textContent='🔥 '+entry.streak+'   ⚡ '+entry.xp;
     const img=new Image();img.alt='';img.loading='lazy';img.referrerPolicy='no-referrer';
     if(/^https:\/\/|^data:image\/jpeg;base64,/.test(entry.avatar||'')){
       img.src=entry.avatar;row.firstChild.after(img);
     }
+    if(entry.uid)row.onclick=()=>window.openUserCard?.(entry.uid);
     box.append(row);
   }
 
@@ -4146,10 +4170,10 @@ document.addEventListener('DOMContentLoaded',refreshReveals);
 
   const style=document.createElement('style');
   style.textContent=`
-    #jft-auth-modal,#jft-sub-modal{position:fixed;inset:0;z-index:9999;background:rgba(2,6,23,.65);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:16px}
-    #jft-auth-modal.open,#jft-sub-modal.open{display:flex}
+    #jft-auth-modal,#jft-sub-modal,#jft-user-modal{position:fixed;inset:0;z-index:9999;background:rgba(2,6,23,.65);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:16px}
+    #jft-auth-modal.open,#jft-sub-modal.open,#jft-user-modal.open{display:flex}
     .jft-auth-card{background:var(--card,#fff);color:var(--tx,#0f172a);border:1px solid var(--bd,#cbd5e1);border-radius:16px;max-width:380px;width:100%;padding:22px;box-shadow:0 20px 50px rgba(0,0,0,.25);position:relative}
-    :is(#jft-auth-modal,#jft-sub-modal) .jft-auth-card{max-height:calc(100dvh - 2rem);overflow-y:auto;overscroll-behavior:contain}
+    :is(#jft-auth-modal,#jft-sub-modal,#jft-user-modal) .jft-auth-card{max-height:calc(100dvh - 2rem);overflow-y:auto;overscroll-behavior:contain}
     #photoDrop{display:flex;align-items:center;gap:.85rem;padding:.75rem;margin-bottom:.75rem;border:2px dashed var(--bd);border-radius:1rem;background:var(--tint);cursor:pointer;position:relative;text-align:left}
     #photoDrop:is(:focus-within,:hover,.over){border-color:var(--ac);background:var(--ac-soft)}
     #photoDrop small{display:block;font-size:.72rem;font-weight:500;line-height:1.45;color:var(--mu);margin-top:.25rem}
@@ -4210,6 +4234,13 @@ document.addEventListener('DOMContentLoaded',refreshReveals);
     .sub-num-left{display:flex;align-items:center;gap:6px;min-width:0}
     .sub-num-left img{height:18px;width:auto;object-fit:contain;flex:none}
     .sub-copy{padding:4px 10px;border-radius:7px;border:1px solid var(--bd,#cbd5e1);background:var(--card,#fff);color:var(--tx,#0f172a);font-size:12px;font-weight:700;cursor:pointer;flex:none}
+    .v-tick{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;margin-left:5px;vertical-align:-2px;border-radius:50%;background:linear-gradient(135deg,#38bdf8,#2563eb);color:#fff;box-shadow:0 0 0 0 rgba(56,189,248,.55);animation:vPulse 2.2s infinite}
+    .v-tick svg{width:10px;height:10px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    @keyframes vPulse{0%{box-shadow:0 0 0 0 rgba(56,189,248,.55)}70%{box-shadow:0 0 0 6px rgba(56,189,248,0)}100%{box-shadow:0 0 0 0 rgba(56,189,248,0)}}
+    .friend-row{display:flex;align-items:center;gap:10px;padding:9px 10px;border:1px solid var(--bd,#cbd5e1);border-radius:11px;background:var(--bg,#f8fafc);cursor:pointer}
+    .friend-row img,.uc-av{width:38px;height:38px;border-radius:50%;object-fit:cover;flex:none;background:var(--ac-soft);display:grid;place-items:center;font-weight:700}
+    .on-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#22c55e;margin-right:4px;box-shadow:0 0 0 2px rgba(34,197,94,.25)}
+    .off-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#94a3b8;margin-right:4px}
     .jft-auth-msg.ok{color:var(--ok,#15803d)}
   `;
   document.head.appendChild(style);
@@ -4787,6 +4818,85 @@ document.addEventListener('DOMContentLoaded',refreshReveals);
     if(!username&&view!=='examView'){window.openToraAuth();$('jft-prof-username').focus()}
   }
 
+  const userModal=document.createElement('div');
+  userModal.id='jft-user-modal';
+  userModal.innerHTML=`
+    <div class="jft-auth-card" role="dialog" aria-modal="true" style="max-width:360px">
+      <button class="jft-auth-close" id="ucClose" aria-label="Close">×</button>
+      <div id="ucBody" style="text-align:center;padding-top:6px">Loading...</div>
+    </div>
+  `;
+  document.body.appendChild(userModal);
+  userModal.querySelector('#ucClose').onclick=()=>userModal.classList.remove('open');
+  userModal.onclick=e=>{if(e.target===userModal)userModal.classList.remove('open');};
+  const vTickSvg='<span class="v-tick" title="Premium Verified" aria-label="Verified"><svg viewBox="0 0 12 12"><path d="M2.5 6.3 5 8.8 9.6 3.5"/></svg></span>';
+
+  window.openUserCard=async(targetUid)=>{
+    if(!curUser){window.openToraAuth('signin');return;}
+    userModal.classList.add('open');
+    const body=userModal.querySelector('#ucBody');
+    body.innerHTML='Loading...';
+    const {data,error}=await sb.rpc('tora_user_card',{target_uid:targetUid});
+    const u=data?.[0];
+    if(error||!u){body.textContent='Profile pawa jayni.';return;}
+    const safeAv=/^https:\/\/|^data:image\/jpeg;base64,/.test(u.avatar||'')?u.avatar:'';
+    const avHtml=safeAv?`<img class="uc-av" src="${esc(safeAv)}" alt="" style="width:64px;height:64px;margin:0 auto 8px">`:`<div class="uc-av" style="width:64px;height:64px;margin:0 auto 8px;font-size:24px">${esc((u.username||'U')[0].toUpperCase())}</div>`;
+    const isMe=u.uid===curUser.id;
+    const statusDot=u.online?'<span class="on-dot"></span>Online':'<span class="off-dot"></span>Offline';
+    let actHtml='';
+    if(!isMe){
+      if(u.friend_status==='none')actHtml='<button class="jft-auth-submit" id="ucAdd">➕ Add Friend</button>';
+      else if(u.friend_status==='pending'&&u.is_incoming)actHtml='<button class="jft-auth-submit" id="ucAcc" style="background:#15803d">✓ Accept Request</button><button class="jft-auth-google" id="ucRem" style="margin:8px 0 0">Decline</button>';
+      else if(u.friend_status==='pending')actHtml='<button class="jft-auth-google" id="ucRem" style="margin:0">⏳ Request Sent (Cancel)</button>';
+      else actHtml='<button class="jft-auth-google" id="ucRem" style="margin:0;color:var(--bad,#dc2626)">✓ Friends · Remove</button>';
+    }
+    body.innerHTML=`
+      ${avHtml}
+      <div style="font-weight:800;font-size:17px">${esc(u.full_name||u.username||'Learner')}${u.is_pro?vTickSvg:''}</div>
+      <div style="font-size:12.5px;color:var(--mu);margin:2px 0 8px">@${esc(u.username||'user')} · ${statusDot}</div>
+      <div style="display:flex;justify-content:center;gap:14px;padding:10px;border-radius:10px;background:var(--bg);margin-bottom:12px;font-size:13px;font-weight:700">
+        <span>🔥 ${u.streak} days</span><span>⚡ ${u.xp} XP</span>
+      </div>
+      ${actHtml}
+    `;
+    const refresh=()=>{window.openUserCard(targetUid);window.loadFriends?.();if(page==='rank'&&period==='friends')showRanks();};
+    if(body.querySelector('#ucAdd'))body.querySelector('#ucAdd').onclick=async()=>{await sb.from('friendships').insert({user_id:curUser.id,friend_id:targetUid});refresh();};
+    if(body.querySelector('#ucAcc'))body.querySelector('#ucAcc').onclick=async()=>{await sb.from('friendships').update({status:'accepted'}).eq('user_id',targetUid).eq('friend_id',curUser.id);refresh();};
+    if(body.querySelector('#ucRem'))body.querySelector('#ucRem').onclick=async()=>{await sb.from('friendships').delete().or(`and(user_id.eq.${curUser.id},friend_id.eq.${targetUid}),and(user_id.eq.${targetUid},friend_id.eq.${curUser.id})`);refresh();};
+  };
+
+  window.loadFriends=async()=>{
+    if(!$('friendsList'))return;
+    $('friendsGuest').hidden=!!curUser;$('friendsLoggedIn').hidden=!curUser;
+    if(!curUser)return;
+    const list=$('friendsList');
+    list.innerHTML='<div class="mu" style="font-size:13px">Loading friends...</div>';
+    const {data,error}=await sb.rpc('tora_friends_list');
+    if(error){list.innerHTML='<div class="mu" style="font-size:13px">Friends load hoyni.</div>';return;}
+    if(!data?.length){list.innerHTML='<div class="mu" style="font-size:13px">Ekhon-o kono friend nei. Upore @username diye search koro ba Top 50 theke add koro!</div>';return;}
+    list.replaceChildren();
+    for(const f of data){
+      const row=document.createElement('div');row.className='friend-row';
+      const safeAv=/^https:\/\/|^data:image\/jpeg;base64,/.test(f.avatar||'')?f.avatar:'';
+      const av=safeAv?`<img src="${esc(safeAv)}" alt="">`:`<div class="uc-av">${esc((f.username||'U')[0].toUpperCase())}</div>`;
+      const st=f.status==='pending'?(f.is_incoming?'<span style="color:var(--ac);font-weight:700">Incoming request</span>':'<span>Request sent</span>'):(f.online?'<span class="on-dot"></span>Online':'<span class="off-dot"></span>Offline');
+      row.innerHTML=`${av}<div style="min-width:0;flex:1"><div style="font-weight:700;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(f.full_name||f.username)}${f.is_pro?vTickSvg:''}</div><div style="font-size:11.5px;color:var(--mu)">@${esc(f.username)} · ${st}</div></div><div style="font-size:12px;font-weight:700;white-space:nowrap">🔥 ${f.streak} · ⚡ ${f.xp}</div>`;
+      row.onclick=()=>window.openUserCard(f.fid);
+      list.appendChild(row);
+    }
+  };
+  if($('refreshFriendsBtn'))$('refreshFriendsBtn').onclick=()=>window.loadFriends();
+  if($('friendFindBtn'))$('friendFindBtn').onclick=async()=>{
+    if(!curUser)return;
+    const q=$('friendSearchIn').value.trim();if(!q)return;
+    const {data:fid}=await sb.rpc('tora_find_user',{q});
+    if(!fid){toast('User pawa jayni.');return;}
+    window.openUserCard(fid);
+  };
+
+  let pingTimer=null;
+  const doPing=()=>{if(curUser&&!document.hidden)sb.rpc('tora_ping').catch(()=>{});};
+
   sb.auth.onAuthStateChange((_event,session)=>{
     const next=session?.user||null;
     if(next?.id===curUser?.id)return;
@@ -4797,9 +4907,9 @@ document.addEventListener('DOMContentLoaded',refreshReveals);
     $('jft-prof-img').style.display='none';
     $('jft-prof-name-disp').textContent='Student';
     $('jft-prof-msg').textContent='';
-    subModal.classList.remove('open');appliedCoupon=null;payMsg.textContent='';
+    subModal.classList.remove('open');userModal.classList.remove('open');appliedCoupon=null;payMsg.textContent='';
     $('jft-pay-price').textContent=String(payBasePrice);
-    clearTimeout(syncTimer);clearInterval(payPoll);payPoll=null;
+    clearTimeout(syncTimer);clearInterval(payPoll);payPoll=null;clearInterval(pingTimer);pingTimer=null;
     curUser=next;
     UNLOCK_ALL=false;window.jftIsPremium=false;window.jftProfile=null;
     modal.classList.remove('open');clearPassword();
@@ -4812,6 +4922,8 @@ document.addEventListener('DOMContentLoaded',refreshReveals);
     if(next)setTimeout(async()=>{
       if(curUser?.id!==next.id)return;
       await Promise.all([loadProfile(next),pullProgress(),checkSubscription(next.id)]);
+      doPing();pingTimer=setInterval(doPing,60000);
+      if(page==='profile')window.loadFriends?.();
       if(curUser?.id===next.id)renderHome();
     },0);
   });
