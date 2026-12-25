@@ -4687,14 +4687,14 @@ document.addEventListener('DOMContentLoaded',refreshReveals);
         if(tries>=3){
           clearInterval(payPoll);payPoll=null;
           subModal.classList.remove('open');
+          userModal.querySelector('#ucClose').hidden=true;
           userModal.querySelector('#ucBody').innerHTML=`
             <div style="font-size:38px;margin-bottom:6px">⏳</div>
             <h3 style="margin:0 0 8px;font-size:17px">Payment Under Review</h3>
-            <p style="margin:0 0 14px;font-size:13px;color:var(--mu);line-height:1.5">Sorry for the inconvenience. Your Premium request will be approved within <b>30–60 minutes</b>.</p>
-            <button class="jft-auth-submit" id="waitOkBtn">Okay, Got it</button>
+            <p style="margin:0;font-size:13px;color:var(--mu);line-height:1.5">Sorry for the inconvenience. Your Premium request will be approved within <b>30–60 minutes</b>.</p>
           `;
           userModal.classList.add('open');
-          userModal.querySelector('#waitOkBtn').onclick=()=>userModal.classList.remove('open');
+          setTimeout(()=>{userModal.classList.remove('open');userModal.querySelector('#ucClose').hidden=false;choosePage('hub');},3000);
         }
       },4000);
     }
@@ -4874,7 +4874,7 @@ document.addEventListener('DOMContentLoaded',refreshReveals);
   `;
   document.body.appendChild(userModal);
   userModal.querySelector('#ucClose').onclick=()=>userModal.classList.remove('open');
-  userModal.onclick=e=>{if(e.target===userModal)userModal.classList.remove('open');};
+  userModal.onclick=e=>{if(e.target===userModal&&!userModal.querySelector('#ucClose').hidden)userModal.classList.remove('open');};
   const vTickSvg='<span class="v-tick" title="Premium Verified" aria-label="Verified"><svg viewBox="0 0 12 12"><path d="M2.5 6.3 5 8.8 9.6 3.5"/></svg></span>';
   function assembleTickOnProfile(){
     const pn=$('profileName');if(!pn)return;
@@ -4908,6 +4908,7 @@ document.addEventListener('DOMContentLoaded',refreshReveals);
   window.showProWelcome=()=>{
     if(curUser)localStorage.setItem('jft_pro_welcomed_'+curUser.id,'1');
     const nm=window.jftProfile?.name||window.jftProfile?.username||'Learner';
+    userModal.querySelector('#ucClose').hidden=true;
     userModal.querySelector('#ucBody').innerHTML=`
       <svg class="pay-ok-svg" viewBox="0 0 56 56" aria-hidden="true">
         <circle class="pay-ok-fill" cx="28" cy="28" r="25"/>
@@ -4927,11 +4928,9 @@ document.addEventListener('DOMContentLoaded',refreshReveals);
         <path d="M56 60h8l-4 5z" fill="#db4050"/>
         <path d="M50 67q10 9 20 0" fill="none" stroke="#182f50" stroke-width="2.8" stroke-linecap="round"/>
       </svg>
-      <button class="jft-auth-submit" id="proOkBtn" style="margin-top:6px">View My Profile →</button>
     `;
     userModal.classList.add('open');
-    const goProfile=()=>{userModal.classList.remove('open');choosePage('profile');setTimeout(assembleTickOnProfile,180);};
-    userModal.querySelector('#proOkBtn').onclick=goProfile;
+    setTimeout(()=>{userModal.classList.remove('open');userModal.querySelector('#ucClose').hidden=false;choosePage('profile');setTimeout(assembleTickOnProfile,200);},2200);
   };
 
   window.openUserMenu=async(targetUid,uname,av,isPro)=>{
