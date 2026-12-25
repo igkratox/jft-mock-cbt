@@ -2437,39 +2437,59 @@ async function buildOfficialSheetCanvas(r){
   const ctx=c.getContext('2d');ctx.scale(dpr,dpr);
   ctx.fillStyle='#ffffff';ctx.fillRect(0,0,W,H);
   ctx.strokeStyle='#94a3b8';ctx.lineWidth=4;ctx.strokeRect(12,12,W-24,H-24);
-  ctx.fillStyle='#111827';ctx.font='bold 28px system-ui,sans-serif';ctx.fillText('JFT-Basic',40,62);
-  ctx.fillStyle='#0f766e';ctx.font='bold 13px system-ui,sans-serif';ctx.fillText('MOCK CBT',190,59);
+  ctx.fillStyle='#111827';ctx.font='bold 28px system-ui,sans-serif';ctx.fillText('JFT-Basic',40,56);
+  ctx.fillStyle='#0f766e';ctx.font='bold 12px system-ui,sans-serif';ctx.fillText('MOCK CBT',188,54);
+  ctx.fillStyle='#4b5563';ctx.font='11px system-ui,sans-serif';ctx.fillText('日本語基礎テスト 模擬試験',40,74);
   try{const lg=new Image();lg.src='images/torago-logo.png';await lg.decode();const lh=56,lw=Math.round(lh*(lg.width/lg.height));ctx.drawImage(lg,W-36-lw,22,lw,lh);}catch{ctx.fillStyle='#111827';ctx.font='bold 24px system-ui,sans-serif';ctx.fillText('ToraGo',W-140,58);}
   ctx.strokeStyle='#cbd5e1';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(36,88);ctx.lineTo(W-36,88);ctx.stroke();
   ctx.textAlign='center';ctx.fillStyle='#111827';ctx.font='bold 22px system-ui,sans-serif';
-  ctx.fillText('日本語基礎テスト 判定結果通知書',W/2,124);
+  ctx.fillText('日本語基礎テスト 判定結果通知書',W/2,122);
   ctx.font='14px system-ui,sans-serif';ctx.fillStyle='#374151';
-  ctx.fillText(`Notification of Assessment Results · ${r.title}`,W/2,148);
+  ctx.fillText(`Notification of Assessment Results · ${r.title}`,W/2,146);
   ctx.textAlign='left';
-  ctx.fillStyle='#e5e7eb';ctx.fillRect(60,172,W-120,175);
-  ctx.fillStyle='#111827';ctx.font='bold 15px system-ui,sans-serif';ctx.fillText('Examinee information',80,198);
-  ctx.fillStyle='#f3f4f6';ctx.fillRect(80,224,74,90);ctx.strokeStyle='#9ca3af';ctx.strokeRect(80,224,74,90);
+  ctx.fillStyle='#e5e7eb';ctx.fillRect(60,168,W-120,186);
+  ctx.fillStyle='#111827';ctx.font='bold 14px system-ui,sans-serif';ctx.fillText('受験者情報',80,190);
+  ctx.font='12px system-ui,sans-serif';ctx.fillStyle='#374151';ctx.fillText('Examinee information',80,206);
+  ctx.fillStyle='#111827';ctx.font='11px system-ui,sans-serif';ctx.fillText('・顔写真',80,224);
+  ctx.fillStyle='#4b5563';ctx.font='10.5px system-ui,sans-serif';ctx.fillText('Face Photo',88,237);
+  ctx.fillStyle='#f3f4f6';ctx.fillRect(80,244,74,90);ctx.strokeStyle='#9ca3af';ctx.strokeRect(80,244,74,90);
   const imgSrc=avatar||('data:image/svg+xml;utf8,'+encodeURIComponent(fbAvatarSvg(sexVal)));
-  try{const im=new Image();im.src=imgSrc;await im.decode();ctx.drawImage(im,80,224,74,90);}catch{}
-  const cols=[[200,226,'Registration Number',meta.regNo],[480,226,'Name',r.stuName],[200,288,'Nationality',natVal],[480,288,'Date of Birth',dobVal],[640,288,'Sex',sexVal]];
-  for(const [x,y,lbl,val] of cols){
-    ctx.fillStyle='#4b5563';ctx.font='12px system-ui,sans-serif';ctx.fillText(lbl,x,y);
-    ctx.fillStyle='#0f172a';ctx.font='bold 15px system-ui,sans-serif';ctx.fillText(String(val),x,y+20,150);
+  try{const im=new Image();im.src=imgSrc;await im.decode();ctx.drawImage(im,80,244,74,90);}catch{}
+  const cols=[
+    [200,224,'・受験番号','Registration Number',meta.regNo],
+    [480,224,'・氏名','Name',r.stuName],
+    [200,294,'・国籍','Nationality',natVal],
+    [480,294,'・生年月日','Date of Birth',dobVal],
+    [640,294,'・性別','Sex',sexVal]
+  ];
+  for(const [x,y,jp,en,val] of cols){
+    ctx.fillStyle='#111827';ctx.font='11.5px system-ui,sans-serif';ctx.fillText(jp,x,y);
+    ctx.fillStyle='#4b5563';ctx.font='10.5px system-ui,sans-serif';ctx.fillText(en,x+8,y+14);
+    ctx.fillStyle='#0f172a';ctx.font='bold 14.5px system-ui,sans-serif';ctx.fillText(String(val),x+8,y+33,150);
   }
-  ctx.fillStyle='#e5e7eb';ctx.fillRect(60,362,W-120,98);
-  ctx.fillStyle='#111827';ctx.font='bold 15px system-ui,sans-serif';ctx.fillText('Test information',80,388);
-  ctx.fillStyle='#4b5563';ctx.font='12px system-ui,sans-serif';
-  ctx.fillText('Test Location',80,414);ctx.fillText('Mock Test',320,414);ctx.fillText('Test Date',490,414);
-  ctx.fillStyle='#0f172a';ctx.font='bold 15px system-ui,sans-serif';
-  ctx.fillText('ToraGo Online CBT',80,436);ctx.fillText(mockLabel,320,436);ctx.fillText(r.dateStr,490,436);
-  ctx.strokeStyle='#6b7280';ctx.lineWidth=2;ctx.strokeRect(42,480,W-84,520);
-  ctx.fillStyle='#111827';ctx.font='bold 18px system-ui,sans-serif';ctx.fillText(`Total Score :   ${score}`,68,520);
-  ctx.fillText('Assessment Results :',68,554);
-  ctx.fillStyle=score>=200?'#15803d':'#dc2626';ctx.fillText(bandTxt,260,554);
-  ctx.fillStyle='#374151';ctx.font='13px system-ui,sans-serif';
-  ctx.fillText('Range of Scores : 10-250',370,516);
-  ctx.fillText('Passing Score : A1: 145, A2.1: 175, A2.2 (A2): 200',370,542);
-  const bx=70,bw=W-140,by=618;
+  ctx.fillStyle='#e5e7eb';ctx.fillRect(60,366,W-120,104);
+  ctx.fillStyle='#111827';ctx.font='bold 14px system-ui,sans-serif';ctx.fillText('受験情報',80,388);
+  ctx.font='12px system-ui,sans-serif';ctx.fillStyle='#374151';ctx.fillText('Test information',80,404);
+  const tCols=[[80,'・受験地','Test Location','ToraGo Online CBT'],[320,'・模擬試験','Mock Test',mockLabel],[490,'・受験日','Test Date',r.dateStr]];
+  for(const [x,jp,en,val] of tCols){
+    ctx.fillStyle='#111827';ctx.font='11.5px system-ui,sans-serif';ctx.fillText(jp,x,422);
+    ctx.fillStyle='#4b5563';ctx.font='10.5px system-ui,sans-serif';ctx.fillText(en,x+8,435);
+    ctx.fillStyle='#0f172a';ctx.font='bold 14px system-ui,sans-serif';ctx.fillText(val,x+8,454);
+  }
+  ctx.strokeStyle='#6b7280';ctx.lineWidth=2;ctx.strokeRect(42,486,W-84,524);
+  ctx.fillStyle='#111827';ctx.font='bold 17px system-ui,sans-serif';ctx.fillText(`総合得点：`,68,518);
+  ctx.font='bold 21px system-ui,sans-serif';ctx.fillText(String(score),170,518);
+  ctx.fillStyle='#4b5563';ctx.font='11.5px system-ui,sans-serif';ctx.fillText('Total Score',68,534);
+  ctx.fillStyle='#111827';ctx.font='bold 17px system-ui,sans-serif';ctx.fillText('判定結果：',68,562);
+  ctx.fillStyle=score>=200?'#15803d':'#dc2626';ctx.font='bold 19px system-ui,sans-serif';ctx.fillText(bandTxt,170,562);
+  ctx.fillStyle='#4b5563';ctx.font='11.5px system-ui,sans-serif';ctx.fillText('Assessment Results',68,578);
+  ctx.fillStyle='#111827';ctx.font='12.5px system-ui,sans-serif';
+  ctx.fillText('得点範囲：10-250',370,516);
+  ctx.fillStyle='#4b5563';ctx.font='11px system-ui,sans-serif';ctx.fillText('Range of Scores',370,531);
+  ctx.fillStyle='#111827';ctx.font='12.5px system-ui,sans-serif';
+  ctx.fillText('判定基準点 A1 : 145, A2.1 : 175, A2.2 (A2) : 200',370,554);
+  ctx.fillStyle='#4b5563';ctx.font='11px system-ui,sans-serif';ctx.fillText('Passing Score',370,569);
+  const bx=70,bw=W-140,by=624;
   const grad=ctx.createLinearGradient(bx,0,bx+bw,0);
   grad.addColorStop(0,'#f9d5e5');grad.addColorStop(.5625,'#ec4899');grad.addColorStop(.6875,'#f59e0b');grad.addColorStop(.7917,'#eab308');grad.addColorStop(1,'#84cc16');
   ctx.fillStyle=grad;ctx.fillRect(bx,by,bw,14);
@@ -2483,11 +2503,14 @@ async function buildOfficialSheetCanvas(r){
   ctx.beginPath();ctx.arc(sx,by+7,9,0,Math.PI*2);ctx.fillStyle='#fff';ctx.fill();ctx.lineWidth=2.5;ctx.strokeStyle='#6b7280';ctx.stroke();
   ctx.beginPath();ctx.arc(sx,by+7,4.5,0,Math.PI*2);ctx.fillStyle='#f97316';ctx.fill();
   ctx.textAlign='left';ctx.fillStyle='#111827';ctx.font='bold 14px system-ui,sans-serif';
-  ctx.fillText('The percentage of correct answers for each section:',68,710);
-  const secNames=['Script and Vocabulary','Conversation and Expression','Listening Comprehension','Reading Comprehension'];
+  ctx.fillText('セクション毎の正答率：',68,704);
+  ctx.fillStyle='#4b5563';ctx.font='11.5px system-ui,sans-serif';
+  ctx.fillText('The percentage of correct answers for each section',68,721);
+  const secLabels=[['文字と語彙','Script and Vocabulary'],['会話と表現','Conversation and Expression'],['聴解','Listening Comprehension'],['読解','Reading Comprehension']];
   r.secRes.forEach((s,i)=>{
-    const y=760+i*58,p=Math.max(0,Math.min(100,Number(s.pct)||0));
-    ctx.fillStyle='#111827';ctx.font='bold 13px system-ui,sans-serif';ctx.fillText(`${secNames[i]||s.name} (${Number(s.ok)||0}/${Number(s.q)||0})`,68,y+10);
+    const y=762+i*58,p=Math.max(0,Math.min(100,Number(s.pct)||0));
+    ctx.fillStyle='#111827';ctx.font='bold 13px system-ui,sans-serif';ctx.fillText(secLabels[i]?.[0]||s.name,68,y+2);
+    ctx.fillStyle='#4b5563';ctx.font='11.5px system-ui,sans-serif';ctx.fillText(`${secLabels[i]?.[1]||s.name} (${Number(s.ok)||0}/${Number(s.q)||0})`,68,y+18);
     const sbx=310,sbw=W-380;
     ctx.fillStyle='#d1d5db';ctx.fillRect(sbx,y,sbw,12);
     const dx=sbx+(p/100)*sbw;
@@ -4484,6 +4507,7 @@ document.addEventListener('DOMContentLoaded',refreshReveals);
     nameDisp.textContent=name||'Complete your profile';
     if(avatar){img.src=avatar;img.style.display='block';}else{img.style.display='none';}
     window.jftProfile={name:name||'',username:username||'',avatar:avatar||''};
+    if($('resultView')&&!$('resultView').classList.contains('hide')&&lastResult)renderResult($('revWrongBtn')?.classList.contains('sel'));
   }
 
   // Each tile samples its final photo pixels and settles into place from below.
