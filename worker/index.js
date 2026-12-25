@@ -293,15 +293,16 @@ export default {
           : Math.max(0, finalAmount - c.discount_value);
       }
 
-      // Check if matching SMS already arrived (by TrxID first, then by sender_phone)
+      // Check if matching SMS arrived within the last 24 hours (by TrxID first, then by sender_phone)
+      const smsCutoff = encodeURIComponent(new Date(Date.now() - 24 * 3600 * 1000).toISOString());
       let smsRes = await sbFetch(
         env,
-        `sms_logs?trx_id=eq.${encodeURIComponent(trx_id)}&used=eq.false&select=*`
+        `sms_logs?trx_id=eq.${encodeURIComponent(trx_id)}&used=eq.false&created_at=gte.${smsCutoff}&select=*`
       );
       if ((!smsRes.ok || !smsRes.data?.length) && sender_phone) {
         smsRes = await sbFetch(
           env,
-          `sms_logs?sender_phone=eq.${encodeURIComponent(sender_phone)}&used=eq.false&order=created_at.desc&select=*`
+          `sms_logs?sender_phone=eq.${encodeURIComponent(sender_phone)}&used=eq.false&created_at=gte.${smsCutoff}&order=created_at.desc&select=*`
         );
       }
       const sms = smsRes.data?.find(s => s.amount >= Math.max(0, finalAmount - 5));
