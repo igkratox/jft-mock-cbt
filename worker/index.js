@@ -24,21 +24,30 @@ function json(data, status = 200) {
 }
 
 async function sbFetch(env, path, opts = {}) {
-  const res = await fetch(`${env.SUPABASE_URL}/rest/v1/${path}`, {
-    ...opts,
-    headers: {
-      apikey: env.SUPABASE_SERVICE_ROLE_KEY,
-      Authorization: `Bearer ${env.SUPABASE_SERVICE_ROLE_KEY}`,
-      "Content-Type": "application/json",
-      Prefer: opts.prefer || "return=representation",
-      ...(opts.headers || {}),
-    },
-  });
-  const text = await res.text();
+  if (!env.SUPABASE_URL || !env.SUPABASE_SERVICE_ROLE_KEY) {
+    console.error("Missing SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY");
+    return { ok: false, status: 500, data: "Missing SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY" };
+  }
   try {
-    return { ok: res.ok, status: res.status, data: text ? JSON.parse(text) : null };
-  } catch {
-    return { ok: res.ok, status: res.status, data: text };
+    const res = await fetch(`${env.SUPABASE_URL}/rest/v1/${path}`, {
+      ...opts,
+      headers: {
+        apikey: env.SUPABASE_SERVICE_ROLE_KEY,
+        Authorization: `Bearer ${env.SUPABASE_SERVICE_ROLE_KEY}`,
+        "Content-Type": "application/json",
+        Prefer: opts.prefer || "return=representation",
+        ...(opts.headers || {}),
+      },
+    });
+    const text = await res.text();
+    try {
+      return { ok: res.ok, status: res.status, data: text ? JSON.parse(text) : null };
+    } catch {
+      return { ok: res.ok, status: res.status, data: text };
+    }
+  } catch (err) {
+    console.error("sbFetch error:", err);
+    return { ok: false, status: 500, data: String(err) };
   }
 }
 
@@ -309,12 +318,16 @@ export default {
           const [code, discount_type, rawVal] = cb.data.slice(7).split(":");
           const discount_value = parseInt(rawVal, 10);
           if (code && discount_value > 0) {
-            await sbFetch(env, "coupons", {
+            const cSave = await sbFetch(env, "coupons", {
               method: "POST",
               prefer: "resolution=merge-duplicates",
               body: JSON.stringify({ code, discount_type, discount_value, max_uses: 999999, active: true }),
             });
-            await sendTelegram(env, `🎟️ Unlimited Coupon Created: <code>${code}</code> (${discount_value}${discount_type === "percent" ? "%" : " BDT"} off, limit: ∞)`);
+            if (!cSave.ok) {
+              await sendTelegram(env, `❌ Coupon save failed (${cSave.status}): <code>${String(typeof cSave.data === "string" ? cSave.data : JSON.stringify(cSave.data)).slice(0, 120)}</code>`);
+            } else {
+              await sendTelegram(env, `🎟️ Unlimited Coupon Created: <code>${code}</code> (${discount_value}${discount_type === "percent" ? "%" : " BDT"} off, limit: ∞)`);
+            }
           }
           return json({ ok: true });
         }
@@ -462,12 +475,16 @@ export default {
             );
           } else {
             const max_uses = parseInt(parts[3], 10) || 10;
-            await sbFetch(env, "coupons", {
+            const cSave = await sbFetch(env, "coupons", {
               method: "POST",
               prefer: "resolution=merge-duplicates",
               body: JSON.stringify({ code, discount_type, discount_value, max_uses, active: true }),
             });
-            await sendTelegram(env, `🎟️ Coupon Created: <code>${code}</code> (${rawDisc} off, limit: ${max_uses})`);
+            if (!cSave.ok) {
+              await sendTelegram(env, `❌ Coupon save failed (${cSave.status}): <code>${String(typeof cSave.data === "string" ? cSave.data : JSON.stringify(cSave.data)).slice(0, 120)}</code>`);
+            } else {
+              await sendTelegram(env, `🎟️ Coupon Created: <code>${code}</code> (${rawDisc} off, limit: ${max_uses})`);
+            }
           }
         } else if (cmd === "/check" && parts[1]) {
           const q = parts[1].trim().toLowerCase();
