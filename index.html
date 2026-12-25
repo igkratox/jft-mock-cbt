@@ -804,7 +804,7 @@ SOFTWARE.
   </section>
   <section id="profile" class="tg-panel" hidden><h2>Profile &amp; settings</h2>
     <div class="identity"><img id="profilePhoto" alt="" hidden><span id="profileLetter" aria-hidden="true">語</span><div><strong id="profileName">Guest learner</strong><small id="profileHandle">Login to sync your practice</small></div></div>
-    <div class="tg-actions"><button class="btn" id="editProfile" data-auth="signin">Login / Sign up</button><button class="btn sec" id="backupBtn">Backup / Restore</button></div>
+    <div class="tg-actions"><button class="btn" id="editProfile" data-auth="signin">Login / Sign up</button><button class="btn warn" id="profileUpgradeBtn" onclick="window.openToraSub?.()">💎 Go Premium</button><button class="btn sec" id="backupBtn">Backup / Restore</button></div>
       <div id="candidateCard" class="card" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
     <div id="guestName" style="flex:1;min-width:200px">
       <label for="stuNameIn" class="mu" style="display:block;margin-bottom:4px">Candidate Name (Certificate-er jonno)</label>
@@ -1384,7 +1384,7 @@ function renderHome(){
       </div>
       <div style="margin-top:auto;padding-top:6px;display:flex;gap:6px;flex-wrap:wrap">
         ${isLocked
-          ? `<button type="button" class="btn sec" onclick="window.openToraAuth('signin')" style="flex:1">View premium</button>`
+          ? `<button type="button" class="btn sec" onclick="window.openToraSub()" style="flex:1">View premium</button>`
           : `${r?`<button type="button" class="btn sec view-hist-btn" data-id="${esc(m.id)}">Review</button>`:''}
         <button type="button" class="btn sec prac-mock-btn" data-id="${esc(m.id)}" style="flex:1">Practice</button>
         <button type="button" class="btn start-mock-btn" data-id="${esc(m.id)}" style="flex:1">${r?'Retake':'Start Mock'}</button>`}
@@ -4198,6 +4198,14 @@ document.addEventListener('DOMContentLoaded',refreshReveals);
     #signupFields:not([hidden]),#passGuide:not([hidden]){animation:riseIn .28s ease-out}
     #signupAgreeWrap:not([hidden]){display:flex;align-items:flex-start;gap:8px;margin:0 0 12px;font-size:12px;line-height:1.45;cursor:pointer;color:var(--mu,#64748b)}
     #signupAgreeWrap a{color:var(--ac,#0f766e);font-weight:600}
+    .sub-perk{display:flex;align-items:flex-start;gap:10px;padding:9px 11px;border:1px solid var(--bd,#cbd5e1);border-radius:10px;background:var(--bg,#f8fafc);font-size:13px;line-height:1.35}
+    .sub-methods{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+    .sub-mcard{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 8px;border:2px solid var(--bd,#cbd5e1);border-radius:12px;background:var(--bg,#f8fafc);cursor:pointer;transition:.15s}
+    .sub-mcard.sel{border-color:var(--ac,#0f766e);background:var(--ac-soft,rgba(15,118,110,.08))}
+    .sub-mcard img{height:38px;width:auto;max-width:100%;object-fit:contain}
+    .sub-dot{width:18px;height:18px;border-radius:50%;border:2px solid var(--bd,#94a3b8);display:grid;place-items:center}
+    .sub-mcard.sel .sub-dot{border-color:var(--ac,#0f766e)}
+    .sub-mcard.sel .sub-dot::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--ac,#0f766e)}
     .jft-auth-msg.ok{color:var(--ok,#15803d)}
   `;
   document.head.appendChild(style);
@@ -4292,27 +4300,64 @@ document.addEventListener('DOMContentLoaded',refreshReveals);
           <div class="jft-auth-msg" id="jft-prof-msg" role="status"></div>
         </div>
         <button class="jft-auth-submit" id="jft-sync-now" style="margin-bottom:8px">🔄 Sync Progress Now</button>
-        <button class="jft-auth-submit" id="jft-open-pay" style="margin-bottom:8px;background:#d97706">💎 Upgrade to Premium (299 BDT)</button>
-        <div id="jft-pay-box" style="display:none;margin-bottom:10px;padding:12px;border:1px solid var(--bd,#cbd5e1);border-radius:10px">
-          <div style="font-size:13px;font-weight:700;margin-bottom:6px">💎 Lifetime Premium — <span id="jft-pay-price">299</span> BDT</div>
-          <div style="font-size:11px;color:var(--mu,#64748b);margin-bottom:8px">Send Money to bKash/Nagad Personal, then enter TrxID below:</div>
-          <select class="jft-auth-inp" id="jft-pay-method">
-            <option value="bKash">bKash</option>
-            <option value="Nagad">Nagad</option>
-          </select>
-          <div style="display:flex;gap:6px;margin-bottom:10px">
-            <input class="jft-auth-inp" id="jft-pay-coupon" type="text" placeholder="Coupon code (optional)" style="margin-bottom:0;flex:1">
-            <button class="jft-auth-tab" id="jft-apply-coupon" style="flex:0 0 auto;padding:0 12px">Apply</button>
-          </div>
-          <input class="jft-auth-inp" id="jft-pay-trx" type="text" placeholder="Enter TrxID (e.g. 9A7B6C5D4E)">
-          <button class="jft-auth-submit" id="jft-pay-submit" style="background:#15803d">Submit Payment</button>
-          <div class="jft-auth-msg" id="jft-pay-msg"></div>
-        </div>
         <button class="jft-auth-google" id="jft-logout-btn" style="margin-bottom:0;color:var(--bad,#dc2626)">Sign Out</button>
       </div>
     </div>
   `;
   document.body.appendChild(modal);
+
+  const subModal=document.createElement('div');
+  subModal.className='jft-auth-bg';
+  subModal.innerHTML=`
+    <div class="jft-auth-card" role="dialog" aria-modal="true" aria-labelledby="subTitle" style="max-width:440px">
+      <button class="jft-auth-close" id="subCloseBtn" aria-label="Close">×</button>
+      <div id="subOfferStep">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;padding-right:24px">
+          <h3 id="subTitle" style="margin:0;font-size:19px">💎 ToraGo Premium</h3>
+          <span class="pill info" style="font-weight:800">299 BDT · Lifetime</span>
+        </div>
+        <p style="margin:0 0 12px;font-size:12.5px;color:var(--mu,#64748b)">Ekbar unlock korlei lifetime access — shob JFT-Basic prep ek jaygay:</p>
+        <div style="display:grid;gap:7px;margin-bottom:14px">
+          <div class="sub-perk"><span>📝</span><div><b>91 Extra Locked Mocks</b><div style="font-size:11.5px;color:var(--mu,#64748b)">42 Full JFT-Basic CBT Mocks + 49 Practice Mocks</div></div></div>
+          <div class="sub-perk"><span>🧭</span><div><b>17 New Reading Guides</b><div style="font-size:11.5px;color:var(--mu,#64748b)">Coupon, notice &amp; trap-keyword study cards</div></div></div>
+          <div class="sub-perk"><span>📚</span><div><b>All Kanji &amp; Vocab Book Lessons</b><div style="font-size:11.5px;color:var(--mu,#64748b)">Every locked book &amp; lesson unlocked</div></div></div>
+          <div class="sub-perk"><span>🤖</span><div><b>Extra Ask Tora AI Limit</b><div style="font-size:11.5px;color:var(--mu,#64748b)">Higher daily Banglish AI tutor quota</div></div></div>
+          <div class="sub-perk"><span>⚔️</span><div><b>Challenge Friend</b><div style="font-size:11.5px;color:var(--mu,#64748b)">Host live mock battles &amp; compare scores</div></div></div>
+          <div class="sub-perk"><span>💛</span><div><b>1 Golden Heart Instant</b><div style="font-size:11.5px;color:var(--mu,#64748b)">Restore your study streak anytime</div></div></div>
+        </div>
+        <button class="jft-auth-submit" id="subContinueBtn" style="margin-bottom:0">Continue →</button>
+      </div>
+      <div id="subPayStep" hidden>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;padding-right:24px">
+          <button type="button" id="subBackBtn" style="background:none;border:0;color:var(--ac,#0f766e);font-weight:700;cursor:pointer;padding:2px 4px">← Back</button>
+          <h3 style="margin:0;font-size:17px">Select Payment Method</h3>
+        </div>
+        <div class="sub-methods" role="radiogroup" aria-label="Payment method">
+          <button type="button" class="sub-mcard sel" data-method="bKash" aria-checked="true">
+            <img src="bkash-logo.png" alt="bKash">
+            <span class="sub-dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="sub-mcard" data-method="Nagad" aria-checked="false">
+            <img src="nagad-logo.png" alt="Nagad">
+            <span class="sub-dot" aria-hidden="true"></span>
+          </button>
+        </div>
+        <div style="padding:10px 12px;border-radius:10px;background:var(--ac-soft,rgba(15,118,110,.08));margin-bottom:10px;font-size:13px">
+          <div>Amount to Send Money: <strong style="font-size:16px"><span id="jft-pay-price">299</span> BDT</strong></div>
+          <div id="subPayNumInfo" style="font-size:11.5px;color:var(--mu,#64748b);margin-top:2px">Send Money (Personal), then enter TrxID or your sender number below.</div>
+        </div>
+        <div style="display:flex;gap:6px;margin-bottom:10px">
+          <input class="jft-auth-inp" id="jft-pay-coupon" type="text" placeholder="Coupon code (optional)" style="margin-bottom:0;flex:1">
+          <button type="button" class="jft-auth-tab" id="jft-apply-coupon" style="flex:0 0 auto;padding:0 14px">Apply</button>
+        </div>
+        <input class="jft-auth-inp" id="jft-pay-trx" type="text" placeholder="Transaction ID / TrxID (e.g. 9A7B6C5D4E)">
+        <input class="jft-auth-inp" id="jft-pay-phone" type="tel" placeholder="Your bKash / Nagad Mobile Number (01XXXXXXXXX)">
+        <button class="jft-auth-submit" id="jft-pay-submit" style="background:#15803d">Submit Payment</button>
+        <div class="jft-auth-msg" id="jft-pay-msg" role="status"></div>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(subModal);
 
   let mode='signin', curUser=null, syncTimer=null, payPoll=null;
   const msgEl=modal.querySelector('#jft-auth-msg');
@@ -4489,41 +4534,63 @@ document.addEventListener('DOMContentLoaded',refreshReveals);
 
   modal.querySelector('#jft-sync-now').onclick=pushProgress;
 
-  const payBox=modal.querySelector('#jft-pay-box');
-  const payMsg=modal.querySelector('#jft-pay-msg');
-  let appliedCoupon=null;
-
-  modal.querySelector('#jft-open-pay').onclick=()=>{
-    payBox.style.display=payBox.style.display==='none'?'block':'none';
+  const payMsg=subModal.querySelector('#jft-pay-msg');
+  let appliedCoupon=null, payMethod='bKash', payBasePrice=299;
+  const offerStep=subModal.querySelector('#subOfferStep'), payStep=subModal.querySelector('#subPayStep');
+  const mCards=subModal.querySelectorAll('.sub-mcard');
+  mCards.forEach(c=>c.onclick=()=>{
+    payMethod=c.dataset.method;
+    mCards.forEach(x=>{const s=x===c;x.classList.toggle('sel',s);x.setAttribute('aria-checked',s);});
+  });
+  subModal.querySelector('#subCloseBtn').onclick=()=>subModal.classList.remove('open');
+  subModal.onclick=e=>{if(e.target===subModal)subModal.classList.remove('open');};
+  subModal.querySelector('#subBackBtn').onclick=()=>{payStep.hidden=true;offerStep.hidden=false;};
+  subModal.querySelector('#subContinueBtn').onclick=async()=>{
+    if(!curUser){subModal.classList.remove('open');window.openToraAuth('signin');return;}
+    offerStep.hidden=true;payStep.hidden=false;
+    const {data:sc}=await sb.from('site_config').select('price,bkash_number,nagad_number').eq('id',1).maybeSingle();
+    if(sc){
+      payBasePrice=sc.price||299;
+      if(!appliedCoupon)subModal.querySelector('#jft-pay-price').textContent=String(payBasePrice);
+      const nums=[sc.bkash_number?`bKash: ${sc.bkash_number}`:'',sc.nagad_number?`Nagad: ${sc.nagad_number}`:''].filter(Boolean).join(' · ');
+      if(nums)subModal.querySelector('#subPayNumInfo').textContent=`Send Money (Personal) → ${nums}`;
+    }
+  };
+  window.openToraSub=()=>{
+    if(UNLOCK_ALL){toast('💎 Lifetime Premium already active!');return;}
+    offerStep.hidden=false;payStep.hidden=true;payMsg.textContent='';
+    subModal.classList.add('open');
   };
 
-  modal.querySelector('#jft-apply-coupon').onclick=async()=>{
-    const code=modal.querySelector('#jft-pay-coupon').value.trim().toUpperCase();
-    if(!code){appliedCoupon=null;modal.querySelector('#jft-pay-price').textContent='299';payMsg.textContent='';return;}
+  subModal.querySelector('#jft-apply-coupon').onclick=async()=>{
+    const code=subModal.querySelector('#jft-pay-coupon').value.trim().toUpperCase();
+    if(!code){appliedCoupon=null;subModal.querySelector('#jft-pay-price').textContent=String(payBasePrice);payMsg.textContent='';return;}
     const {data}=await sb.from('coupons').select('*').eq('code',code).eq('active',true).maybeSingle();
     if(!data||data.used_count>=data.max_uses){
-      appliedCoupon=null;modal.querySelector('#jft-pay-price').textContent='299';
+      appliedCoupon=null;subModal.querySelector('#jft-pay-price').textContent=String(payBasePrice);
       payMsg.textContent='Invalid or expired coupon.';payMsg.className='jft-auth-msg';return;
     }
     appliedCoupon=data.code;
     const price=data.discount_type==='percent'
-      ? Math.max(0,Math.round(299*(1-data.discount_value/100)))
-      : Math.max(0,299-data.discount_value);
-    modal.querySelector('#jft-pay-price').textContent=String(price);
+      ? Math.max(0,Math.round(payBasePrice*(1-data.discount_value/100)))
+      : Math.max(0,payBasePrice-data.discount_value);
+    subModal.querySelector('#jft-pay-price').textContent=String(price);
     payMsg.textContent=`✅ Coupon ${code} applied!`;payMsg.className='jft-auth-msg ok';
   };
 
-  modal.querySelector('#jft-pay-submit').onclick=async()=>{
+  subModal.querySelector('#jft-pay-submit').onclick=async()=>{
     if(!curUser)return;
-    const trx_id=modal.querySelector('#jft-pay-trx').value.trim().toUpperCase();
-    const method=modal.querySelector('#jft-pay-method').value;
-    if(trx_id.length<6){payMsg.textContent='Enter a valid TrxID.';payMsg.className='jft-auth-msg';return;}
+    const trx_id=subModal.querySelector('#jft-pay-trx').value.trim().toUpperCase();
+    const sender_phone=subModal.querySelector('#jft-pay-phone').value.replace(/\D/g,'').replace(/^88/,'');
+    if(trx_id.length<6&&!/^01[3-9]\d{8}$/.test(sender_phone)){
+      payMsg.textContent='Enter a valid TrxID or 11-digit Mobile Number (01...).';payMsg.className='jft-auth-msg';return;
+    }
     payMsg.textContent='Submitting...';payMsg.className='jft-auth-msg ok';
     const {data:{session}}=await sb.auth.getSession();
     const res=await fetch(WORKER_URL+'/api/payment/submit',{
       method:'POST',
       headers:{'Content-Type':'application/json','Authorization':'Bearer '+(session?.access_token||'')},
-      body:JSON.stringify({method,trx_id,coupon_code:appliedCoupon,full_name:window.jftProfile?.name||''})
+      body:JSON.stringify({method:payMethod,trx_id,sender_phone,coupon_code:appliedCoupon,full_name:window.jftProfile?.name||''})
     });
     const out=await res.json().catch(()=>({}));
     if(!res.ok){payMsg.textContent=out.error||'Submission failed';payMsg.className='jft-auth-msg';return;}
@@ -4536,7 +4603,7 @@ document.addEventListener('DOMContentLoaded',refreshReveals);
       payPoll=setInterval(async()=>{
         if(curUser?.id!==uid||UNLOCK_ALL||++tries>30){clearInterval(payPoll);payPoll=null;return;}
         await checkSubscription(uid);
-        if(UNLOCK_ALL){clearInterval(payPoll);payPoll=null;payMsg.textContent='🎉 Premium Activated!';toast('🎉 Lifetime Premium Activated!');}
+        if(UNLOCK_ALL){clearInterval(payPoll);payPoll=null;payMsg.textContent='🎉 Premium Activated!';toast('🎉 Lifetime Premium Activated!');subModal.classList.remove('open');}
       },4000);
     }
   };
@@ -4549,12 +4616,12 @@ document.addEventListener('DOMContentLoaded',refreshReveals);
     renderHome();
     heartBalance();
     window.jftIsPremium=Boolean(isPro);
-    const openBtn=modal.querySelector('#jft-open-pay');
-    if(isPro){
-      openBtn.textContent='💎 Lifetime Premium Active';
-      openBtn.style.background='#15803d';
-      payBox.style.display='none';
+    const profBtn=$('profileUpgradeBtn');
+    if(profBtn){
+      profBtn.textContent=isPro?'💎 Premium Active':'💎 Go Premium';
+      profBtn.className=isPro?'btn sec':'btn warn';
     }
+    if(isPro)subModal.classList.remove('open');
   }
 
   if(!sessionStorage.getItem('jft_visited')){
@@ -4702,15 +4769,14 @@ document.addEventListener('DOMContentLoaded',refreshReveals);
     const next=session?.user||null;
     if(next?.id===curUser?.id)return;
     photoJob++;draftPhoto='';showPhoto('');save.disabled=false;
-    for(const id of ['jft-prof-name','jft-prof-username','jft-prof-nat','jft-prof-dob','jft-prof-sex','jft-prof-file','jft-email','jft-pay-trx','jft-pay-coupon','signupName','signupUser'])$(id).value='';
+    for(const id of ['jft-prof-name','jft-prof-username','jft-prof-nat','jft-prof-dob','jft-prof-sex','jft-prof-file','jft-email','jft-pay-trx','jft-pay-phone','jft-pay-coupon','signupName','signupUser'])$(id).value='';
     $('signupAgree').checked=false;
     $('jft-prof-img').removeAttribute('src');
     $('jft-prof-img').style.display='none';
     $('jft-prof-name-disp').textContent='Student';
     $('jft-prof-msg').textContent='';
-    payBox.style.display='none';appliedCoupon=null;payMsg.textContent='';
-    $('jft-pay-price').textContent='299';
-    $('jft-open-pay').style.background='#d97706';
+    subModal.classList.remove('open');appliedCoupon=null;payMsg.textContent='';
+    $('jft-pay-price').textContent=String(payBasePrice);
     clearTimeout(syncTimer);clearInterval(payPoll);payPoll=null;
     curUser=next;
     UNLOCK_ALL=false;window.jftIsPremium=false;window.jftProfile=null;
@@ -4718,7 +4784,7 @@ document.addEventListener('DOMContentLoaded',refreshReveals);
     $('jft-auth-logged-out').style.display=next?'none':'block';
     $('jft-auth-logged-in').style.display=next?'block':'none';
     $('jft-user-email').textContent=next?.email||'';
-    $('jft-open-pay').textContent='Upgrade to Premium (299 BDT)';
+    if($('profileUpgradeBtn')){$('profileUpgradeBtn').textContent='💎 Go Premium';$('profileUpgradeBtn').className='btn warn';}
     toraSession(next?.id);
     if(view==='homeView')choosePage(page||'hub',undefined,true);
     if(next)setTimeout(async()=>{

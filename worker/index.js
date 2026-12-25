@@ -66,15 +66,22 @@ async function sendTelegram(env, text, reply_markup = null) {
   if (!res.ok) console.error("TG error:", res.status, await res.text().catch(() => ""));
 }
 
+function normPhone(p) {
+  const d = String(p || "").replace(/\D/g, "").replace(/^88/, "");
+  return /^01[3-9]\d{8}$/.test(d) ? d : "";
+}
+
 function parseSms(raw) {
   const trxMatch = raw.match(/(?:TrxID|TxnId|TRX\s*ID)[:\s]*([A-Z0-9]{6,20})/i);
   const amtMatch = raw.match(/(?:Tk|BDT|Amount)[:\s]*([0-9,]+(?:\.[0-9]+)?)/i);
+  const phoneMatch = raw.match(/(?:\+?88)?(01[3-9]\d{8})/);
   const method = /nagad/i.test(raw) ? "Nagad" : /rocket/i.test(raw) ? "Rocket" : "bKash";
   if (!trxMatch || !amtMatch) return null;
   return {
     method,
     trx_id: trxMatch[1].trim().toUpperCase(),
     amount: Math.round(parseFloat(amtMatch[1].replace(/,/g, ""))),
+    sender_phone: phoneMatch ? phoneMatch[1] : "",
   };
 }
 
@@ -197,18 +204,38 @@ export default {
         body: JSON.stringify({ ...parsed, raw_text: raw }),
       });
 
-      // Check if a pending payment_request already exists for this TrxID & Amount
-      const pending = await sbFetch(
+      // Check if SMS already used to prevent double activation
+      const usedSms = await sbFetch(env, `sms_logs?trx_id=eq.${encodeURIComponent(parsed.trx_id)}&used=eq.true&select=id`);
+      if (usedSms.ok && usedSms.data?.length) return json({ ok: true, parsed, already_used: true });
+
+      // Check pending payment_requests by TrxID first, then by sender_phone
+      let pending = await sbFetch(
         env,
-        `payment_requests?trx_id=eq.${encodeURIComponent(parsed.trx_id)}&status=eq.pending&select=*`
+        `payment_requests?trx_id=eq.${encodeURIComponent(parsed.trx_id)}&status=eq.pending&order=created_at.asc&select=*`
       );
+      if ((!pending.ok || !pending.data?.length) && parsed.sender_phone) {
+        pending = await sbFetch(
+          env,
+          `payment_requests?sender_phone=eq.${encodeURIComponent(parsed.sender_phone)}&status=eq.pending&order=created_at.asc&select=*`
+        );
+      }
       if (pending.ok && pending.data?.length) {
-        const reqRow = pending.data[0];
-        if (parsed.amount >= Math.max(0, reqRow.amount - 5)) {
+        const eligible = pending.data.filter(r => parsed.amount >= Math.max(0, r.amount - 5));
+        const reqRow = eligible.find(r => parsed.sender_phone && r.sender_phone === parsed.sender_phone) || eligible[0];
+        if (reqRow) {
           await sbFetch(env, `payment_requests?id=eq.${reqRow.id}`, {
             method: "PATCH",
-            body: JSON.stringify({ status: "approved" }),
+            body: JSON.stringify({ status: "approved", trx_id: parsed.trx_id }),
           });
+          // Reject any duplicate pending requests with the same TrxID
+          for (const dup of pending.data) {
+            if (dup.id !== reqRow.id && dup.trx_id === parsed.trx_id) {
+              await sbFetch(env, `payment_requests?id=eq.${dup.id}`, {
+                method: "PATCH",
+                body: JSON.stringify({ status: "rejected" }),
+              });
+            }
+          }
           await sbFetch(env, `sms_logs?trx_id=eq.${encodeURIComponent(parsed.trx_id)}`, {
             method: "PATCH",
             body: JSON.stringify({ used: true }),
@@ -216,7 +243,7 @@ export default {
           await activatePremium(env, reqRow.user_id);
           await sendTelegram(
             env,
-            `✅ <b>Auto-Approved via SMS!</b>\n👤 ${reqRow.full_name} (${reqRow.email})\n💰 ${reqRow.amount} BDT (${reqRow.method})\n🧾 TrxID: <code>${reqRow.trx_id}</code>`,
+            `✅ <b>Auto-Approved via SMS!</b>\n👤 ${reqRow.full_name} (${reqRow.email})\n💰 ${reqRow.amount} BDT (${reqRow.method})${parsed.sender_phone ? `\n📱 ${parsed.sender_phone}` : ""}\n🧾 TrxID: <code>${parsed.trx_id}</code>`,
             { inline_keyboard: [[{ text: "🚫 Revoke Premium", callback_data: `revoke_${reqRow.id}` }]] }
           );
         }
@@ -238,29 +265,45 @@ export default {
 
       const body = await request.json().catch(() => ({}));
       const method = String(body.method || "bKash").trim();
-      const trx_id = String(body.trx_id || "").trim().toUpperCase();
+      let trx_id = String(body.trx_id || "").trim().toUpperCase();
+      const sender_phone = normPhone(body.sender_phone);
       const coupon_code = body.coupon_code ? String(body.coupon_code).trim().toUpperCase() : null;
       const full_name = String(body.full_name || user.user_metadata?.full_name || "").trim();
 
-      if (!trx_id || trx_id.length < 6) return json({ error: "Valid TrxID required" }, 400);
+      if (trx_id.length < 6 && !sender_phone) {
+        return json({ error: "Enter a valid TrxID or 11-digit mobile number" }, 400);
+      }
+      if (trx_id.length >= 6) {
+        const usedCheck = await sbFetch(env, `payment_requests?trx_id=eq.${encodeURIComponent(trx_id)}&status=eq.approved&select=id`);
+        if (usedCheck.ok && usedCheck.data?.length) return json({ error: "This TrxID is already used and approved." }, 400);
+      }
+      if (!trx_id) trx_id = `PH_${sender_phone}_${Date.now().toString(36).toUpperCase()}`;
 
-      let finalAmount = BASE_PRICE;
+      const scRes = await sbFetch(env, "site_config?id=eq.1&select=price&limit=1").catch(() => null);
+      let finalAmount = scRes?.data?.[0]?.price || BASE_PRICE;
       if (coupon_code) {
         const cRes = await sbFetch(env, `coupons?code=eq.${encodeURIComponent(coupon_code)}&active=eq.true&select=*`);
         const c = cRes.data?.[0];
         if (!c || c.used_count >= c.max_uses) return json({ error: "Invalid or expired coupon" }, 400);
         finalAmount = c.discount_type === "percent"
-          ? Math.max(0, Math.round(BASE_PRICE * (1 - c.discount_value / 100)))
-          : Math.max(0, BASE_PRICE - c.discount_value);
+          ? Math.max(0, Math.round(finalAmount * (1 - c.discount_value / 100)))
+          : Math.max(0, finalAmount - c.discount_value);
       }
 
-      // Check if SMS already arrived
-      const smsRes = await sbFetch(
+      // Check if matching SMS already arrived (by TrxID first, then by sender_phone)
+      let smsRes = await sbFetch(
         env,
         `sms_logs?trx_id=eq.${encodeURIComponent(trx_id)}&used=eq.false&select=*`
       );
-      const sms = smsRes.data?.[0];
-      const autoApproved = Boolean(sms && sms.amount >= Math.max(0, finalAmount - 5));
+      if ((!smsRes.ok || !smsRes.data?.length) && sender_phone) {
+        smsRes = await sbFetch(
+          env,
+          `sms_logs?sender_phone=eq.${encodeURIComponent(sender_phone)}&used=eq.false&order=created_at.desc&select=*`
+        );
+      }
+      const sms = smsRes.data?.find(s => s.amount >= Math.max(0, finalAmount - 5));
+      const matchedTrx = sms?.trx_id || trx_id;
+      const autoApproved = Boolean(sms);
 
       const insertRes = await sbFetch(env, "payment_requests", {
         method: "POST",
@@ -269,13 +312,14 @@ export default {
           email: user.email,
           full_name,
           method,
-          trx_id,
+          trx_id: matchedTrx,
+          sender_phone,
           amount: finalAmount,
           coupon_code,
           status: autoApproved ? "approved" : "pending",
         }),
       });
-      if (!insertRes.ok) return json({ error: "TrxID already submitted or invalid" }, 400);
+      if (!insertRes.ok) return json({ error: "Could not submit payment request" }, 400);
       const reqRow = insertRes.data[0];
 
       if (coupon_code) {
@@ -288,7 +332,7 @@ export default {
       }
 
       if (autoApproved) {
-        await sbFetch(env, `sms_logs?trx_id=eq.${encodeURIComponent(trx_id)}`, {
+        await sbFetch(env, `sms_logs?trx_id=eq.${encodeURIComponent(matchedTrx)}`, {
           method: "PATCH",
           body: JSON.stringify({ used: true }),
         });
@@ -297,7 +341,7 @@ export default {
         const uname = pfRes.data?.[0]?.username ? `@${pfRes.data[0].username}` : "no_username";
         await sendTelegram(
           env,
-          `✅ <b>Auto-Approved Premium!</b>\n👤 ${full_name} (${uname})\n📧 ${user.email}\n💰 ${finalAmount} BDT (${method})${coupon_code ? `\n🎟️ Coupon: ${coupon_code}` : ""}\n🧾 TrxID: <code>${trx_id}</code>`,
+          `✅ <b>Auto-Approved Premium!</b>\n👤 ${full_name} (${uname})\n📧 ${user.email}\n💰 ${finalAmount} BDT (${method})${sender_phone ? `\n📱 ${sender_phone}` : ""}${coupon_code ? `\n🎟️ Coupon: ${coupon_code}` : ""}\n🧾 TrxID: <code>${matchedTrx}</code>`,
           { inline_keyboard: [[{ text: "🚫 Revoke Premium", callback_data: `revoke_${reqRow.id}` }]] }
         );
       } else {
