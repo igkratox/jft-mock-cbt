@@ -804,7 +804,7 @@ SOFTWARE.
   </section>
   <section id="profile" class="tg-panel" hidden><h2>Profile &amp; settings</h2>
     <div class="identity"><img id="profilePhoto" alt="" hidden><span id="profileLetter" aria-hidden="true">語</span><div><strong id="profileName">Guest learner</strong><small id="profileHandle">Login to sync your practice</small></div></div>
-    <div class="tg-actions"><button class="btn" id="editProfile" data-auth="signin">Login / Sign up</button><button class="btn warn" id="profileUpgradeBtn" onclick="window.openToraSub?.()">💎 Go Premium</button><button class="btn sec" id="backupBtn">Backup / Restore</button></div>
+    <div class="tg-actions"><button class="btn" id="editProfile" data-auth="signin">Login / Sign up</button><button class="btn warn" id="profileUpgradeBtn" onclick="window.openToraSub?.()">💎 Go Premium</button><button type="button" class="btn sec" id="lockProfileBtn" hidden>🔓 Profile Unlocked</button><button class="btn sec" id="backupBtn">Backup / Restore</button></div>
       <div id="candidateCard" class="card" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
     <div id="guestName" style="flex:1;min-width:200px">
       <label for="stuNameIn" class="mu" style="display:block;margin-bottom:4px">Candidate Name (Certificate-er jonno)</label>
@@ -3786,7 +3786,7 @@ async function showRanks(){
     if(/^https:\/\/|^data:image\/jpeg;base64,/.test(entry.avatar||'')){
       img.src=entry.avatar;row.firstChild.after(img);
     }
-    if(entry.uid)row.onclick=()=>window.openUserCard?.(entry.uid);
+    if(entry.uid)row.onclick=()=>window.openUserMenu?.(entry.uid,entry.learner,entry.avatar,entry.is_pro);
     box.append(row);
   }
 
@@ -4831,6 +4831,32 @@ document.addEventListener('DOMContentLoaded',refreshReveals);
   userModal.onclick=e=>{if(e.target===userModal)userModal.classList.remove('open');};
   const vTickSvg='<span class="v-tick" title="Premium Verified" aria-label="Verified"><svg viewBox="0 0 12 12"><path d="M2.5 6.3 5 8.8 9.6 3.5"/></svg></span>';
 
+  window.openUserMenu=async(targetUid,uname,av,isPro)=>{
+    if(!curUser){window.openToraAuth('signin');return;}
+    if(targetUid===curUser.id){window.openUserCard(targetUid);return;}
+    userModal.classList.add('open');
+    const body=userModal.querySelector('#ucBody');
+    const safeAv=/^https:\/\/|^data:image\/jpeg;base64,/.test(av||'')?av:'';
+    const avHtml=safeAv?`<img class="uc-av" src="${esc(safeAv)}" alt="" style="width:52px;height:52px;margin:0 auto 8px">`:`<div class="uc-av" style="width:52px;height:52px;margin:0 auto 8px;font-size:20px">${esc((uname||'U')[0].toUpperCase())}</div>`;
+    body.innerHTML=`
+      ${avHtml}
+      <div style="font-weight:800;font-size:16px;margin-bottom:12px">@${esc(uname||'user')}${isPro?vTickSvg:''}</div>
+      <div style="display:grid;gap:8px">
+        <button class="jft-auth-submit" id="umView">👤 View Profile</button>
+        <button class="jft-auth-google" id="umFriend" style="margin:0">⏳ Checking...</button>
+      </div>
+    `;
+    body.querySelector('#umView').onclick=()=>window.openUserCard(targetUid);
+    const {data}=await sb.rpc('tora_user_card',{target_uid:targetUid});
+    const u=data?.[0];
+    const fb=body.querySelector('#umFriend');
+    if(!u||!fb)return;
+    if(u.friend_status==='none'){fb.textContent='➕ Add Friend';fb.onclick=async()=>{await sb.from('friendships').insert({user_id:curUser.id,friend_id:targetUid});window.openUserMenu(targetUid,uname,av,isPro);window.loadFriends?.();};}
+    else if(u.friend_status==='pending'&&u.is_incoming){fb.textContent='✓ Accept Request';fb.onclick=async()=>{await sb.from('friendships').update({status:'accepted'}).eq('user_id',targetUid).eq('friend_id',curUser.id);window.openUserMenu(targetUid,uname,av,isPro);window.loadFriends?.();};}
+    else if(u.friend_status==='pending'){fb.textContent='⏳ Request Sent';fb.disabled=true;}
+    else{fb.textContent='✓ Friends';fb.disabled=true;}
+  };
+
   window.openUserCard=async(targetUid)=>{
     if(!curUser){window.openToraAuth('signin');return;}
     userModal.classList.add('open');
@@ -4840,7 +4866,7 @@ document.addEventListener('DOMContentLoaded',refreshReveals);
     const u=data?.[0];
     if(error||!u){body.textContent='Profile pawa jayni.';return;}
     const safeAv=/^https:\/\/|^data:image\/jpeg;base64,/.test(u.avatar||'')?u.avatar:'';
-    const avHtml=safeAv?`<img class="uc-av" src="${esc(safeAv)}" alt="" style="width:64px;height:64px;margin:0 auto 8px">`:`<div class="uc-av" style="width:64px;height:64px;margin:0 auto 8px;font-size:24px">${esc((u.username||'U')[0].toUpperCase())}</div>`;
+    const avHtml=safeAv?`<img class="uc-av" src="${esc(safeAv)}" alt="" style="width:68px;height:68px;margin:0 auto 8px">`:`<div class="uc-av" style="width:68px;height:68px;margin:0 auto 8px;font-size:26px">${esc((u.username||'U')[0].toUpperCase())}</div>`;
     const isMe=u.uid===curUser.id;
     const statusDot=u.online?'<span class="on-dot"></span>Online':'<span class="off-dot"></span>Offline';
     let actHtml='';
@@ -4850,13 +4876,23 @@ document.addEventListener('DOMContentLoaded',refreshReveals);
       else if(u.friend_status==='pending')actHtml='<button class="jft-auth-google" id="ucRem" style="margin:0">⏳ Request Sent (Cancel)</button>';
       else actHtml='<button class="jft-auth-google" id="ucRem" style="margin:0;color:var(--bad,#dc2626)">✓ Friends · Remove</button>';
     }
+    const detailsHtml=u.locked_view
+      ? `<div style="padding:14px;border:1px solid var(--bd);border-radius:12px;background:var(--bg);margin-bottom:12px;font-size:13px;color:var(--mu)"><div style="font-size:22px;margin-bottom:4px">🔒</div><strong style="color:var(--tx)">This profile is locked</strong><div style="margin-top:4px">Only friends can view details and mock progress.</div></div>`
+      : `<div style="text-align:left;padding:10px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);margin-bottom:10px;font-size:12.5px;display:grid;gap:4px">
+          <div><b>DOB:</b> ${esc(u.dob||'Not set')}</div>
+          <div><b>Gender:</b> ${esc(u.sex||'Not set')}</div>
+          <div><b>Nationality:</b> ${esc(u.nationality||'Not set')}</div>
+        </div>
+        <div style="text-align:left;padding:10px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);margin-bottom:12px;font-size:12.5px">
+          <div style="display:flex;justify-content:space-between;font-weight:700;margin-bottom:5px"><span>Mock Progress</span><span>${u.mocks_done||0} / 48</span></div>
+          <progress max="48" value="${u.mocks_done||0}" style="width:100%;height:8px;margin-bottom:8px"></progress>
+          <div style="display:flex;justify-content:space-around;font-weight:700"><span>🔥 ${u.streak}</span><span>🏆 ${u.best||0}</span><span>⚡ ${u.xp}</span></div>
+        </div>`;
     body.innerHTML=`
       ${avHtml}
       <div style="font-weight:800;font-size:17px">${esc(u.full_name||u.username||'Learner')}${u.is_pro?vTickSvg:''}</div>
-      <div style="font-size:12.5px;color:var(--mu);margin:2px 0 8px">@${esc(u.username||'user')} · ${statusDot}</div>
-      <div style="display:flex;justify-content:center;gap:14px;padding:10px;border-radius:10px;background:var(--bg);margin-bottom:12px;font-size:13px;font-weight:700">
-        <span>🔥 ${u.streak} days</span><span>⚡ ${u.xp} XP</span>
-      </div>
+      <div style="font-size:12.5px;color:var(--mu);margin:2px 0 10px">@${esc(u.username||'user')} · ${statusDot}</div>
+      ${detailsHtml}
       ${actHtml}
     `;
     const refresh=()=>{window.openUserCard(targetUid);window.loadFriends?.();if(page==='rank'&&period==='friends')showRanks();};
@@ -4881,7 +4917,7 @@ document.addEventListener('DOMContentLoaded',refreshReveals);
       const av=safeAv?`<img src="${esc(safeAv)}" alt="">`:`<div class="uc-av">${esc((f.username||'U')[0].toUpperCase())}</div>`;
       const st=f.status==='pending'?(f.is_incoming?'<span style="color:var(--ac);font-weight:700">Incoming request</span>':'<span>Request sent</span>'):(f.online?'<span class="on-dot"></span>Online':'<span class="off-dot"></span>Offline');
       row.innerHTML=`${av}<div style="min-width:0;flex:1"><div style="font-weight:700;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(f.full_name||f.username)}${f.is_pro?vTickSvg:''}</div><div style="font-size:11.5px;color:var(--mu)">@${esc(f.username)} · ${st}</div></div><div style="font-size:12px;font-weight:700;white-space:nowrap">🔥 ${f.streak} · ⚡ ${f.xp}</div>`;
-      row.onclick=()=>window.openUserCard(f.fid);
+      row.onclick=()=>window.openUserMenu?.(f.fid,f.username,f.avatar,f.is_pro);
       list.appendChild(row);
     }
   };
@@ -4894,7 +4930,19 @@ document.addEventListener('DOMContentLoaded',refreshReveals);
     window.openUserCard(fid);
   };
 
-  let pingTimer=null;
+  let pingTimer=null, myLocked=false;
+  const updLockBtn=()=>{
+    const b=$('lockProfileBtn');if(!b)return;
+    b.hidden=!curUser;
+    b.textContent=myLocked?'🔒 Profile Locked':'🔓 Profile Unlocked';
+  };
+  if($('lockProfileBtn'))$('lockProfileBtn').onclick=async()=>{
+    if(!curUser)return;
+    myLocked=!myLocked;updLockBtn();
+    const {error}=await sb.from('user_profiles').update({is_locked:myLocked}).eq('user_id',curUser.id);
+    if(error){myLocked=!myLocked;updLockBtn();toast('Lock update hoyni.');}
+    else toast(myLocked?'🔒 Profile locked! Only friends can view details.':'🔓 Profile unlocked!');
+  };
   const doPing=()=>{if(curUser&&!document.hidden)sb.rpc('tora_ping').catch(()=>{});};
 
   sb.auth.onAuthStateChange((_event,session)=>{
@@ -4917,11 +4965,14 @@ document.addEventListener('DOMContentLoaded',refreshReveals);
     $('jft-auth-logged-in').style.display=next?'block':'none';
     $('jft-user-email').textContent=next?.email||'';
     if($('profileUpgradeBtn')){$('profileUpgradeBtn').textContent='💎 Go Premium';$('profileUpgradeBtn').className='btn warn';}
+    myLocked=false;updLockBtn();
     toraSession(next?.id);
     if(view==='homeView')choosePage(page||'hub',undefined,true);
     if(next)setTimeout(async()=>{
       if(curUser?.id!==next.id)return;
       await Promise.all([loadProfile(next),pullProgress(),checkSubscription(next.id)]);
+      const {data:lk}=await sb.from('user_profiles').select('is_locked').eq('user_id',next.id).maybeSingle();
+      if(curUser?.id===next.id){myLocked=!!lk?.is_locked;updLockBtn();}
       doPing();pingTimer=setInterval(doPing,60000);
       if(page==='profile')window.loadFriends?.();
       if(curUser?.id===next.id)renderHome();
