@@ -4243,9 +4243,9 @@ document.addEventListener('DOMContentLoaded',refreshReveals);
     .sub-num-left{display:flex;align-items:center;gap:6px;min-width:0}
     .sub-num-left img{height:18px;width:auto;object-fit:contain;flex:none}
     .sub-copy{padding:4px 10px;border-radius:7px;border:1px solid var(--bd,#cbd5e1);background:var(--card,#fff);color:var(--tx,#0f172a);font-size:12px;font-weight:700;cursor:pointer;flex:none}
-    .v-tick{position:relative;display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;margin-left:5px;vertical-align:-3px}
+    .v-tick{position:relative;display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;margin-left:5px;vertical-align:middle;transform:translateY(-1px)}
     .v-tick::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2338bdf8'/%3E%3Cstop offset='1' stop-color='%232563eb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' d='M12 1.2l2.2 2 2.9-.5 1.1 2.7 2.8 1-.3 2.9 1.9 2.2-1.6 2.4.7 2.9-2.7 1.2-.8 2.9-2.9-.2-2 2.1-2.2-1.9-2.9.4-1.2-2.7-2.8-1 .2-2.9-1.9-2.2 1.6-2.4-.7-2.9 2.7-1.2.8-2.9 2.9.2z'/%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(0 0 6px rgba(56,189,248,.9));animation:vSpin 6s linear infinite}
-    .v-tick svg{position:relative;z-index:1;width:10px;height:10px;fill:none;stroke:#fff;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+    .v-tick svg{position:relative;z-index:1;width:11px;height:11px;fill:none;stroke:#fff;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
     .v-tick.build{animation:vBuild .75s cubic-bezier(.18,1.35,.32,1) both}
     @keyframes vSpin{to{transform:rotate(360deg)}}
     @keyframes vBuild{0%{transform:scale(0) rotate(-90deg);opacity:0}65%{transform:scale(1.35) rotate(10deg);opacity:1}100%{transform:scale(1) rotate(0);opacity:1}}
@@ -4720,6 +4720,9 @@ document.addEventListener('DOMContentLoaded',refreshReveals);
         if(view==='homeView'){localStorage.setItem(wk,'1');window.showProWelcome?.();}
         else window._pendingProWelcome=true;
       }
+    }else{
+      localStorage.removeItem('jft_pro_welcomed_'+uid);
+      window._pendingProWelcome=false;
     }
   }
 
@@ -4881,7 +4884,7 @@ document.addEventListener('DOMContentLoaded',refreshReveals);
     const old=pn.querySelector('.v-tick');if(old)old.remove();
     if(reduced.matches){pn.insertAdjacentHTML('beforeend',vTickSvg);return;}
     const cv=document.createElement('canvas');cv.width=cv.height=24;
-    cv.style.cssText='width:20px;height:20px;margin-left:5px;vertical-align:-4px';
+    cv.style.cssText='width:20px;height:20px;margin-left:5px;vertical-align:middle;transform:translateY(-1px)';
     pn.appendChild(cv);
     const ctx=cv.getContext('2d'),off=document.createElement('canvas');
     off.width=off.height=24;const oc=off.getContext('2d');
@@ -5150,10 +5153,12 @@ document.addEventListener('DOMContentLoaded',refreshReveals);
     clearInterval(resChalTimer);await renderBoard();resChalTimer=setInterval(renderBoard,3000);
   };
 
+  let subWatch=null, subPollBg=null;
+  const stopSubWatch=()=>{clearInterval(subPollBg);subPollBg=null;if(subWatch){try{sb.removeChannel(subWatch);}catch{}subWatch=null;}};
   const doPing=()=>{
     if(!curUser||document.hidden)return;
     sb.rpc('tora_ping').catch(()=>{});
-    if(!UNLOCK_ALL)checkSubscription(curUser.id).catch(()=>{});
+    if(!UNLOCK_ALL&&view==='homeView')checkSubscription(curUser.id).catch(()=>{});
   };
   document.addEventListener('visibilitychange',doPing);
 
@@ -5169,7 +5174,7 @@ document.addEventListener('DOMContentLoaded',refreshReveals);
     $('jft-prof-msg').textContent='';
     subModal.classList.remove('open');userModal.classList.remove('open');chalModal.classList.remove('open');appliedCoupon=null;payMsg.textContent='';
     $('jft-pay-price').textContent=String(payBasePrice);
-    clearTimeout(syncTimer);clearInterval(payPoll);payPoll=null;clearInterval(pingTimer);pingTimer=null;clearInterval(lobbyTimer);lobbyTimer=null;clearInterval(resChalTimer);resChalTimer=null;window.activeChallengeCode=null;
+    clearTimeout(syncTimer);clearInterval(payPoll);payPoll=null;clearInterval(pingTimer);pingTimer=null;clearInterval(lobbyTimer);lobbyTimer=null;clearInterval(resChalTimer);resChalTimer=null;window.activeChallengeCode=null;stopSubWatch();
     curUser=next;
     UNLOCK_ALL=false;window.jftIsPremium=false;window.jftProfile=null;
     modal.classList.remove('open');clearPassword();
@@ -5186,6 +5191,10 @@ document.addEventListener('DOMContentLoaded',refreshReveals);
       const {data:lk}=await sb.from('user_profiles').select('is_locked').eq('user_id',next.id).maybeSingle();
       if(curUser?.id===next.id){myLocked=!!lk?.is_locked;updLockBtn();}
       doPing();pingTimer=setInterval(doPing,60000);
+      if(!UNLOCK_ALL){
+        try{subWatch=sb.channel('sub-'+next.id).on('postgres_changes',{event:'*',schema:'public',table:'subscriptions',filter:'user_id=eq.'+next.id},()=>checkSubscription(next.id)).subscribe();}catch{}
+        subPollBg=setInterval(()=>{if(curUser?.id===next.id&&!UNLOCK_ALL&&view==='homeView'&&!document.hidden)checkSubscription(next.id).catch(()=>{});},10000);
+      }
       if(pendingChal){const c=pendingChal;pendingChal='';openChallengeLobby(c);}
       if(page==='profile')window.loadFriends?.();
       if(curUser?.id===next.id)renderHome();
