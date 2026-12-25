@@ -185,8 +185,9 @@ export default {
       if (request.headers.get("X-SMS-Secret") !== env.SMS_WEBHOOK_SECRET) {
         return json({ error: "Unauthorized" }, 401);
       }
-      const body = await request.json().catch(() => ({}));
-      const raw = body.text || body.message || "";
+      const rawBody = await request.text();
+      let raw = rawBody;
+      try { const j = JSON.parse(rawBody); raw = j.text || j.message || rawBody; } catch {}
       const parsed = parseSms(raw);
       if (!parsed) return json({ ok: false, reason: "Could not parse TrxID/Amount" });
 
