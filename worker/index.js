@@ -220,7 +220,9 @@ export default {
         );
       }
       if (pending.ok && pending.data?.length) {
-        const eligible = pending.data.filter(r => parsed.amount >= Math.max(0, r.amount - 5));
+        const eligible = pending.data
+          .filter(r => parsed.amount >= Math.max(0, r.amount - 5))
+          .sort((a, b) => Math.abs(parsed.amount - a.amount) - Math.abs(parsed.amount - b.amount));
         const reqRow = eligible.find(r => parsed.sender_phone && r.sender_phone === parsed.sender_phone) || eligible[0];
         if (reqRow) {
           await sbFetch(env, `payment_requests?id=eq.${reqRow.id}`, {
