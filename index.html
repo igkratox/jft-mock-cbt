@@ -3566,6 +3566,10 @@ function toraResult(pass){
 }
 function toraView(id){
   view=id;
+  if(view==='homeView'&&window._pendingProWelcome&&window.jftIsPremium){
+    window._pendingProWelcome=false;
+    setTimeout(()=>window.showProWelcome?.(),250);
+  }
   if(id==='examView'){
     shownQuestion=null;
     document.querySelectorAll('dialog[open]').forEach(el=>el.close());
@@ -4245,6 +4249,16 @@ document.addEventListener('DOMContentLoaded',refreshReveals);
     .v-tick.build{animation:vBuild .75s cubic-bezier(.18,1.35,.32,1) both}
     @keyframes vSpin{to{transform:rotate(360deg)}}
     @keyframes vBuild{0%{transform:scale(0) rotate(-90deg);opacity:0}65%{transform:scale(1.35) rotate(10deg);opacity:1}100%{transform:scale(1) rotate(0);opacity:1}}
+    .pay-ok-svg{width:64px;height:64px;margin:0 auto 10px;display:block}
+    .pay-ok-ring{fill:none;stroke:#22c55e;stroke-width:3.5;stroke-dasharray:166;stroke-dashoffset:166;animation:payDraw .55s ease-out forwards}
+    .pay-ok-fill{fill:rgba(34,197,94,.12);opacity:0;animation:payFade .3s .35s forwards}
+    .pay-ok-check{fill:none;stroke:#22c55e;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:48;stroke-dashoffset:48;animation:payDraw .35s .42s ease-out forwards}
+    @keyframes payDraw{to{stroke-dashoffset:0}}
+    @keyframes payFade{to{opacity:1}}
+    .tora-peek{width:86px;height:62px;margin:6px auto -4px;display:block;overflow:hidden;animation:toraPeek .55s .4s cubic-bezier(.18,1.35,.32,1) both}
+    .tora-peek .eye{transform-box:fill-box;transform-origin:center;animation:toraBlink 3.4s 1s infinite}
+    @keyframes toraPeek{from{transform:translateY(26px) scale(.85);opacity:0}to{transform:translateY(0) scale(1);opacity:1}}
+    @keyframes toraBlink{0%,90%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
     .friend-row{display:flex;align-items:center;gap:10px;padding:9px 10px;border:1px solid var(--bd,#cbd5e1);border-radius:11px;background:var(--bg,#f8fafc);cursor:pointer}
     .friend-row img,.uc-av{width:38px;height:38px;border-radius:50%;object-fit:cover;flex:none;background:var(--ac-soft);display:grid;place-items:center;font-weight:700}
     .on-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#22c55e;margin-right:4px;box-shadow:0 0 0 2px rgba(34,197,94,.25)}
@@ -4662,13 +4676,26 @@ document.addEventListener('DOMContentLoaded',refreshReveals);
     payMsg.className='jft-auth-msg ok';
     await checkSubscription(curUser.id);
     clearInterval(payPoll);
-    if(out.status==='approved'&&UNLOCK_ALL){subModal.classList.remove('open');window.showProWelcome?.();return;}
+    if(out.status==='approved'&&UNLOCK_ALL){subModal.classList.remove('open');return;}
     if(out.status!=='approved'&&!UNLOCK_ALL){
       let tries=0;const uid=curUser.id;
       payPoll=setInterval(async()=>{
-        if(curUser?.id!==uid||UNLOCK_ALL||++tries>30){clearInterval(payPoll);payPoll=null;return;}
+        if(curUser?.id!==uid||UNLOCK_ALL){clearInterval(payPoll);payPoll=null;return;}
+        tries++;
         await checkSubscription(uid);
-        if(UNLOCK_ALL){clearInterval(payPoll);payPoll=null;payMsg.textContent='🎉 Premium Activated!';subModal.classList.remove('open');window.showProWelcome?.();}
+        if(UNLOCK_ALL){clearInterval(payPoll);payPoll=null;subModal.classList.remove('open');return;}
+        if(tries>=3){
+          clearInterval(payPoll);payPoll=null;
+          subModal.classList.remove('open');
+          userModal.querySelector('#ucBody').innerHTML=`
+            <div style="font-size:38px;margin-bottom:6px">⏳</div>
+            <h3 style="margin:0 0 8px;font-size:17px">Payment Under Review</h3>
+            <p style="margin:0 0 14px;font-size:13px;color:var(--mu);line-height:1.5">Sorry for the inconvenience. Your Premium request will be approved within <b>30–60 minutes</b>.</p>
+            <button class="jft-auth-submit" id="waitOkBtn">Okay, Got it</button>
+          `;
+          userModal.classList.add('open');
+          userModal.querySelector('#waitOkBtn').onclick=()=>userModal.classList.remove('open');
+        }
       },4000);
     }
   };
@@ -4686,7 +4713,14 @@ document.addEventListener('DOMContentLoaded',refreshReveals);
       profBtn.textContent=isPro?'💎 Premium Active':'💎 Go Premium';
       profBtn.className=isPro?'btn sec':'btn warn';
     }
-    if(isPro)subModal.classList.remove('open');
+    if(isPro){
+      subModal.classList.remove('open');
+      const wk='jft_pro_welcomed_'+uid;
+      if(localStorage.getItem(wk)!=='1'){
+        if(view==='homeView'){localStorage.setItem(wk,'1');window.showProWelcome?.();}
+        else window._pendingProWelcome=true;
+      }
+    }
   }
 
   if(!sessionStorage.getItem('jft_visited')){
@@ -4842,18 +4876,62 @@ document.addEventListener('DOMContentLoaded',refreshReveals);
   userModal.querySelector('#ucClose').onclick=()=>userModal.classList.remove('open');
   userModal.onclick=e=>{if(e.target===userModal)userModal.classList.remove('open');};
   const vTickSvg='<span class="v-tick" title="Premium Verified" aria-label="Verified"><svg viewBox="0 0 12 12"><path d="M2.5 6.3 5 8.8 9.6 3.5"/></svg></span>';
+  function assembleTickOnProfile(){
+    const pn=$('profileName');if(!pn)return;
+    const old=pn.querySelector('.v-tick');if(old)old.remove();
+    if(reduced.matches){pn.insertAdjacentHTML('beforeend',vTickSvg);return;}
+    const cv=document.createElement('canvas');cv.width=cv.height=24;
+    cv.style.cssText='width:20px;height:20px;margin-left:5px;vertical-align:-4px';
+    pn.appendChild(cv);
+    const ctx=cv.getContext('2d'),off=document.createElement('canvas');
+    off.width=off.height=24;const oc=off.getContext('2d');
+    const g=oc.createLinearGradient(0,0,24,24);g.addColorStop(0,'#38bdf8');g.addColorStop(1,'#2563eb');
+    oc.fillStyle=g;oc.beginPath();
+    for(let i=0;i<20;i++){const r=i%2?8.5:11,a=i*Math.PI/10-Math.PI/2;oc[i?'lineTo':'moveTo'](12+r*Math.cos(a),12+r*Math.sin(a));}
+    oc.closePath();oc.fill();
+    oc.strokeStyle='#fff';oc.lineWidth=2.6;oc.lineCap='round';oc.lineJoin='round';
+    oc.beginPath();oc.moveTo(7,12.5);oc.lineTo(10.5,16);oc.lineTo(17.5,8.5);oc.stroke();
+    const tiles=[];
+    for(let y=0;y<24;y+=2)for(let x=0;x<24;x+=2)tiles.push({x,y,d:(22-y)*18+Math.random()*140,dx:(Math.random()-.5)*18,dy:8+Math.random()*16});
+    const st=performance.now();
+    (function draw(now){
+      const el=now-st;
+      if(el>=950){cv.replaceWith(Object.assign(document.createElement('span'),{innerHTML:vTickSvg}).firstChild);return;}
+      ctx.clearRect(0,0,24,24);
+      for(const t of tiles){
+        const p=Math.min(1,(el-t.d)/380);if(p<=0)continue;
+        const o=(1-p)**3;ctx.globalAlpha=p;ctx.drawImage(off,t.x,t.y,2,2,t.x+t.dx*o,t.y+t.dy*o,2,2);
+      }
+      requestAnimationFrame(draw);
+    })(st);
+  }
   window.showProWelcome=()=>{
+    if(curUser)localStorage.setItem('jft_pro_welcomed_'+curUser.id,'1');
     const nm=window.jftProfile?.name||window.jftProfile?.username||'Learner';
-    const buildTick=vTickSvg.replace('class="v-tick"','class="v-tick build"');
     userModal.querySelector('#ucBody').innerHTML=`
-      <div style="font-size:40px;margin-bottom:6px">🎉</div>
+      <svg class="pay-ok-svg" viewBox="0 0 56 56" aria-hidden="true">
+        <circle class="pay-ok-fill" cx="28" cy="28" r="25"/>
+        <circle class="pay-ok-ring" cx="28" cy="28" r="25"/>
+        <path class="pay-ok-check" d="M17 29l7.5 7.5L39 20"/>
+      </svg>
+      <div style="font-size:12px;font-weight:800;color:#16a34a;letter-spacing:.04em;text-transform:uppercase;margin-bottom:4px">Payment Successful</div>
       <h3 style="margin:0 0 6px;font-size:19px">You are now a Premium User!</h3>
-      <div style="display:inline-flex;align-items:center;gap:2px;padding:8px 14px;border-radius:12px;background:var(--ac-soft,rgba(15,118,110,.1));font-weight:800;font-size:16px;margin:6px 0 10px">${esc(nm)}${buildTick}</div>
-      <p style="margin:0 0 14px;font-size:13px;color:var(--mu);line-height:1.5">All 91 extra mocks, 17 reading guides, Challenge Friend &amp; 1 Golden Heart unlocked!</p>
-      <button class="jft-auth-submit" id="proOkBtn">Start Exploring 🚀</button>
+      <p style="margin:0 0 8px;font-size:13px;color:var(--mu)">Welcome, <b>${esc(nm)}</b>! Tora is ready with you.</p>
+      <svg class="tora-peek" viewBox="0 0 120 88" aria-hidden="true">
+        <path fill="#ff9337" stroke="#182f50" stroke-width="3" d="M26 84c-4-28 8-54 34-54s38 26 34 54"/>
+        <circle cx="30" cy="34" r="11" fill="#ff9337" stroke="#182f50" stroke-width="3"/>
+        <circle cx="90" cy="34" r="11" fill="#ff9337" stroke="#182f50" stroke-width="3"/>
+        <ellipse cx="60" cy="60" rx="28" ry="22" fill="#ffe0b8"/>
+        <circle class="eye" cx="46" cy="52" r="4.5" fill="#182f50"/>
+        <circle class="eye" cx="74" cy="52" r="4.5" fill="#182f50"/>
+        <path d="M56 60h8l-4 5z" fill="#db4050"/>
+        <path d="M50 67q10 9 20 0" fill="none" stroke="#182f50" stroke-width="2.8" stroke-linecap="round"/>
+      </svg>
+      <button class="jft-auth-submit" id="proOkBtn" style="margin-top:6px">View My Profile →</button>
     `;
     userModal.classList.add('open');
-    userModal.querySelector('#proOkBtn').onclick=()=>userModal.classList.remove('open');
+    const goProfile=()=>{userModal.classList.remove('open');choosePage('profile');setTimeout(assembleTickOnProfile,180);};
+    userModal.querySelector('#proOkBtn').onclick=goProfile;
   };
 
   window.openUserMenu=async(targetUid,uname,av,isPro)=>{
@@ -5073,7 +5151,12 @@ document.addEventListener('DOMContentLoaded',refreshReveals);
     clearInterval(resChalTimer);await renderBoard();resChalTimer=setInterval(renderBoard,3000);
   };
 
-  const doPing=()=>{if(curUser&&!document.hidden)sb.rpc('tora_ping').catch(()=>{});};
+  const doPing=()=>{
+    if(!curUser||document.hidden)return;
+    sb.rpc('tora_ping').catch(()=>{});
+    if(!UNLOCK_ALL)checkSubscription(curUser.id).catch(()=>{});
+  };
+  document.addEventListener('visibilitychange',doPing);
 
   sb.auth.onAuthStateChange((_event,session)=>{
     const next=session?.user||null;
