@@ -2135,6 +2135,7 @@ function renderResult(wrongOnly){
     const scorePos=((score-10)/240)*100;
     const bandTxt=score>=200?'A2.2 (A2)':(score>=175?'A2.1':(score>=145?'A1':'Below A1'));
     const sexVal=window.toraUid&&meta.sex?meta.sex:'--';
+    const mockLabel=(r.mockId||'').match(/^m0*(\d+)$/i)?`Mock ${RegExp.$1}`:r.title;
     const dobVal=window.toraUid&&meta.dob?meta.dob:'--';
     const natVal=window.toraUid&&meta.nationality?meta.nationality:'Bangladesh';
     const avatar=window.toraUid?window.jftProfile?.avatar:'';
@@ -2199,7 +2200,11 @@ function renderResult(wrongOnly){
             <div class="jft-sheet-lbl">・受験地<br>Test Location</div>
             <div class="jft-sheet-val">ToraGo Online CBT</div>
           </div>
-          <div style="grid-column:span 2">
+          <div>
+            <div class="jft-sheet-lbl">・模擬試験<br>Mock Test</div>
+            <div class="jft-sheet-val">${esc(mockLabel)}</div>
+          </div>
+          <div>
             <div class="jft-sheet-lbl">・受験日<br>Test Date</div>
             <div class="jft-sheet-val">${esc(r.dateStr)}</div>
           </div>
@@ -2233,7 +2238,7 @@ function renderResult(wrongOnly){
           const en=secLabels[i]?.[1]||s.name;
           const p=Math.max(0,Math.min(100,Number(s.pct)||0));
           return `<div class="jft-sec-row">
-            <div><div style="font-size:12px;font-weight:700">${esc(jp)}</div><div style="font-size:11px;color:#4b5563">${esc(en)}</div></div>
+            <div><div style="font-size:12px;font-weight:700">${esc(jp)}</div><div style="font-size:11px;color:#4b5563">${esc(en)} <span style="color:#6b7280">(${Number(s.ok)||0}/${Number(s.q)||0})</span></div></div>
             <div class="jft-sec-bar"><div class="jft-dot" style="left:${p}%"><span class="jft-dot-val">${p}%</span></div></div>
           </div>`;
         }).join('')}
@@ -2524,6 +2529,7 @@ $('dlCertBtn').onclick=async()=>{
     const score=Math.max(10,Math.min(250,Number(r.score)||10));
     const bandTxt=score>=200?'A2.2 (A2)':(score>=175?'A2.1':(score>=145?'A1':'Below A1'));
     const sexVal=window.toraUid&&meta.sex?meta.sex:'--';
+    const mockLabel=(r.mockId||'').match(/^m0*(\d+)$/i)?`Mock ${RegExp.$1}`:r.title;
     const dobVal=window.toraUid&&meta.dob?meta.dob:'--';
     const natVal=window.toraUid&&meta.nationality?meta.nationality:'Bangladesh';
     const avatar=window.toraUid?window.jftProfile?.avatar:'';
@@ -2555,8 +2561,10 @@ $('dlCertBtn').onclick=async()=>{
     }
     ctx.fillStyle='#e5e7eb';ctx.fillRect(60,362,W-120,98);
     ctx.fillStyle='#111827';ctx.font='bold 15px system-ui,sans-serif';ctx.fillText('Test information',80,388);
-    ctx.fillStyle='#4b5563';ctx.font='12px system-ui,sans-serif';ctx.fillText('Test Location',80,414);ctx.fillText('Test Date',330,414);
-    ctx.fillStyle='#0f172a';ctx.font='bold 15px system-ui,sans-serif';ctx.fillText('ToraGo Online CBT',80,436);ctx.fillText(r.dateStr,330,436);
+    ctx.fillStyle='#4b5563';ctx.font='12px system-ui,sans-serif';
+    ctx.fillText('Test Location',80,414);ctx.fillText('Mock Test',320,414);ctx.fillText('Test Date',490,414);
+    ctx.fillStyle='#0f172a';ctx.font='bold 15px system-ui,sans-serif';
+    ctx.fillText('ToraGo Online CBT',80,436);ctx.fillText(mockLabel,320,436);ctx.fillText(r.dateStr,490,436);
     ctx.strokeStyle='#6b7280';ctx.lineWidth=2;ctx.strokeRect(42,480,W-84,520);
     ctx.fillStyle='#111827';ctx.font='bold 18px system-ui,sans-serif';ctx.fillText(`Total Score :   ${score}`,68,520);
     ctx.fillText('Assessment Results :',68,554);
@@ -2582,7 +2590,7 @@ $('dlCertBtn').onclick=async()=>{
     const secNames=['Script and Vocabulary','Conversation and Expression','Listening Comprehension','Reading Comprehension'];
     r.secRes.forEach((s,i)=>{
       const y=760+i*58,p=Math.max(0,Math.min(100,Number(s.pct)||0));
-      ctx.fillStyle='#111827';ctx.font='bold 13px system-ui,sans-serif';ctx.fillText(secNames[i]||s.name,68,y+10);
+      ctx.fillStyle='#111827';ctx.font='bold 13px system-ui,sans-serif';ctx.fillText(`${secNames[i]||s.name} (${Number(s.ok)||0}/${Number(s.q)||0})`,68,y+10);
       const sbx=310,sbw=W-380;
       ctx.fillStyle='#d1d5db';ctx.fillRect(sbx,y,sbw,12);
       const dx=sbx+(p/100)*sbw;
