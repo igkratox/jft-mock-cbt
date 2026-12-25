@@ -1259,8 +1259,14 @@ window.addEventListener('popstate',()=>{
   const h=location.hash;
   if(h==='#result'&&lastResult&&$('resultView').classList.contains('hide')){
     showView('resultView',true);
-  }else if(h!=='#exam'&&!$('resultView').classList.contains('hide')){
-    showView('homeView',true);
+  }else if(h!=='#exam'){
+    if(!$('resultView').classList.contains('hide'))showView('homeView',true);
+    const [p,b]=h.slice(1).split('/');
+    if(p&&document.getElementById(p)?.classList.contains('tg-panel')&&typeof choosePage==='function'){
+      choosePage(p,b,true);
+    }else if((!h||h==='#home')&&typeof choosePage==='function'){
+      choosePage('hub',undefined,true);
+    }
   }
 });
 function toast(m){
@@ -3733,7 +3739,7 @@ function enterPanel(panel){
   if(heading?.offsetWidth)heading.animate([{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0 0 0)'}],
     {duration:480,easing:'cubic-bezier(.2,.85,.3,1)'});
 }
-function choosePage(next,bank){
+function choosePage(next,bank,fromPop){
   if(next!==page||next==='practice'){rgStopAudio();hideKjPop();$('snack').hidden=true}
   if(next==='mocks'||next==='practice')openBank(bank||'main');
   page=next;
@@ -3751,6 +3757,8 @@ function choosePage(next,bank){
   enterPanel($(page));
   smooth?.scrollTo(0,{immediate:true});window.scrollTo(0,0);
   requestAnimationFrame(refreshReveals);
+  const h=bank?`#${next}/${bank}`:`#${next}`;
+  if(!fromPop&&!$('homeView').classList.contains('hide')&&location.hash!==h)history.pushState({view:'homeView',page:next,bank},'',h);
 }
 document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>choosePage(b.dataset.page));
 document.querySelectorAll('[data-auth]').forEach(b=>b.onclick=()=>window.openToraAuth?.(b.dataset.auth));
@@ -4101,7 +4109,8 @@ document.addEventListener('pointerdown',e=>{
   b.animate([{scale:'1'},{scale:'.94',offset:.32},{scale:'1.022',offset:.75},{scale:'1'}],
     {duration:280,easing:'ease-out'});
 },{passive:true});
-choosePage('hub');
+const _ih=location.hash.slice(1).split('/');
+choosePage(_ih[0]&&document.getElementById(_ih[0])?.classList.contains('tg-panel')?_ih[0]:'hub',_ih[1],true);
 
 // Mock cards replay on return. Other reveals and counters run once.
 const reveals='IntersectionObserver' in window?new IntersectionObserver(entries=>{
@@ -4708,7 +4717,7 @@ document.addEventListener('DOMContentLoaded',refreshReveals);
     $('jft-user-email').textContent=next?.email||'';
     $('jft-open-pay').textContent='Upgrade to Premium (299 BDT)';
     toraSession(next?.id);
-    if(view==='homeView')choosePage('hub');
+    if(view==='homeView')choosePage(page||'hub',undefined,true);
     if(next)setTimeout(async()=>{
       if(curUser?.id!==next.id)return;
       await Promise.all([loadProfile(next),pullProgress(),checkSubscription(next.id)]);
