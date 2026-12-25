@@ -26,7 +26,7 @@ function json(data, status = 200) {
 async function sbFetch(env, path, opts = {}) {
   if (!env.SUPABASE_URL || !env.SUPABASE_SERVICE_ROLE_KEY) {
     console.error("Missing SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY");
-    return { ok: false, status: 500, data: "Missing SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY" };
+    return { ok: false, status: 500, data: null, error: "Missing SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY" };
   }
   try {
     const res = await fetch(`${env.SUPABASE_URL}/rest/v1/${path}`, {
@@ -47,7 +47,7 @@ async function sbFetch(env, path, opts = {}) {
     }
   } catch (err) {
     console.error("sbFetch error:", err);
-    return { ok: false, status: 500, data: String(err) };
+    return { ok: false, status: 500, data: null, error: String(err) };
   }
 }
 
@@ -324,7 +324,7 @@ export default {
               body: JSON.stringify({ code, discount_type, discount_value, max_uses: 999999, active: true }),
             });
             if (!cSave.ok) {
-              await sendTelegram(env, `❌ Coupon save failed (${cSave.status}): <code>${String(typeof cSave.data === "string" ? cSave.data : JSON.stringify(cSave.data)).slice(0, 120)}</code>`);
+              await sendTelegram(env, `❌ Coupon save failed (${cSave.status}): <code>${String(cSave.error || (typeof cSave.data === "string" ? cSave.data : JSON.stringify(cSave.data))).slice(0, 120)}</code>`);
             } else {
               await sendTelegram(env, `🎟️ Unlimited Coupon Created: <code>${code}</code> (${discount_value}${discount_type === "percent" ? "%" : " BDT"} off, limit: ∞)`);
             }
@@ -481,7 +481,7 @@ export default {
               body: JSON.stringify({ code, discount_type, discount_value, max_uses, active: true }),
             });
             if (!cSave.ok) {
-              await sendTelegram(env, `❌ Coupon save failed (${cSave.status}): <code>${String(typeof cSave.data === "string" ? cSave.data : JSON.stringify(cSave.data)).slice(0, 120)}</code>`);
+              await sendTelegram(env, `❌ Coupon save failed (${cSave.status}): <code>${String(cSave.error || (typeof cSave.data === "string" ? cSave.data : JSON.stringify(cSave.data))).slice(0, 120)}</code>`);
             } else {
               await sendTelegram(env, `🎟️ Coupon Created: <code>${code}</code> (${rawDisc} off, limit: ${max_uses})`);
             }
