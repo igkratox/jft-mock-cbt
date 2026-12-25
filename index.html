@@ -148,26 +148,26 @@ input:focus,select:focus{outline:2px solid var(--ac);border-color:var(--ac)}
 
 /* Certificate & Official-Style Mark Sheet */
 .cert-card{border:2px solid var(--bd);border-radius:16px;padding:22px 16px;text-align:center;background:var(--card);box-shadow:var(--sh);margin-bottom:14px}
-.jft-sheet{background:#fff;color:#0f172a;border:2px solid #94a3b8;border-radius:8px;padding:18px 16px;max-width:740px;margin:0 auto 14px;text-align:left;box-shadow:var(--sh);font-family:system-ui,-apple-system,"Noto Sans JP",sans-serif}
-.jft-sheet-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding-bottom:10px;border-bottom:1px solid #cbd5e1}
-.jft-sheet-title{text-align:center;margin:12px 0 14px}
-.jft-sheet-box{background:#e5e7eb;border-radius:4px;padding:12px 14px;margin-bottom:10px;box-shadow:0 2px 4px rgba(0,0,0,.08)}
-.jft-sheet-box h4{margin:0 0 8px;font-size:13px;font-weight:800;color:#111827}
-.jft-sheet-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.jft-sheet-lbl{font-size:11px;color:#374151;line-height:1.25}
-.jft-sheet-val{font-size:13px;font-weight:700;color:#0f172a;margin-top:3px;word-break:break-word}
-.jft-sheet-photo{width:54px;height:64px;border-radius:4px;border:1px solid #9ca3af;background:#f3f4f6;overflow:hidden;display:flex;align-items:center;justify-content:center;margin-top:4px}
+.jft-sheet{background:#fff;color:#0f172a;border:2px solid #94a3b8;border-radius:8px;padding:14px 12px;max-width:740px;margin:0 auto 14px;text-align:left;box-shadow:var(--sh);font-family:system-ui,-apple-system,"Noto Sans JP",sans-serif}
+.jft-sheet-head{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-bottom:8px;border-bottom:1px solid #cbd5e1}
+.jft-sheet-title{text-align:center;margin:8px 0 10px}
+.jft-sheet-box{background:#e5e7eb;border-radius:4px;padding:9px 11px;margin-bottom:8px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.jft-sheet-box h4{margin:0 0 6px;font-size:12px;font-weight:800;color:#111827}
+.jft-sheet-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 10px;align-items:start}
+.jft-sheet-lbl{font-size:10px;color:#374151;line-height:1.2}
+.jft-sheet-val{font-size:12px;font-weight:700;color:#0f172a;margin-top:2px;word-break:break-word}
+.jft-sheet-photo{width:46px;height:54px;border-radius:4px;border:1px solid #9ca3af;background:#f3f4f6;overflow:hidden;display:flex;align-items:center;justify-content:center;margin-top:3px}
 .jft-sheet-photo img,.jft-sheet-photo svg{width:100%;height:100%;object-fit:cover;display:block}
-.jft-sheet-score{border:2px solid #6b7280;padding:14px;margin-top:12px;background:#fff}
-.jft-bar-track{position:relative;height:14px;border-radius:3px;margin:28px 10px 36px;background:linear-gradient(90deg,#f9d5e5 0%,#ec4899 56.25%,#f59e0b 68.75%,#eab308 79.17%,#84cc16 100%);border:1px solid #d1d5db}
-.jft-bar-tick{position:absolute;top:-5px;width:3px;height:24px;background:#111827;transform:translateX(-50%)}
-.jft-bar-tick span{position:absolute;top:26px;left:50%;transform:translateX(-50%);font-size:11px;font-weight:700;white-space:nowrap;text-align:center;color:#111827;line-height:1.2}
-.jft-dot{position:absolute;top:50%;width:18px;height:18px;border-radius:50%;background:#fff;border:2.5px solid #6b7280;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;box-shadow:0 1px 3px rgba(0,0,0,.25)}
-.jft-dot::after{content:"";width:9px;height:9px;border-radius:50%;background:#f97316}
-.jft-dot-val{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);font-size:12px;font-weight:800;color:#111827;white-space:nowrap}
-.jft-sec-row{display:grid;grid-template-columns:190px 1fr;align-items:center;gap:12px;margin-top:14px}
-.jft-sec-bar{position:relative;height:12px;background:#d1d5db;border-radius:2px}
-@media(max-width:600px){.jft-sheet-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.jft-sec-row{grid-template-columns:1fr;gap:4px}}
+.jft-sheet-score{border:2px solid #6b7280;padding:12px;margin-top:10px;background:#fff}
+.jft-bar-track{position:relative;height:12px;border-radius:3px;margin:24px 8px 34px;background:linear-gradient(90deg,#f9d5e5 0%,#ec4899 56.25%,#f59e0b 68.75%,#eab308 79.17%,#84cc16 100%);border:1px solid #d1d5db}
+.jft-bar-tick{position:absolute;top:-4px;width:2.5px;height:20px;background:#111827;transform:translateX(-50%)}
+.jft-bar-tick span{position:absolute;top:22px;left:50%;transform:translateX(-50%);font-size:10px;font-weight:700;white-space:nowrap;text-align:center;color:#111827;line-height:1.15}
+.jft-dot{position:absolute;top:50%;width:16px;height:16px;border-radius:50%;background:#fff;border:2.5px solid #6b7280;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.jft-dot::after{content:"";width:8px;height:8px;border-radius:50%;background:#f97316}
+.jft-dot-val{position:absolute;bottom:19px;left:50%;transform:translateX(-50%);font-size:11px;font-weight:800;color:#111827;white-space:nowrap}
+.jft-sec-row{display:grid;grid-template-columns:200px 1fr;align-items:center;gap:12px;margin-top:16px}
+.jft-sec-bar{position:relative;height:11px;background:#d1d5db;border-radius:2px}
+@media(max-width:600px){.jft-sheet-lbl{font-size:9px}.jft-sheet-val{font-size:11px}.jft-bar-tick span{font-size:9px}.jft-sec-row{grid-template-columns:1fr;gap:0;margin-top:14px}.jft-sec-bar{margin-top:20px}}
 .cert-circle{width:154px;height:154px;border-radius:50%;margin:14px auto;display:flex;flex-direction:column;align-items:center;justify-content:center;border:7px solid var(--ok);background:var(--bg)}
 .cert-circle.fail{border-color:var(--bad)}
 .sec-res-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;text-align:left;margin-top:12px}
@@ -948,16 +948,14 @@ SOFTWARE.
 <!-- RESULT VIEW -->
 <style>ruby rt{font-size:0.58em;color:#475569;font-weight:600;user-select:none}.img-furi-lbl{position:absolute;left:50%;top:-14px;transform:translateX(-50%);background:rgba(15,23,42,.88);color:#fde047;font-size:10px;font-weight:700;padding:1px 4px;border-radius:4px;white-space:nowrap;pointer-events:none;line-height:1.2;z-index:3}</style>
 <div id="resultView" class="wrap hide">
-  <div id="resultCub" class="noprint"><span id="resultMessage">Review your answers</span></div>
-  <div class="result-actions noprint">
-    <h2 style="margin:0">Your results</h2>
-    <div style="display:flex;gap:8px;flex-wrap:wrap">
+  <div id="certContainer"></div>
+  <div class="result-actions noprint" style="justify-content:center">
+    <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">
       <button type="button" class="btn" id="dlCertBtn">Download Certificate PNG</button>
       <button type="button" class="btn sec" id="retakeBtn">Retake Mock</button>
       <button type="button" class="btn sec" id="resHomeBtn">🏠 Home</button>
     </div>
   </div>
-  <div id="certContainer"></div>
   <div id="attemptHistCard" class="card noprint hide"></div>
   <div class="card noprint">
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
@@ -2149,16 +2147,10 @@ function renderResult(wrongOnly){
     $('certContainer').innerHTML=`<div class="jft-sheet">
       <div class="jft-sheet-head">
         <div>
-          <div style="font-size:21px;font-weight:900;letter-spacing:.5px;color:#111827">JFT-Basic <span style="font-size:11px;font-weight:700;color:#0f766e;background:#ccfbf1;padding:2px 7px;border-radius:4px;vertical-align:middle">MOCK CBT</span></div>
-          <div style="font-size:10px;color:#4b5563">日本語基礎テスト 模擬試験</div>
+          <div style="font-size:19px;font-weight:900;letter-spacing:.4px;color:#111827">JFT-Basic <span style="font-size:10px;font-weight:700;color:#0f766e;background:#ccfbf1;padding:2px 6px;border-radius:4px;vertical-align:middle">MOCK CBT</span></div>
+          <div style="font-size:9.5px;color:#4b5563">日本語基礎テスト 模擬試験</div>
         </div>
-        <div style="display:flex;align-items:center;gap:8px">
-          <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#ff9337"/><circle cx="22" cy="26" r="5" fill="#182f50"/><circle cx="42" cy="26" r="5" fill="#182f50"/><path d="M20 41q12 9 24 0" fill="none" stroke="#182f50" stroke-width="4" stroke-linecap="round"/><path d="M14 18l8-8 6 7M50 18l-8-8-6 7" fill="#ff9337" stroke="#182f50" stroke-width="3" stroke-linejoin="round"/></svg>
-          <div>
-            <div style="font-size:18px;font-weight:900;letter-spacing:.4px;color:#111827;line-height:1">ToraGo</div>
-            <div style="font-size:10px;color:#4b5563">JFT-Basic Practice</div>
-          </div>
-        </div>
+        <img src="images/torago-logo.png" alt="ToraGo" style="height:40px;width:auto;display:block">
       </div>
       <div class="jft-sheet-title">
         <div style="font-size:17px;font-weight:800;color:#111827">日本語基礎テスト 判定結果通知書</div>
@@ -2227,7 +2219,7 @@ function renderResult(wrongOnly){
           <div class="jft-bar-tick" style="left:0%"><span>10</span></div>
           <div class="jft-bar-tick" style="left:56.25%"><span>145<br>A1</span></div>
           <div class="jft-bar-tick" style="left:68.75%"><span>175<br>A2.1</span></div>
-          <div class="jft-bar-tick" style="left:79.17%"><span>200<br>A2.2 (A2)</span></div>
+          <div class="jft-bar-tick" style="left:79.17%"><span>200<br>A2.2</span></div>
           <div class="jft-bar-tick" style="left:100%"><span>250</span></div>
           <div class="jft-dot" style="left:${scorePos.toFixed(2)}%"><span class="jft-dot-val">${score}</span></div>
         </div>
@@ -2539,10 +2531,7 @@ $('dlCertBtn').onclick=async()=>{
     ctx.strokeStyle='#94a3b8';ctx.lineWidth=4;ctx.strokeRect(12,12,W-24,H-24);
     ctx.fillStyle='#111827';ctx.font='bold 28px system-ui,sans-serif';ctx.fillText('JFT-Basic',40,62);
     ctx.fillStyle='#0f766e';ctx.font='bold 13px system-ui,sans-serif';ctx.fillText('MOCK CBT',190,59);
-    ctx.fillStyle='#ff9337';ctx.beginPath();ctx.roundRect(W-215,32,38,38,9);ctx.fill();
-    ctx.fillStyle='#182f50';ctx.beginPath();ctx.arc(W-202,48,3,0,Math.PI*2);ctx.arc(W-190,48,3,0,Math.PI*2);ctx.fill();
-    ctx.fillStyle='#111827';ctx.font='bold 24px system-ui,sans-serif';ctx.fillText('ToraGo',W-168,57);
-    ctx.fillStyle='#4b5563';ctx.font='12px system-ui,sans-serif';ctx.fillText('JFT-Basic Practice',W-168,74);
+    try{const lg=new Image();lg.src='images/torago-logo.png';await lg.decode();const lh=56,lw=Math.round(lh*(lg.width/lg.height));ctx.drawImage(lg,W-36-lw,22,lw,lh);}catch{ctx.fillStyle='#111827';ctx.font='bold 24px system-ui,sans-serif';ctx.fillText('ToraGo',W-140,58);}
     ctx.strokeStyle='#cbd5e1';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(36,88);ctx.lineTo(W-36,88);ctx.stroke();
     ctx.textAlign='center';ctx.fillStyle='#111827';ctx.font='bold 22px system-ui,sans-serif';
     ctx.fillText('日本語基礎テスト 判定結果通知書',W/2,124);
@@ -3578,8 +3567,8 @@ function animateScore(){
   if(!reduced.matches&&window.gsap)gsap.from(ring.querySelector('circle'),{attr:{'stroke-dashoffset':100},duration:1,ease:'power2.out'});
 }
 function toraResult(pass){
-  $('resultCub').classList.toggle('happy',pass);
-  $('resultMessage').textContent=pass?'Yatta! Darun korecho!':'Bhul-gulo dekhe abar try koro.';
+  $('resultCub')?.classList.toggle('happy',pass);
+  if($('resultMessage'))$('resultMessage').textContent=pass?'Yatta! Darun korecho!':'Bhul-gulo dekhe abar try koro.';
   if(pass){
     cubButton.classList.add('happy');
     clearTimeout(petTimer);
@@ -3597,12 +3586,12 @@ function toraView(id){
     stopFlight();
     $('snack').hidden=true;
   }
-  $('companion').hidden=id==='examView';
+  $('companion').hidden=(id==='examView'||id==='resultView');
   if(id!=='examView')requestAnimationFrame(placeCub);
   if(id==='resultView'){
     requestAnimationFrame(animateScore);
-    $('resultCub').classList.toggle('happy',lastResult?.score>=200);
-    $('resultMessage').textContent='Review your answers';
+    $('resultCub')?.classList.toggle('happy',lastResult?.score>=200);
+    if($('resultMessage'))$('resultMessage').textContent='Review your answers';
   }
   if(id==='examView'){rgStopAudio();hideKjPop();document.querySelectorAll('.toast').forEach(el=>el.remove())}
 
