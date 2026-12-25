@@ -72,6 +72,7 @@ function normPhone(p) {
 }
 
 function parseSms(raw) {
+  if (/\b(cash\s*out|send\s*money|mobile\s*recharge|recharge|bill\s*pay|paid\s*tk)\b/i.test(raw) && !/\breceived\b/i.test(raw)) return null;
   const trxMatch = raw.match(/(?:TrxID|TxnId|TRX\s*ID)[:\s]*([A-Z0-9]{6,20})/i);
   const amtMatch = raw.match(/(?:Tk|BDT|Amount)[:\s]*([0-9,]+(?:\.[0-9]+)?)/i);
   const phoneMatch = raw.match(/(?:\+?88)?(01[3-9]\d{8})/);
