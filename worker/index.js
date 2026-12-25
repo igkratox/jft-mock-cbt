@@ -547,6 +547,13 @@ export default {
       return json({ ok: true });
     }
 
+    if (url.pathname === "/terms.html" || url.pathname === "/terms") {
+      return Response.redirect(url.origin + "/?legal=terms", 302);
+    }
+    if (url.pathname === "/privacy.html" || url.pathname === "/privacy") {
+      return Response.redirect(url.origin + "/?legal=privacy", 302);
+    }
+
     return json({ error: "Not found" }, 404);
   },
 };
