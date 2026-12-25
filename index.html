@@ -1247,12 +1247,22 @@ window.addEventListener('keydown',e=>{
   }
 });
 
-function showView(id){
+function showView(id,fromPop){
   window.toraView?.(id);
   ['homeView','examView','resultView'].forEach(v=>$(v).classList.toggle('hide',v!==id));
-  if(id==='homeView'||id==='examView')clearActiveResult();
+  if(id==='homeView')clearActiveResult();
+  const h=id==='resultView'?'#result':(id==='examView'?'#exam':'#home');
+  if(!fromPop&&location.hash!==h)history.pushState({view:id},'',h);
   window.scrollTo(0,0);
 }
+window.addEventListener('popstate',()=>{
+  const h=location.hash;
+  if(h==='#result'&&lastResult&&$('resultView').classList.contains('hide')){
+    showView('resultView',true);
+  }else if(h!=='#exam'&&!$('resultView').classList.contains('hide')){
+    showView('homeView',true);
+  }
+});
 function toast(m){
   const d=document.createElement('div');d.className='toast';d.textContent=m;
   document.body.appendChild(d);setTimeout(()=>d.remove(),3500);
@@ -3288,7 +3298,7 @@ async function initToraGo(){
           toast('Refresh-er ager exam session restore hoyeche!');
         }else{clearActiveExam()}
       }
-    }else{
+    }else if(location.hash==='#result'){
       const resRaw=localStorage.getItem(ACTIVE_RESULT_KEY);
       if(resRaw){
         const savedRes=JSON.parse(resRaw);
@@ -3296,7 +3306,7 @@ async function initToraGo(){
           lastResult=savedRes.lastResult;
           if(lastResult.mockId)renderAttemptHistory(lastResult.mockId,0);
           renderResult(false);
-          showView('resultView');
+          showView('resultView',true);
         }else{clearActiveResult()}
       }
     }
