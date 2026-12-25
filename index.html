@@ -330,7 +330,7 @@ dialog::backdrop{background:#09193399}
 textarea{background:var(--bg);color:inherit;width:100%;font:inherit;padding:12px;border:1px solid var(--bd);border-radius:12px;resize:vertical;margin:10px 0}
 #reply{white-space:pre-wrap;overflow-wrap:anywhere}
 body .jft-auth-card,.modal{max-height:92dvh;overflow:auto;overscroll-behavior:contain}
-body :is(#jft-auth-modal,#jft-sub-modal,#jft-user-modal) :is(.jft-auth-submit,.jft-auth-tab.active){color:var(--acx)}
+body :is(#jft-auth-modal,#jft-sub-modal,#jft-user-modal,#jft-chal-modal) :is(.jft-auth-submit,.jft-auth-tab.active){color:var(--acx)}
 #captcha{margin-bottom:10px;font-size:13px}
 #jft-auth-modal label{font-size:14px}
 button,.btn,.tab-btn,.card,.mock-card,.rg-card,.kj-chip,.opt{transition:transform .16s ease-out,background-color .18s,color .18s,border-color .18s,box-shadow .2s,opacity .16s}
@@ -382,9 +382,9 @@ summary{cursor:pointer;font-weight:600}
 #exTestName,#exCandName{overflow-wrap:anywhere}
 #streakBox .tg-metrics{padding-inline:6px}
 button.jft-auth-close{min-width:40px;min-height:40px}
-:is(#jft-auth-modal,#jft-sub-modal,#jft-user-modal) .jft-auth-inp{font-size:16px}
+:is(#jft-auth-modal,#jft-sub-modal,#jft-user-modal,#jft-chal-modal) .jft-auth-inp{font-size:16px}
 .cbt-subbar{color:var(--acx)}
-body:has(#jft-auth-modal.open,#jft-sub-modal.open,#jft-user-modal.open,dialog[open]){overflow:hidden}
+body:has(#jft-auth-modal.open,#jft-sub-modal.open,#jft-user-modal.open,#jft-chal-modal.open,dialog[open]){overflow:hidden}
 @media(max-width:740px){#dailyHubBox>div:first-child{gap:8px!important}}
 #cub #coat,#cub #feet,#cub #paw,#cub #wave{transition:transform .22s ease-out}
 .moving #cub #head{animation:none;transform:translateY(-4px) rotate(-4deg)}
@@ -996,6 +996,7 @@ SOFTWARE.
       <button type="button" class="btn sec" id="resHomeBtn">🏠 Home</button>
     </div>
   </div>
+  <div id="challengeResultBox" class="card noprint hide" style="margin-bottom:14px"></div>
   <div id="attemptHistCard" class="card noprint hide"></div>
   <div class="card noprint">
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
@@ -1401,12 +1402,14 @@ function renderHome(){
           ? `<button type="button" class="btn sec" onclick="window.openToraSub()" style="flex:1">View premium</button>`
           : `${r?`<button type="button" class="btn sec view-hist-btn" data-id="${esc(m.id)}">Review</button>`:''}
         <button type="button" class="btn sec prac-mock-btn" data-id="${esc(m.id)}" style="flex:1">Practice</button>
+        <button type="button" class="btn sec chal-mock-btn" data-id="${esc(m.id)}" data-title="${esc(m.title)}" title="Challenge Friend" style="padding:8px 11px">⚔️</button>
         <button type="button" class="btn start-mock-btn" data-id="${esc(m.id)}" style="flex:1">${r?'Retake':'Start Mock'}</button>`}
       </div>
     </div>`;
   }).join('');
   $('mockList').querySelectorAll('.start-mock-btn').forEach(b=>b.onclick=()=>launchMock(b.dataset.id,false));
   $('mockList').querySelectorAll('.prac-mock-btn').forEach(b=>b.onclick=()=>launchMock(b.dataset.id,true));
+  $('mockList').querySelectorAll('.chal-mock-btn').forEach(b=>b.onclick=()=>window.startChallengeHost?.(b.dataset.id,b.dataset.title));
   $('mockList').querySelectorAll('.view-hist-btn').forEach(b=>b.onclick=()=>viewMockHistory(b.dataset.id,0));
 }
 
@@ -1843,6 +1846,7 @@ function renderQuestion(){
     answers[key]=+b.dataset.o;
     renderQuestion();
     saveActiveExam();
+    window.syncChallengeProgress?.(Object.keys(answers).length,curMock.sections.reduce((a,s)=>a+s.questions.length,0));
   });
 
   const playBtn=$('playAudBtn');
@@ -2007,6 +2011,7 @@ function finishExam(){
   saveState(st);
 
   lastResult={mockId:curMock.id,title:curMock.title,stuName,score,bandInfo,totOk,totQ,secRes,dateStr,reviewItems};
+  window.finishChallengeExam?.(isMainMockId(curMock.id)?score:totOk,secRes,totQ);
   saveActiveResult();
   renderAttemptHistory(curMock.id,0);
   renderResult(false);
@@ -4170,10 +4175,10 @@ document.addEventListener('DOMContentLoaded',refreshReveals);
 
   const style=document.createElement('style');
   style.textContent=`
-    #jft-auth-modal,#jft-sub-modal,#jft-user-modal{position:fixed;inset:0;z-index:9999;background:rgba(2,6,23,.65);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:16px}
-    #jft-auth-modal.open,#jft-sub-modal.open,#jft-user-modal.open{display:flex}
+    #jft-auth-modal,#jft-sub-modal,#jft-user-modal,#jft-chal-modal{position:fixed;inset:0;z-index:9999;background:rgba(2,6,23,.65);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:16px}
+    #jft-auth-modal.open,#jft-sub-modal.open,#jft-user-modal.open,#jft-chal-modal.open{display:flex}
     .jft-auth-card{background:var(--card,#fff);color:var(--tx,#0f172a);border:1px solid var(--bd,#cbd5e1);border-radius:16px;max-width:380px;width:100%;padding:22px;box-shadow:0 20px 50px rgba(0,0,0,.25);position:relative}
-    :is(#jft-auth-modal,#jft-sub-modal,#jft-user-modal) .jft-auth-card{max-height:calc(100dvh - 2rem);overflow-y:auto;overscroll-behavior:contain}
+    :is(#jft-auth-modal,#jft-sub-modal,#jft-user-modal,#jft-chal-modal) .jft-auth-card{max-height:calc(100dvh - 2rem);overflow-y:auto;overscroll-behavior:contain}
     #photoDrop{display:flex;align-items:center;gap:.85rem;padding:.75rem;margin-bottom:.75rem;border:2px dashed var(--bd);border-radius:1rem;background:var(--tint);cursor:pointer;position:relative;text-align:left}
     #photoDrop:is(:focus-within,:hover,.over){border-color:var(--ac);background:var(--ac-soft)}
     #photoDrop small{display:block;font-size:.72rem;font-weight:500;line-height:1.45;color:var(--mu);margin-top:.25rem}
@@ -4392,12 +4397,15 @@ document.addEventListener('DOMContentLoaded',refreshReveals);
             <button type="button" class="sub-copy" data-copy="subNagadNum">Copy</button>
           </div>
         </div>
+        <label for="jft-pay-coupon" style="display:block;font-size:12px;font-weight:700;margin-bottom:4px">Coupon Code (optional)</label>
         <div style="display:flex;gap:6px;margin-bottom:10px">
-          <input class="jft-auth-inp" id="jft-pay-coupon" type="text" placeholder="Coupon code (optional)" style="margin-bottom:0;flex:1">
+          <input class="jft-auth-inp" id="jft-pay-coupon" type="text" placeholder="e.g. TORAGO20" style="margin-bottom:0;flex:1">
           <button type="button" class="jft-auth-tab" id="jft-apply-coupon" style="flex:0 0 auto;padding:0 14px">Apply</button>
         </div>
-        <input class="jft-auth-inp" id="jft-pay-trx" type="text" placeholder="Transaction ID / TrxID (e.g. 9A7B6C5D4E)">
-        <input class="jft-auth-inp" id="jft-pay-phone" type="tel" placeholder="Your bKash / Nagad Mobile Number (01XXXXXXXXX)">
+        <label for="jft-pay-trx" style="display:block;font-size:12px;font-weight:700;margin-bottom:4px">Transaction ID / TrxID</label>
+        <input class="jft-auth-inp" id="jft-pay-trx" type="text" placeholder="e.g. 9A7B6C5D4E">
+        <label for="jft-pay-phone" style="display:block;font-size:12px;font-weight:700;margin-bottom:4px">Your bKash / Nagad Mobile Number</label>
+        <input class="jft-auth-inp" id="jft-pay-phone" type="tel" placeholder="01XXXXXXXXX">
         <button class="jft-auth-submit" id="jft-pay-submit" style="background:#15803d">Submit Payment</button>
         <div class="jft-auth-msg" id="jft-pay-msg" role="status"></div>
       </div>
@@ -4943,6 +4951,111 @@ document.addEventListener('DOMContentLoaded',refreshReveals);
     if(error){myLocked=!myLocked;updLockBtn();toast('Lock update hoyni.');}
     else toast(myLocked?'🔒 Profile locked! Only friends can view details.':'🔓 Profile unlocked!');
   };
+  const chalModal=document.createElement('div');
+  chalModal.id='jft-chal-modal';
+  chalModal.innerHTML=`
+    <div class="jft-auth-card" role="dialog" aria-modal="true" style="max-width:420px">
+      <button class="jft-auth-close" id="chClose" aria-label="Close">×</button>
+      <h3 style="margin:0 0 4px;font-size:18px">⚔️ Challenge Friend</h3>
+      <div id="chSub" style="font-size:12.5px;color:var(--mu);margin-bottom:10px"></div>
+      <div id="chShareRow" style="display:flex;gap:6px;margin-bottom:12px">
+        <input id="chLinkIn" readonly class="jft-auth-inp" style="margin:0;flex:1;font-size:12px">
+        <button type="button" class="jft-auth-tab" id="chCopyBtn" style="flex:0 0 auto;padding:0 12px">Copy</button>
+        <button type="button" class="jft-auth-tab" id="chShareBtn" style="flex:0 0 auto;padding:0 12px">Share</button>
+      </div>
+      <div id="chPlayers" style="display:grid;gap:6px;margin-bottom:12px"></div>
+      <div id="chWarn" class="jft-auth-msg" style="margin-bottom:8px"></div>
+      <button class="jft-auth-submit" id="chStartBtn" hidden>▶ Start Battle Now</button>
+      <div id="chWaitTxt" style="text-align:center;font-size:13px;color:var(--mu)" hidden>⏳ Host start dilei exam shuru hobe...</div>
+    </div>
+  `;
+  document.body.appendChild(chalModal);
+  let lobbyTimer=null, resChalTimer=null, pendingChal=new URLSearchParams(location.search).get('challenge')?.trim().toUpperCase()||'';
+  window.activeChallengeCode=null;
+  const stopLobby=()=>{clearInterval(lobbyTimer);lobbyTimer=null;chalModal.classList.remove('open');};
+  chalModal.querySelector('#chClose').onclick=stopLobby;
+  chalModal.querySelector('#chCopyBtn').onclick=async()=>{try{await navigator.clipboard.writeText(chalModal.querySelector('#chLinkIn').value);toast('Link copied!');}catch{}};
+  chalModal.querySelector('#chShareBtn').onclick=()=>{const u=chalModal.querySelector('#chLinkIn').value;if(navigator.share)navigator.share({title:'ToraGo Challenge',url:u}).catch(()=>{});else chalModal.querySelector('#chCopyBtn').click();};
+
+  async function openChallengeLobby(code){
+    if(!curUser){pendingChal=code;window.openToraAuth('signin');return;}
+    const {data:rm}=await sb.from('challenge_rooms').select('*').eq('code',code).maybeSingle();
+    if(!rm){toast('Challenge room pawa jayni.');return;}
+    const uname=window.jftProfile?.username||curUser.email?.split('@')[0]||'Learner';
+    await sb.from('challenge_players').upsert({room_code:code,user_id:curUser.id,username:uname,is_pro:UNLOCK_ALL},{onConflict:'room_code,user_id'});
+    chalModal.querySelector('#chSub').textContent=`${rm.mock_title} · Room: ${code}`;
+    chalModal.querySelector('#chLinkIn').value=location.origin+location.pathname+'?challenge='+code;
+    chalModal.classList.add('open');
+    const poll=async()=>{
+      const [{data:r2},{data:pls}]=await Promise.all([
+        sb.from('challenge_rooms').select('*').eq('code',code).maybeSingle(),
+        sb.from('challenge_players').select('*').eq('room_code',code)
+      ]);
+      if(!r2||!chalModal.classList.contains('open'))return;
+      const isHost=r2.host_id===curUser.id;
+      const box=chalModal.querySelector('#chPlayers');
+      box.innerHTML=(pls||[]).map(p=>{
+        const lk=r2.is_paid_mock&&!p.is_pro;
+        return `<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border:1px solid var(--bd);border-radius:9px;background:var(--bg);font-size:13px"><span><b>@${esc(p.username)}</b>${p.is_pro?vTickSvg:''}${p.user_id===r2.host_id?' <small>(Host)</small>':''}</span><span style="font-size:11.5px;color:${lk?'var(--bad,#dc2626)':'var(--ok,#15803d)'}">${lk?'🔒 Free user (Locked)':'✓ Ready'}</span></div>`;
+      }).join('');
+      const freeBlocked=(pls||[]).filter(p=>r2.is_paid_mock&&!p.is_pro);
+      const warn=chalModal.querySelector('#chWarn');
+      warn.textContent=freeBlocked.length?`⚠️ ${freeBlocked.map(x=>'@'+x.username).join(', ')} free user — paid mock unlocked nei. Start dile tader chara shuru hobe.`:'';
+      chalModal.querySelector('#chStartBtn').hidden=!isHost||r2.status!=='waiting';
+      chalModal.querySelector('#chWaitTxt').hidden=isHost||r2.status!=='waiting';
+      chalModal.querySelector('#chStartBtn').onclick=async()=>{
+        if(freeBlocked.length&&!confirm(`${freeBlocked.map(x=>'@'+x.username).join(', ')} free user. Start without them?`))return;
+        for(const fp of freeBlocked)await sb.from('challenge_players').delete().eq('room_code',code).eq('user_id',fp.user_id);
+        await sb.from('challenge_rooms').update({status:'started',started_at:new Date().toISOString()}).eq('code',code);
+      };
+      if(r2.status==='started'){
+        stopLobby();
+        if(r2.is_paid_mock&&!UNLOCK_ALL){toast('🔒 Paid mock! Premium lagbe.');window.openToraSub?.();return;}
+        window.activeChallengeCode=code;
+        launchMock(r2.mock_id,false);
+      }
+    };
+    clearInterval(lobbyTimer);await poll();lobbyTimer=setInterval(poll,2500);
+  }
+
+  window.startChallengeHost=async(mockId,mockTitle)=>{
+    if(!curUser){window.openToraAuth('signin');return;}
+    if(!UNLOCK_ALL){window.openToraSub?.();return;}
+    const isFree=FREE_MOCKS.has(mockId)||FREE_READING_MOCKS.has(mockId)||FREE_EXPRESSION_MOCKS.has(mockId)||FREE_LISTENING_MOCKS.has(mockId)||FREE_KANJI_MOCKS.has(mockId);
+    const code=Math.random().toString(36).slice(2,8).toUpperCase();
+    const {error}=await sb.from('challenge_rooms').insert({code,host_id:curUser.id,mock_id:mockId,mock_title:mockTitle||mockId,is_paid_mock:!isFree});
+    if(error){toast('Challenge room create hoyni.');return;}
+    openChallengeLobby(code);
+  };
+
+  window.syncChallengeProgress=async(done,tot)=>{
+    if(!curUser||!window.activeChallengeCode)return;
+    sb.from('challenge_players').update({q_done:done,q_total:tot}).eq('room_code',window.activeChallengeCode).eq('user_id',curUser.id).then(()=>{});
+  };
+
+  window.finishChallengeExam=async(sc,secRes,totQ)=>{
+    const code=window.activeChallengeCode;
+    const box=$('challengeResultBox');
+    if(!code||!curUser||!box){if(box)box.classList.add('hide');return;}
+    window.activeChallengeCode=null;
+    await sb.from('challenge_players').update({q_done:totQ,q_total:totQ,score:sc,sec_scores:secRes,finished:true,finished_at:new Date().toISOString()}).eq('room_code',code).eq('user_id',curUser.id);
+    box.classList.remove('hide');
+    const renderBoard=async()=>{
+      const {data:pls}=await sb.from('challenge_players').select('*').eq('room_code',code);
+      if(!pls?.length)return;
+      const allDone=pls.every(p=>p.finished);
+      const sorted=[...pls].sort((a,b)=>(b.finished-a.finished)||(b.score-a.score));
+      const rows=sorted.map((p,i)=>{
+        const badge=p.finished?(allDone&&i===0?'🏆 Winner':'✅ Done'):`⏳ ${p.q_done}/${p.q_total||totQ} Qs`;
+        const secs=p.finished&&Array.isArray(p.sec_scores)?`<div style="font-size:11px;color:var(--mu);margin-top:2px">${p.sec_scores.map(s=>`${esc(s.name.split(' ')[0])}: ${s.pct}%`).join(' · ')}</div>`:'';
+        return `<div style="padding:8px 10px;border:1px solid var(--bd);border-radius:9px;background:var(--bg)"><div style="display:flex;justify-content:space-between;font-size:13px"><b>#${i+1} @${esc(p.username)}${p.is_pro?vTickSvg:''}</b><span>${p.finished?`<b>${p.score}</b> · `:''}${badge}</span></div>${secs}</div>`;
+      }).join('');
+      box.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><h3 style="margin:0;font-size:16px">⚔️ Challenge Battle (${code})</h3><span style="font-size:12px;color:var(--mu)">${allDone?'Completed':'Live...'}</span></div><div style="display:grid;gap:6px">${rows}</div>`;
+      if(allDone){clearInterval(resChalTimer);resChalTimer=null;}
+    };
+    clearInterval(resChalTimer);await renderBoard();resChalTimer=setInterval(renderBoard,3000);
+  };
+
   const doPing=()=>{if(curUser&&!document.hidden)sb.rpc('tora_ping').catch(()=>{});};
 
   sb.auth.onAuthStateChange((_event,session)=>{
@@ -4955,9 +5068,9 @@ document.addEventListener('DOMContentLoaded',refreshReveals);
     $('jft-prof-img').style.display='none';
     $('jft-prof-name-disp').textContent='Student';
     $('jft-prof-msg').textContent='';
-    subModal.classList.remove('open');userModal.classList.remove('open');appliedCoupon=null;payMsg.textContent='';
+    subModal.classList.remove('open');userModal.classList.remove('open');chalModal.classList.remove('open');appliedCoupon=null;payMsg.textContent='';
     $('jft-pay-price').textContent=String(payBasePrice);
-    clearTimeout(syncTimer);clearInterval(payPoll);payPoll=null;clearInterval(pingTimer);pingTimer=null;
+    clearTimeout(syncTimer);clearInterval(payPoll);payPoll=null;clearInterval(pingTimer);pingTimer=null;clearInterval(lobbyTimer);lobbyTimer=null;clearInterval(resChalTimer);resChalTimer=null;window.activeChallengeCode=null;
     curUser=next;
     UNLOCK_ALL=false;window.jftIsPremium=false;window.jftProfile=null;
     modal.classList.remove('open');clearPassword();
@@ -4974,6 +5087,7 @@ document.addEventListener('DOMContentLoaded',refreshReveals);
       const {data:lk}=await sb.from('user_profiles').select('is_locked').eq('user_id',next.id).maybeSingle();
       if(curUser?.id===next.id){myLocked=!!lk?.is_locked;updLockBtn();}
       doPing();pingTimer=setInterval(doPing,60000);
+      if(pendingChal){const c=pendingChal;pendingChal='';openChallengeLobby(c);}
       if(page==='profile')window.loadFriends?.();
       if(curUser?.id===next.id)renderHome();
     },0);
