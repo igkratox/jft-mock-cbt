@@ -1,49 +1,49 @@
 [
   {
-    "id": "e01",
-    "title": "Expression Bank #01 · Greetings & Daily Polite Phrases",
-    "subtitle": "20 Questions · Easy Tier",
-    "tier": "easy",
-    "totalQ": 20,
-    "timeMin": 12
-  },
-  {
-    "id": "e02",
-    "title": "Expression Bank #02 · Classroom & Self-Introduction",
-    "subtitle": "20 Questions · Easy Tier",
-    "tier": "easy",
-    "totalQ": 20,
-    "timeMin": 12
-  },
-  {
-    "id": "e03",
-    "title": "Expression Bank #03 · Shopping & Convenience Store",
-    "subtitle": "20 Questions · Easy Tier",
-    "tier": "easy",
-    "totalQ": 20,
-    "timeMin": 12
-  },
-  {
-    "id": "e04",
-    "title": "Expression Bank #04 · Restaurant & Ordering Food",
-    "subtitle": "20 Questions · Easy Tier",
-    "tier": "easy",
-    "totalQ": 20,
-    "timeMin": 12
-  },
-  {
     "id": "e05",
-    "title": "Expression Bank #05 · Polite Keigo: Customer & Shop Staff",
+    "title": "Expression Bank #01 · Polite Keigo: Customer & Shop Staff",
     "subtitle": "20 Questions · Medium Tier",
     "tier": "medium",
+    "totalQ": 20,
+    "timeMin": 12
+  },
+  {
+    "id": "e08",
+    "title": "Expression Bank #02 · Workplace & Arubaito Expressions",
+    "subtitle": "20 Questions · Medium Tier",
+    "tier": "medium",
+    "totalQ": 20,
+    "timeMin": 12
+  },
+  {
+    "id": "e15",
+    "title": "Expression Bank #03 · Mixed JFT A2 Mastery: Polite & Situational",
+    "subtitle": "20 Questions · Hard Tier",
+    "tier": "hard",
     "totalQ": 20,
     "timeMin": 12
   },
   {
     "id": "e06",
-    "title": "Expression Bank #06 · Requests, Permission & Asking Help",
+    "title": "Expression Bank #04 · Requests, Permission & Asking Help",
     "subtitle": "20 Questions · Medium Tier",
     "tier": "medium",
+    "totalQ": 20,
+    "timeMin": 12
+  },
+  {
+    "id": "e12",
+    "title": "Expression Bank #05 · Hospital, Pharmacy & Feeling Sick",
+    "subtitle": "20 Questions · Hard Tier",
+    "tier": "hard",
+    "totalQ": 20,
+    "timeMin": 12
+  },
+  {
+    "id": "e01",
+    "title": "Expression Bank #06 · Greetings & Daily Polite Phrases",
+    "subtitle": "20 Questions · Easy Tier",
+    "tier": "easy",
     "totalQ": 20,
     "timeMin": 12
   },
@@ -56,51 +56,51 @@
     "timeMin": 12
   },
   {
-    "id": "e08",
-    "title": "Expression Bank #08 · Workplace & Arubaito Expressions",
-    "subtitle": "20 Questions · Medium Tier",
-    "tier": "medium",
-    "totalQ": 20,
-    "timeMin": 12
-  },
-  {
     "id": "e09",
-    "title": "Expression Bank #09 · Visiting Someone & Hospitality",
+    "title": "Expression Bank #08 · Visiting Someone & Hospitality",
     "subtitle": "20 Questions · Medium Tier",
     "tier": "medium",
     "totalQ": 20,
     "timeMin": 12
   },
   {
-    "id": "e10",
-    "title": "Expression Bank #10 · Phone Calls & Appointments",
-    "subtitle": "20 Questions · Medium Tier",
-    "tier": "medium",
-    "totalQ": 20,
-    "timeMin": 12
-  },
-  {
-    "id": "e11",
-    "title": "Expression Bank #11 · Train, Bus & Asking Directions",
-    "subtitle": "19 Questions · Medium Tier",
-    "tier": "medium",
-    "totalQ": 19,
-    "timeMin": 12
-  },
-  {
-    "id": "e12",
-    "title": "Expression Bank #12 · Hospital, Pharmacy & Feeling Sick",
-    "subtitle": "20 Questions · Hard Tier",
-    "tier": "hard",
+    "id": "e02",
+    "title": "Expression Bank #09 · Classroom & Self-Introduction",
+    "subtitle": "20 Questions · Easy Tier",
+    "tier": "easy",
     "totalQ": 20,
     "timeMin": 12
   },
   {
     "id": "e13",
-    "title": "Expression Bank #13 · Invitations, Accepting & Refusing Politely",
+    "title": "Expression Bank #10 · Invitations, Accepting & Refusing Politely",
     "subtitle": "20 Questions · Hard Tier",
     "tier": "hard",
     "totalQ": 20,
+    "timeMin": 12
+  },
+  {
+    "id": "e10",
+    "title": "Expression Bank #11 · Phone Calls & Appointments",
+    "subtitle": "20 Questions · Medium Tier",
+    "tier": "medium",
+    "totalQ": 20,
+    "timeMin": 12
+  },
+  {
+    "id": "e03",
+    "title": "Expression Bank #12 · Shopping & Convenience Store",
+    "subtitle": "20 Questions · Easy Tier",
+    "tier": "easy",
+    "totalQ": 20,
+    "timeMin": 12
+  },
+  {
+    "id": "e11",
+    "title": "Expression Bank #13 · Train, Bus & Asking Directions",
+    "subtitle": "19 Questions · Medium Tier",
+    "tier": "medium",
+    "totalQ": 19,
     "timeMin": 12
   },
   {
@@ -112,10 +112,10 @@
     "timeMin": 12
   },
   {
-    "id": "e15",
-    "title": "Expression Bank #15 · Mixed JFT A2 Mastery: Polite & Situational",
-    "subtitle": "20 Questions · Hard Tier",
-    "tier": "hard",
+    "id": "e04",
+    "title": "Expression Bank #15 · Restaurant & Ordering Food",
+    "subtitle": "20 Questions · Easy Tier",
+    "tier": "easy",
     "totalQ": 20,
     "timeMin": 12
   }

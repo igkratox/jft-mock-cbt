@@ -2429,7 +2429,8 @@ async function buildOfficialSheetCanvas(r){
   const score=Math.max(10,Math.min(250,Number(r.score)||10));
   const bandTxt=score>=200?'A2.2 (A2)':(score>=175?'A2.1':(score>=145?'A1':'Below A1'));
   const sexVal=window.toraUid&&meta.sex?meta.sex:'--';
-  const mockLabel=(r.mockId||'').match(/^m0*(\d+)$/i)?`Mock ${RegExp.$1}`:r.title;
+  const liveTitle=mockIndex.find(x=>x.id===r.mockId)?.title||r.title;
+  const mockLabel=(liveTitle||'').match(/#0*(\d+)/)?`Mock ${RegExp.$1}`:((r.mockId||'').match(/^m0*(\d+)$/i)?`Mock ${RegExp.$1}`:r.title);
   const dobVal=window.toraUid&&meta.dob?meta.dob:'--';
   const natVal=window.toraUid&&meta.nationality?meta.nationality:'Bangladesh';
   const avatar=window.toraUid?window.jftProfile?.avatar:'';
