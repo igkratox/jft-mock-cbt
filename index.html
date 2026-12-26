@@ -917,7 +917,12 @@ SOFTWARE.
     <div id="bankDetail" hidden>
       <button class="btn sec" data-page="practice">‹ All practice</button>
       <h2 id="bankTitle"></h2>
+      <div id="exprTabs" class="hide" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+        <button type="button" class="tab-btn sel" id="exprMockTab" onclick="setExprSubTab('mocks')">📝 Expression Mocks</button>
+        <button type="button" class="tab-btn" id="exprGuideTab" onclick="setExprSubTab('guide')">💬 Expression Guide</button>
+      </div>
       <div id="vocabPracticeBox" class="card hide"></div>
+      <div id="exprGuideBox" class="card hide"></div>
     </div>
   </section>
   <section id="rank" class="tg-panel" hidden>
@@ -3946,12 +3951,57 @@ $('freeMock').onclick=async()=>{
   $('freeMock').disabled=true;
   try{await launchMock(mock.id,false)}finally{$('freeMock').disabled=false}
 };
+let egData=null,egTopic='All',egQuery='';
+async function openExprGuide(){
+  const box=$('exprGuideBox');if(!box)return;
+  if(!egData){
+    box.innerHTML='<div class="mu">Loading Expression Guide...</div>';
+    try{const r=await fetch('data/expression_guide.json?v='+Date.now());if(r.ok)egData=await r.json();}catch{}
+  }
+  if(!egData||!egData.items?.length){box.innerHTML='<div class="mu">Expression guide data not found.</div>';return;}
+  const topics=['All',...(egData.topics||[])];
+  const q=egQuery.trim().toLowerCase();
+  const list=egData.items.filter(it=>(egTopic==='All'||it.topic===egTopic)&&(!q||it.w.toLowerCase().includes(q)||it.m.toLowerCase().includes(q)||it.situation.toLowerCase().includes(q)));
+  box.innerHTML=`
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">
+      ${topics.map(t=>`<button type="button" class="tab-btn${egTopic===t?' sel':''}" style="padding:5px 10px;font-size:12px" onclick="egTopic='${esc(t)}';openExprGuide()">${esc(t)}</button>`).join('')}
+    </div>
+    <input class="inp" type="search" placeholder="Search expression / Bangla meaning..." value="${esc(egQuery)}" oninput="egQuery=this.value;openExprGuide()" style="margin-bottom:10px">
+    <div class="mu" style="font-size:12px;margin-bottom:8px">Showing ${list.length} expressions</div>
+    <div style="display:grid;gap:10px;max-height:62vh;overflow-y:auto">
+      ${list.slice(0,80).map(it=>`<div style="padding:12px;border:1px solid var(--bd);border-radius:12px;background:var(--bg);display:grid;gap:5px">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+          <div><strong style="font-size:16px">${esc(it.w)}</strong> ${it.p?`<span class="mu" style="font-size:12.5px">(${esc(it.p)})</span>`:''}</div>
+          <div style="display:flex;gap:6px;align-items:center">
+            <span class="badge info" style="font-size:11px">${esc(it.topic)}</span>
+            <button type="button" class="btn sec" style="padding:4px 9px;font-size:12px" data-say="${esc(it.w)}" data-aud="${esc(it.a||'')}" onclick="vpSpeak(this.dataset.say,this.dataset.aud)">🔊</button>
+          </div>
+        </div>
+        <div style="font-size:13.5px;font-weight:700;color:var(--ac)">অর্থ: ${esc(it.m)}</div>
+        <div style="font-size:12.5px"><b>🎯 কখন বলবে:</b> ${esc(it.situation)}</div>
+        <div style="font-size:12.5px;color:var(--mu)"><b>⚠️ Exam Trap:</b> ${esc(it.why)}</div>
+        ${it.sample_q?`<div style="font-size:12.5px;padding:7px 9px;border-radius:8px;background:var(--card);border:1px dashed var(--bd)"><b>💬 Sample Q:</b> ${esc(it.sample_q)}</div>`:''}
+      </div>`).join('')}
+      ${list.length>80?`<div class="mu" style="font-size:12px;text-align:center">Showing first 80 of ${list.length} — use topic filter or search to narrow down.</div>`:''}
+    </div>`;
+}
+function setExprSubTab(tab){
+  const isGuide=tab==='guide';
+  $('exprMockTab')?.classList.toggle('sel',!isGuide);
+  $('exprGuideTab')?.classList.toggle('sel',isGuide);
+  $('exprGuideBox')?.classList.toggle('hide',!isGuide);
+  $('arenaBody').hidden=isGuide;
+  if(isGuide)openExprGuide();
+}
 function openBank(key){
-  const full=key==='main',vocab=key==='vocab';
+  const full=key==='main',vocab=key==='vocab',expr=key==='expression';
   $('practiceIndex').hidden=!full;
   $('bankDetail').hidden=full;
   $('bankTitle').textContent=paths[key][1];
+  $('exprTabs')?.classList.toggle('hide',!expr);
   $('vocabPracticeBox').classList.toggle('hide',!vocab);
+  $('exprGuideBox')?.classList.add('hide');
+  $('exprMockTab')?.classList.add('sel');$('exprGuideTab')?.classList.remove('sel');
   $('arenaBody').hidden=vocab;
   (full?$('mocks'):$('bankDetail')).append($('arenaBody'));
   curArena=vocab?'main':key;

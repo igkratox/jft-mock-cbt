@@ -11,7 +11,7 @@ if ! command -v rclone >/dev/null 2>&1; then
   exit 1
 fi
 
-for dir in audio audio_explain audio_guide audio_vocab images; do
+for dir in audio audio_explain audio_fresh audio_guide audio_vocab images; do
   echo "Syncing ${dir}/ -> ${R2_REMOTE}:${R2_BUCKET}/${dir}/"
   rclone copy "${dir}" "${R2_REMOTE}:${R2_BUCKET}/${dir}" --transfers=16 --checkers=16 --fast-list --progress
 done
