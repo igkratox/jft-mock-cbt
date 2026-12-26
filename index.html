@@ -2797,9 +2797,12 @@ function rgPlayAudio(src,fallbackText){
   const a=new Audio(mediaUrl(src));
   rgCurAudio=a;
   a.play().catch(()=>{
-    if(fallbackText&&'speechSynthesis' in window){
-      try{window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(fallbackText);u.lang='bn-BD';window.speechSynthesis.speak(u);}catch{}
+    const voices=('speechSynthesis' in window)?window.speechSynthesis.getVoices():[];
+    const hasBn=voices.some(v=>/^bn/i.test(v.lang||''));
+    if(fallbackText&&hasBn){
+      try{window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(fallbackText);u.lang='bn-BD';window.speechSynthesis.speak(u);return;}catch{}
     }
+    toast('🔊 Audio load hoyni. Internet check koro.');
   });
 }
 async function renderReadingGuideArena(){
@@ -3335,7 +3338,7 @@ function renderDailyHub(st){
 }
 async function shareProgressCard(){
   const st=loadState(),h=loadHabit(),rd=computeReadiness(st);
-  const mins=Math.floor((h.secs||0)/60);
+  const mocks=Object.keys(st.results||{}).filter(isMainMockId).length;
   const url=location.href.split('#')[0];
   const txt=`Practice free: ${url}`;
   if(navigator.clipboard)navigator.clipboard.writeText(txt).catch(()=>{});
@@ -3372,7 +3375,7 @@ async function shareProgressCard(){
     if(un){c.fillStyle='#64748b';c.font='600 20px system-ui,sans-serif';c.fillText(un,360,644);}
     // 30% deep navy stats card
     c.fillStyle='#162f55';c.beginPath();c.roundRect(48,684,624,148,22);c.fill();
-    const cols=[['⚡ XP',String(h.xp||0)],['📊 READINESS',rd.est!==null?`${rd.est}/250`:'New'],['⏱️ MINUTES',String(mins)]];
+    const cols=[['⚡ XP',String(h.xp||0)],['📊 READINESS',rd.est!==null?`${rd.est}/250`:'New'],['📝 MOCKS',String(mocks)]];
     cols.forEach(([k,v],i)=>{
       const cx=48+104+i*208;
       c.fillStyle='#93c5fd';c.font='700 17px system-ui,sans-serif';c.fillText(k,cx,734);
@@ -3502,7 +3505,6 @@ function recordHabitActivity(points,repair=false,kanji=0){
   if(fresh)requestAnimationFrame(()=>celebrate(h.streak));
 }
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-setInterval(()=>{if(!document.hidden){const h=loadHabit();h.secs=(h.secs||0)+30;try{localStorage.setItem(habitKey(),JSON.stringify(h));}catch{}if(h.secs%300===0)window.scheduleProgress?.();}},30000);
 const cubButton=$('tora');
 let page='hub',view='homeView',smooth,hearts=null,period='monthly',rankingRequest=0;
 function renderStreak(){
@@ -3536,7 +3538,8 @@ function renderStreak(){
   cubButton.classList.toggle('wise',h.best>=7);
   const monday=(Date.parse(start)-Date.parse(td))/86400000;
   const expanded=$('streakBox').querySelector('details')?.open;
-  $('streakBox').innerHTML=`<div class="tg-metrics"><b>🔥 <span data-count>${h.streak}</span><small>${h.canRepair?'At risk':'Streak'}</small></b><b>🏆 <span data-count>${h.best}</span><small>Best</small></b><b>⚡ <span data-count>${h.xp}</span><small>Total XP</small></b><b>⏱️ <span data-count>${Math.floor((h.secs||0)/60)}</span><small>Minutes</small></b><b>💛 ${hearts??'–'}<small>Hearts</small></b></div>
+  const mocks=Object.keys((loadState().results)||{}).filter(isMainMockId).length;
+  $('streakBox').innerHTML=`<div class="tg-metrics"><b>🔥 <span data-count>${h.streak}</span><small>${h.canRepair?'At risk':'Streak'}</small></b><b>🏆 <span data-count>${h.best}</span><small>Best</small></b><b>⚡ <span data-count>${h.xp}</span><small>Total XP</small></b><b>📝 <span data-count>${mocks}</span><small>Mocks</small></b><b>💛 ${hearts??'–'}<small>Hearts</small></b></div>
     <div class="week">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map((label,i)=>{
       const d=todayStr(monday+i),done=h.days[d]||h.lastDate===d;
       return `<span class="${done?'done':''} ${d===td?'now':''}">${label}<br>${done?'✓':d<td?'×':'–'}</span>`;
