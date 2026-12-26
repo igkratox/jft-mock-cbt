@@ -222,7 +222,7 @@ input:focus,select:focus{outline:2px solid var(--ac);border-color:var(--ac)}
 .rg-stage{display:flex;flex-direction:column;gap:12px;max-width:680px;margin:0 auto}
 .rg-img-wrap{position:relative;display:inline-block;width:100%;max-width:520px;margin:0 auto;border-radius:12px;overflow:hidden;border:1px solid var(--bd);background:#fff}
 .rg-img-wrap img{display:block;width:100%;height:auto}
-.rg-spotlight{position:absolute;border:3px solid #f59e0b;background:rgba(245,158,11,.18);box-shadow:0 0 0 9999px rgba(15,23,42,.38),0 0 14px rgba(245,158,11,.7);border-radius:6px;pointer-events:none;z-index:2;transition:all .25s ease;animation:rgPulse 1.6s infinite}
+.rg-spotlight{position:absolute;box-sizing:content-box;margin:-5px 0 0 -5px;padding:5px;border:2px solid #f59e0b;background:rgba(245,158,11,.08);box-shadow:0 0 0 9999px rgba(15,23,42,.34),0 0 12px rgba(245,158,11,.55);border-radius:6px;pointer-events:none;z-index:2;transition:all .25s ease;animation:rgPulse 1.6s infinite}
 @keyframes rgPulse{0%,100%{box-shadow:0 0 0 9999px rgba(15,23,42,.36),0 0 10px rgba(245,158,11,.65)}50%{box-shadow:0 0 0 9999px rgba(15,23,42,.44),0 0 22px rgba(245,158,11,.95)}}
 .rg-q-panel{border:1px solid var(--bd);border-radius:14px;padding:14px;background:var(--card)}
 .rg-teach-box{padding:10px 12px;border-radius:10px;background:rgba(245,158,11,.12);border-left:4px solid #f59e0b;font-size:13.5px;line-height:1.55;margin-bottom:10px}
@@ -2782,7 +2782,7 @@ async function showKjPop(el){
   positionKjPop(el);
 }
 /* Coupon & Reading Guided Learning Hub */
-let rgDataCache=null,rgCurCardId=null,rgStepIdx=0,rgExamMode=false,rgShowSpot=true,rgShowBn=false,rgAnsMap={},rgCurAudio=null;
+let rgDataCache=null,rgCurCardId=null,rgStepIdx=0,rgExamMode=false,rgWalkMode=true,rgHintOpen=false,rgShowSpot=false,rgShowBn=false,rgAnsMap={},rgCurAudio=null;
 function loadRgProgress(){try{return JSON.parse(localStorage.getItem(scopedKey('jft_rg_done_v1'))||'{}')}catch{return{}}}
 function saveRgProgress(p){window.scheduleProgress?.();try{localStorage.setItem(scopedKey('jft_rg_done_v1'),JSON.stringify(p))}catch{}}
 async function loadReadingGuide(){
@@ -2827,7 +2827,7 @@ async function renderReadingGuideArena(){
         const stCount=(c.steps||[]).length;
         const doneMap=prog[c.id]||{};
         const okCount=Object.values(doneMap).filter(x=>x==='ok').length;
-        return `<div class="rg-card" onclick="${locked?`toast('🔒 Ei Guided Card ta Premium! Prothom 3 ta best card free.')`:`rgCurCardId='${esc(c.id)}';rgStepIdx=0;rgAnsMap={};rgShowBn=false;rgShowSpot=true;renderReadingGuideArena()`}">
+        return `<div class="rg-card" onclick="${locked?`toast('🔒 Ei Guided Card ta Premium! Prothom 3 ta best card free.')`:`rgCurCardId='${esc(c.id)}';rgStepIdx=0;rgWalkMode=!rgExamMode;rgHintOpen=false;rgShowSpot=false;rgAnsMap={};rgShowBn=false;renderReadingGuideArena()`}">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
             <span class="badge warn">${esc(c.category)}</span>
             <span class="mu" style="font-size:11.5px;font-weight:700">${locked?'🔒 Locked':`${okCount}/${stCount} Mastered`}</span>
@@ -2846,7 +2846,8 @@ function renderReadingGuideCard(card){
   const ansVal=rgAnsMap[st.id];
   const isAnswered=typeof ansVal==='number';
   let spotHtml='';
-  if(!rgExamMode&&rgShowSpot&&Array.isArray(st.box)&&st.box.length===4){
+  const showSpotNow=!rgExamMode&&(rgWalkMode||rgHintOpen||rgShowSpot);
+  if(showSpotNow&&Array.isArray(st.box)&&st.box.length===4){
     const [x,y,w,h]=st.box;
     spotHtml=`<div class="rg-spotlight" style="left:${(x*100).toFixed(2)}%;top:${(y*100).toFixed(2)}%;width:${(w*100).toFixed(2)}%;height:${(h*100).toFixed(2)}%"></div>`;
   }
@@ -2861,8 +2862,9 @@ function renderReadingGuideCard(card){
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
       <button type="button" class="btn sec" style="padding:6px 11px;font-size:13px" onclick="rgStopAudio();rgCurCardId=null;renderReadingGuideArena()">← All 20 Cards</button>
       <div style="display:flex;gap:6px;flex-wrap:wrap">
-        <button type="button" class="tab-btn${!rgExamMode?' sel':''}" onclick="rgExamMode=false;rgShowSpot=true;renderReadingGuideCard(rgDataCache.cards.find(x=>x.id==='${esc(card.id)}'))">🎓 Guided Mode</button>
-        <button type="button" class="tab-btn${rgExamMode?' sel':''}" onclick="rgStopAudio();rgExamMode=true;renderReadingGuideCard(rgDataCache.cards.find(x=>x.id==='${esc(card.id)}'))">⚡ Exam Challenge</button>
+        <button type="button" class="tab-btn${!rgExamMode&&rgWalkMode?' sel':''}" onclick="rgStopAudio();rgExamMode=false;rgWalkMode=true;rgStepIdx=0;rgHintOpen=false;rgShowSpot=false;renderReadingGuideCard(rgDataCache.cards.find(x=>x.id==='${esc(card.id)}'))">📖 Card Guide</button>
+        <button type="button" class="tab-btn${!rgExamMode&&!rgWalkMode?' sel':''}" onclick="rgStopAudio();rgExamMode=false;rgWalkMode=false;rgStepIdx=0;rgHintOpen=false;rgShowSpot=false;renderReadingGuideCard(rgDataCache.cards.find(x=>x.id==='${esc(card.id)}'))">📝 Questions</button>
+        <button type="button" class="tab-btn${rgExamMode?' sel':''}" onclick="rgStopAudio();rgExamMode=true;rgWalkMode=false;rgHintOpen=false;rgShowSpot=false;renderReadingGuideCard(rgDataCache.cards.find(x=>x.id==='${esc(card.id)}'))">⚡ Exam</button>
       </div>
     </div>
 
@@ -2882,22 +2884,38 @@ function renderReadingGuideCard(card){
     </div>
     <div class="mu" style="font-size:11.5px;text-align:center">💡 Image er vitorer blue-dashed Kanji te tap korle Bangla ortho + Stroke animation khulbe</div>
 
+    ${(!rgExamMode&&rgWalkMode)?`
+    <div style="display:flex;gap:5px;flex-wrap:wrap">
+      ${steps.map((s,idx)=>`<button type="button" class="tab-btn${idx===rgStepIdx?' sel':''}" style="padding:5px 10px;font-size:12px" onclick="rgStopAudio();rgStepIdx=${idx};const c=rgDataCache.cards.find(x=>x.id==='${esc(card.id)}');renderReadingGuideCard(c);rgPlayAudio('audio_guide/${esc(card.id)}/'+c.steps[${idx}].id+'_teach.mp3',c.steps[${idx}].teach_bn||'')">${idx+1}. ${esc((s.label_bn||'Part '+(idx+1)).split('/')[0].trim())}</button>`).join('')}
+    </div>
+    <div class="rg-q-panel">
+      <div class="rg-teach-box" style="margin-bottom:12px"><b>📌 Part ${rgStepIdx+1}/${steps.length} — ${esc(st.label_bn||'Section')}:</b><br>${esc(st.teach_bn||'')}</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+        <div style="display:flex;gap:6px">
+          ${rgStepIdx>0?`<button type="button" class="btn sec" style="padding:6px 12px;font-size:13px" onclick="rgStopAudio();rgStepIdx--;const c=rgDataCache.cards.find(x=>x.id==='${esc(card.id)}');renderReadingGuideCard(c);rgPlayAudio('audio_guide/${esc(card.id)}/'+c.steps[rgStepIdx].id+'_teach.mp3',c.steps[rgStepIdx].teach_bn||'')">← Prev</button>`:''}
+          <button type="button" class="exp-tier-btn" onclick="rgPlayAudio('audio_guide/${esc(card.id)}/${esc(st.id)}_teach.mp3',\`${esc(st.teach_bn||'')}\`)">🔊 Listen</button>
+        </div>
+        ${rgStepIdx<steps.length-1
+          ?`<button type="button" class="btn" style="padding:7px 14px;font-size:13px" onclick="rgStopAudio();rgStepIdx++;const c=rgDataCache.cards.find(x=>x.id==='${esc(card.id)}');renderReadingGuideCard(c);rgPlayAudio('audio_guide/${esc(card.id)}/'+c.steps[rgStepIdx].id+'_teach.mp3',c.steps[rgStepIdx].teach_bn||'')">Next Part →</button>`
+          :`<button type="button" class="btn" style="padding:7px 14px;font-size:13px" onclick="rgStopAudio();rgWalkMode=false;rgStepIdx=0;rgHintOpen=false;rgShowSpot=false;renderReadingGuideCard(rgDataCache.cards.find(x=>x.id==='${esc(card.id)}'))">📝 Start Questions →</button>`}
+      </div>
+    </div>
+    `:`
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">
       <div style="display:flex;gap:5px;flex-wrap:wrap">
         ${steps.map((s,idx)=>{
           const a=rgAnsMap[s.id];
           const cls=idx===rgStepIdx?' sel':(typeof a==='number'?(a===s.ans?' pass':' fail'):'');
-          return `<button type="button" class="tab-btn${cls}" style="padding:5px 10px;font-size:12px" onclick="rgStopAudio();rgStepIdx=${idx};rgShowBn=false;rgShowSpot=true;renderReadingGuideCard(rgDataCache.cards.find(x=>x.id==='${esc(card.id)}'))">Q${idx+1}</button>`;
+          return `<button type="button" class="tab-btn${cls}" style="padding:5px 10px;font-size:12px" onclick="rgStopAudio();rgStepIdx=${idx};rgHintOpen=false;rgShowSpot=false;rgShowBn=false;renderReadingGuideCard(rgDataCache.cards.find(x=>x.id==='${esc(card.id)}'))">Q${idx+1}</button>`;
         }).join('')}
       </div>
       ${!rgExamMode?`<div style="display:flex;gap:6px">
-        <button type="button" class="exp-tier-btn" onclick="rgShowSpot=!rgShowSpot;renderReadingGuideCard(rgDataCache.cards.find(x=>x.id==='${esc(card.id)}'))">${rgShowSpot?'👁 Hide Box':'🎯 Show Box'}</button>
-        <button type="button" class="exp-tier-btn" onclick="rgPlayAudio('audio_guide/${esc(card.id)}/${esc(st.id)}_teach.mp3',\`${esc(st.teach_bn||'')}\`)">🔊 Teacher Hint</button>
+        <button type="button" class="exp-tier-btn" onclick="rgHintOpen=true;rgShowSpot=true;renderReadingGuideCard(rgDataCache.cards.find(x=>x.id==='${esc(card.id)}'));rgPlayAudio('audio_guide/${esc(card.id)}/${esc(st.id)}_teach.mp3',\`${esc(st.teach_bn||'')}\`)">🔊 Teacher Hint</button>
       </div>`:''}
     </div>
 
     <div class="rg-q-panel">
-      ${!rgExamMode&&st.teach_bn?`<div class="rg-teach-box"><b>🎯 ${esc(st.label_bn||'Hint')}:</b> ${esc(st.teach_bn)}</div>`:''}
+      ${!rgExamMode&&rgHintOpen&&st.teach_bn?`<div class="rg-teach-box"><b>🎯 ${esc(st.label_bn||'Hint')}:</b> ${esc(st.teach_bn)}</div>`:''}
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:10px">
         <div style="font-size:16px;font-weight:700;line-height:1.55">${formatJp(st.jp,true)}</div>
         ${st.q_bn?`<button type="button" class="exp-tier-btn" onclick="rgShowBn=!rgShowBn;renderReadingGuideCard(rgDataCache.cards.find(x=>x.id==='${esc(card.id)}'))">${rgShowBn?'🙈 Hide বাংলা':'🇧🇩 বাংলা অনুবাদ'}</button>`:''}
@@ -2923,11 +2941,11 @@ function renderReadingGuideCard(card){
         <div>${esc(st.exp_bn||'')}</div>
         <div style="margin-top:10px;display:flex;justify-content:flex-end">
           ${rgStepIdx<steps.length-1
-            ?`<button type="button" class="btn" style="padding:7px 14px;font-size:13px" onclick="rgStopAudio();rgStepIdx++;rgShowBn=false;rgShowSpot=true;const c=rgDataCache.cards.find(x=>x.id==='${esc(card.id)}');renderReadingGuideCard(c);if(!rgExamMode)rgPlayAudio('audio_guide/${esc(card.id)}/'+c.steps[rgStepIdx].id+'_teach.mp3',c.steps[rgStepIdx].teach_bn||'')">Next Info →</button>`
+            ?`<button type="button" class="btn" style="padding:7px 14px;font-size:13px" onclick="rgStopAudio();rgStepIdx++;rgHintOpen=false;rgShowSpot=false;rgShowBn=false;renderReadingGuideCard(rgDataCache.cards.find(x=>x.id==='${esc(card.id)}'))">Next Question →</button>`
             :`<span class="badge pass">🎉 Card Complete!</span>`}
         </div>
       </div>`:''}
-    </div>
+    </div>`}
 
     ${(card.keywords&&card.keywords.length)?`<details style="border:1px solid var(--bd);border-radius:12px;padding:10px 12px;background:var(--bg)">
       <summary style="font-weight:800;font-size:13.5px;cursor:pointer">🔑 JFT Trap Keywords (${card.keywords.length})</summary>
