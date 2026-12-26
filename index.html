@@ -2388,9 +2388,10 @@ function renderVocabPractice(){
       const kd=kanjiDict&&kanjiDict[x.w];
       const r=(kd&&kd.r)||x.r||'';
       const m=(kd&&kd.m)?kd.m:x.m;
+      const headHtml=(r&&r!==x.w)?`${esc(r)} <span class="mu">→</span> ${esc(x.w)}`:esc(x.w);
       return `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--bd,#cbd5e1);border-radius:8px">
         <div>
-          <div style="font-size:16px;font-weight:700">${esc(x.w)} ${r?`<span class="mu" style="font-size:13px;font-weight:500">(${esc(r)})</span>`:''}</div>
+          <div style="font-size:16px;font-weight:700">${headHtml}</div>
           <div style="font-size:13px;color:var(--mu)">${esc(m)}</div>
         </div>
         <button type="button" class="btn sec" style="padding:4px 9px;font-size:12px" aria-label="Listen" data-say="${esc(x.w)}" data-aud="${esc(x.a||'')}" onclick="vpSpeak(this.dataset.say,this.dataset.aud)">🔊</button>
