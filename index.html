@@ -3915,6 +3915,7 @@ const paths={
   expression:['話','Expressions','Daily conversations'],
   vocab:['あ','Vocab','Flashcards & quizzes'],
   reading_guide:['道','Reading Guide','Step by step'],
+  expression_guide:['語','Expression Guide','223 JFT phrases'],
   kanji:['字','Kanji','Reading & usage'],
   daily:['10','Daily Kanji','Quick practice']
 };
@@ -3926,6 +3927,7 @@ const studyArt={
   expression:'<path d="M3 4h15v11H9l-5 4v-4H3zM10 18h6l4 3v-3h2V9"/><path d="M7 9h.3m3 0h.3m3 0h.3"/>',
   vocab:'<path d="M6 3h14v18H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM4 18q0-2 2-2h14"/><path d="m9 13 3-7 3 7m-5-2h4"/>',
   reading_guide:'<path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2ZM9 3v4m6 10v4"/><path d="M15 10c0 2-3 5-3 5s-3-3-3-5a3 3 0 1 1 6 0Z"/>',
+  expression_guide:'<path d="M4 5h16v11H8l-4 3V5Z"/><path d="M8 9h8m-8 3h5"/>',
   daily:'<path d="M3 5h18v16H3zM7 3v4m10-4v4M3 10h18"/><path d="m9 15 2 2 4-4"/>'
 };
 function studyIcon(key,fallback){
@@ -3995,23 +3997,24 @@ function setExprSubTab(tab){
   if(isGuide)openExprGuide();
 }
 function openBank(key){
-  const full=key==='main',vocab=key==='vocab',expr=key==='expression';
+  const full=key==='main',vocab=key==='vocab',expr=key==='expression',eg=key==='expression_guide';
   $('practiceIndex').hidden=!full;
   $('bankDetail').hidden=full;
   $('bankTitle').textContent=paths[key][1];
   $('exprTabs')?.classList.toggle('hide',!expr);
   $('vocabPracticeBox').classList.toggle('hide',!vocab);
-  $('exprGuideBox')?.classList.add('hide');
+  $('exprGuideBox')?.classList.toggle('hide',!eg);
   $('exprMockTab')?.classList.add('sel');$('exprGuideTab')?.classList.remove('sel');
-  $('arenaBody').hidden=vocab;
+  $('arenaBody').hidden=vocab||eg;
   (full?$('mocks'):$('bankDetail')).append($('arenaBody'));
-  curArena=vocab?'main':key;
+  curArena=(vocab||eg)?'main':key;
   curFilter=curTier='all';
   $('filters').open=false;
   $('searchMockIn').value='';
   for(const b of $('filters').querySelectorAll('[data-f],[data-t]'))b.classList.toggle('sel',(b.dataset.f||b.dataset.t)==='all');
   if(key==='kanji_book')kbStep=1;
   if(vocab)openVocabPractice();
+  else if(eg)openExprGuide();
   else renderHome();
 }
 function syncDock(){
