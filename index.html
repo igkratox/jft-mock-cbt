@@ -2329,8 +2329,9 @@ function renderVocabPractice(){
       </div>
       <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
         <button type="button" class="btn sec" data-say="${esc(cur.w)}" onclick="vpSpeak(this.dataset.say)">🔊 Listen</button>
-        <button type="button" class="btn sec" onclick="vpIdx=(vpIdx+1)%${kjWords.length};vpFlipped=false;renderVocabPractice()">🔁 আবার দেখবো (Again)</button>
+        <button type="button" class="btn sec" onclick="vpIdx=(vpIdx+1)%${kjWords.length};vpFlipped=false;renderVocabPractice()">🔁 Again</button>
         <button type="button" class="btn" data-word="${esc(cur.w)}" onclick="vpMarkGotIt(this.dataset.word)">✓ Got It ${vpVerifyQueue.length?`<span style="background:#facc15;color:#0f172a;border-radius:99px;padding:1px 7px;font-size:12px;font-weight:800;margin-left:4px">${vpVerifyQueue.length}</span>`:''}</button>
+        <button type="button" class="btn sec" onclick="vpIdx=(vpIdx+1)%${kjWords.length};vpFlipped=false;renderVocabPractice()">Next →</button>
       </div>`;
     }
   }else if(vpMode==='quiz'&&vpQuizState){
@@ -3185,7 +3186,8 @@ async function renderKanjiBookArena(){
   }
 
   if(run!==kbRender)return;
-  box.innerHTML=`<div class="tg-actions">${kbSubTab==='marked'?back(1,'Marked Kanji'):back(3,book.title+' · '+(kbStudyLesson==='all'?'All lessons':'L'+kbStudyLesson))}</div>${bodyHtml}`;
+  const scopeSel=kbSubTab==='marked'?'':`<select aria-label="Lesson scope" style="padding:5px 8px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-size:12.5px;font-weight:700" onchange="beginLessons(this.value)"><option value="all"${kbStudyLesson==='all'?' selected':''}>All Lessons (Book)</option>${available.map(n=>`<option value="${n}"${kbStudyLesson===String(n)?' selected':''}>Lesson ${n}</option>`).join('')}</select>`;
+  box.innerHTML=`<div class="tg-actions">${kbSubTab==='marked'?back(1,'Marked Kanji'):back(3,book.title)}${scopeSel}</div>${bodyHtml}`;
 }
 
 function pickFlashOpt(opt,correctVal){
