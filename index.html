@@ -223,6 +223,7 @@ input:focus,select:focus{outline:2px solid var(--ac);border-color:var(--ac)}
 .rg-img-wrap{position:relative;display:inline-block;width:100%;max-width:520px;margin:0 auto;border-radius:12px;overflow:hidden;border:1px solid var(--bd);background:#fff}
 .rg-img-wrap img{display:block;width:100%;height:auto}
 .rg-spotlight{position:absolute;box-sizing:content-box;margin:-5px 0 0 -5px;padding:5px;border:2px solid #f59e0b;background:rgba(245,158,11,.08);box-shadow:0 0 0 9999px rgba(15,23,42,.34),0 0 12px rgba(245,158,11,.55);border-radius:6px;pointer-events:none;z-index:2;transition:all .25s ease;animation:rgPulse 1.6s infinite}
+body.rg-reading #tora,body.rg-reading #askBtn,body.rg-reading #snack{display:none!important}
 @keyframes rgPulse{0%,100%{box-shadow:0 0 0 9999px rgba(15,23,42,.36),0 0 10px rgba(245,158,11,.65)}50%{box-shadow:0 0 0 9999px rgba(15,23,42,.44),0 0 22px rgba(245,158,11,.95)}}
 .rg-q-panel{border:1px solid var(--bd);border-radius:14px;padding:14px;background:var(--card)}
 .rg-teach-box{padding:10px 12px;border-radius:10px;background:rgba(245,158,11,.12);border-left:4px solid #f59e0b;font-size:13.5px;line-height:1.55;margin-bottom:10px}
@@ -1487,7 +1488,7 @@ function renderImgKanjiSpots(relImg,kanjiOn){
     if(!sp||!sp.word||!Array.isArray(sp.box)||sp.box.length!==4)return '';
     const [x,y,w,h]=sp.box;
     const st=`left:${(x*100).toFixed(2)}%;top:${(y*100).toFixed(2)}%;width:${(w*100).toFixed(2)}%;height:${(h*100).toFixed(2)}%`;
-    return `<button type="button" class="img-kj-spot" style="${st}" title="${esc(sp.word)}" onclick="event.stopPropagation();showKjPop('${esc(sp.word)}',this)"></button>`;
+    return `<button type="button" class="img-kj-spot" data-kj="${esc(sp.word)}" style="${st}" title="${esc(sp.word)}" onclick="event.stopPropagation();showKjPop(this)"></button>`;
   }).join('');
 }
 async function loadExpMap(id){
@@ -2830,6 +2831,7 @@ function rgPlayAudio(src,fallbackText){
   });
 }
 async function renderReadingGuideArena(){
+  document.body.classList.toggle('rg-reading',!!rgCurCardId);
   const box=$('readingGuideBox');
   box.innerHTML='<div class="mu">Loading Coupon & Reading Guide...</div>';
   const [data]=await Promise.all([loadReadingGuide(),loadKanjiDict(),loadImageKanji()]);
@@ -2851,7 +2853,7 @@ async function renderReadingGuideArena(){
         const stCount=(c.steps||[]).length;
         const doneMap=prog[c.id]||{};
         const okCount=Object.values(doneMap).filter(x=>x==='ok').length;
-        return `<div class="rg-card" onclick="${locked?`toast('🔒 Ei Guided Card ta Premium! Prothom 3 ta best card free.')`:`rgCurCardId='${esc(c.id)}';rgStepIdx=0;rgWalkMode=!rgExamMode;rgHintOpen=false;rgShowSpot=false;rgAnsMap={};rgShowBn=false;renderReadingGuideArena()`}">
+        return `<div class="rg-card" onclick="${locked?`toast('🔒 Ei Guided Card ta Premium! Prothom 3 ta best card free.')`:`rgCurCardId='${esc(c.id)}';rgStepIdx=0;rgWalkMode=!rgExamMode;rgHintOpen=false;rgShowSpot=false;rgAnsMap={};rgShowBn=false;renderReadingGuideArena().then(()=>requestAnimationFrame(()=>$('readingGuideBox')?.querySelector('.rg-stage')?.scrollIntoView({behavior:'smooth',block:'start'})))`}">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
             <span class="badge warn">${esc(c.category)}</span>
             <span class="mu" style="font-size:11.5px;font-weight:700">${locked?'🔒 Locked':`${okCount}/${stCount} Mastered`}</span>
@@ -2864,6 +2866,7 @@ async function renderReadingGuideArena(){
     </div>`;
 }
 function renderReadingGuideCard(card){
+  document.body.classList.add('rg-reading');
   const box=$('readingGuideBox');
   const steps=card.steps||[];
   const st=steps[rgStepIdx]||steps[0];
@@ -2879,7 +2882,7 @@ function renderReadingGuideCard(card){
   const spots=(card.kanji_hotspots||[]).map(sp=>{
     if(!sp||!sp.word||!Array.isArray(sp.box)||sp.box.length!==4)return '';
     const [x,y,w,h]=sp.box;
-    return `<button type="button" class="img-kj-spot" style="left:${(x*100).toFixed(2)}%;top:${(y*100).toFixed(2)}%;width:${(w*100).toFixed(2)}%;height:${(h*100).toFixed(2)}%" title="${esc(sp.word)}" onclick="event.stopPropagation();showKjPop('${esc(sp.word)}',this)"></button>`;
+    return `<button type="button" class="img-kj-spot" data-kj="${esc(sp.word)}" style="left:${(x*100).toFixed(2)}%;top:${(y*100).toFixed(2)}%;width:${(w*100).toFixed(2)}%;height:${(h*100).toFixed(2)}%" title="${esc(sp.word)}" onclick="event.stopPropagation();showKjPop(this)"></button>`;
   }).join('');
 
   box.innerHTML=`
@@ -2907,7 +2910,6 @@ function renderReadingGuideCard(card){
       ${spots}
       <button type="button" class="zoom-pill" data-zoom="${esc(mediaUrl(card.img))}" aria-label="Zoom card">⤢</button>
     </div>
-    <div class="mu" style="font-size:11.5px;text-align:center">💡 Image er vitorer blue-dashed Kanji te tap korle Bangla ortho + Stroke animation khulbe</div>
 
     ${hasTl?`
     <div class="rg-q-panel" style="display:flex;flex-direction:column;gap:10px">
@@ -2940,24 +2942,14 @@ function renderReadingGuideCard(card){
       </div>
     </div>
     `:`
-    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">
-      <div style="display:flex;gap:5px;flex-wrap:wrap">
-        ${steps.map((s,idx)=>{
-          const a=rgAnsMap[s.id];
-          const cls=idx===rgStepIdx?' sel':(typeof a==='number'?(a===s.ans?' pass':' fail'):'');
-          return `<button type="button" class="tab-btn${cls}" style="padding:5px 10px;font-size:12px" onclick="rgStopAudio();rgStepIdx=${idx};rgHintOpen=false;rgShowSpot=false;rgShowBn=false;renderReadingGuideCard(rgDataCache.cards.find(x=>x.id==='${esc(card.id)}'))">Q${idx+1}</button>`;
-        }).join('')}
-      </div>
-      ${!rgExamMode?`<div style="display:flex;gap:6px">
-        <button type="button" class="exp-tier-btn" onclick="rgHintOpen=true;rgShowSpot=true;renderReadingGuideCard(rgDataCache.cards.find(x=>x.id==='${esc(card.id)}'));rgPlayAudio('audio_guide/${esc(card.id)}/${esc(st.id)}_teach.mp3',\`${esc(st.teach_bn||'')}\`)">🔊 Teacher Hint</button>
-      </div>`:''}
-    </div>
-
     <div class="rg-q-panel">
       ${!rgExamMode&&rgHintOpen&&st.teach_bn?`<div class="rg-teach-box"><b>🎯 ${esc(st.label_bn||'Hint')}:</b> ${esc(st.teach_bn)}</div>`:''}
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:10px">
         <div style="font-size:16px;font-weight:700;line-height:1.55">${formatJp(st.jp,true)}</div>
-        ${st.q_bn?`<button type="button" class="exp-tier-btn" onclick="rgShowBn=!rgShowBn;renderReadingGuideCard(rgDataCache.cards.find(x=>x.id==='${esc(card.id)}'))">${rgShowBn?'🙈 Hide বাংলা':'🇧🇩 বাংলা অনুবাদ'}</button>`:''}
+        <div style="display:flex;gap:5px;flex-shrink:0;flex-wrap:wrap;justify-content:flex-end">
+          ${!rgExamMode?`<button type="button" class="exp-tier-btn" onclick="rgHintOpen=true;rgShowSpot=true;renderReadingGuideCard(rgDataCache.cards.find(x=>x.id==='${esc(card.id)}'));rgPlayAudio('audio_guide/${esc(card.id)}/${esc(st.id)}_teach.mp3',\`${esc(st.teach_bn||'')}\`)">🔊 Teacher Hint</button>`:''}
+          ${st.q_bn?`<button type="button" class="exp-tier-btn" onclick="rgShowBn=!rgShowBn;renderReadingGuideCard(rgDataCache.cards.find(x=>x.id==='${esc(card.id)}'))">${rgShowBn?'🙈 Hide বাংলা':'🇧🇩 বাংলা অনুবাদ'}</button>`:''}
+        </div>
       </div>
       ${rgShowBn&&st.q_bn?`<div class="mu" style="font-size:13px;margin-bottom:10px;padding:6px 10px;border-radius:8px;background:var(--bg)">${esc(st.q_bn)}</div>`:''}
       <div style="display:flex;flex-direction:column;gap:8px">
@@ -2984,6 +2976,13 @@ function renderReadingGuideCard(card){
             :`<span class="badge pass">🎉 Card Complete!</span>`}
         </div>
       </div>`:''}
+    </div>
+    <div style="display:flex;gap:5px;flex-wrap:wrap;justify-content:center">
+      ${steps.map((s,idx)=>{
+        const a=rgAnsMap[s.id];
+        const cls=idx===rgStepIdx?' sel':(typeof a==='number'?(a===s.ans?' pass':' fail'):'');
+        return `<button type="button" class="tab-btn${cls}" style="padding:5px 10px;font-size:12px" onclick="rgStopAudio();rgStepIdx=${idx};rgHintOpen=false;rgShowSpot=false;rgShowBn=false;renderReadingGuideCard(rgDataCache.cards.find(x=>x.id==='${esc(card.id)}'))">Q${idx+1}</button>`;
+      }).join('')}
     </div>`}
 
     ${(card.keywords&&card.keywords.length)?`<details style="border:1px solid var(--bd);border-radius:12px;padding:10px 12px;background:var(--bg)">
@@ -3833,7 +3832,7 @@ function enterPanel(panel){
     {duration:480,easing:'cubic-bezier(.2,.85,.3,1)'});
 }
 function choosePage(next,bank,fromPop){
-  if(next!==page||next==='practice'){rgStopAudio();hideKjPop();$('snack').hidden=true}
+  if(next!==page||next==='practice'){rgStopAudio();hideKjPop();$('snack').hidden=true;document.body.classList.remove('rg-reading');}
   if(next==='mocks'||next==='practice')openBank(bank||'main');
   page=next;
   document.querySelectorAll('.tg-panel').forEach(p=>p.hidden=p.id!==page);
