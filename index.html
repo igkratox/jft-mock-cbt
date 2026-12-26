@@ -2298,7 +2298,7 @@ function renderVocabPractice(){
   if(vpMode==='vocab'){
     html+=`<div style="max-height:420px;overflow-y:auto;display:grid;gap:8px">`+words.slice(0,120).map(x=>{
       const kd=kanjiDict&&kanjiDict[x.w];
-      const r=kd&&kd.r?kd.r:'';
+      const r=(kd&&kd.r)||x.r||'';
       const m=(kd&&kd.m)?kd.m:x.m;
       return `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--bd,#cbd5e1);border-radius:8px">
         <div>
