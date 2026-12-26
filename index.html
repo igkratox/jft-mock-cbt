@@ -249,6 +249,82 @@ body.rg-reading #tora,body.rg-reading #askBtn,body.rg-reading #snack{display:non
 .bn-opt-row{margin-top:4px;padding:4px 8px;border-radius:6px;background:var(--card);border:1px solid var(--bd)}
 @media print{.noprint{display:none!important}body{background:#fff;color:#000}}
 
+/* Profile */
+#profileFacts{display:grid;grid-template-columns:auto 1fr;gap:10px;padding:16px;background:var(--card);border:1px solid var(--bd);border-radius:18px;font-size:14px}
+#profileFacts dt{color:var(--mu)}
+#profileFacts dd{margin:0;text-align:right;font-weight:650;overflow-wrap:anywhere}
+#profile details{margin-block:10px}
+#profile details[open] summary{margin-bottom:14px}
+#profile .tg-actions button{flex:1;padding-inline:8px}
+#profile .tg-actions{align-items:stretch}
+@media(max-width:440px){#profile .tg-actions button{font-size:13px}}
+#lockProfileBtn{width:100%;position:relative;text-align:left;color:var(--tx);background:transparent;border:0;padding:12px 4px;font:inherit;font-weight:650}
+#lockProfileBtn:before,#lockProfileBtn:after{content:"";position:absolute;top:50%;translate:0 -50%;transition:background .24s,transform .26s cubic-bezier(.2,.9,.3,1.4);border-radius:18px}
+#lockProfileBtn:before{right:4px;width:48px;height:28px;background:#718096}
+#lockProfileBtn:after{right:27px;width:22px;height:22px;background:white;box-shadow:0 2px 4px #0003}
+#lockProfileBtn[aria-checked=true]:before{background:#13885c}
+#lockProfileBtn[aria-checked=true]:after{transform:translateX(20px)}
+#deleteHold{width:100%;margin-top:12px;padding:14px;border-radius:12px;color:var(--bad);border:1px solid currentColor;font-weight:700;touch-action:none;user-select:none;background:linear-gradient(to right,#ef444444 var(--meter,0%),transparent 0)}
+#deleteWarning{margin:auto}
+#snack:has(button){display:flex;align-items:center;gap:8px;font-size:13px;padding:6px 8px 6px 14px}
+#snack button{pointer-events:auto;border:0;border-radius:50%;background:var(--ac-soft);color:var(--ac);font-size:24px;flex:0 0 40px;height:40px}
+:is(dialog[open],.modal,.jft-auth-card,.kj-pop:not(.hide)){animation:none}
+/* Study controls */
+.vpPick,.studyModes,#filters .filter-row{display:grid;gap:6px;margin-bottom:14px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.vpPick{grid-template-columns:1.3fr 1fr}
+.vpPick label,#filters .filter-row span{color:var(--mu);font-size:12px;font-weight:700;letter-spacing:.04em}
+.vpPick select{margin-top:5px;width:100%;height:46px;padding:0 6px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:12px;font:600 14px system-ui}
+.studyModes{grid-template-columns:repeat(3,minmax(0,1fr));background:var(--tint);border-radius:16px;padding:4px}
+#vocabPracticeBox .studyModes .tab-btn{padding:9px 2px;font-size:14px;border:0}
+.studyModes small{display:block;font-size:11px;margin-top:3px;font-weight:500}
+.studyModes .tab-btn:not(.sel){background:transparent}
+.studyModes .tab-btn:disabled{opacity:.55}
+.studyModes .btn,#filters .filter-row span,#filters #searchMockIn,#filters #randomMockBtn{grid-column:1/-1}
+#filters .tab-btn{padding:6px 1px;font-size:12px}
+#filters #searchMockIn{grid-row:1}
+#filters #randomMockBtn{grid-row:4}
+.learnToggle,.learnAudio{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--ac-soft);border:1px solid transparent;color:var(--ac);font-size:14px;min-height:42px;padding:8px 12px;border-radius:13px}
+.exp-tier-tabs .learnToggle{flex:1 0 auto}
+.learnToggle[aria-expanded=true]{background:var(--ac);color:var(--acx)}
+.learnToggle:after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);transition:transform .24s}
+.learnToggle[aria-expanded=true]:after{transform:translateY(2px) rotate(225deg)}
+.learnToggle[onclick*="exp-full"]:before{content:"";width:3px;height:16px;border-radius:3px;background:currentColor;box-shadow:-5px 0 0 -1px,5px 0 0 -1px;margin:0 5px}
+.bn-trans-panel:not(.hide),.exp-full-panel:not(.hide){animation:riseIn .24s ease-out}
+/* Streak */
+#reward{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border:none;border-radius:0;background:radial-gradient(circle at 50% 40%,#243755,#0b1224 75%);color:white;padding:0;overflow:auto}
+#reward[open]{display:grid;place-items:center}
+.streakScene{width:min(92vw,360px);padding:42px 0 20px}
+.streakOrbit{position:relative;width:clamp(156px,min(60vw,36dvh),230px);aspect-ratio:1;border-radius:50%;border:2px dashed #ffb94875;display:grid;place-content:center;margin:auto}
+#reward .fire{font-size:0}
+#reward .fire svg{width:clamp(50px,10dvh,76px)}
+#streakNumber{font:900 clamp(44px,9dvh,76px)/1 system-ui;color:#ffc456}
+#streakCub{position:absolute;left:50%;top:50%;translate:-50% -50%;width:72px;z-index:2;pointer-events:none}
+#rewardTitle{margin:42px 0 18px;font-size:22px;color:#ffc456}
+#rewardWeek span{background:#ffffff14}
+#rewardWeek .done,#reward .btn{background:#ffbc47;color:#182641}
+#reward .btn{width:100%;margin-top:24px}
+@media(prefers-reduced-motion:reduce){#streakCub{top:0}}
+.toraArt{width:100%;display:block}
+.toraEyes{transform-box:fill-box;transform-origin:center;animation:peekBlink 1.9s infinite}
+@keyframes peekBlink{0%,42%,52%,100%{transform:scaleY(1)}47%{transform:scaleY(.06)}}
+.tora-peek{width:116px;height:90px;overflow:hidden;margin:12px auto 0;border-radius:0 0 18px 18px;border-bottom:3px solid var(--bd)}
+.tora-peek svg{animation:peekUp .65s .2s cubic-bezier(.2,1.45,.4,1) both}
+@keyframes peekUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.sorryBubble{display:inline-block;position:relative;border-radius:14px;padding:9px 18px;background:var(--ac-soft);color:var(--ac)}
+.sorryBubble:after{content:"";position:absolute;top:100%;left:45%;border:8px solid transparent;border-top-color:var(--ac-soft)}
+/* Submission and verification */
+#jft-sub-modal #jft-pay-submit{height:48px;display:grid;place-items:center;padding:0;margin:auto;color:white;opacity:1;transition:width .33s,border-radius .33s}
+#jft-sub-modal #jft-pay-submit:disabled{width:48px;border-radius:50%;font-size:26px;cursor:default}
+#jft-sub-modal #jft-pay-submit[data-state=sending]{font-size:0}
+#jft-pay-submit[data-state=sending]:before{content:"";width:23px;height:23px;border:3px solid #ffffff55;border-top-color:white;border-radius:50%;animation:paySpin .75s linear infinite}
+@keyframes paySpin{to{transform:rotate(360deg)}}
+#jft-pay-submit[data-state=sent]{animation:tickPop .38s ease-out}
+@keyframes tickPop{50%{scale:1.17}}
+#jft-pay-msg.checking{display:grid;gap:6px;padding:14px;border-radius:14px;text-align:center;background:var(--ac-soft);color:var(--tx)}
+.checking strong{color:var(--ac);font-size:14px}
+.checking i{height:5px;background:var(--bd);border-radius:4px;overflow:hidden}
+.checking i:before{display:block;content:"";height:100%;background:linear-gradient(90deg,var(--ac),#2ac598);transform-origin:left;animation:payCheck 4s linear 3 both}
+@keyframes payCheck{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 </style>
 <style>
 :root{
@@ -803,9 +879,11 @@ SOFTWARE.
 
     </div>
   </section>
-  <section id="profile" class="tg-panel" hidden><h2>Profile &amp; settings</h2>
+  <section id="profile" class="tg-panel" hidden><h2>My profile</h2>
     <div class="identity"><img id="profilePhoto" alt="" hidden><span id="profileLetter" aria-hidden="true">語</span><div><strong id="profileName">Guest learner</strong><small id="profileHandle">Login to sync your practice</small></div></div>
-    <div class="tg-actions"><button class="btn" id="editProfile" data-auth="signin">Login / Sign up</button><button class="btn warn" id="profileUpgradeBtn" onclick="window.openToraSub?.()">💎 Go Premium</button><button type="button" class="btn sec" id="lockProfileBtn" hidden>🔓 Profile Unlocked</button><button class="btn sec" id="backupBtn">Backup / Restore</button></div>
+    <dl id="profileFacts" hidden></dl>
+    <button id="lockProfileBtn" role="switch" aria-checked="false" hidden>Profile lock</button>
+    <div class="tg-actions"><button class="btn" id="editProfile" data-auth="signin">Login / Sign up</button><button class="btn warn" id="profileUpgradeBtn" onclick="window.openToraSub?.()">Go Premium</button></div>
       <div id="candidateCard" class="card" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
     <div id="guestName" style="flex:1;min-width:200px">
       <label for="stuNameIn" class="mu" style="display:block;margin-bottom:4px">Candidate Name (Certificate-er jonno)</label>
@@ -815,8 +893,7 @@ SOFTWARE.
   </div>
 
 
-    <div class="tg-actions"><button class="btn sec" id="resetCub">Reset Tora size &amp; position</button></div>
-    <div id="friendsCard" class="card" style="margin-top:14px">
+    <details id="friendsCard" class="card" style="margin-top:14px"><summary>Friends</summary>
       <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px">
         <h3 style="margin:0;font-size:16px">👥 Friends</h3>
         <button type="button" class="btn sec" id="refreshFriendsBtn" style="padding:5px 10px;font-size:12px;min-height:32px">Refresh</button>
@@ -829,7 +906,8 @@ SOFTWARE.
         </div>
         <div id="friendsList" style="display:grid;gap:7px"></div>
       </div>
-    </div>
+    </details>
+    <details class="card"><summary>Tora settings</summary><button class="btn sec" id="resetCub">Reset size &amp; position</button></details>
   </section>
   <section id="practice" class="tg-panel" hidden><div id="practiceIndex">
       <h2>Free practice</h2>
@@ -851,20 +929,20 @@ SOFTWARE.
   <section id="mocks" class="tg-panel" hidden><div class="mockHeading"><h2>Mock tests</h2><strong id="mockTotal"></strong></div>
     <progress id="mockProgress" aria-label="Full CBT mocks completed" max="48" value="0"></progress>
   <div id="arenaBody">
-  <details id="filters"><summary>Search &amp; filters</summary><div class="filter-row" id="statusFilterRow">
-    <button type="button" class="tab-btn sel" data-f="all">All Mocks</button>
-    <button type="button" class="tab-btn" data-f="todo">Unattempted</button>
-    <button type="button" class="tab-btn" data-f="done">Completed</button>
+  <details id="filters"><summary>Search &amp; filters</summary><div class="filter-row" id="statusFilterRow"><span class="mu">Progress</span>
+    <button type="button" class="tab-btn sel" data-f="all">All</button>
+    <button type="button" class="tab-btn" data-f="todo">New</button>
+    <button type="button" class="tab-btn" data-f="done">Done</button>
     <button type="button" class="tab-btn" data-f="pass">Passed</button>
     <button type="button" class="btn" id="randomMockBtn" style="padding:7px 13px;font-size:13px">🎲 Random Mock</button>
     <input id="searchMockIn" aria-label="Search mock tests" placeholder="Search mock (e.g. Mock, 25, 48)..." style="flex:1;min-width:170px;padding:7px 12px">
   </div>
   <div class="filter-row" id="tierFilterRow" style="margin-top:-4px">
-    <span class="mu" style="font-size:12px;font-weight:700">Difficulty Tier:</span>
-    <button type="button" class="tab-btn sel" data-t="all">All Tiers</button>
-    <button type="button" class="tab-btn" data-t="easy">🟢 Easy</button>
-    <button type="button" class="tab-btn" data-t="medium">🟡 Medium</button>
-    <button type="button" class="tab-btn" data-t="hard">🔴 Hard</button>
+    <span class="mu" style="font-size:12px;font-weight:700">Difficulty</span>
+    <button type="button" class="tab-btn sel" data-t="all">All</button>
+    <button type="button" class="tab-btn" data-t="easy">Easy</button>
+    <button type="button" class="tab-btn" data-t="medium">Medium</button>
+    <button type="button" class="tab-btn" data-t="hard">Hard</button>
   </div>
 
   </details><div id="kanjiBookBox" class="card hide" style="margin-bottom:14px"></div>
@@ -941,7 +1019,13 @@ SOFTWARE.
         <button id="askBtn" class="btn">Ask Tora</button>
         <output id="snack" hidden></output>
 </aside>
-<dialog id="reward"><svg viewBox="0 0 240 236" width="92" aria-hidden="true"><use href="#cub"/></svg><div class="fire" aria-hidden="true"><svg viewBox="0 0 80 96"><path fill="#ff7818" d="M42 2C46 28 70 29 66 52Q73 49 74 38C91 84 51 104 21 90Q-6 77 8 39Q10 53 19 54C12 28 38 24 42 2Z"/><path fill="#ffcf38" d="M42 37C44 52 68 63 54 83C39 104 13 80 27 62Q28 68 33 68C29 52 40 50 42 37Z"/></svg></div><h2 id="rewardTitle"></h2><p>Kal abar practice koro!</p><button class="btn" onclick="this.closest('dialog').close()">Continue</button></dialog>
+<dialog id="reward" aria-labelledby="rewardTitle">
+  <div class="streakScene"><div class="streakOrbit"><div id="streakCub"></div>
+<div class="fire" aria-hidden="true"><svg viewBox="0 0 80 96"><path fill="#ff7818" d="M42 2C46 28 70 29 66 52Q73 49 74 38C91 84 51 104 21 90Q-6 77 8 39Q10 53 19 54C12 28 38 24 42 2Z"/><path fill="#ffcf38" d="M42 37C44 52 68 63 54 83C39 104 13 80 27 62Q28 68 33 68C29 52 40 50 42 37Z"/></svg></div><strong id="streakNumber"></strong></div>
+    <h2 id="rewardTitle"></h2><div class="week" id="rewardWeek"></div>
+    <button class="btn" onclick="this.closest('dialog').close()">Continue</button>
+  </div>
+</dialog>
 <dialog id="ask"><button class="btn sec" style="float:right" onclick="this.closest('dialog').close()" aria-label="Close">×</button><h2><span class="chatMotion" aria-hidden="true"></span>Ask Tora</h2><p class="mu">JFT-Basic, Kanji, は vs が, te-form, ba Support Ticket</p><form id="askForm"><label for="askText">Tomar proshno ba somossa</label><textarea id="askText" required maxlength="480" rows="4"></textarea><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn">Ask</button><button type="button" class="btn sec" id="ticketBtn">📩 Send Ticket</button></div></form><p aria-live="polite" id="reply"></p></dialog>
 
 <!-- EXAM VIEW -->
@@ -1020,21 +1104,6 @@ SOFTWARE.
     <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:16px">
       <button type="button" class="btn sec" id="modalCancelBtn">Cancel</button>
       <button type="button" class="btn" id="modalOkBtn">Proceed</button>
-    </div>
-  </div>
-</div>
-
-<!-- BACKUP MODAL -->
-<div id="backupModal" class="modal-bg hide" role="dialog" aria-modal="true" aria-labelledby="backupTitle">
-  <div class="modal">
-    <h3 id="backupTitle" style="margin:0 0 8px">Progress Backup & Restore</h3>
-    <div class="mu">Tomar completed mocks, scores ar Mistake Bank JSON file hishebe save/restore korte parba.</div>
-    <div style="display:flex;flex-direction:column;gap:8px;margin-top:14px">
-      <button type="button" class="btn" id="exportDataBtn">Export Progress JSON</button>
-      <button type="button" class="btn sec" id="importDataBtn">Import Progress JSON</button>
-      <input type="file" id="importFileIn" accept=".json" class="hide">
-      <button type="button" class="btn bad" id="clearDataBtn">Reset All Progress</button>
-      <button type="button" class="btn sec" id="closeBackupBtn">Close</button>
     </div>
   </div>
 </div>
@@ -1940,12 +2009,12 @@ function getGuestName(){
 function getCertMeta(){
   const k=typeof scopedKey==='function'?scopedKey('jft_cert_meta_v1'):'jft_cert_meta_v1';
   let m={};
-  try{m=JSON.parse(localStorage.getItem(k)||localStorage.getItem('jft_cert_meta_v1')||'{}')||{};}catch{m={};}
+  try{m=JSON.parse(localStorage.getItem(k)||'{}')||{};}catch{m={};}
   let dirty=false;
   if(!m.regNo){m.regNo='2026'+Math.floor(100000+Math.random()*900000);dirty=true;}
   if(!m.nationality){m.nationality='Bangladesh';dirty=true;}
   if(dirty){
-    try{localStorage.setItem(k,JSON.stringify(m));localStorage.setItem('jft_cert_meta_v1',JSON.stringify(m));}catch{}
+    try{localStorage.setItem(k,JSON.stringify(m));}catch{}
   }
   return{regNo:String(m.regNo),nationality:String(m.nationality||'Bangladesh'),dob:String(m.dob||''),sex:String(m.sex||'')};
 }
@@ -1953,7 +2022,7 @@ function saveCertMeta(patch){
   const cur=getCertMeta();
   const next={...cur,...patch};
   const k=typeof scopedKey==='function'?scopedKey('jft_cert_meta_v1'):'jft_cert_meta_v1';
-  try{localStorage.setItem(k,JSON.stringify(next));localStorage.setItem('jft_cert_meta_v1',JSON.stringify(next));}catch{}
+  try{localStorage.setItem(k,JSON.stringify(next));}catch{}
   return next;
 }
 window.jftCertMeta=getCertMeta;window.jftSaveCertMeta=saveCertMeta;
@@ -2045,6 +2114,12 @@ function findFocusLine(text,q){
   return bestScore>=2?best:'';
 }
 
+function toggleExplanation(button,panel){
+  const section=button.closest('.exp-tier-tabs').parentElement.querySelector(panel);
+  const open=!section.classList.toggle('hide');
+  button.setAttribute('aria-expanded',String(open));
+  if(!open)section.querySelector('audio')?.pause();
+}
 function buildDetailedExp(q,u,isOk){
   const parts=[];
   const cat=(q.cat||'').toLowerCase();
@@ -2084,8 +2159,8 @@ function buildDetailedExp(q,u,isOk){
       ${qBn?`<div style="margin-bottom:5px"><b>🇧🇩 প্রশ্ন (বাংলা):</b> ${esc(qBn)}</div>`:''}
       <div><b>💡 Normal Explain:</b> ${formatJp(e2.normal||q.exp||'',true)}</div>
       ${(hasFull||hasBnTrans)?`<div class="exp-tier-tabs">
-        ${hasFull?`<button type="button" class="exp-tier-btn" onclick="const w=this.parentElement.parentElement;const p=w.querySelector('.exp-full-panel');const show=p.classList.toggle('hide');this.classList.toggle('active',!show);this.textContent=show?'🎧 Explain Full (Bangla Voice)':'🔽 Hide Explain Full'">🎧 Explain Full (Bangla Voice)</button>`:''}
-        ${hasBnTrans?`<button type="button" class="exp-tier-btn" onclick="const w=this.parentElement.parentElement;const p=w.querySelector('.bn-trans-panel');const show=p.classList.toggle('hide');this.classList.toggle('active',!show);this.textContent=show?'🇧🇩 বাংলা অনুবাদ দেখো':'🔽 Hide বাংলা অনুবাদ'">🇧🇩 বাংলা অনুবাদ দেখো</button>`:''}
+        ${hasFull?`<button type="button" class="exp-tier-btn learnToggle" aria-expanded="false" onclick="toggleExplanation(this,'.exp-full-panel')">${canAudio?'শুনে বুঝি':'বিস্তারিত ব্যাখ্যা'}</button>`:''}
+        ${hasBnTrans?`<button type="button" class="exp-tier-btn learnToggle" aria-expanded="false" onclick="toggleExplanation(this,'.bn-trans-panel')">বাংলা অনুবাদ</button>`:''}
       </div>`:''}
       ${hasBnTrans?`<div class="bn-trans-panel hide">
         ${qBn?`<div><b>প্রশ্ন:</b> ${esc(qBn)}</div>`:''}
@@ -2105,7 +2180,7 @@ function buildDetailedExp(q,u,isOk){
     const hasBnTrans=!!(qBn||optsBn.length);
     parts.push(`<div style="margin-top:${parts.length?6:0}px">
       <div><b>💡 ${cat.includes('kanji')?'Ortho & Note':'Kemne Bujhben (Explanation)'}:</b> ${formatJp(q.exp,true)}</div>
-      ${hasBnTrans?`<div class="exp-tier-tabs"><button type="button" class="exp-tier-btn" onclick="const w=this.parentElement.parentElement;const p=w.querySelector('.bn-trans-panel');const show=p.classList.toggle('hide');this.classList.toggle('active',!show);this.textContent=show?'🇧🇩 বাংলা অনুবাদ দেখো':'🔽 Hide বাংলা অনুবাদ'">🇧🇩 বাংলা অনুবাদ দেখো</button></div>
+      ${hasBnTrans?`<div class="exp-tier-tabs"><button type="button" class="exp-tier-btn learnToggle" aria-expanded="false" onclick="toggleExplanation(this,'.bn-trans-panel')">বাংলা অনুবাদ</button></div>
       <div class="bn-trans-panel hide">
         ${qBn?`<div><b>প্রশ্ন:</b> ${esc(qBn)}</div>`:''}
         ${optsBn.length?`<div style="margin-top:6px"><b>অপশনসমূহ:</b>${optsBn.map((ob,oi)=>`<div class="bn-opt-row"><b>${oi+1}.</b> ${esc(ob)}</div>`).join('')}</div>`:''}
@@ -2291,18 +2366,14 @@ function renderVocabPractice(){
   const words=vpGetWords();
   const kjWords=vpGetKanjiWords();
 
-  let html=`<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px">
-    <h3 style="margin:0">Vocab &amp; Kanji</h3>
-    <button type="button" class="btn sec" style="padding:5px 10px;font-size:12px" onclick="choosePage('practice')">✕ Close</button>
+  let html=`<div class="vpPick">
+    <label>Book<select id="vpBookSel">${books.map(b=>`<option value="${esc(b)}" ${b===vpBook?'selected':''}>${esc(vpBooks[b].title||b)}</option>`).join('')}</select></label>
+    <label>Lesson<select id="vpLessonSel">${lessons.map(l=>`<option value="${esc(l)}" ${l===vpLesson?'selected':''}>${esc(l)}</option>`).join('')}</select></label>
   </div>
-  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
-    <select aria-label="Book" id="vpBookSel" class="inp" style="width:auto;min-width:160px">${books.map(b=>`<option value="${b}" ${b===vpBook?'selected':''}>${esc(vpBooks[b].title||b)}</option>`).join('')}</select>
-    <select aria-label="Lesson" id="vpLessonSel" class="inp" style="width:auto;min-width:130px">${lessons.map(l=>`<option value="${esc(l)}" ${l===vpLesson?'selected':''}>${esc(l)} (${(vpBooks[vpBook].lessons[l]||[]).length})</option>`).join('')}</select>
-  </div>
-  <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px">
-    <button type="button" class="tab-btn ${vpMode==='vocab'?'sel':''}" onclick="vpMode='vocab';renderVocabPractice()">Vocab list (${words.length})</button>
-    <button type="button" class="tab-btn ${vpMode==='flash'?'sel':''}" onclick="vpMode='flash';vpIdx=0;vpFlipped=false;renderVocabPractice()">Flashcards (${kjWords.length})</button>
-    <button type="button" class="tab-btn ${vpMode==='quiz'?'sel':''}" onclick="vpStartQuiz()">4-option quiz</button>
+  <div class="studyModes">
+    <button type="button" class="tab-btn ${vpMode==='vocab'?'sel':''}" onclick="vpMode='vocab';renderVocabPractice()">Words<small>${words.length} items</small></button>
+    <button type="button" class="tab-btn ${vpMode==='flash'?'sel':''}" ${kjWords.length?'':'disabled'} onclick="vpMode='flash';vpIdx=0;vpFlipped=false;renderVocabPractice()">Cards<small>${kjWords.length||'No'} kanji</small></button>
+    <button type="button" class="tab-btn ${vpMode==='quiz'?'sel':''}" onclick="vpStartQuiz()">Quiz<small>4 choices</small></button>
     ${vpVerifyQueue.length>=20?`<button type="button" class="btn warn" style="padding:5px 12px;font-size:12px;font-weight:700" onclick="vpStartVerifyQuiz()">✓ Check Your Learned Kanji (${vpVerifyQueue.length})</button>`:''}
   </div>`;
 
@@ -2630,36 +2701,6 @@ $('dlCertBtn').onclick=async()=>{
   },'image/png');
 };
 
-// Backup Modal
-$('backupBtn').onclick=()=>$('backupModal').classList.remove('hide');
-$('closeBackupBtn').onclick=()=>$('backupModal').classList.add('hide');
-$('exportDataBtn').onclick=()=>{
-  const u=URL.createObjectURL(new Blob([JSON.stringify(loadState(),null,2)],{type:'application/json'}));
-  const a=document.createElement('a');
-  a.href=u;
-  a.download='jft_cbt_backup.json';a.click();
-  setTimeout(()=>URL.revokeObjectURL(u),5000);
-};
-$('importDataBtn').onclick=()=>$('importFileIn').click();
-$('importFileIn').onchange=async()=>{
-  const f=$('importFileIn').files[0];$('importFileIn').value='';if(!f)return;
-  try{
-    const inc=JSON.parse(await f.text());
-    if(!inc||typeof inc!=='object'||Array.isArray(inc))throw new Error('Bad schema');
-    const clean={
-      name:typeof inc.name==='string'?inc.name.slice(0,80):'',
-      results:(inc.results&&typeof inc.results==='object'&&!Array.isArray(inc.results))?inc.results:{},
-      mistakes:(inc.mistakes&&typeof inc.mistakes==='object'&&!Array.isArray(inc.mistakes))?inc.mistakes:{}
-    };
-    saveState(clean);renderHome();$('backupModal').classList.add('hide');toast('Progress restored!');
-  }catch(e){toast('Invalid backup file')}
-};
-$('clearDataBtn').onclick=()=>{
-  $('backupModal').classList.add('hide');
-  showModal('Reset All Progress?','All completed mocks, scores and Mistake Bank will be cleared. Are you sure?','Reset All',()=>{
-    localStorage.removeItem(scopedKey(STORE_KEY));renderHome();toast('Progress reset!');
-  });
-};
 let zoomScale=1;
 function applyZoom(){
   $('zoomImg').style.transform=`scale(${zoomScale})`;
@@ -2946,7 +2987,7 @@ function renderReadingGuideCard(card){
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
         <div style="display:flex;gap:6px">
           ${rgStepIdx>0?`<button type="button" class="btn sec" style="padding:6px 12px;font-size:13px" onclick="rgStopAudio();rgStepIdx--;const c=rgDataCache.cards.find(x=>x.id==='${esc(card.id)}');renderReadingGuideCard(c);rgPlayAudio('audio_guide/${esc(card.id)}/'+c.steps[rgStepIdx].id+'_teach.mp3',c.steps[rgStepIdx].teach_bn||'')">← Prev</button>`:''}
-          <button type="button" class="exp-tier-btn" onclick="rgPlayAudio('audio_guide/${esc(card.id)}/${esc(st.id)}_teach.mp3',\`${esc(st.teach_bn||'')}\`)">🔊 Listen</button>
+          <button type="button" class="exp-tier-btn learnAudio" onclick="rgPlayAudio('audio_guide/${esc(card.id)}/${esc(st.id)}_teach.mp3',\`${esc(st.teach_bn||'')}\`)">🔊 Listen</button>
         </div>
         ${rgStepIdx<steps.length-1
           ?`<button type="button" class="btn" style="padding:7px 14px;font-size:13px" onclick="rgStopAudio();rgStepIdx++;const c=rgDataCache.cards.find(x=>x.id==='${esc(card.id)}');renderReadingGuideCard(c);rgPlayAudio('audio_guide/${esc(card.id)}/'+c.steps[rgStepIdx].id+'_teach.mp3',c.steps[rgStepIdx].teach_bn||'')">Next Part →</button>`
@@ -2960,7 +3001,7 @@ function renderReadingGuideCard(card){
         <div style="font-size:16px;font-weight:700;line-height:1.55">${formatJp(st.jp,true)}</div>
         <div style="display:flex;gap:5px;flex-shrink:0;flex-wrap:wrap;justify-content:flex-end">
           ${!rgExamMode?`<button type="button" class="exp-tier-btn" onclick="rgHintOpen=true;rgShowSpot=true;renderReadingGuideCard(rgDataCache.cards.find(x=>x.id==='${esc(card.id)}'));rgPlayAudio('audio_guide/${esc(card.id)}/${esc(st.id)}_teach.mp3',\`${esc(st.teach_bn||'')}\`)">🔊 Teacher Hint</button>`:''}
-          ${st.q_bn?`<button type="button" class="exp-tier-btn" onclick="rgShowBn=!rgShowBn;renderReadingGuideCard(rgDataCache.cards.find(x=>x.id==='${esc(card.id)}'))">${rgShowBn?'🙈 Hide বাংলা':'🇧🇩 বাংলা অনুবাদ'}</button>`:''}
+          ${st.q_bn?`<button type="button" class="exp-tier-btn learnToggle" aria-expanded="${rgShowBn}" onclick="rgShowBn=!rgShowBn;renderReadingGuideCard(rgDataCache.cards.find(x=>x.id==='${esc(card.id)}'))">বাংলা অনুবাদ</button>`:''}
         </div>
       </div>
       ${rgShowBn&&st.q_bn?`<div class="mu" style="font-size:13px;margin-bottom:10px;padding:6px 10px;border-radius:8px;background:var(--bg)">${esc(st.q_bn)}</div>`:''}
@@ -2979,7 +3020,7 @@ function renderReadingGuideCard(card){
       ${isAnswered?`<div style="margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--bg);border:1px solid var(--bd);font-size:13.5px;line-height:1.55">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px">
           <b style="color:${ansVal===st.ans?'var(--ok)':'var(--bad)'}">${ansVal===st.ans?'✅ সঠিক উত্তর!':'❌ ভুল হয়েছে — সঠিক উত্তর অপশন '+(st.ans+1)}</b>
-          ${!rgExamMode?`<button type="button" class="exp-tier-btn" onclick="rgPlayAudio('audio_guide/${esc(card.id)}/${esc(st.id)}_exp.mp3',\`${esc(st.exp_bn||'')}\`)">🔊 ব্যাখ্যা শুনুন</button>`:''}
+          ${!rgExamMode?`<button type="button" class="exp-tier-btn learnAudio" onclick="rgPlayAudio('audio_guide/${esc(card.id)}/${esc(st.id)}_exp.mp3',\`${esc(st.exp_bn||'')}\`)">🔊 ব্যাখ্যা শুনুন</button>`:''}
         </div>
         <div>${esc(st.exp_bn||'')}</div>
         <div style="margin-top:10px;display:flex;justify-content:flex-end">
@@ -3026,7 +3067,7 @@ window.addEventListener('keydown',e=>{
   if(!$('kjPop').classList.contains('hide'))hideKjPop();
   else if(!$('imgZoomModal').classList.contains('hide'))closeZoom();
   else if(!$('modalBg').classList.contains('hide'))$('modalBg').classList.add('hide');
-  else if(!$('backupModal').classList.contains('hide'))$('backupModal').classList.add('hide');
+
 });
 
 let kbStep=1,kbRender=0;
@@ -3574,7 +3615,45 @@ function recordHabitActivity(points,repair=false,kanji=0){
   if(fresh)requestAnimationFrame(()=>celebrate(h.streak));
 }
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+let toraDismissed=false;
 const cubButton=$('tora');
+// Record the opening control before a handler hides or replaces it.
+let popupSource;
+document.addEventListener('click',event=>{
+  if(!event.isTrusted&&!event.detail&&popupSource&&performance.now()-popupSource.time<100)return;
+  const trigger=event.target.closest('button,a,[role="button"],[onclick],.kj-chip')||event.target;
+  const rect=trigger.getBoundingClientRect();
+  popupSource={x:event.detail?event.clientX:rect.left+rect.width/2,
+    y:event.detail?event.clientY:rect.top+rect.height/2,time:performance.now()};
+},true);
+function revealPopup(panel,source=popupSource&&performance.now()-popupSource.time<1600?popupSource:null){
+  if(!panel||reduced.matches||!panel.animate)return;
+  const bounds=panel.getBoundingClientRect();
+  if(!bounds.width)return;
+  const x=source?source.x-bounds.left:bounds.width/2;
+  const y=source?source.y-bounds.top:bounds.height/2;
+  panel.style.transformOrigin=x+'px '+y+'px';
+  panel.animate([{opacity:0,scale:'.24'},{opacity:1,scale:'1'}],
+    {duration:320,easing:'cubic-bezier(.18,.85,.24,1)'});
+}
+const popupObserver=new MutationObserver(entries=>{
+  for(const {target,attributeName,oldValue} of entries){
+    if(attributeName==='open'){
+      if(target.open&&target.id!=='reward')revealPopup(target);
+    }else if(target.id.startsWith('jft-')){
+      if(target.classList.contains('open')&&!oldValue?.includes('open'))revealPopup(target.firstElementChild);
+    }else if(oldValue?.includes('hide')&&!target.classList.contains('hide')){
+      revealPopup(target.querySelector('.modal,.pause-card,.zoom-stage')||target);
+    }
+  }
+});
+function observePopups(){
+  document.querySelectorAll('dialog,.modal-bg,.pause-overlay,.zoom-modal,.kj-pop,[id^="jft-"][id$="-modal"]').forEach(el=>
+    popupObserver.observe(el,{attributeFilter:[el.matches('dialog')?'open':'class'],attributeOldValue:true}));
+}
+observePopups();
+document.addEventListener('DOMContentLoaded',observePopups);
+
 let page='hub',view='homeView',smooth,hearts=null,period='monthly',rankingRequest=0;
 function renderStreak(){
   const h=loadHabit(),td=todayStr(),start=weekStart(td);
@@ -3586,6 +3665,18 @@ function renderStreak(){
   $('profileName').classList.toggle('pro-name',!!(member&&UNLOCK_ALL));
   if(member&&UNLOCK_ALL)$('profileName').insertAdjacentHTML('beforeend',vTick);
   $('profileHandle').textContent=member?(profile?.username?'@'+profile.username:'Set your username'):'Login to sync your practice';
+  const facts=$('profileFacts');
+  facts.hidden=!member;
+  facts.replaceChildren();
+  if(member){
+    let meta={};
+    try{meta=JSON.parse(localStorage.getItem(scopedKey('jft_cert_meta_v1'))||'{}')||{};}catch{}
+    for(const [label,value] of Object.entries({Email:$('jft-user-email')?.textContent,Nationality:meta.nationality,'Date of birth':meta.dob,Gender:meta.sex,'Registration no.':meta.regNo,Plan:UNLOCK_ALL?'Premium':'Free'})){
+      const dt=document.createElement('dt'),dd=document.createElement('dd');
+      dt.textContent=label;dd.textContent=value||'—';facts.append(dt,dd);
+    }
+  }
+  $('profileUpgradeBtn').hidden=!!UNLOCK_ALL;
   const photo=$('profilePhoto'),hasPhoto=!!(member&&profile?.avatar);
   photo.hidden=!hasPhoto;
   $('profileLetter').hidden=hasPhoto;
@@ -3644,15 +3735,64 @@ async function heartBalance(spend=false){
 function burst(count=70,origin={x:.5,y:.55}){
   if(!reduced.matches&&view!=='examView')window.confetti?.({particleCount:count,origin,spread:75,colors:['#f97316','#f5b841','#ed87ab','#2455b5'],disableForReducedMotion:true,zIndex:10010});
 }
+// Reuse Tora's artwork without duplicating document IDs.
+function toraArtwork(sad=false){
+  const svg=$('cub').cloneNode(true);
+  svg.removeAttribute('id');
+  svg.classList.add('toraArt');
+  svg.querySelector('#specs').remove();
+  svg.querySelector('#brush').remove();
+  svg.querySelector('#smile').remove();
+  svg.querySelector('#eyes').classList.add('toraEyes');
+  if(sad){
+    svg.querySelector('#tongue').remove();
+    svg.querySelector('#head').lastElementChild.setAttribute('d','M102 134Q120 114 138 134M63 88l24-10m66 0 24 10');
+  }
+  svg.querySelectorAll('[id]').forEach(node=>node.removeAttribute('id'));
+  return svg;
+}
 function celebrate(n){
-  if(view==='examView')return;
+  const dialog=$('reward'),runner=$('streakCub'),number=$('streakNumber');
+  if(view==='examView'||dialog.open)return;
   stopFlight();
-  const title=$('rewardTitle');
-
-  $('reward').classList.add('happy');
-  $('reward').showModal();
-  const draw=k=>title.textContent=k+' day'+(k===1?'':'s')+' in a row!';
-  draw(n);
+  const companion=$('companion'),hidden=companion.hidden;
+  companion.style.visibility='hidden';
+  companion.hidden=toraDismissed;
+  placeCub();
+  const target=cubButton.getBoundingClientRect();
+  companion.hidden=hidden;
+  runner.replaceChildren(toraArtwork());
+  $('rewardTitle').textContent=n===1?'First day of your streak!':'Days in a row!';
+  $('rewardWeek').innerHTML=$('streakBox').querySelector('.week')?.innerHTML||'';
+  number.textContent=n;
+  dialog.showModal();
+  let finish,increment;
+  dialog.addEventListener('close',()=>{
+    clearTimeout(finish);clearTimeout(increment);
+    runner.getAnimations().forEach(animation=>animation.cancel());
+    companion.style.removeProperty('visibility');
+  },{once:true});
+  if(!reduced.matches&&runner.animate){
+    number.textContent=n-1;
+    increment=setTimeout(()=>{
+      number.textContent=n;
+      number.animate([{transform:'translateY(16px) scale(.65)',opacity:0},{transform:'scale(1.2)'},{transform:'none',opacity:1}],{duration:440});
+    },450);
+    const box=runner.getBoundingClientRect(),radius=runner.parentElement.offsetWidth/2;
+    const dx=target.left+target.width/2-box.left-box.width/2;
+    const dy=target.top+target.height/2-box.top-box.height/2;
+    const orbit=angle=>`rotate(${angle}deg) translateY(-${radius}px) rotate(${-angle}deg)`;
+    const motion=runner.animate([
+      {transform:orbit(0)+' scale(0)',offset:0},
+      {transform:orbit(0)+' scale(1)',offset:.13,easing:'ease-in-out'},
+      {transform:orbit(720)+' scale(1)',offset:.73,easing:'ease-out'},
+      {transform:orbit(720)+' scale(2.5)',offset:.85,opacity:1,easing:'ease-in'},
+      {transform:`translate(${dx}px,${dy}px) scale(${target.width/box.width})`,opacity:target.width?1:0}
+    ],{duration:4400,fill:'both'});
+    motion.onfinish=()=>dialog.close();
+    finish=setTimeout(()=>dialog.close(),4900);
+    revealPopup(dialog);
+  }
   if(!reduced.matches&&window.confetti){
     const canvas=document.createElement('canvas');
     canvas.className='sparkles';
@@ -3661,11 +3801,6 @@ function celebrate(n){
     fire({particleCount:52,spread:105,startVelocity:24,origin:{y:.57},disableForReducedMotion:true});
     $('reward').addEventListener('close',()=>{fire.reset();canvas.remove()},{once:true});
   }
-  if(!reduced.matches&&window.gsap){
-    const state={days:Math.max(0,n-1)};
-    gsap.to(state,{days:n,duration:.72,onUpdate:()=>draw(Math.round(state.days))});
-  }
-  burst();
 }
 function countUp(node,value){
   if(!node||!value||reduced.matches||!window.gsap)return;
@@ -3707,7 +3842,7 @@ function toraView(id){
     stopFlight();
     $('snack').hidden=true;
   }
-  $('companion').hidden=(id==='examView'||id==='resultView');
+  $('companion').hidden=toraDismissed||(id==='examView'||id==='resultView');
   if(id!=='examView')requestAnimationFrame(placeCub);
   if(id==='resultView'){
     requestAnimationFrame(animateScore);
@@ -4011,16 +4146,23 @@ cubButton.onpointermove=e=>{
   g.last=e.timeStamp;g.x=e.clientX;g.y=e.clientY;
   if(g.total>=1500&&!g.pet){g.pet=true;petCub()}
 };
+let skipCubHint=false;
 cubButton.onlostpointercapture=e=>{
   if(!fingers.delete(e.pointerId)||fingers.size)return;
   clearTimeout(gesture.timer);
+  skipCubHint=!!(gesture.drag||gesture.pinch||gesture.pet);
   if(gesture.drag||gesture.pinch)saveCubPosition();
   cubButton.classList.remove('moving');
   gesture=null;
 };
 cubButton.onclick=e=>{
   if(!e.detail)petCub();
-  else if(!cubButton.classList.contains('happy'))hint('Swipe 1.5s to pet • Hold to move • Pinch to resize',2600);
+  if(e.detail&&skipCubHint)return;
+  hint('Swipe to pet · Hold to move · Pinch to resize',6000);
+  const close=document.createElement('button');
+  close.textContent='×';close.setAttribute('aria-label','Hide Tora until reload');
+  close.onclick=()=>{stopFlight();$('snack').hidden=true;$('companion').hidden=true;toraDismissed=true;};
+  $('snack').append(close);
 };
 function hint(msg,duration){
   clearTimeout(snackTimer);$('snack').textContent=msg;$('snack').hidden=false;
@@ -4384,10 +4526,6 @@ document.addEventListener('DOMContentLoaded',refreshReveals);
     .pay-ok-check{fill:none;stroke:#22c55e;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:48;stroke-dashoffset:48;animation:payDraw .35s .42s ease-out forwards}
     @keyframes payDraw{to{stroke-dashoffset:0}}
     @keyframes payFade{to{opacity:1}}
-    .tora-peek{width:86px;height:62px;margin:6px auto -4px;display:block;overflow:hidden;animation:toraPeek .55s .4s cubic-bezier(.18,1.35,.32,1) both}
-    .tora-peek .eye{transform-box:fill-box;transform-origin:center;animation:toraBlink 3.4s 1s infinite}
-    @keyframes toraPeek{from{transform:translateY(26px) scale(.85);opacity:0}to{transform:translateY(0) scale(1);opacity:1}}
-    @keyframes toraBlink{0%,90%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
     .pro-name{display:inline-block;background:linear-gradient(115deg,var(--tx,#f1f5f9) 0%,var(--tx,#f1f5f9) 34%,#ffffff 40%,var(--tx,#f1f5f9) 45%,var(--tx,#f1f5f9) 49%,#bae6fd 54%,var(--tx,#f1f5f9) 60%,var(--tx,#f1f5f9) 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:proSweep 3.2s linear infinite;filter:drop-shadow(0 0 1px rgba(56,189,248,.35))}
     @keyframes proSweep{0%{background-position:120% 0}100%{background-position:-140% 0}}
     .pro-spot-bg{position:fixed;inset:0;z-index:9990;background:rgba(2,6,23,.72);backdrop-filter:blur(6px);transition:opacity .45s ease;pointer-events:none}
@@ -4457,7 +4595,7 @@ document.addEventListener('DOMContentLoaded',refreshReveals);
           <div style="min-width:0;flex:1">
             <div style="font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" id="jft-prof-name-disp">Student</div>
             <div style="font-size:11px;color:var(--mu,#64748b);white-space:nowrap;overflow:hidden;text-overflow:ellipsis" id="jft-user-email"></div>
-            <div style="margin-top:2px;color:var(--ok,#15803d);font-weight:600;font-size:11px" id="jft-sync-status">☁️ Cloud Sync Active</div>
+
           </div>
         </div>
         <div id="jft-prof-form" style="margin-bottom:12px;padding:12px;border:1px solid var(--bd,#cbd5e1);border-radius:10px">
@@ -4489,8 +4627,14 @@ document.addEventListener('DOMContentLoaded',refreshReveals);
           <button class="jft-auth-submit" id="jft-prof-save">Save Profile</button>
           <div class="jft-auth-msg" id="jft-prof-msg" role="status"></div>
         </div>
-        <button class="jft-auth-submit" id="jft-sync-now" style="margin-bottom:8px">🔄 Sync Progress Now</button>
         <button class="jft-auth-google" id="jft-logout-btn" style="margin-bottom:0;color:var(--bad,#dc2626)">Sign Out</button>
+        <button id="deleteHold" type="button">Hold 3s to delete account</button>
+        <dialog id="deleteWarning" aria-labelledby="deleteTitle">
+          <h3 id="deleteTitle">Permanently delete your account?</h3>
+          <p>Your profile, saved progress and Premium access will be lost. This cannot be undone.</p>
+          <button type="button" class="btn sec" id="keepAccount" autofocus>Cancel</button>
+          <button type="button" class="btn bad" id="deleteYes">Yes, delete</button>
+        </dialog>
       </div>
     </div>
   `;
@@ -4704,14 +4848,12 @@ document.addEventListener('DOMContentLoaded',refreshReveals);
 
   async function pushProgress(){
     if(!curUser)return;
-    const statusEl=modal.querySelector('#jft-sync-status');
-    if(statusEl)statusEl.textContent='⏳ Syncing...';
     const {error}=await sb.from('user_progress').upsert({
       user_id:curUser.id,
       progress_data:collectLocalProgress(),
       updated_at:new Date().toISOString()
     });
-    if(statusEl)statusEl.textContent=error?'⚠️ Sync failed':'☁️ Cloud Synced';
+    if(error)console.warn('Progress sync failed');
   }
 
   async function pullProgress(){
@@ -4739,7 +4881,72 @@ document.addEventListener('DOMContentLoaded',refreshReveals);
     clearTimeout(syncTimer);syncTimer=setTimeout(pushProgress,1200);
   };
 
-  modal.querySelector('#jft-sync-now').onclick=pushProgress;
+  const hold=$('deleteHold'),warning=$('deleteWarning');
+  let holding=null,deleteUid=null;
+  function resetHold(){
+    if(holding)cancelAnimationFrame(holding.frame);
+    holding=null;
+    hold.style.removeProperty('--meter');
+  }
+  function beginHold(key){
+    if(holding||!curUser||hold.disabled)return;
+    const start=performance.now(),uid=curUser.id;
+    holding={key};
+    function tick(now){
+      if(!holding||!modal.classList.contains('open')||curUser?.id!==uid||document.hidden)return resetHold();
+      const pct=Math.max(0,(now-start)/30);
+      hold.style.setProperty('--meter',pct+'%');
+      if(pct<100){holding.frame=requestAnimationFrame(tick);return;}
+      resetHold();
+      deleteUid=uid;
+      const box=hold.getBoundingClientRect();
+      popupSource={x:box.left+box.width/2,y:box.top+box.height/2,time:performance.now()};
+      warning.showModal();
+    }
+    holding.frame=requestAnimationFrame(tick);
+  }
+  hold.onpointerdown=e=>{
+    if(e.button!==0||!e.isPrimary)return;
+    hold.setPointerCapture(e.pointerId);beginHold(e.pointerId);
+  };
+  hold.onpointermove=e=>{
+    const b=hold.getBoundingClientRect();
+    if(holding?.key===e.pointerId&&(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom))resetHold();
+  };
+  hold.onpointerup=hold.onpointercancel=hold.onlostpointercapture=hold.onblur=resetHold;
+  hold.oncontextmenu=e=>e.preventDefault();
+  hold.onkeydown=e=>{
+    if([' ','Enter'].includes(e.key)){e.preventDefault();if(!e.repeat)beginHold(e.key);}
+  };
+  hold.onkeyup=resetHold;
+  window.addEventListener('blur',resetHold);
+  document.addEventListener('visibilitychange',resetHold);
+  $('keepAccount').onclick=()=>warning.close();
+  $('deleteYes').onclick=async()=>{
+    if(!warning.open||!deleteUid||deleteUid!==curUser?.id)return;
+    const uid=deleteUid;
+    warning.close();hold.disabled=true;
+    try{
+      const {data:{session}}=await sb.auth.getSession();
+      if(session?.user.id!==uid)throw Error();
+      const res=await fetch(WORKER_URL+'/api/account/delete',{method:'POST',
+        headers:{Authorization:'Bearer '+session.access_token,'Content-Type':'application/json'},
+        body:JSON.stringify({confirm:'DELETE',uid})});
+      if(!res.ok||!(await res.json()).ok)throw Error();
+      clearTimeout(syncTimer);
+      const clearLegacy=localStorage.getItem('jft_cert_meta_v1')===localStorage.getItem('jft_cert_meta_v1_'+uid);
+      for(const k of [STORE_KEY,HABIT_KEY,'jft_rg_done_v1','jft_cert_meta_v1','jft_pro_welcomed','jft_promo_seen']){
+        localStorage.removeItem(k+'_'+uid);
+      }
+      if(curUser?.id===uid){
+        if(clearLegacy)localStorage.removeItem('jft_cert_meta_v1');
+        await sb.auth.signOut({scope:'local'});
+        modal.classList.remove('open');
+        toast('Account deleted');
+      }
+    }catch{toast('Could not confirm deletion. Check your connection and sign in again.')}
+    finally{hold.disabled=false;}
+  };
 
   const payMsg=subModal.querySelector('#jft-pay-msg');
   let appliedCoupon=null, payMethod='bKash', payBasePrice=299;
@@ -4770,7 +4977,7 @@ document.addEventListener('DOMContentLoaded',refreshReveals);
   };
   window.openToraSub=()=>{
     if(UNLOCK_ALL){toast('💎 Lifetime Premium already active!');return;}
-    offerStep.hidden=false;payStep.hidden=true;payMsg.textContent='';
+    offerStep.hidden=payButton.disabled;payStep.hidden=!payButton.disabled;if(!payButton.disabled)payMsg.textContent='';
     subModal.classList.add('open');
   };
 
@@ -4790,64 +4997,98 @@ document.addEventListener('DOMContentLoaded',refreshReveals);
     payMsg.textContent=`✅ Coupon ${code} applied!`;payMsg.className='jft-auth-msg ok';
   };
 
-  subModal.querySelector('#jft-pay-submit').onclick=async()=>{
-    if(!curUser)return;
+  const payButton=$('jft-pay-submit');
+  let paymentRun=0,subscriptionRequest=0,paymentSource;
+  function paymentState(state=''){
+    payButton.dataset.state=state;
+    payButton.disabled=!!state;
+    payButton.textContent=state==='sending'?'Submitting':state?'✓':'Submit Payment';
+    payButton.setAttribute('aria-label',state==='sent'?'Payment submitted':payButton.textContent);
+    payStep.querySelectorAll('input,button').forEach(el=>el.disabled=!!state);
+    payMsg.className='jft-auth-msg';
+    payMsg.textContent='';
+    if(!state){clearInterval(payPoll);payPoll=null;paymentRun++;}
+  }
+  function showReview(){
+    paymentState();
+    subModal.classList.remove('open');
+    if(view==='examView')return;
+    if(paymentSource)popupSource={...paymentSource,time:performance.now()};
+    $('ucClose').hidden=false;
+    $('ucBody').innerHTML=`
+      <strong class="sorryBubble">Sorry!</strong>
+      <div class="tora-peek sad"></div>
+      <h3>Payment under review</h3>
+      <p class="mu">We received your payment details. Please allow 30–60 minutes for review. You can keep practising.</p>
+      <button class="btn" id="dismissReview">Got it</button>`;
+    $('ucBody').querySelector('.tora-peek').append(toraArtwork(true));
+    $('dismissReview').onclick=()=>userModal.classList.remove('open');
+    userModal.classList.add('open');
+  }
+  payButton.onclick=async()=>{
+    if(!curUser||payButton.disabled)return;
     const trx_id=subModal.querySelector('#jft-pay-trx').value.trim().toUpperCase();
     const sender_phone=subModal.querySelector('#jft-pay-phone').value.replace(/\D/g,'').replace(/^88/,'');
     if(trx_id.length<6&&!/^01[3-9]\d{8}$/.test(sender_phone)){
       payMsg.textContent='Enter a valid TrxID or 11-digit Mobile Number (01...).';payMsg.className='jft-auth-msg';return;
     }
-    payMsg.textContent='Submitting...';payMsg.className='jft-auth-msg ok';
-    const {data:{session}}=await sb.auth.getSession();
-    const res=await fetch(WORKER_URL+'/api/payment/submit',{
-      method:'POST',
-      headers:{'Content-Type':'application/json','Authorization':'Bearer '+(session?.access_token||'')},
-      body:JSON.stringify({method:payMethod,trx_id,sender_phone,coupon_code:appliedCoupon,full_name:window.jftProfile?.name||''})
-    });
-    const out=await res.json().catch(()=>({}));
-    if(!res.ok){payMsg.textContent=out.error||'Submission failed';payMsg.className='jft-auth-msg';return;}
-    payMsg.textContent=out.status==='approved'?'🎉 Premium Activated!':'⏳ Submitted! Waiting for verification.';
-    payMsg.className='jft-auth-msg ok';
-    await checkSubscription(curUser.id);
-    clearInterval(payPoll);
-    if(out.status==='approved'&&UNLOCK_ALL){subModal.classList.remove('open');return;}
-    if(out.status!=='approved'&&!UNLOCK_ALL){
-      let tries=0;const uid=curUser.id;
+    const uid=curUser.id,run=++paymentRun;
+    const valid=()=>run===paymentRun&&curUser?.id===uid;
+    const earliest=performance.now()+540;
+    paymentSource=popupSource;
+    paymentState('sending');
+    try{
+      const {data:{session}}=await sb.auth.getSession();
+      if(!valid())return;
+      if(session?.user.id!==uid)throw Error();
+      const res=await fetch(WORKER_URL+'/api/payment/submit',{
+        signal:AbortSignal.timeout?.(20000),
+        method:'POST',
+        headers:{'Content-Type':'application/json','Authorization':'Bearer '+(session?.access_token||'')},
+        body:JSON.stringify({method:payMethod,trx_id,sender_phone,coupon_code:appliedCoupon,full_name:window.jftProfile?.name||''})
+      });
+      const out=await res.json();
+      if(!valid())return;
+      if(!res.ok||!out.ok){paymentState();payMsg.textContent=out.error||'Submission failed';return;}
+      await new Promise(resolve=>setTimeout(resolve,Math.max(0,earliest-performance.now())));
+      if(!valid())return;
+      paymentState('sent');
+      payMsg.classList.add('checking');
+      payMsg.innerHTML='<strong>Details received</strong><span>Checking Premium access · 1 of 3</span><i></i>';
+      payMsg.scrollIntoView({block:'nearest',behavior:reduced.matches?'instant':'smooth'});
+      let tries=0;
       payPoll=setInterval(async()=>{
-        if(curUser?.id!==uid||UNLOCK_ALL){clearInterval(payPoll);payPoll=null;return;}
+        if(!valid())return;
         tries++;
-        await checkSubscription(uid);
-        if(UNLOCK_ALL){clearInterval(payPoll);payPoll=null;subModal.classList.remove('open');return;}
-        if(tries>=3){
-          clearInterval(payPoll);payPoll=null;
-          subModal.classList.remove('open');
-          userModal.querySelector('#ucClose').hidden=true;
-          userModal.querySelector('#ucBody').innerHTML=`
-            <div style="font-size:38px;margin-bottom:6px">⏳</div>
-            <h3 style="margin:0 0 8px;font-size:17px">Payment Under Review</h3>
-            <p style="margin:0;font-size:13px;color:var(--mu);line-height:1.5">Sorry for the inconvenience. Your Premium request will be approved within <b>30–60 minutes</b>.</p>
-          `;
-          userModal.classList.add('open');
-          setTimeout(()=>{userModal.classList.remove('open');userModal.querySelector('#ucClose').hidden=false;choosePage('hub');},3000);
+        if(tries===3)clearInterval(payPoll);
+        payMsg.querySelector('span').textContent='Checking Premium access · '+Math.min(tries+1,3)+' of 3';
+        const last=tries===3;
+        try{await checkSubscription(uid);}finally{
+          if(valid()&&last&&!UNLOCK_ALL)showReview();
         }
       },4000);
+      await new Promise(resolve=>setTimeout(resolve,650));
+      if(valid())await checkSubscription(uid);
+    }catch{
+      if(valid()&&!payPoll){paymentState();payMsg.textContent='Unable to confirm submission. Check your connection and payment status.';}
     }
   };
 
   async function checkSubscription(uid){
-    const {data}=await sb.from('subscriptions').select('status,plan,expires_at').eq('user_id',uid).maybeSingle();
-    if(curUser?.id!==uid)return;
+    const request=++subscriptionRequest;
+    const query=sb.from('subscriptions').select('status,plan,expires_at').eq('user_id',uid);
+    if(payButton.disabled&&AbortSignal.timeout)query.abortSignal(AbortSignal.timeout(3800));
+    const {data,error}=await query.maybeSingle();
+    if(curUser?.id!==uid||request!==subscriptionRequest||error||payButton.dataset.state==='sending')return;
     const isPro=data&&data.status==='active'&&(!data.expires_at||Date.parse(data.expires_at)>Date.now());
     UNLOCK_ALL=!!isPro;
     renderHome();
     heartBalance();
     window.jftIsPremium=Boolean(isPro);
-    const profBtn=$('profileUpgradeBtn');
-    if(profBtn){
-      profBtn.textContent=isPro?'💎 Premium Active':'💎 Go Premium';
-      profBtn.className=isPro?'btn sec':'btn warn';
-    }
+    $('profileUpgradeBtn').hidden=!!isPro;
     if(isPro){
+      if(payButton.disabled&&paymentSource)popupSource={...paymentSource,time:performance.now()};
+      paymentState();
       subModal.classList.remove('open');
       const wk='jft_pro_welcomed_'+uid;
       if(localStorage.getItem(wk)!=='1'){
@@ -4857,6 +5098,7 @@ document.addEventListener('DOMContentLoaded',refreshReveals);
     }else{
       localStorage.removeItem('jft_pro_welcomed_'+uid);
       window._pendingProWelcome=false;
+      if(payButton.disabled)return;
       const pk='jft_promo_seen_'+uid;
       if(localStorage.getItem(pk)!=='1'){
         localStorage.setItem(pk,'1');
@@ -4989,7 +5231,7 @@ document.addEventListener('DOMContentLoaded',refreshReveals);
     renderProfileUI(name,avatar,username);renderStreak();
     pMsg.textContent='';
     if(manual&&view==='homeView'&&modal.classList.contains('open')){
-      closeAuth();choosePage('hub');toast('Profile saved!');
+      closeAuth();choosePage('profile');toast('Profile saved!');
     }
   }
 
@@ -5085,17 +5327,9 @@ document.addEventListener('DOMContentLoaded',refreshReveals);
       <div style="font-size:12px;font-weight:800;color:#16a34a;letter-spacing:.04em;text-transform:uppercase;margin-bottom:4px">Payment Successful</div>
       <h3 style="margin:0 0 6px;font-size:19px">You are now a Premium User!</h3>
       <p style="margin:0 0 8px;font-size:13px;color:var(--mu)">Welcome, <b>${esc(nm)}</b>! Tora is ready with you.</p>
-      <svg class="tora-peek" viewBox="0 0 120 88" aria-hidden="true">
-        <path fill="#ff9337" stroke="#182f50" stroke-width="3" d="M26 84c-4-28 8-54 34-54s38 26 34 54"/>
-        <circle cx="30" cy="34" r="11" fill="#ff9337" stroke="#182f50" stroke-width="3"/>
-        <circle cx="90" cy="34" r="11" fill="#ff9337" stroke="#182f50" stroke-width="3"/>
-        <ellipse cx="60" cy="60" rx="28" ry="22" fill="#ffe0b8"/>
-        <circle class="eye" cx="46" cy="52" r="4.5" fill="#182f50"/>
-        <circle class="eye" cx="74" cy="52" r="4.5" fill="#182f50"/>
-        <path d="M56 60h8l-4 5z" fill="#db4050"/>
-        <path d="M50 67q10 9 20 0" fill="none" stroke="#182f50" stroke-width="2.8" stroke-linecap="round"/>
-      </svg>
+      <div class="tora-peek"></div>
     `;
+    $('ucBody').querySelector('.tora-peek').append(toraArtwork());
     userModal.classList.add('open');
     setTimeout(()=>{userModal.classList.remove('open');userModal.querySelector('#ucClose').hidden=false;choosePage('profile');setTimeout(assembleTickOnProfile,200);},3500);
   };
@@ -5128,6 +5362,7 @@ document.addEventListener('DOMContentLoaded',refreshReveals);
 
   window.openUserCard=async(targetUid)=>{
     if(!curUser){window.openToraAuth('signin');return;}
+    if(userModal.classList.contains('open'))revealPopup(userModal.firstElementChild);
     userModal.classList.add('open');
     const body=userModal.querySelector('#ucBody');
     body.innerHTML='Loading...';
@@ -5203,12 +5438,16 @@ document.addEventListener('DOMContentLoaded',refreshReveals);
   const updLockBtn=()=>{
     const b=$('lockProfileBtn');if(!b)return;
     b.hidden=!curUser;
-    b.textContent=myLocked?'🔒 Profile Locked':'🔓 Profile Unlocked';
+    b.setAttribute('aria-checked',String(myLocked));
   };
   if($('lockProfileBtn'))$('lockProfileBtn').onclick=async()=>{
     if(!curUser)return;
+    const uid=curUser.id;
+    $('lockProfileBtn').disabled=true;
     myLocked=!myLocked;updLockBtn();
     const {error}=await sb.from('user_profiles').update({is_locked:myLocked}).eq('user_id',curUser.id);
+    $('lockProfileBtn').disabled=false;
+    if(uid!==curUser?.id)return;
     if(error){myLocked=!myLocked;updLockBtn();toast('Lock update hoyni.');}
     else toast(myLocked?'🔒 Profile locked! Only friends can view details.':'🔓 Profile unlocked!');
   };
@@ -5227,13 +5466,20 @@ document.addEventListener('DOMContentLoaded',refreshReveals);
       <div id="chPlayers" style="display:grid;gap:6px;margin-bottom:12px"></div>
       <div id="chWarn" class="jft-auth-msg" style="margin-bottom:8px"></div>
       <button class="jft-auth-submit" id="chStartBtn" hidden>▶ Start Battle Now</button>
+      <dialog id="challengeConfirm" aria-labelledby="challengePrompt">
+        <form method="dialog">
+          <p id="challengePrompt"></p>
+          <button class="btn sec" value="cancel" autofocus>Cancel</button>
+          <button class="btn" value="start">Start anyway</button>
+        </form>
+      </dialog>
       <div id="chWaitTxt" style="text-align:center;font-size:13px;color:var(--mu)" hidden>⏳ Host start dilei exam shuru hobe...</div>
     </div>
   `;
   document.body.appendChild(chalModal);
   let lobbyTimer=null, resChalTimer=null, pendingChal=new URLSearchParams(location.search).get('challenge')?.trim().toUpperCase()||'';
   window.activeChallengeCode=null;
-  const stopLobby=()=>{clearInterval(lobbyTimer);lobbyTimer=null;chalModal.classList.remove('open');};
+  const stopLobby=()=>{$('challengeConfirm').close();clearInterval(lobbyTimer);lobbyTimer=null;chalModal.classList.remove('open');};
   chalModal.querySelector('#chClose').onclick=stopLobby;
   chalModal.querySelector('#chCopyBtn').onclick=async()=>{try{await navigator.clipboard.writeText(chalModal.querySelector('#chLinkIn').value);toast('Link copied!');}catch{}};
   chalModal.querySelector('#chShareBtn').onclick=()=>{const u=chalModal.querySelector('#chLinkIn').value;if(navigator.share)navigator.share({title:'ToraGo Challenge',url:u}).catch(()=>{});else chalModal.querySelector('#chCopyBtn').click();};
@@ -5265,7 +5511,15 @@ document.addEventListener('DOMContentLoaded',refreshReveals);
       chalModal.querySelector('#chStartBtn').hidden=!isHost||r2.status!=='waiting';
       chalModal.querySelector('#chWaitTxt').hidden=isHost||r2.status!=='waiting';
       chalModal.querySelector('#chStartBtn').onclick=async()=>{
-        if(freeBlocked.length&&!confirm(`${freeBlocked.map(x=>'@'+x.username).join(', ')} free user. Start without them?`))return;
+        if(freeBlocked.length){
+          const prompt=$('challengeConfirm');
+          const host=curUser?.id;
+          $('challengePrompt').textContent=freeBlocked.map(x=>'@'+x.username).join(', ')+' cannot join a Premium mock. Start without them?';
+          prompt.returnValue='';
+          prompt.showModal();
+          await new Promise(resolve=>prompt.addEventListener('close',resolve,{once:true}));
+          if(prompt.returnValue!=='start'||!chalModal.classList.contains('open')||curUser?.id!==host)return;
+        }
         for(const fp of freeBlocked)await sb.from('challenge_players').delete().eq('room_code',code).eq('user_id',fp.user_id);
         await sb.from('challenge_rooms').update({status:'started',started_at:new Date().toISOString()}).eq('code',code);
       };
@@ -5340,19 +5594,23 @@ document.addEventListener('DOMContentLoaded',refreshReveals);
     subModal.classList.remove('open');userModal.classList.remove('open');chalModal.classList.remove('open');appliedCoupon=null;payMsg.textContent='';
     $('jft-pay-price').textContent=String(payBasePrice);
     clearTimeout(syncTimer);clearInterval(payPoll);payPoll=null;clearInterval(pingTimer);pingTimer=null;clearInterval(lobbyTimer);lobbyTimer=null;clearInterval(resChalTimer);resChalTimer=null;window.activeChallengeCode=null;stopSubWatch();
+    paymentState();resetHold();if(warning.open)warning.close();
+    $('challengeConfirm').close();
     curUser=next;
     UNLOCK_ALL=false;window.jftIsPremium=false;window.jftProfile=null;
     modal.classList.remove('open');clearPassword();
     $('jft-auth-logged-out').style.display=next?'none':'block';
     $('jft-auth-logged-in').style.display=next?'block':'none';
     $('jft-user-email').textContent=next?.email||'';
-    if($('profileUpgradeBtn')){$('profileUpgradeBtn').textContent='💎 Go Premium';$('profileUpgradeBtn').className='btn warn';}
+    $('profileUpgradeBtn').hidden=false;
     myLocked=false;updLockBtn();
     toraSession(next?.id);
     if(view==='homeView')choosePage(page||'hub',undefined,true);
     if(next)setTimeout(async()=>{
       if(curUser?.id!==next.id)return;
-      await Promise.all([loadProfile(next),pullProgress(),checkSubscription(next.id)]);
+      await Promise.all([pullProgress(),checkSubscription(next.id)]);
+      if(curUser?.id!==next.id)return;
+      await loadProfile(next);
       const {data:lk}=await sb.from('user_profiles').select('is_locked').eq('user_id',next.id).maybeSingle();
       if(curUser?.id===next.id){myLocked=!!lk?.is_locked;updLockBtn();}
       doPing();pingTimer=setInterval(doPing,60000);

@@ -254,6 +254,29 @@ export default {
       return json({ ok: true, parsed });
     }
 
+    if (url.pathname === "/api/account/delete" && request.method === "POST") {
+      const authorization = request.headers.get("Authorization") || "";
+      if (!/^Bearer [^ ]+$/i.test(authorization)) return json({ error: "Login required" }, 401);
+      const body = await request.json().catch(() => null);
+      if (body?.confirm !== "DELETE") return json({ error: "Confirmation required" }, 400);
+      try {
+        const auth = env.SUPABASE_URL + "/auth/v1";
+        const apikey = env.SUPABASE_SERVICE_ROLE_KEY;
+        const session = await fetch(auth + "/user", { headers: { apikey, Authorization: authorization } });
+        if (!session.ok) return json({ error: "Invalid session" }, 401);
+        const { id } = await session.json();
+        if (!id || id !== body.uid) return json({ error: "Account changed" }, 403);
+        const deleted = await fetch(auth + "/admin/users/" + encodeURIComponent(id), {
+          method: "DELETE",
+          headers: { apikey, Authorization: "Bearer " + apikey },
+        });
+        if (deleted.ok) return json({ ok: true });
+      } catch {
+        return json({ error: "Account service unavailable" }, 503);
+      }
+      return json({ error: "Deletion failed" }, 502);
+    }
+
     // 3. User submits Payment Request
     if (url.pathname === "/api/payment/submit" && request.method === "POST") {
       const authHeader = request.headers.get("Authorization") || "";
