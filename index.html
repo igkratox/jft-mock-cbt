@@ -3490,7 +3490,7 @@ function recordHabitActivity(points,repair=false,kanji=0){
   if(fresh)requestAnimationFrame(()=>celebrate(h.streak));
 }
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-setInterval(()=>{if(!document.hidden){const h=loadHabit();h.secs=(h.secs||0)+30;saveHabit(h);}},30000);
+setInterval(()=>{if(!document.hidden){const h=loadHabit();h.secs=(h.secs||0)+30;try{localStorage.setItem(habitKey(),JSON.stringify(h));}catch{}if(h.secs%300===0)window.scheduleProgress?.();}},30000);
 const cubButton=$('tora');
 let page='hub',view='homeView',smooth,hearts=null,period='monthly',rankingRequest=0;
 function renderStreak(){
