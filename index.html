@@ -2791,7 +2791,31 @@ async function loadReadingGuide(){
   catch(e){rgDataCache={cards:[]};}
   return rgDataCache;
 }
-function rgStopAudio(){if(rgCurAudio){try{rgCurAudio.pause();rgCurAudio.currentTime=0;}catch{}rgCurAudio=null;}}
+function rgStopAudio(){if(rgCurAudio){try{rgCurAudio.pause();rgCurAudio.currentTime=0;}catch{}rgCurAudio=null;}const fa=$('rgFullAudio');if(fa){try{fa.pause();}catch{}}}
+function rgSyncTimeline(cardId){
+  const fa=$('rgFullAudio'),sp=$('rgSpotBox'),lbl=$('rgGuideSegLbl');
+  const card=rgDataCache?.cards?.find(x=>x.id===cardId);
+  const tl=card?.guide_timeline;
+  if(!fa||!tl)return;
+  const t=fa.currentTime||0;
+  const idx=tl.findIndex(s=>t>=s.start&&t<s.end);
+  const seg=idx>=0?tl[idx]:null;
+  if(lbl)lbl.textContent=seg?`🎧 ${seg.label}`:(t>0?'✅ Guide Complete':'▶ Start click korlei voice + box highlight cholbe');
+  document.querySelectorAll('.rg-tl-chip').forEach((el,i)=>el.classList.toggle('sel',i===idx));
+  if(sp){
+    if(seg&&Array.isArray(seg.box)&&seg.box.length===4){
+      const [x,y,w,h]=seg.box;
+      sp.style.display='block';
+      sp.style.left=(x*100).toFixed(2)+'%';sp.style.top=(y*100).toFixed(2)+'%';
+      sp.style.width=(w*100).toFixed(2)+'%';sp.style.height=(h*100).toFixed(2)+'%';
+    }else sp.style.display='none';
+  }
+}
+function rgSeekGuide(cardId,sec){
+  const fa=$('rgFullAudio');if(!fa)return;
+  fa.currentTime=sec;fa.play().catch(()=>toast('🔊 Audio load hoyni. Internet check koro.'));
+  rgSyncTimeline(cardId);
+}
 function rgPlayAudio(src,fallbackText){
   rgStopAudio();
   const a=new Audio(mediaUrl(src));
@@ -2845,11 +2869,12 @@ function renderReadingGuideCard(card){
   const st=steps[rgStepIdx]||steps[0];
   const ansVal=rgAnsMap[st.id];
   const isAnswered=typeof ansVal==='number';
-  let spotHtml='';
-  const showSpotNow=!rgExamMode&&(rgWalkMode||rgHintOpen||rgShowSpot);
+  const hasTl=!rgExamMode&&rgWalkMode&&Array.isArray(card.guide_timeline)&&card.guide_timeline.length>0;
+  const showSpotNow=!rgExamMode&&((!hasTl&&rgWalkMode)||rgHintOpen||rgShowSpot);
+  let spotHtml='<div id="rgSpotBox" class="rg-spotlight" style="display:none"></div>';
   if(showSpotNow&&Array.isArray(st.box)&&st.box.length===4){
     const [x,y,w,h]=st.box;
-    spotHtml=`<div class="rg-spotlight" style="left:${(x*100).toFixed(2)}%;top:${(y*100).toFixed(2)}%;width:${(w*100).toFixed(2)}%;height:${(h*100).toFixed(2)}%"></div>`;
+    spotHtml=`<div id="rgSpotBox" class="rg-spotlight" style="left:${(x*100).toFixed(2)}%;top:${(y*100).toFixed(2)}%;width:${(w*100).toFixed(2)}%;height:${(h*100).toFixed(2)}%"></div>`;
   }
   const spots=(card.kanji_hotspots||[]).map(sp=>{
     if(!sp||!sp.word||!Array.isArray(sp.box)||sp.box.length!==4)return '';
@@ -2859,21 +2884,21 @@ function renderReadingGuideCard(card){
 
   box.innerHTML=`
   <div class="rg-stage">
-    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
-      <button type="button" class="btn sec" style="padding:6px 11px;font-size:13px" onclick="rgStopAudio();rgCurCardId=null;renderReadingGuideArena()">← All 20 Cards</button>
-      <div style="display:flex;gap:6px;flex-wrap:wrap">
-        <button type="button" class="tab-btn${!rgExamMode&&rgWalkMode?' sel':''}" onclick="rgStopAudio();rgExamMode=false;rgWalkMode=true;rgStepIdx=0;rgHintOpen=false;rgShowSpot=false;renderReadingGuideCard(rgDataCache.cards.find(x=>x.id==='${esc(card.id)}'))">📖 Card Guide</button>
-        <button type="button" class="tab-btn${!rgExamMode&&!rgWalkMode?' sel':''}" onclick="rgStopAudio();rgExamMode=false;rgWalkMode=false;rgStepIdx=0;rgHintOpen=false;rgShowSpot=false;renderReadingGuideCard(rgDataCache.cards.find(x=>x.id==='${esc(card.id)}'))">📝 Questions</button>
-        <button type="button" class="tab-btn${rgExamMode?' sel':''}" onclick="rgStopAudio();rgExamMode=true;rgWalkMode=false;rgHintOpen=false;rgShowSpot=false;renderReadingGuideCard(rgDataCache.cards.find(x=>x.id==='${esc(card.id)}'))">⚡ Exam</button>
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:5px">
+      <button type="button" class="btn sec" style="padding:5px 9px;font-size:12px" onclick="rgStopAudio();rgCurCardId=null;renderReadingGuideArena()">← 20 Cards</button>
+      <div style="display:flex;gap:5px;flex-wrap:wrap">
+        <button type="button" class="tab-btn${!rgExamMode&&rgWalkMode?' sel':''}" style="padding:5px 10px;font-size:12px" onclick="rgStopAudio();rgExamMode=false;rgWalkMode=true;rgStepIdx=0;rgHintOpen=false;rgShowSpot=false;renderReadingGuideCard(rgDataCache.cards.find(x=>x.id==='${esc(card.id)}'))">📖 Guide</button>
+        <button type="button" class="tab-btn${!rgExamMode&&!rgWalkMode?' sel':''}" style="padding:5px 10px;font-size:12px" onclick="rgStopAudio();rgExamMode=false;rgWalkMode=false;rgStepIdx=0;rgHintOpen=false;rgShowSpot=false;renderReadingGuideCard(rgDataCache.cards.find(x=>x.id==='${esc(card.id)}'))">📝 Quiz</button>
+        <button type="button" class="tab-btn${rgExamMode?' sel':''}" style="padding:5px 10px;font-size:12px" onclick="rgStopAudio();rgExamMode=true;rgWalkMode=false;rgHintOpen=false;rgShowSpot=false;renderReadingGuideCard(rgDataCache.cards.find(x=>x.id==='${esc(card.id)}'))">⚡ Exam</button>
       </div>
     </div>
 
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">
       <div>
-        <div style="font-weight:800;font-size:15.5px">${esc(card.title)} <span class="badge warn">${esc(card.category)}</span></div>
-        <div class="mu" style="font-size:12.5px">${esc(card.intro_bn||'')}</div>
+        <div style="font-weight:800;font-size:15px">${esc(card.title)} <span class="badge warn">${esc(card.category)}</span></div>
+        ${!hasTl?`<div class="mu" style="font-size:12.5px">${esc(card.intro_bn||'')}</div>`:''}
       </div>
-      ${!rgExamMode?`<button type="button" class="btn sec" style="padding:5px 10px;font-size:12px" onclick="rgPlayAudio('audio_guide/${esc(card.id)}/intro.mp3',\`${esc(card.intro_bn||'')}\`)">🔊 Intro Voice</button>`:''}
+      ${!rgExamMode&&!hasTl?`<button type="button" class="btn sec" style="padding:5px 10px;font-size:12px" onclick="rgPlayAudio('audio_guide/${esc(card.id)}/intro.mp3',\`${esc(card.intro_bn||'')}\`)">🔊 Intro Voice</button>`:''}
     </div>
 
     <div class="rg-img-wrap">
@@ -2884,7 +2909,21 @@ function renderReadingGuideCard(card){
     </div>
     <div class="mu" style="font-size:11.5px;text-align:center">💡 Image er vitorer blue-dashed Kanji te tap korle Bangla ortho + Stroke animation khulbe</div>
 
-    ${(!rgExamMode&&rgWalkMode)?`
+    ${hasTl?`
+    <div class="rg-q-panel" style="display:flex;flex-direction:column;gap:10px">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+        <button type="button" class="btn" style="padding:7px 14px;font-size:13px" onclick="const fa=$('rgFullAudio');if(fa){fa.paused?fa.play().catch(()=>toast('🔊 Audio load hoyni. Internet check koro.')):fa.pause();}">▶ Start Full Guide</button>
+        <span id="rgGuideSegLbl" class="mu" style="font-size:12.5px;font-weight:700">▶ Start click korlei voice + box highlight cholbe</span>
+      </div>
+      <audio id="rgFullAudio" controls preload="metadata" style="width:100%;height:38px" src="${esc(mediaUrl(`audio_guide/${card.id}/full_guide.mp3`))}" ontimeupdate="rgSyncTimeline('${esc(card.id)}')" onseeked="rgSyncTimeline('${esc(card.id)}')" onended="rgSyncTimeline('${esc(card.id)}')"></audio>
+      <div style="display:flex;gap:5px;flex-wrap:wrap">
+        ${card.guide_timeline.map(s=>`<button type="button" class="tab-btn rg-tl-chip" style="padding:4px 9px;font-size:11.5px" onclick="rgSeekGuide('${esc(card.id)}',${s.start})">${esc(s.label)}</button>`).join('')}
+      </div>
+      <div style="display:flex;justify-content:flex-end">
+        <button type="button" class="btn sec" style="padding:7px 14px;font-size:13px" onclick="rgStopAudio();rgWalkMode=false;rgStepIdx=0;rgHintOpen=false;rgShowSpot=false;renderReadingGuideCard(rgDataCache.cards.find(x=>x.id==='${esc(card.id)}'))">📝 Start Questions →</button>
+      </div>
+    </div>
+    `:(!rgExamMode&&rgWalkMode)?`
     <div style="display:flex;gap:5px;flex-wrap:wrap">
       ${steps.map((s,idx)=>`<button type="button" class="tab-btn${idx===rgStepIdx?' sel':''}" style="padding:5px 10px;font-size:12px" onclick="rgStopAudio();rgStepIdx=${idx};const c=rgDataCache.cards.find(x=>x.id==='${esc(card.id)}');renderReadingGuideCard(c);rgPlayAudio('audio_guide/${esc(card.id)}/'+c.steps[${idx}].id+'_teach.mp3',c.steps[${idx}].teach_bn||'')">${idx+1}. ${esc((s.label_bn||'Part '+(idx+1)).split('/')[0].trim())}</button>`).join('')}
     </div>
