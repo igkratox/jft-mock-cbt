@@ -3333,10 +3333,53 @@ function renderDailyHub(st){
       <button class="btn sec" onclick="shareProgressCard()">Share progress</button>
     </div>`;
 }
-function shareProgressCard(){
+async function shareProgressCard(){
   const st=loadState(),h=loadHabit(),rd=computeReadiness(st);
-  const txt=`🇯🇵 JFT-Basic (A2) Progress\n🔥 Streak: ${h.streak||0} days | ⚡ ${h.xp||0} XP\n📊 Readiness: ${rd.est!==null?rd.est+'/250':'Starting out!'}\nPractice free: ${location.href.split('#')[0]}`;
+  const mins=Math.floor((h.secs||0)/60);
+  const url=location.href.split('#')[0];
+  const txt=`🇯🇵 JFT-Basic (A2) Progress\n🔥 Streak: ${h.streak||0} days | ⚡ ${h.xp||0} XP\n📊 Readiness: ${rd.est!==null?rd.est+'/250':'Starting out!'} | ⏱️ ${mins} mins\nPractice free: ${url}`;
   if(navigator.clipboard)navigator.clipboard.writeText(txt).catch(()=>{});
+  try{
+    const cv=document.createElement('canvas');cv.width=900;cv.height=500;
+    const c=cv.getContext('2d');
+    const bg=c.createLinearGradient(0,0,900,500);bg.addColorStop(0,'#0b1120');bg.addColorStop(1,'#1e293b');
+    c.fillStyle=bg;c.fillRect(0,0,900,500);
+    c.strokeStyle='#14b8a6';c.lineWidth=4;c.strokeRect(14,14,872,472);
+    try{const lg=new Image();lg.src='images/torago-logo.png';await lg.decode();const lh=64,lw=Math.round(lh*(lg.width/lg.height));c.drawImage(lg,38,32,lw,lh);}catch{c.fillStyle='#14b8a6';c.font='bold 30px system-ui,sans-serif';c.fillText('ToraGo',40,72);}
+    c.fillStyle='#94a3b8';c.font='bold 20px system-ui,sans-serif';c.textAlign='right';c.fillText('JFT-Basic (A2) Progress',856,68);
+    c.textAlign='left';
+    const nm=(window.jftProfile?.name||$('stuNameIn')?.value.trim()||'ToraGo Learner').slice(0,26);
+    const un=window.jftProfile?.username?'@'+window.jftProfile.username:'';
+    c.fillStyle='#f8fafc';c.font='bold 36px system-ui,sans-serif';c.fillText(nm,42,155);
+    if(UNLOCK_ALL){
+      const nw=c.measureText(nm).width;
+      c.fillStyle='#2563eb';c.beginPath();c.arc(42+nw+22,143,13,0,Math.PI*2);c.fill();
+      c.strokeStyle='#fff';c.lineWidth=3;c.beginPath();c.moveTo(42+nw+16,143);c.lineTo(42+nw+20,148);c.lineTo(42+nw+29,138);c.stroke();
+    }
+    if(un){c.fillStyle='#94a3b8';c.font='20px system-ui,sans-serif';c.fillText(un,42,188);}
+    const cards=[
+      ['🔥 Streak',`${h.streak||0} days`],
+      ['⚡ Total XP',`${h.xp||0}`],
+      ['📊 Readiness',rd.est!==null?`${rd.est}/250`:'Starting'],
+      ['⏱️ Study Time',`${mins} mins`]
+    ];
+    cards.forEach(([lbl,val],i)=>{
+      const x=42+i*208,y=230,w=192,ht=140;
+      c.fillStyle='#0f172a';c.strokeStyle='#334155';c.lineWidth=2;
+      c.beginPath();c.roundRect(x,y,w,ht,14);c.fill();c.stroke();
+      c.fillStyle='#94a3b8';c.font='bold 18px system-ui,sans-serif';c.fillText(lbl,x+18,y+44);
+      c.fillStyle='#f8fafc';c.font='bold 30px system-ui,sans-serif';c.fillText(val,x+18,y+100);
+    });
+    c.fillStyle='#14b8a6';c.font='bold 20px system-ui,sans-serif';
+    c.fillText('Practice free: '+url,42,442);
+    const blob=await new Promise(r=>cv.toBlob(r,'image/png'));
+    const file=new File([blob],'torago-progress.png',{type:'image/png'});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){
+      await navigator.share({files:[file],title:'ToraGo Progress',text:txt});
+      return;
+    }
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='torago-progress.png';a.click();
+  }catch{}
   window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank');
 }
 async function fetchUnlockedQuestionPool(){
@@ -3447,6 +3490,7 @@ function recordHabitActivity(points,repair=false,kanji=0){
   if(fresh)requestAnimationFrame(()=>celebrate(h.streak));
 }
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+setInterval(()=>{if(!document.hidden){const h=loadHabit();h.secs=(h.secs||0)+30;saveHabit(h);}},30000);
 const cubButton=$('tora');
 let page='hub',view='homeView',smooth,hearts=null,period='monthly',rankingRequest=0;
 function renderStreak(){
@@ -3480,7 +3524,7 @@ function renderStreak(){
   cubButton.classList.toggle('wise',h.best>=7);
   const monday=(Date.parse(start)-Date.parse(td))/86400000;
   const expanded=$('streakBox').querySelector('details')?.open;
-  $('streakBox').innerHTML=`<div class="tg-metrics"><b>🔥 <span data-count>${h.streak}</span><small>${h.canRepair?'At risk':'Streak'}</small></b><b>🏆 <span data-count>${h.best}</span><small>Best</small></b><b>⚡ <span data-count>${h.xp}</span><small>Total XP</small></b><b>💛 ${hearts??'–'}<small>Hearts</small></b></div>
+  $('streakBox').innerHTML=`<div class="tg-metrics"><b>🔥 <span data-count>${h.streak}</span><small>${h.canRepair?'At risk':'Streak'}</small></b><b>🏆 <span data-count>${h.best}</span><small>Best</small></b><b>⚡ <span data-count>${h.xp}</span><small>Total XP</small></b><b>⏱️ <span data-count>${Math.floor((h.secs||0)/60)}</span><small>Minutes</small></b><b>💛 ${hearts??'–'}<small>Hearts</small></b></div>
     <div class="week">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map((label,i)=>{
       const d=todayStr(monday+i),done=h.days[d]||h.lastDate===d;
       return `<span class="${done?'done':''} ${d===td?'now':''}">${label}<br>${done?'✓':d<td?'×':'–'}</span>`;
