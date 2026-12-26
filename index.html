@@ -3974,6 +3974,7 @@ async function openExprGuide(){
           <div><strong style="font-size:16px">${esc(it.w)}</strong> ${it.p?`<span class="mu" style="font-size:12.5px">(${esc(it.p)})</span>`:''}</div>
           <div style="display:flex;gap:6px;align-items:center">
             <span class="badge info" style="font-size:11px">${esc(it.topic)}</span>
+            ${it.guide_audio?`<button type="button" class="exp-tier-btn" onclick="if(vpAudio){try{vpAudio.pause();}catch{}}const a=new Audio(mediaUrl('audio_expr_guide/${esc(it.guide_audio)}'));vpAudio=a;a.play().catch(()=>toast('🔊 Guide voice ekhono generate hoyni'))">🎧 Guide</button>`:''}
             <button type="button" class="btn sec" style="padding:4px 9px;font-size:12px" data-say="${esc(it.w)}" data-aud="${esc(it.a||'')}" onclick="vpSpeak(this.dataset.say,this.dataset.aud)">🔊</button>
           </div>
         </div>
