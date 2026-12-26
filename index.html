@@ -2270,7 +2270,18 @@ function vpGetKanjiWords(){
   const st=loadState(),known=st.knownKanji||{};
   return vpGetWords().filter(x=>/[\u4e00-\u9fff]/.test(x.w)&&!known[x.w]);
 }
-function vpSpeak(txt){
+let vpAudio=null;
+function vpSpeak(txt,audioFile){
+  if(vpAudio){try{vpAudio.pause();vpAudio.currentTime=0;}catch{}vpAudio=null;}
+  if(audioFile){
+    const a=new Audio(mediaUrl('audio_vocab/'+audioFile));
+    vpAudio=a;
+    a.play().catch(()=>vpSpeakFallback(txt));
+    return;
+  }
+  vpSpeakFallback(txt);
+}
+function vpSpeakFallback(txt){
   try{if(window.speechSynthesis){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang='ja-JP';u.rate=0.9;speechSynthesis.speak(u);}}catch(e){}
 }
 function renderVocabPractice(){
@@ -2305,7 +2316,7 @@ function renderVocabPractice(){
           <div style="font-size:16px;font-weight:700">${esc(x.w)} ${r?`<span class="mu" style="font-size:13px;font-weight:500">(${esc(r)})</span>`:''}</div>
           <div style="font-size:13px;color:var(--mu)">${esc(m)}</div>
         </div>
-        <button type="button" class="btn sec" style="padding:4px 9px;font-size:12px" aria-label="Listen" data-say="${esc(x.w)}" onclick="vpSpeak(this.dataset.say)">🔊</button>
+        <button type="button" class="btn sec" style="padding:4px 9px;font-size:12px" aria-label="Listen" data-say="${esc(x.w)}" data-aud="${esc(x.a||'')}" onclick="vpSpeak(this.dataset.say,this.dataset.aud)">🔊</button>
       </div>`;
     }).join('')+(words.length>120?`<div class="mu" style="font-size:12px;text-align:center">Showing first 120 of ${words.length} words</div>`:'')+`</div>`;
   }else if(vpMode==='flash'){
@@ -2328,7 +2339,7 @@ function renderVocabPractice(){
         </div>`:''}
       </div>
       <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
-        <button type="button" class="btn sec" data-say="${esc(cur.w)}" onclick="vpSpeak(this.dataset.say)">🔊 Listen</button>
+        <button type="button" class="btn sec" data-say="${esc(cur.w)}" data-aud="${esc(cur.a||'')}" onclick="vpSpeak(this.dataset.say,this.dataset.aud)">🔊 Listen</button>
         <button type="button" class="btn sec" onclick="vpIdx=(vpIdx+1)%${kjWords.length};vpFlipped=false;renderVocabPractice()">🔁 Again</button>
         <button type="button" class="btn" data-word="${esc(cur.w)}" onclick="vpMarkGotIt(this.dataset.word)">✓ Got It ${vpVerifyQueue.length?`<span style="background:#facc15;color:#0f172a;border-radius:99px;padding:1px 7px;font-size:12px;font-weight:800;margin-left:4px">${vpVerifyQueue.length}</span>`:''}</button>
         <button type="button" class="btn sec" onclick="vpIdx=(vpIdx+1)%${kjWords.length};vpFlipped=false;renderVocabPractice()">Next →</button>
