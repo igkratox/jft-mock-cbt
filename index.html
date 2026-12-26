@@ -1232,7 +1232,7 @@ $('themeBtn').onclick=()=>{
 };
 
 let UNLOCK_ALL=false;
-const MEDIA_BASE=(window.JFT_MEDIA_BASE||'').replace(/\/+$/,'');
+const MEDIA_BASE=(window.JFT_MEDIA_BASE||(/^(localhost|127\.0\.0\.1)$/i.test(location.hostname)?'':'https://pub-85dc4b5d6d64419a8f7c7102ae7bc81b.r2.dev')).replace(/\/+$/,'');
 function mediaUrl(p){if(!p)return'';if(/^https?:\/\//i.test(p))return p;const c=String(p).replace(/^\.\//,'');return MEDIA_BASE?`${MEDIA_BASE}/${c}`:c;}
 const FREE_MOCKS=new Set(['m08','m18','m23','m32','m35','m40']);
 const FREE_READING_MOCKS=new Set(['r01','r02','r03']);
