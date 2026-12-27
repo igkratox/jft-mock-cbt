@@ -86,6 +86,19 @@ function parseSms(raw) {
   };
 }
 
+async function writeAudit(env, actorId, action, targetTable, targetId, meta = {}) {
+  await sbFetch(env, "audit_logs", {
+    method: "POST",
+    body: JSON.stringify({
+      actor_id: actorId || null,
+      action,
+      target_table: targetTable || "",
+      target_id: targetId ? String(targetId) : "",
+      meta,
+    }),
+  }).catch(() => {});
+}
+
 async function activatePremium(env, userId) {
   await sbFetch(env, "subscriptions", {
     method: "POST",
@@ -210,16 +223,24 @@ export default {
       return supportTicket(request, env).catch(() => json({ error: "Unavailable" }, 503));
     }
 
-    // 1. Track visitor / mock_start
+    // 1. Track visitor / mock_start (never trust user_id from request body)
     if (url.pathname === "/api/track" && request.method === "POST") {
       const body = await request.json().catch(() => ({}));
       if (!body.event_type) return json({ error: "Missing event_type" }, 400);
+      let verifiedUid = null;
+      const auth = request.headers.get("Authorization") || "";
+      if (auth.startsWith("Bearer ")) {
+        const uRes = await fetch(`${env.SUPABASE_URL}/auth/v1/user`, {
+          headers: { apikey: env.SUPABASE_SERVICE_ROLE_KEY, Authorization: auth },
+        }).catch(() => null);
+        if (uRes?.ok) verifiedUid = (await uRes.json().catch(() => ({}))).id || null;
+      }
       await sbFetch(env, "analytics_events", {
         method: "POST",
         body: JSON.stringify({
           event_type: String(body.event_type).slice(0, 32),
           mock_id: body.mock_id ? String(body.mock_id).slice(0, 64) : null,
-          user_id: body.user_id || null,
+          user_id: verifiedUid,
         }),
       });
       return json({ ok: true });
@@ -281,6 +302,7 @@ export default {
             body: JSON.stringify({ used: true }),
           });
           await activatePremium(env, reqRow.user_id);
+          await writeAudit(env, reqRow.user_id, "sms_auto_approve", "payment_requests", reqRow.id, { trx_id: parsed.trx_id, amount: parsed.amount });
           await sendTelegram(
             env,
             `✅ <b>Auto-Approved via SMS!</b>\n👤 ${reqRow.full_name} (${reqRow.email})\n💰 ${reqRow.amount} BDT (${reqRow.method})${parsed.sender_phone ? `\n📱 ${parsed.sender_phone}` : ""}\n🧾 TrxID: <code>${parsed.trx_id}</code>`,
@@ -307,7 +329,10 @@ export default {
           method: "DELETE",
           headers: { apikey, Authorization: "Bearer " + apikey },
         });
-        if (deleted.ok) return json({ ok: true });
+        if (deleted.ok) {
+          await writeAudit(env, id, "account_delete", "auth.users", id, {});
+          return json({ ok: true });
+        }
       } catch {
         return json({ error: "Account service unavailable" }, 503);
       }
@@ -428,6 +453,9 @@ export default {
 
     // 4. Telegram Bot Webhook (Buttons + /stats + /coupon + /check)
     if (url.pathname === "/api/telegram-webhook" && request.method === "POST") {
+      if (!env.TELEGRAM_WEBHOOK_SECRET || request.headers.get("X-Telegram-Bot-Api-Secret-Token") !== env.TELEGRAM_WEBHOOK_SECRET) {
+        return json({ error: "Unauthorized" }, 401);
+      }
       const update = await request.json().catch(() => ({}));
       console.log("WH:",
     update.message?.chat?.id,
@@ -459,6 +487,7 @@ export default {
             if (!cSave.ok) {
               await sendTelegram(env, `❌ Coupon save failed (${cSave.status}): <code>${String(cSave.error || (typeof cSave.data === "string" ? cSave.data : JSON.stringify(cSave.data))).slice(0, 120)}</code>`);
             } else {
+              await writeAudit(env, null, "coupon_create", "coupons", code, { discount_type, discount_value });
               await sendTelegram(env, `🎟️ Unlimited Coupon Created: <code>${code}</code> (${discount_value}${discount_type === "percent" ? "%" : " BDT"} off, limit: ∞)`);
             }
           }
@@ -471,13 +500,16 @@ export default {
           if (action === "approve") {
             await sbFetch(env, `payment_requests?id=eq.${reqId}`, { method: "PATCH", body: JSON.stringify({ status: "approved" }) });
             await activatePremium(env, reqRow.user_id);
+            await writeAudit(env, reqRow.user_id, "payment_approve", "payment_requests", reqId, { trx_id: reqRow.trx_id });
             await sendTelegram(env, `✅ Approved: ${reqRow.email} (<code>${reqRow.trx_id}</code>)`);
           } else if (action === "reject") {
             await sbFetch(env, `payment_requests?id=eq.${reqId}`, { method: "PATCH", body: JSON.stringify({ status: "rejected" }) });
+            await writeAudit(env, reqRow.user_id, "payment_reject", "payment_requests", reqId, { trx_id: reqRow.trx_id });
             await sendTelegram(env, `❌ Rejected: ${reqRow.email} (<code>${reqRow.trx_id}</code>)`);
           } else if (action === "revoke") {
             await sbFetch(env, `payment_requests?id=eq.${reqId}`, { method: "PATCH", body: JSON.stringify({ status: "revoked" }) });
             await sbFetch(env, `subscriptions?user_id=eq.${reqRow.user_id}`, { method: "PATCH", body: JSON.stringify({ status: "revoked" }) });
+            await writeAudit(env, reqRow.user_id, "payment_revoke", "payment_requests", reqId, { trx_id: reqRow.trx_id });
             await sendTelegram(env, `🚫 Revoked Premium: ${reqRow.email}`);
           }
         }
