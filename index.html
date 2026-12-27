@@ -413,6 +413,8 @@ textarea{background:var(--bg);color:inherit;width:100%;font:inherit;padding:12px
 .chat-bub{max-width:78%;padding:9px 12px;border-radius:16px;font-size:13.5px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
 .chat-row.tora .chat-bub{background:var(--card);border:1px solid var(--bd);border-bottom-left-radius:4px}
 .chat-row.me .chat-bub{background:var(--ac);color:var(--acx);border-bottom-right-radius:4px}
+.chat-acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.chat-acts button{padding:4px 9px;font-size:11.5px;border-radius:999px;border:1px solid var(--bd);background:var(--bg);color:var(--ac);font-weight:700;cursor:pointer}
 #askForm textarea{margin:0;resize:none;padding:9px 11px;font-size:13.5px}
 #reply{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;font-size:12px}
 body .jft-auth-card,.modal{max-height:92dvh;overflow:auto;overscroll-behavior:contain}
@@ -4395,16 +4397,36 @@ function chatAv(who){
   const ph=$('profilePhoto'),lt=$('profileLetter')?.textContent?.trim()||'U';
   return ph&&!ph.hidden&&ph.src?`<span class="chat-av"><img src="${esc(ph.src)}" alt="Me"></span>`:`<span class="chat-av">${esc(lt.slice(0,2))}</span>`;
 }
-function addChatMsg(who,text){
+function addChatMsg(who,text,actions){
   const log=$('chatLog');if(!log)return null;
   const row=document.createElement('div');
   row.className='chat-row '+who;
   row.innerHTML=chatAv(who)+`<div class="chat-bub"></div>`;
   const bub=row.querySelector('.chat-bub');
   bub.textContent=text;
+  if(actions?.length)attachChatActions(bub,actions);
   log.appendChild(row);
   log.scrollTop=log.scrollHeight;
   return bub;
+}
+function attachChatActions(bub,actions){
+  if(!bub||!actions?.length)return;
+  const old=bub.querySelector('.chat-acts');if(old)old.remove();
+  const bar=document.createElement('div');bar.className='chat-acts';
+  for(const [label,fn] of actions){
+    const b=document.createElement('button');b.type='button';b.textContent=label;
+    b.onclick=()=>{if(fn==='close')return;$('ask').close();fn();};
+    bar.appendChild(b);
+  }
+  bub.appendChild(bar);
+}
+function toraActionsFor(q){
+  const acts=[];
+  if(/premium|299|bkash|nagad|pay|unlock|pro/i.test(q))acts.push(['💎 Go Premium',()=>window.openToraSub?.()]);
+  if(/free|mock|exam|test/i.test(q))acts.push(['📝 Free Mock',()=>$('freeMock')?.click()]);
+  if(/expression|guide/i.test(q))acts.push(['💬 Expression Guide',()=>choosePage('practice','expression_guide')]);
+  if(/refund|ticket|bug|error|problem|support|delete/i.test(q))acts.push(['📩 Focus Ticket',()=>{$('ask').showModal();$('askText')?.focus();}]);
+  return acts.slice(0,2);
 }
 $('askBtn').onclick=()=>{
   $('askText').value='';$('reply').textContent='';
@@ -4462,9 +4484,9 @@ $('askForm').onsubmit=async e=>{
   addChatMsg('me',q);
   $('askText').value='';
   const match=faq.find(([re])=>re.test(q));
-  if(match){addChatMsg('tora',match[1]);return}
+  if(match){addChatMsg('tora',match[1],toraActionsFor(q));return}
   const topics='Local FAQ-te pass score, timing, Kanji tips, は vs が ba te-form niye jiggesh koro.';
-  if(!window.toraUid){addChatMsg('tora','Aro proshner jonno login koro. '+topics);return}
+  if(!window.toraUid){addChatMsg('tora','Aro proshner jonno login koro. '+topics,toraActionsFor(q));return}
   // A blank Worker origin uses the same site's /api/ask route.
   const base=document.querySelector('[name=tora-worker]').content.trim().replace(/\/+$/,'');
   const request=pendingAsk=new AbortController();
@@ -4477,13 +4499,13 @@ $('askForm').onsubmit=async e=>{
       headers:{Authorization:'Bearer '+session.access_token,'Content-Type':'application/json'},
       body:JSON.stringify({question:q})});
     if(request.signal.aborted)return;
-    if(res.status===429){bub.textContent='Daily limit ekhon available nei. '+topics;return}
+    if(res.status===429){bub.textContent='Daily limit ekhon available nei. '+topics;attachChatActions(bub,toraActionsFor(q));return}
     if(!res.ok)throw Error();
     const {answer}=await res.json();
     if(typeof answer!=='string'||!answer.trim())throw Error();
-    if(!request.signal.aborted)bub.textContent=answer;
+    if(!request.signal.aborted){bub.textContent=answer;attachChatActions(bub,toraActionsFor(q+' '+answer));}
   }catch{
-    if(!request.signal.aborted||request.signal.reason==='timeout')bub.textContent='Online answer ekhon pawa jacche na. '+topics;
+    if(!request.signal.aborted||request.signal.reason==='timeout'){bub.textContent='Online answer ekhon pawa jacche na. '+topics;attachChatActions(bub,toraActionsFor(q));}
   }finally{
     clearTimeout(timer);
     if(pendingAsk===request)pendingAsk=null;
