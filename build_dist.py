@@ -35,6 +35,11 @@ def main():
         if src.exists():
             shutil.copy2(src, DIST / static_name)
 
+    logo_src = ROOT / "images" / "torago-logo.png"
+    if logo_src.exists():
+        (DIST / "images").mkdir(parents=True, exist_ok=True)
+        shutil.copy2(logo_src, DIST / "images" / "torago-logo.png")
+
     (DIST / "_headers").write_text(
         "/*\n"
         "  X-Content-Type-Options: nosniff\n"
