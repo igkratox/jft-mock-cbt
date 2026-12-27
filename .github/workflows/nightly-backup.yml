@@ -8,20 +8,20 @@ on:
 jobs:
   backup:
     runs-on: ubuntu-latest
+    env:
+      SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
     steps:
       - name: Install PostgreSQL client
         run: sudo apt-get update && sudo apt-get install -y postgresql-client
 
       - name: Dump Supabase database
-        if: ${{ secrets.SUPABASE_DB_URL != '' }}
-        env:
-          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        if: env.SUPABASE_DB_URL != ''
         run: |
           mkdir -p backups
           pg_dump "$SUPABASE_DB_URL" --no-owner --no-privileges -Fc -f "backups/torago-$(date -u +%F).dump"
 
       - name: Upload backup artifact (30-day retention)
-        if: ${{ secrets.SUPABASE_DB_URL != '' }}
+        if: env.SUPABASE_DB_URL != ''
         uses: actions/upload-artifact@v4
         with:
           name: supabase-backup-${{ github.run_id }}
