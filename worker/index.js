@@ -274,7 +274,8 @@ async function handleRequest(request, env, ctx) {
     if (request.method === "OPTIONS") return new Response(null, { headers: corsFor(request) });
     const url = new URL(request.url);
 
-    if (url.pathname === "/api/health" && request.method === "GET") {
+    if (url.pathname === "/api/health" && (request.method === "GET" || request.method === "HEAD")) {
+      if (request.method === "HEAD") return new Response(null, { status: 200, headers: corsFor(request) });
       return json({ ok: true, service: "torago-worker", ts: new Date().toISOString() }, 200, request);
     }
 
