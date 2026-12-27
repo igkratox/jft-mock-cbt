@@ -403,9 +403,18 @@ dialog{color:var(--tx);background:var(--card);border:1px solid var(--bd);border-
 dialog::backdrop{background:#09193399}
 #reward{text-align:center}
 .fire{font-size:64px;animation:pulse 1.3s infinite;filter:drop-shadow(0 4px 12px #ff972666)}
-#ask{margin:auto 0 0 auto;max-height:88dvh}
 textarea{background:var(--bg);color:inherit;width:100%;font:inherit;padding:12px;border:1px solid var(--bd);border-radius:12px;resize:vertical;margin:10px 0}
-#reply{white-space:pre-wrap;overflow-wrap:anywhere}
+#ask[open]{display:flex;flex-direction:column;gap:8px;padding:16px;margin:auto 0 0 auto;max-height:86dvh;width:min(95%,430px)}
+#chatLog{flex:1;min-height:170px;max-height:46dvh;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:10px;background:var(--bg);border:1px solid var(--bd);border-radius:14px}
+.chat-row{display:flex;align-items:flex-end;gap:8px}
+.chat-row.me{flex-direction:row-reverse}
+.chat-av{width:28px;height:28px;border-radius:50%;flex-shrink:0;overflow:hidden;display:grid;place-items:center;font-size:13px;font-weight:800;background:var(--ac-soft);color:var(--ac);border:1px solid var(--bd)}
+.chat-av img{width:100%;height:100%;object-fit:cover;display:block}
+.chat-bub{max-width:78%;padding:9px 12px;border-radius:16px;font-size:13.5px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
+.chat-row.tora .chat-bub{background:var(--card);border:1px solid var(--bd);border-bottom-left-radius:4px}
+.chat-row.me .chat-bub{background:var(--ac);color:var(--acx);border-bottom-right-radius:4px}
+#askForm textarea{margin:0;resize:none;padding:9px 11px;font-size:13.5px}
+#reply{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;font-size:12px}
 body .jft-auth-card,.modal{max-height:92dvh;overflow:auto;overscroll-behavior:contain}
 body :is(#jft-auth-modal,#jft-sub-modal,#jft-user-modal,#jft-chal-modal,#jft-promo-modal) :is(.jft-auth-submit,.jft-auth-tab.active){color:var(--acx)}
 #captcha{margin-bottom:10px;font-size:13px}
@@ -1045,7 +1054,7 @@ SOFTWARE.
     <button class="btn" onclick="this.closest('dialog').close()">Continue</button>
   </div>
 </dialog>
-<dialog id="ask"><button class="btn sec" style="float:right" onclick="this.closest('dialog').close()" aria-label="Close">×</button><h2><span class="chatMotion" aria-hidden="true"></span>Ask Tora</h2><p class="mu">JFT-Basic, Kanji, は vs が, te-form, ba Support Ticket</p><form id="askForm"><label for="askText">Tomar proshno ba somossa</label><textarea id="askText" required maxlength="480" rows="4"></textarea><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn">Ask</button><button type="button" class="btn sec" id="ticketBtn">📩 Send Ticket</button></div></form><p aria-live="polite" id="reply"></p></dialog>
+<dialog id="ask"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><h2 style="margin:0;font-size:17px"><span class="chatMotion" aria-hidden="true"></span>Ask Tora</h2><button type="button" class="btn sec" style="padding:4px 10px;min-height:30px" onclick="this.closest('dialog').close()" aria-label="Close">×</button></div><div id="chatLog" aria-live="polite"></div><form id="askForm"><textarea id="askText" required maxlength="480" rows="2" placeholder="JFT-Basic, Kanji, は vs が, ba somossa likho..."></textarea><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px"><button class="btn" style="flex:1;justify-content:center">Send ➤</button><button type="button" class="btn sec" id="ticketBtn">📩 Send Ticket</button></div></form><p id="reply" class="mu" hidden></p></dialog>
 
 <!-- EXAM VIEW -->
 <div id="examView" class="hide">
@@ -4381,14 +4390,36 @@ window.toraSession=uid=>{
   renderHome();
   if(page==='rank')showRanks();
 };
+function chatAv(who){
+  if(who==='tora')return `<span class="chat-av"><img src="images/torago-logo.png" alt="Tora" onerror="this.replaceWith('🐯')"></span>`;
+  const ph=$('profilePhoto'),lt=$('profileLetter')?.textContent?.trim()||'U';
+  return ph&&!ph.hidden&&ph.src?`<span class="chat-av"><img src="${esc(ph.src)}" alt="Me"></span>`:`<span class="chat-av">${esc(lt.slice(0,2))}</span>`;
+}
+function addChatMsg(who,text){
+  const log=$('chatLog');if(!log)return null;
+  const row=document.createElement('div');
+  row.className='chat-row '+who;
+  row.innerHTML=chatAv(who)+`<div class="chat-bub"></div>`;
+  const bub=row.querySelector('.chat-bub');
+  bub.textContent=text;
+  log.appendChild(row);
+  log.scrollTop=log.scrollHeight;
+  return bub;
+}
 $('askBtn').onclick=()=>{
-  $('askText').value='';$('reply').textContent='';$('ask').showModal();
+  $('askText').value='';$('reply').textContent='';
+  const log=$('chatLog');if(log)log.innerHTML='';
+  addChatMsg('tora','Hi! JFT-Basic, Kanji, grammar, ba website niye kono proshno thakle ekhane likho 🐯');
+  $('ask').showModal();
 };
 function whyTora(i){
   const {q,u}=lastResult.reviewItems[i];
-  $('askBtn').click();
-  $('askText').value=[q.jp||q.prompt,'Amar answer: '+(q.opts[u]??'skip'),'Correct: '+q.opts[q.ans]].join('\n').slice(0,480);
-  $('reply').textContent=q.exp||'Nicher review-te explanation dekho.';
+  const prompt=[q.jp||q.prompt,'Amar answer: '+(q.opts[u]??'skip'),'Correct: '+q.opts[q.ans]].join('\n').slice(0,480);
+  $('askText').value='';$('reply').textContent='';
+  const log=$('chatLog');if(log)log.innerHTML='';
+  addChatMsg('me',prompt);
+  addChatMsg('tora',q.exp||'Nicher review-te explanation dekho.');
+  $('ask').showModal();
 }
 const faq=[
   [/pass|score|mark/i,'JFT-Basic mock-e 250 er moddhe 200 pele pass (practice estimate matro, official pass guarantee na).'],
@@ -4403,39 +4434,42 @@ const faq=[
 let pendingAsk;
 $('ask').addEventListener('close',()=>pendingAsk?.abort());
 $('ticketBtn').onclick=async()=>{
-  const msg=$('askText').value.trim(),reply=$('reply');
-  if(!msg){reply.textContent='Age tomar message ba somossa likho.';return}
-  if(!window.toraUid){reply.textContent='Ticket pathate login koro, ba mail koro: torago.app@gmail.com';return}
+  const msg=$('askText').value.trim();
+  if(!msg){addChatMsg('tora','Age tomar message ba somossa likho.');return}
+  addChatMsg('me',msg);
+  if(!window.toraUid){addChatMsg('tora','Ticket pathate login koro, ba mail koro: torago.app@gmail.com');return}
   const base=document.querySelector('[name=tora-worker]').content.trim().replace(/\/+$/,'');
-  reply.textContent='Ticket pathano hochhe…';
+  const bub=addChatMsg('tora','Ticket pathano hochhe…');
   try{
     const {data:{session}}=await window.jftSupabase.auth.getSession();
     if(!session?.access_token)throw Error();
     const res=await fetch(base+'/api/support-ticket',{method:'POST',redirect:'error',
       headers:{Authorization:'Bearer '+session.access_token,'Content-Type':'application/json'},
       body:JSON.stringify({message:msg})});
-    if(res.status===429){reply.textContent='2 minute por abar ticket pathao.';return}
+    if(res.status===429){bub.textContent='2 minute por abar ticket pathao.';return}
     if(!res.ok)throw Error();
     $('askText').value='';
-    reply.textContent='Ticket pathano hoyeche! Admin Telegram-e peyeche.';
+    bub.textContent='Ticket pathano hoyeche! Admin Telegram-e peyeche.';
   }catch{
-    reply.textContent='Ticket pathano jayni. Mail koro: torago.app@gmail.com';
+    bub.textContent='Ticket pathano jayni. Mail koro: torago.app@gmail.com';
   }
 };
 $('askForm').onsubmit=async e=>{
   e.preventDefault();
   pendingAsk?.abort();
-  const q=$('askText').value.trim(),reply=$('reply');
-  if(!q){reply.textContent='Proshno likho.';return}
+  const q=$('askText').value.trim();
+  if(!q){addChatMsg('tora','Proshno likho.');return}
+  addChatMsg('me',q);
+  $('askText').value='';
   const match=faq.find(([re])=>re.test(q));
-  if(match){reply.textContent=match[1];return}
+  if(match){addChatMsg('tora',match[1]);return}
   const topics='Local FAQ-te pass score, timing, Kanji tips, は vs が ba te-form niye jiggesh koro.';
-  if(!window.toraUid){reply.textContent='Aro proshner jonno login koro. '+topics;return}
+  if(!window.toraUid){addChatMsg('tora','Aro proshner jonno login koro. '+topics);return}
   // A blank Worker origin uses the same site's /api/ask route.
   const base=document.querySelector('[name=tora-worker]').content.trim().replace(/\/+$/,'');
   const request=pendingAsk=new AbortController();
   const timer=setTimeout(()=>request.abort('timeout'),15000);
-  reply.textContent='Tora bhabchhe…';
+  const bub=addChatMsg('tora','Tora bhabchhe…');
   try{
     const {data:{session}}=await window.jftSupabase.auth.getSession();
     if(!session?.access_token)throw Error();
@@ -4443,16 +4477,17 @@ $('askForm').onsubmit=async e=>{
       headers:{Authorization:'Bearer '+session.access_token,'Content-Type':'application/json'},
       body:JSON.stringify({question:q})});
     if(request.signal.aborted)return;
-    if(res.status===429){reply.textContent='Daily limit ekhon available nei. '+topics;return}
+    if(res.status===429){bub.textContent='Daily limit ekhon available nei. '+topics;return}
     if(!res.ok)throw Error();
     const {answer}=await res.json();
     if(typeof answer!=='string'||!answer.trim())throw Error();
-    if(!request.signal.aborted)reply.textContent=answer;
+    if(!request.signal.aborted)bub.textContent=answer;
   }catch{
-    if(!request.signal.aborted||request.signal.reason==='timeout')reply.textContent='Online answer ekhon pawa jacche na. '+topics;
+    if(!request.signal.aborted||request.signal.reason==='timeout')bub.textContent='Online answer ekhon pawa jacche na. '+topics;
   }finally{
     clearTimeout(timer);
     if(pendingAsk===request)pendingAsk=null;
+    const log=$('chatLog');if(log)log.scrollTop=log.scrollHeight;
   }
 };
 // Tilt is limited to feature cards. Touch devices keep their native scrolling.
