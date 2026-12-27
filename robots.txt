@@ -13,4 +13,4 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
-Sitemap: https://jft-mock-cbt.workers.dev/sitemap.xml
+Sitemap: https://jft-mock-cbt.nurisatrader.workers.dev/sitemap.xml
