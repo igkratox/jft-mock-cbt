@@ -150,7 +150,7 @@ def split_batched_wav(wav_path: Path, expected_count: int) -> list[tuple[float, 
 def export_padded_mp3(wav_path: Path, start: float, end: float, out_mp3: Path) -> None:
     cmd = [
         "ffmpeg", "-y", "-ss", f"{start:.3f}", "-to", f"{end:.3f}", "-i", str(wav_path),
-        "-af", "adelay=250|250,apad=pad_dur=0.50",
+        "-af", "adelay=350|350,apad=pad_dur=0.50",
         "-b:a", "64k", "-ac", "1", str(out_mp3),
     ]
     subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
@@ -160,6 +160,7 @@ def raw_to_mp3(raw: bytes, mime: str, out_mp3: Path) -> None:
     tmp = out_mp3.with_suffix(".tmp_audio")
     tmp.write_bytes(raw)
     try:
+        pad_af = "adelay=350|350,apad=pad_dur=0.50"
         if "L16" in mime or "pcm" in mime.lower():
             rate = "24000"
             m = re.search(r"rate=(\d+)", mime)
@@ -167,10 +168,10 @@ def raw_to_mp3(raw: bytes, mime: str, out_mp3: Path) -> None:
                 rate = m.group(1)
             cmd = [
                 "ffmpeg", "-y", "-f", "s16le", "-ar", rate, "-ac", "1",
-                "-i", str(tmp), "-b:a", "64k", "-ac", "1", str(out_mp3),
+                "-i", str(tmp), "-af", pad_af, "-b:a", "64k", "-ac", "1", str(out_mp3),
             ]
         else:
-            cmd = ["ffmpeg", "-y", "-i", str(tmp), "-b:a", "64k", "-ac", "1", str(out_mp3)]
+            cmd = ["ffmpeg", "-y", "-i", str(tmp), "-af", pad_af, "-b:a", "64k", "-ac", "1", str(out_mp3)]
         subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     finally:
         tmp.unlink(missing_ok=True)
@@ -178,7 +179,9 @@ def raw_to_mp3(raw: bytes, mime: str, out_mp3: Path) -> None:
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--mock", nargs="+", required=True)
+    ap.add_argument("--mock", nargs="*", default=[])
+    ap.add_argument("--vocab", action="store_true", help="Generate missing audio_vocab MP3s from data/vocab_books.json")
+    ap.add_argument("--expr-guide", action="store_true", help="Generate missing audio_expr_guide MP3s from data/expression_guide.json")
     ap.add_argument("--all-non-kp", action="store_true", help="Include Easy non-Kanji/Photo too (default: Med+Hard only)")
     ap.add_argument("--dry-run", action="store_true", help="Validate and count only, no API calls")
     ap.add_argument("--workers", type=int, default=5, help="Parallel workers")
@@ -232,9 +235,39 @@ def main():
                     print(f"[INVALID] {mid}/{qid}: {reason}")
                     continue
                 out_mp3 = ROOT / "audio_explain" / mid / f"{qid}.mp3"
-                if out_mp3.exists() and out_mp3.stat().st_size > 8000:
+                if out_mp3.exists() and out_mp3.stat().st_size > 4000:
                     continue
                 queue.append((mid, qid, tts_text, out_mp3))
+
+    seen_paths: set[Path] = {it[3] for it in queue}
+    if args.vocab:
+        vb = json.loads((ROOT / "data" / "vocab_books.json").read_text(encoding="utf-8"))
+        for bk, book in vb.items():
+            for lk, lobj in book.get("lessons", {}).items():
+                items = lobj.get("items", []) if isinstance(lobj, dict) else lobj
+                for it in items:
+                    af = it.get("a")
+                    t = (it.get("tts") or "").strip()
+                    if not af or len(t) < 5 or JP_RE.search(t):
+                        continue
+                    out_mp3 = ROOT / "audio_vocab" / af
+                    if out_mp3 in seen_paths or (out_mp3.exists() and out_mp3.stat().st_size > 4000):
+                        continue
+                    seen_paths.add(out_mp3)
+                    queue.append((f"vocab_{bk}", lk, t, out_mp3))
+
+    if args.expr_guide:
+        eg = json.loads((ROOT / "data" / "expression_guide.json").read_text(encoding="utf-8"))
+        for idx, it in enumerate(eg.get("items", [])):
+            af = it.get("guide_audio")
+            t = (it.get("tts_guide") or "").strip()
+            if not af or len(t) < 20 or JP_RE.search(t):
+                continue
+            out_mp3 = ROOT / "audio_expr_guide" / af
+            if out_mp3 in seen_paths or (out_mp3.exists() and out_mp3.stat().st_size > 4000):
+                continue
+            seen_paths.add(out_mp3)
+            queue.append(("expr_guide", f"eg_{idx}", t, out_mp3))
 
     print(f"Queue: {len(queue)} clips to generate (skipped_invalid={skipped_invalid}, keys={len(keys)}, slots={len(slots)}, workers={args.workers})", flush=True)
     if args.dry_run or not queue:
@@ -261,7 +294,7 @@ def main():
             try:
                 raw, mime = synth_gemini_tts(tts_text, voice, kval, model)
                 raw_to_mp3(raw, mime, out_mp3)
-                if out_mp3.stat().st_size < 8000:
+                if out_mp3.stat().st_size < 4000:
                     raise RuntimeError("MP3 too small")
                 with lock:
                     done_cnt[0] += 1
