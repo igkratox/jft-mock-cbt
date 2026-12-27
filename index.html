@@ -2927,6 +2927,8 @@ function rgPlayAudio(src,fallbackText){
 async function renderReadingGuideArena(){
   document.body.classList.toggle('rg-reading',!!rgCurCardId);
   const box=$('readingGuideBox');
+  if(rgCurCardId&&box.querySelector('.rg-stage')&&box.dataset.cardId===rgCurCardId)return;
+  box.dataset.cardId=rgCurCardId||'';
   box.innerHTML='<div class="mu">Loading Coupon & Reading Guide...</div>';
   const [data]=await Promise.all([loadReadingGuide(),loadKanjiDict(),loadImageKanji()]);
   const cards=data.cards||[];
@@ -5271,8 +5273,8 @@ document.addEventListener('DOMContentLoaded',refreshReveals);
     const {data,error}=await query.maybeSingle();
     if(curUser?.id!==uid||request!==subscriptionRequest||error||payButton.dataset.state==='sending')return;
     const isPro=data&&data.status==='active'&&(!data.expires_at||Date.parse(data.expires_at)>Date.now());
-    UNLOCK_ALL=!!isPro;
-    renderHome();
+    const nextUnlock=!!isPro;
+    if(UNLOCK_ALL!==nextUnlock){UNLOCK_ALL=nextUnlock;renderHome();}
     heartBalance();
     window.jftIsPremium=Boolean(isPro);
     $('profileUpgradeBtn').hidden=!!isPro;if($('homeUpgradeBtn'))$('homeUpgradeBtn').hidden=!!isPro;
