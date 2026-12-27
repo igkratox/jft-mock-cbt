@@ -4984,6 +4984,7 @@ document.addEventListener('DOMContentLoaded',refreshReveals);
 
   modal.querySelector('#jft-logout-btn').onclick=async()=>{
     clearTimeout(syncTimer);clearInterval(payPoll);payPoll=null;await pushProgress();await sb.auth.signOut();
+    try{authCh?.postMessage({type:'LOGOUT'});}catch{}
     modal.classList.remove('open');
   };
 
@@ -5091,6 +5092,7 @@ document.addEventListener('DOMContentLoaded',refreshReveals);
       if(curUser?.id===uid){
         if(clearLegacy)localStorage.removeItem('jft_cert_meta_v1');
         await sb.auth.signOut({scope:'local'});
+        try{authCh?.postMessage({type:'LOGOUT'});}catch{}
         modal.classList.remove('open');
         toast('Account deleted');
       }
@@ -5715,7 +5717,8 @@ document.addEventListener('DOMContentLoaded',refreshReveals);
     if(!curUser){window.openToraAuth('signin');return;}
     if(!UNLOCK_ALL){window.openToraSub?.();return;}
     const isFree=FREE_MOCKS.has(mockId)||FREE_READING_MOCKS.has(mockId)||FREE_EXPRESSION_MOCKS.has(mockId)||FREE_LISTENING_MOCKS.has(mockId)||FREE_KANJI_MOCKS.has(mockId);
-    const code=Math.random().toString(36).slice(2,8).toUpperCase();
+    const bytes=new Uint8Array(6);crypto.getRandomValues(bytes);
+    const code=Array.from(bytes,b=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[b%32]).join('');
     const {error}=await sb.from('challenge_rooms').insert({code,host_id:curUser.id,mock_id:mockId,mock_title:mockTitle||mockId,is_paid_mock:!isFree});
     if(error){toast('Challenge room create hoyni.');return;}
     openChallengeLobby(code);
@@ -5759,6 +5762,15 @@ document.addEventListener('DOMContentLoaded',refreshReveals);
   document.addEventListener('visibilitychange',doPing);
   window.addEventListener('focus',doPing);
 
+  const authCh=(typeof BroadcastChannel!=='undefined')?new BroadcastChannel('torago_auth'):null;
+  if(authCh)authCh.onmessage=async e=>{
+    if(e.data?.type==='LOGOUT'&&curUser){
+      clearTimeout(syncTimer);clearInterval(payPoll);payPoll=null;
+      await sb.auth.signOut({scope:'local'}).catch(()=>{});
+      modal.classList.remove('open');
+      toast('Logged out from another tab');
+    }
+  };
   sb.auth.onAuthStateChange((_event,session)=>{
     const next=session?.user||null;
     if(next?.id===curUser?.id)return;

@@ -33,6 +33,15 @@ def main():
         if src.exists():
             shutil.copy2(src, DIST / static_name)
 
+    (DIST / "_headers").write_text(
+        "/*\n"
+        "  X-Content-Type-Options: nosniff\n"
+        "  X-Frame-Options: DENY\n"
+        "  Referrer-Policy: strict-origin-when-cross-origin\n"
+        "  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://challenges.cloudflare.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self' https:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://challenges.cloudflare.com https://*; frame-src https://challenges.cloudflare.com;\n",
+        encoding="utf-8",
+    )
+
     files = [p for p in DIST.rglob("*") if p.is_file()]
     total_mb = sum(p.stat().st_size for p in files) / 1e6
     print(f"Built {DIST} -> {len(files)} files, {total_mb:.2f} MB (media_base={media_base or 'relative'})")

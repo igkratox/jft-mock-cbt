@@ -9,18 +9,60 @@
  */
 
 const BASE_PRICE = 299;
+const ALLOWED_ORIGIN_RE = /^https:\/\/([a-z0-9-]+\.)?(torago\.[a-z.]+|jft-mock-cbt[a-z0-9-]*\.workers\.dev|jft-mock-cbt[a-z0-9-]*\.pages\.dev)$|^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i;
 
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
-  "Access-Control-Allow-Headers": "Content-Type, Authorization, X-SMS-Secret",
-};
+function corsFor(request) {
+  const origin = request?.headers?.get("Origin") || "";
+  const allow = ALLOWED_ORIGIN_RE.test(origin) ? origin : "https://torago.pages.dev";
+  return {
+    "Access-Control-Allow-Origin": allow,
+    "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+    "Access-Control-Allow-Headers": "Content-Type, Authorization, X-SMS-Secret",
+    "Vary": "Origin",
+  };
+}
 
-function json(data, status = 200) {
+function json(data, status = 200, request = null) {
   return new Response(JSON.stringify(data), {
     status,
-    headers: { "Content-Type": "application/json", ...corsHeaders },
+    headers: { "Content-Type": "application/json", ...corsFor(request) },
   });
+}
+
+function safeEqual(a, b) {
+  if (typeof a !== "string" || typeof b !== "string" || !a || a.length !== b.length) return false;
+  const enc = new TextEncoder();
+  const ba = enc.encode(a), bb = enc.encode(b);
+  if (crypto.subtle?.timingSafeEqual) return crypto.subtle.timingSafeEqual(ba, bb);
+  let diff = 0;
+  for (let i = 0; i < ba.length; i++) diff |= ba[i] ^ bb[i];
+  return diff === 0;
+}
+
+function stripProto(v) {
+  if (!v || typeof v !== "object") return v;
+  if (Array.isArray(v)) return v.map(stripProto);
+  const out = {};
+  for (const k of Object.keys(v)) {
+    if (k === "__proto__" || k === "constructor" || k === "prototype") continue;
+    out[k] = stripProto(v[k]);
+  }
+  return out;
+}
+
+async function safeJson(request) {
+  try { return stripProto(await request.json()); } catch { return null; }
+}
+
+async function hitRateLimit(request, bucket, maxHits, windowSec) {
+  const key = new Request(new URL(`/rl/${bucket}`, request.url));
+  const hit = await caches.default.match(key);
+  const count = hit ? (parseInt(await hit.text(), 10) || 0) : 0;
+  if (count >= maxHits) return true;
+  await caches.default.put(key, new Response(String(count + 1), {
+    headers: { "Cache-Control": `public, max-age=${windowSec}` },
+  })).catch(() => {});
+  return false;
 }
 
 async function sbFetch(env, path, opts = {}) {
@@ -139,7 +181,7 @@ async function askTora(request, env, ctx) {
   });
   if (!user.ok) return json({error:"Invalid session"},401);
   const {id} = await user.json();
-  const body = await request.json().catch(()=>null);
+  const body = await safeJson(request);
   if (typeof body?.question !== "string" || body.question.length>480) return json({error:"Invalid question"},400);
   const question=body.question.normalize("NFKC").trim().replace(/\s+/g," ");
   if (TORA_INJECTION_RE.test(question)) {
@@ -200,7 +242,7 @@ async function supportTicket(request, env) {
   });
   if (!userRes.ok) return json({ error: "Invalid session" }, 401);
   const { id, email } = await userRes.json();
-  const body = await request.json().catch(() => null);
+  const body = await safeJson(request);
   const msg = typeof body?.message === "string" ? body.message.trim().slice(0, 480) : "";
   if (!msg) return json({ error: "Empty message" }, 400);
   const rateKey = new Request(new URL("/tora-ticket-rl/" + encodeURIComponent(id), request.url));
@@ -212,7 +254,7 @@ async function supportTicket(request, env) {
 
 export default {
   async fetch(request, env, ctx) {
-    if (request.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
+    if (request.method === "OPTIONS") return new Response(null, { headers: corsFor(request) });
     const url = new URL(request.url);
 
     if (url.pathname === "/api/ask" && request.method === "POST") {
@@ -225,8 +267,13 @@ export default {
 
     // 1. Track visitor / mock_start (never trust user_id from request body)
     if (url.pathname === "/api/track" && request.method === "POST") {
-      const body = await request.json().catch(() => ({}));
-      if (!body.event_type) return json({ error: "Missing event_type" }, 400);
+      const ip = request.headers.get("CF-Connecting-IP") || "anon";
+      if (await hitRateLimit(request, `trk_${ip}`, 30, 60)) return json({ error: "Too many requests" }, 429, request);
+      const body = (await safeJson(request)) || {};
+      const ev = String(body.event_type || "").trim();
+      if (!["page_view", "mock_start", "mock_finish", "guide_open"].includes(ev)) {
+        return json({ error: "Invalid event_type" }, 400, request);
+      }
       let verifiedUid = null;
       const auth = request.headers.get("Authorization") || "";
       if (auth.startsWith("Bearer ")) {
@@ -238,17 +285,17 @@ export default {
       await sbFetch(env, "analytics_events", {
         method: "POST",
         body: JSON.stringify({
-          event_type: String(body.event_type).slice(0, 32),
+          event_type: ev,
           mock_id: body.mock_id ? String(body.mock_id).slice(0, 64) : null,
           user_id: verifiedUid,
         }),
       });
-      return json({ ok: true });
+      return json({ ok: true }, 200, request);
     }
 
     // 2. SMS Forwarder Webhook (from your Android phone)
     if (url.pathname === "/api/sms-webhook" && request.method === "POST") {
-      if (request.headers.get("X-SMS-Secret") !== env.SMS_WEBHOOK_SECRET) {
+      if (!safeEqual(request.headers.get("X-SMS-Secret") || "", env.SMS_WEBHOOK_SECRET || "")) {
         return json({ error: "Unauthorized" }, 401);
       }
       const rawBody = await request.text();
@@ -316,7 +363,7 @@ export default {
     if (url.pathname === "/api/account/delete" && request.method === "POST") {
       const authorization = request.headers.get("Authorization") || "";
       if (!/^Bearer [^ ]+$/i.test(authorization)) return json({ error: "Login required" }, 401);
-      const body = await request.json().catch(() => null);
+      const body = await safeJson(request);
       if (body?.confirm !== "DELETE") return json({ error: "Confirmation required" }, 400);
       try {
         const auth = env.SUPABASE_URL + "/auth/v1";
@@ -351,12 +398,14 @@ export default {
       if (!userRes.ok) return json({ error: "Invalid session" }, 401);
       const user = await userRes.json();
 
-      const body = await request.json().catch(() => ({}));
-      const method = String(body.method || "bKash").trim();
+      const body = (await safeJson(request)) || {};
+      if (await hitRateLimit(request, `pay_${user.id}`, 5, 60)) return json({ error: "Too many attempts. Wait a minute." }, 429, request);
+      const rawMethod = String(body.method || "bKash").trim();
+      const method = /^nagad$/i.test(rawMethod) ? "Nagad" : "bKash";
       let trx_id = String(body.trx_id || "").trim().toUpperCase();
       const sender_phone = normPhone(body.sender_phone);
-      const coupon_code = body.coupon_code ? String(body.coupon_code).trim().toUpperCase() : null;
-      const full_name = String(body.full_name || user.user_metadata?.full_name || "").trim();
+      const coupon_code = body.coupon_code ? String(body.coupon_code).trim().toUpperCase().slice(0, 32) : null;
+      const full_name = String(body.full_name || user.user_metadata?.full_name || "").trim().slice(0, 80);
 
       if (trx_id.length < 6 && !sender_phone) {
         return json({ error: "Enter a valid TrxID or 11-digit mobile number" }, 400);
@@ -453,13 +502,10 @@ export default {
 
     // 4. Telegram Bot Webhook (Buttons + /stats + /coupon + /check)
     if (url.pathname === "/api/telegram-webhook" && request.method === "POST") {
-      if (!env.TELEGRAM_WEBHOOK_SECRET || request.headers.get("X-Telegram-Bot-Api-Secret-Token") !== env.TELEGRAM_WEBHOOK_SECRET) {
+      if (!safeEqual(request.headers.get("X-Telegram-Bot-Api-Secret-Token") || "", env.TELEGRAM_WEBHOOK_SECRET || "")) {
         return json({ error: "Unauthorized" }, 401);
       }
-      const update = await request.json().catch(() => ({}));
-      console.log("WH:",
-    update.message?.chat?.id,
-    env.TELEGRAM_ADMIN_ID);
+      const update = (await safeJson(request)) || {};
 
       if (update.callback_query) {
         const cb = update.callback_query;
@@ -485,7 +531,7 @@ export default {
               body: JSON.stringify({ code, discount_type, discount_value, max_uses: 999999, active: true }),
             });
             if (!cSave.ok) {
-              await sendTelegram(env, `❌ Coupon save failed (${cSave.status}): <code>${String(cSave.error || (typeof cSave.data === "string" ? cSave.data : JSON.stringify(cSave.data))).slice(0, 120)}</code>`);
+              await sendTelegram(env, `❌ Coupon save failed (${cSave.status})`);
             } else {
               await writeAudit(env, null, "coupon_create", "coupons", code, { discount_type, discount_value });
               await sendTelegram(env, `🎟️ Unlimited Coupon Created: <code>${code}</code> (${discount_value}${discount_type === "percent" ? "%" : " BDT"} off, limit: ∞)`);
@@ -646,7 +692,7 @@ export default {
               body: JSON.stringify({ code, discount_type, discount_value, max_uses, active: true }),
             });
             if (!cSave.ok) {
-              await sendTelegram(env, `❌ Coupon save failed (${cSave.status}): <code>${String(cSave.error || (typeof cSave.data === "string" ? cSave.data : JSON.stringify(cSave.data))).slice(0, 120)}</code>`);
+              await sendTelegram(env, `❌ Coupon save failed (${cSave.status})`);
             } else {
               await sendTelegram(env, `🎟️ Coupon Created: <code>${code}</code> (${rawDisc} off, limit: ${max_uses})`);
             }
