@@ -30,7 +30,7 @@ def main():
 
     shutil.copytree(ROOT / "data", DIST / "data")
 
-    for static_name in ("404.html", "robots.txt", "sitemap.xml", "privacy.html", "terms.html", "favicon.png", "bkash-logo.png", "nagad-logo.png"):
+    for static_name in ("404.html", "robots.txt", "sitemap.xml", "privacy.html", "terms.html", "favicon.png", "bkash-logo.png", "nagad-logo.png", "og-image.jpg"):
         src = ROOT / static_name
         if src.exists():
             shutil.copy2(src, DIST / static_name)
