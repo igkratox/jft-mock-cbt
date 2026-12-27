@@ -865,6 +865,13 @@ SOFTWARE.
     </div>
     <div class="tg-links" id="homePaths"></div>
     <button class="btn pro-btn" id="homeUpgradeBtn" onclick="window.openToraSub?.()" style="width:100%;margin-top:10px;justify-content:center">💎 Go Premium — Unlock All 91 Mocks &amp; Guides</button>
+    <div class="stats-grid" id="jftFacts" style="margin-top:14px">
+      <div class="stat-box"><b>4 Sections</b><span class="mu">Script · Conv · Listen · Read</span></div>
+      <div class="stat-box"><b>60 Min</b><span class="mu">Real CBT Format</span></div>
+      <div class="stat-box"><b>200 / 250</b><span class="mu">Passing Score (A2)</span></div>
+      <div class="stat-box"><b>Free Mock</b><span class="mu">No Login Needed</span></div>
+    </div>
+    <div id="sampleDrill" class="card" style="margin-bottom:14px"></div>
     <div id="streakBox" class="card" hidden></div>
     <div id="progressPanel" hidden>
     <h2>Mock progress</h2>
@@ -876,8 +883,13 @@ SOFTWARE.
   </div>
 
   <div id="dailyHubBox" class="card" style="margin-bottom:14px"></div>
-
-
+    </div>
+    <div id="homeFaq" class="card" style="margin-top:14px">
+      <h3 style="margin:0 0 10px;font-size:16px">❓ JFT-Basic &amp; ToraGo FAQ</h3>
+      <details style="margin-bottom:8px"><summary style="font-weight:700;cursor:pointer">Free-te ki ki pabo ar Lifetime Premium (299 BDT)-e ki?</summary><p class="mu" style="margin:6px 0 0;font-size:13px">Login charai Free Full CBT Mock, Vocab/Kanji practice, ar Daily Kanji pabe. 299 BDT Lifetime Premium-e 48 ta full mock shoho shob 91 mocks &amp; guides unlock hoy (bKash/Nagad TrxID verify korte minutes theke max 24h lage).</p></details>
+      <details style="margin-bottom:8px"><summary style="font-weight:700;cursor:pointer">Real JFT-Basic CBT exam-er sathe format koto ta mil?</summary><p class="mu" style="margin:6px 0 0;font-size:13px">Real JFT-Basic-er moto 4 ta section, 60 min timer, ar 10–250 score scale (200+ pass). Tobe mock score shudhu practice estimate—official exam-e pass-er guarantee na.</p></details>
+      <details style="margin-bottom:8px"><summary style="font-weight:700;cursor:pointer">Bangladesh-e JFT-Basic Exam (Dhaka Center, Fee &amp; ID)?</summary><p class="mu" style="margin:6px 0 0;font-size:13px">Bangladesh-e Dhaka-r Prometric CBT center-e exam hoy (fee pray 3,800 BDT). Exam-er din original valid <b>Passport</b> nite hoy. Seat &amp; date booking always official Prometric / Japan Foundation site-e check korba.</p></details>
+      <details><summary style="font-weight:700;cursor:pointer">Phone-e cholbe kina &amp; progress save thake?</summary><p class="mu" style="margin:6px 0 0;font-size:13px">Hae, mobile &amp; desktop duitatei smoothly chole. Login korle tomar progress, streak ar Mistake Notebook cloud-e sync thake.</p></details>
     </div>
   </section>
   <section id="profile" class="tg-panel" hidden><h2>My profile</h2>
@@ -964,22 +976,23 @@ SOFTWARE.
     <a href="terms.html" data-legal="terms">Terms &amp; Conditions</a>
     <a href="terms.html#refund" data-legal="refund">Refund Policy</a>
     <a href="mailto:torago.app@gmail.com">torago.app@gmail.com</a>
+    <div style="width:100%;text-align:center;font-size:11px;opacity:.85">Independent study platform · Not affiliated with The Japan Foundation or Prometric.</div>
   </footer>
   <dialog id="legalDlg" style="max-width:620px;width:92vw;border:1px solid var(--bd);border-radius:16px;padding:22px;background:var(--card);color:var(--tx)">
     <button type="button" class="btn sec" style="float:right" onclick="this.closest('dialog').close()" aria-label="Close">×</button>
     <h2 style="margin:0 0 10px">ToraGo Legal &amp; Policies</h2>
-    <p class="mu" style="font-size:12px;margin:0 0 14px">© 2026 ToraGo · Contact: <a href="mailto:torago.app@gmail.com">torago.app@gmail.com</a></p>
+    <p class="mu" style="font-size:12px;margin:0 0 14px">© 2026 ToraGo · Contact: <a href="mailto:torago.app@gmail.com">torago.app@gmail.com</a> · <a href="privacy.html">Full Privacy</a> · <a href="terms.html">Full Terms</a></p>
     <section id="legal-privacy" style="margin-bottom:14px">
       <h3 style="margin:0 0 6px;font-size:15px">Privacy Policy</h3>
-      <p style="margin:0;font-size:13px;line-height:1.55">We collect your email, profile details, study progress (via Supabase), and submitted bKash/Nagad TrxID solely to run mock tests, sync progress, and verify Premium access. Auth forms use Cloudflare Turnstile. We do not sell your data. Contact <a href="mailto:torago.app@gmail.com">torago.app@gmail.com</a> for data deletion.</p>
+      <p style="margin:0;font-size:13px;line-height:1.55">We collect your email, profile details, study progress (via Supabase), and submitted bKash/Nagad TrxID solely to run mock tests, sync progress, and verify Premium access. Cloudflare provides hosting, R2 media, and Turnstile bot protection. We use essential <code>localStorage</code> (no ad/tracking cookies) and do not sell data. Ages 13+ (under 18 requires guardian consent). Data is kept while active (up to 24 months inactive); email <a href="mailto:torago.app@gmail.com">torago.app@gmail.com</a> to access, correct, or delete data within 7–30 days.</p>
     </section>
     <section id="legal-terms" style="margin-bottom:14px">
-      <h3 style="margin:0 0 6px;font-size:15px">Terms &amp; Copyright</h3>
-      <p style="margin:0;font-size:13px;line-height:1.55">ToraGo is for personal, non-commercial JFT-Basic (A2) study. Do not scrape or redistribute paid content. © 2026 ToraGo — original branding, mascot, Bangla explanations, and audio belong to ToraGo. Independent platform, not affiliated with The Japan Foundation.</p>
+      <h3 style="margin:0 0 6px;font-size:15px">Terms &amp; Disclaimer</h3>
+      <p style="margin:0;font-size:13px;line-height:1.55">Personal, non-commercial study only (1 user per account). Scraping, downloading/sharing paid content or audio, fake TrxIDs, or abusive leaderboard names result in immediate ban without refund. Service is provided "as is"; max liability is 299 BDT. Governed by Bangladesh law (Dhaka). Practice scores do not guarantee passing the official exam. Independent platform—not affiliated with The Japan Foundation or Prometric.</p>
     </section>
     <section id="legal-refund">
       <h3 style="margin:0 0 6px;font-size:15px">Refund Policy</h3>
-      <p style="margin:0;font-size:13px;line-height:1.55">Lifetime Premium (299 BDT) is non-refundable once activated. Full refunds are issued within 48–72 hours if TrxID verification failed after deduction or on duplicate payment. Email <a href="mailto:torago.app@gmail.com">torago.app@gmail.com</a> with your account email and TrxID.</p>
+      <p style="margin:0;font-size:13px;line-height:1.55">Lifetime Premium (299 BDT) is verified within minutes to 24 hours and is non-refundable once activated. Full refunds are issued within 48–72 hours if TrxID verification failed after deduction or on duplicate payment. Report issues within 72 hours to <a href="mailto:torago.app@gmail.com">torago.app@gmail.com</a> with your email, bKash/Nagad method, and TrxID.</p>
     </section>
   </dialog>
   <nav id="dock" aria-label="Study">
@@ -3954,6 +3967,22 @@ $('freeMock').onclick=async()=>{
   $('freeMock').disabled=true;
   try{await launchMock(mock.id,false)}finally{$('freeMock').disabled=false}
 };
+(()=>{
+  const box=$('sampleDrill');if(!box)return;
+  const qs=[
+    {sec:'Script & Vocab',q:'この 薬 を 飲んで ください。',opts:['くすり','くつ','くるま','くだもの'],ans:0,exp:'「薬」-er reading হলো くすり (কুসুরি) = ওষুধ। বাক্য: দয়া করে এই ওষুধটা খান।'},
+    {sec:'Conversation & Expression',q:'A: もうすぐ テストですね。　B: ええ、（　　）。',opts:['お大事に','がんばります','ごちそうさま','いってきます'],ans:1,exp:'"শিগগিরই পরীক্ষা, তাই না?" এর উত্তরে "হ্যাঁ, চেষ্টা করবো / পরিশ্রম করবো" বলতে 「がんばります」 ব্যবহার হয়।'},
+    {sec:'Reading',q:'「月〜金 9:00〜17:00（土・日は 休み）」— 日曜日に 行けますか。',opts:['はい、9時から 行けます','はい、17時まで 行けます','いいえ、休みです','月曜日だけ 休みです'],ans:2,exp:'「土・日は 休み」 মানে শনি ও রবিবার বন্ধ। তাই রবিবারে (日曜日) যাওয়া যাবে না।'}
+  ];
+  let idx=0,picked=null;
+  const render=()=>{
+    const it=qs[idx];
+    box.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px"><strong>⚡ Try 3 Sample Questions</strong><span class="pill info">${it.sec} · ${idx+1}/${qs.length}</span></div><div style="font-weight:700;margin-bottom:10px;font-size:15px">${esc(it.q)}</div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px">${it.opts.map((o,i)=>`<button type="button" class="tab-btn${picked===i?' sel':''}" data-si="${i}" style="text-align:left;padding:9px 12px;border-radius:10px${picked!==null&&i===it.ans?';border-color:#16a34a;background:#dcfce7;color:#14532d':(picked===i&&i!==it.ans?';border-color:#dc2626;background:#fee2e2;color:#7f1d1d':'')}">${i+1}. ${esc(o)}</button>`).join('')}</div>${picked!==null?`<div class="mu" style="margin-top:10px;font-size:13px;line-height:1.5;padding:8px 10px;border-radius:10px;background:var(--bg)">${picked===it.ans?'✅':'❌'} ${esc(it.exp)}</div><div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">${idx<qs.length-1?`<button type="button" class="btn sec" id="sdNext">Next Question →</button>`:`<button type="button" class="btn" onclick="$('freeMock')?.click()">Start Full Free Mock →</button>`}</div>`:''}`;
+    box.querySelectorAll('[data-si]').forEach(b=>b.onclick=()=>{picked=Number(b.dataset.si);render();});
+    const nx=$('sdNext');if(nx)nx.onclick=()=>{idx++;picked=null;render();};
+  };
+  render();
+})();
 let egData=null,egTopic='All',egQuery='';
 async function openExprGuide(){
   const box=$('exprGuideBox');if(!box)return;
