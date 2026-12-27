@@ -3,6 +3,7 @@
 
 import argparse
 import os
+import re
 import shutil
 from pathlib import Path
 
@@ -20,6 +21,7 @@ def main():
     DIST.mkdir(parents=True, exist_ok=True)
 
     html = (ROOT / "index.html").read_text(encoding="utf-8")
+    html = re.sub(r"<!--[\s\S]*?-->", "", html)
     media_base = args.media_base.strip().rstrip("/")
     if media_base:
         inject = f"<script>window.JFT_MEDIA_BASE={media_base!r};</script>\n<script>"

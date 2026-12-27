@@ -254,8 +254,29 @@ async function supportTicket(request, env) {
 
 export default {
   async fetch(request, env, ctx) {
+    try {
+      return await handleRequest(request, env, ctx);
+    } catch (err) {
+      console.error("Unhandled worker error:", err);
+      const alertKey = new Request(new URL("/rl/err_alert", request.url));
+      const alerted = await caches.default.match(alertKey).catch(() => null);
+      if (!alerted) {
+        const put = caches.default.put(alertKey, new Response("1", { headers: { "Cache-Control": "public, max-age=300" } })).catch(() => {});
+        const msg = sendTelegram(env, `🚨 <b>ToraGo Worker Error</b>\n<code>${escTg(String(err?.message || err).slice(0, 200))}</code>`).catch(() => {});
+        if (ctx) { ctx.waitUntil(put); ctx.waitUntil(msg); }
+      }
+      return json({ error: "Internal server error" }, 500, request);
+    }
+  }
+};
+
+async function handleRequest(request, env, ctx) {
     if (request.method === "OPTIONS") return new Response(null, { headers: corsFor(request) });
     const url = new URL(request.url);
+
+    if (url.pathname === "/api/health" && request.method === "GET") {
+      return json({ ok: true, service: "torago-worker", ts: new Date().toISOString() }, 200, request);
+    }
 
     if (url.pathname === "/api/ask" && request.method === "POST") {
       return askTora(request, env, ctx).catch(()=>json({error:"Unavailable"},503));
@@ -271,7 +292,7 @@ export default {
       if (await hitRateLimit(request, `trk_${ip}`, 30, 60)) return json({ error: "Too many requests" }, 429, request);
       const body = (await safeJson(request)) || {};
       const ev = String(body.event_type || "").trim();
-      if (!["page_view", "mock_start", "mock_finish", "guide_open"].includes(ev)) {
+      if (!["visit", "page_view", "mock_start", "mock_finish", "guide_open"].includes(ev)) {
         return json({ error: "Invalid event_type" }, 400, request);
       }
       let verifiedUid = null;
@@ -742,5 +763,4 @@ export default {
     }
 
     return json({ error: "Not found" }, 404);
-  },
-};
+}

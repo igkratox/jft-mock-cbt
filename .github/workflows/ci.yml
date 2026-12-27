@@ -1,0 +1,20 @@
+name: CI Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Run unit, security, AI eval & SEO tests
+        run: node tests/run_tests.mjs
+      - name: Test dist build
+        run: python3 build_dist.py && test -f dist/_headers && test -f dist/index.html

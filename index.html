@@ -4,7 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ToraGo — JFT-Basic Mock &amp; Japanese</title>
+<link rel="canonical" href="https://jft-mock-cbt.workers.dev/">
 <meta name="description" content="Practice JFT-Basic (A2) Japanese CBT mock tests with realistic listening, reading, kanji, and Bangla explanations.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"ToraGo","url":"https://jft-mock-cbt.workers.dev/","applicationCategory":"EducationalApplication","operatingSystem":"All","inLanguage":["en","bn","ja"],"offers":{"@type":"Offer","price":"299","priceCurrency":"BDT"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the passing score for JFT-Basic?","acceptedAnswer":{"@type":"Answer","text":"200 out of 250 (A2 level), across 4 sections in 60 minutes."}},{"@type":"Question","name":"Where is JFT-Basic held in Bangladesh?","acceptedAnswer":{"@type":"Answer","text":"At the Dhaka Prometric CBT center. Fee is around 3,800 BDT and a valid original Passport is required."}}]}]}
+</script>
 <meta property="og:title" content="ToraGo — JFT-Basic Mock &amp; Japanese">
 <meta property="og:description" content="Practice JFT-Basic (A2) Japanese CBT mock tests with realistic listening, reading, kanji, and Bangla explanations.">
 <meta property="og:type" content="website">
@@ -851,7 +855,7 @@ SOFTWARE.
         <div class="tg-actions"><button id="freeMock" class="btn">Start Free Mock Test <span aria-hidden="true">→</span></button><button class="btn sec" data-auth="signup">Sign Up / Create Account</button></div>
         <small class="mu">Free mock dite login lagbe na.</small>
       </div>
-      <div id="welcome" hidden><span class="studyBadge">Daily practice</span><h1 id="hello">Ajker practice</h1><p id="tip"></p><button class="btn" id="dailyAction">Start Today's 20</button></div>
+      <div id="welcome" hidden><span class="studyBadge">Daily practice</span><h2 id="hello" style="margin:0 0 8px;font-size:clamp(28px,4vw,42px)">Ajker practice</h2><p id="tip"></p><button class="btn" id="dailyAction">Start Today's 20</button></div>
       <div id="scene">
         <svg class="land" viewBox="0 0 420 300" aria-hidden="true">
           <circle cx="210" cy="150" r="142" fill="#d5e6ff"/>
@@ -931,7 +935,7 @@ SOFTWARE.
         <div id="friendsList" style="display:grid;gap:7px"></div>
       </div>
     </details>
-    <details class="card"><summary>Tora settings</summary><button class="btn sec" id="resetCub">Reset size &amp; position</button></details>
+    <details class="card"><summary>Tora settings</summary><button class="btn sec" id="resetCub">Reset size &amp; position</button><label style="display:flex;align-items:center;gap:8px;margin-top:10px;font-size:13px;cursor:pointer"><input type="checkbox" id="optOutTrack" onchange="localStorage.setItem('jft_no_track',this.checked?'1':'0')"> Opt out of anonymous visit analytics</label><script>try{document.getElementById('optOutTrack').checked=localStorage.getItem('jft_no_track')==='1';}catch{}</script></details>
   </section>
   <section id="practice" class="tg-panel" hidden><div id="practiceIndex">
       <h2>Free practice</h2>
@@ -5290,7 +5294,7 @@ document.addEventListener('DOMContentLoaded',refreshReveals);
     }
   }
 
-  if(!sessionStorage.getItem('jft_visited')){
+  if(!sessionStorage.getItem('jft_visited')&&localStorage.getItem('jft_no_track')!=='1'){
     sessionStorage.setItem('jft_visited','1');
     fetch(WORKER_URL+'/api/track',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({event_type:'visit'})}).catch(()=>{});
   }
